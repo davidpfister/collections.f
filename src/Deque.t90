@@ -1,0 +1,85 @@
+#define T int8
+#include "deque.inc"
+#undef T
+
+#define T int16
+#include "deque.inc"
+#undef T
+
+#define T int32
+#include "deque.inc"
+#undef T
+
+#define T int64
+#include "deque.inc"
+#undef T
+
+#define T real32
+#include "deque.inc"
+#undef T
+
+#define T real64
+#include "deque.inc"
+#undef T
+
+#ifdef _R16
+#define T real128
+#include "deque.inc"
+#undef T
+#endif
+
+#define T complex32
+#include "deque.inc"
+#undef T
+
+#define T complex64
+#include "deque.inc"
+#undef T
+
+#ifdef _R16
+#define T complex128
+#include "deque.inc"
+#undef T
+#endif
+
+#define T logical
+#include "deque.inc"
+#undef T
+
+#define T string
+#include "deque.inc"
+#undef T
+
+#define T equatable
+#include "deque.inc"
+#undef T
+
+#define T object
+#include "deque.inc"
+#undef T
+
+#define T any
+#include "deque.inc"
+#undef T
+
+module collections_deque
+    use collections_deque_int8
+    use collections_deque_int16
+    use collections_deque_int32
+    use collections_deque_int64
+    use collections_deque_real32
+    use collections_deque_real64
+#ifdef _R16
+    use collections_deque_real128
+#endif
+    use collections_deque_complex32
+    use collections_deque_complex64
+#ifdef _R16
+    use collections_deque_complex128
+#endif
+    use collections_deque_logical
+    use collections_deque_string
+    use collections_deque_object
+    use collections_deque_equatable
+    use collections_deque_any
+end module

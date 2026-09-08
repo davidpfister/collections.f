@@ -1,0 +1,85 @@
+#define T int8
+#include "jagged.inc"
+#undef T
+
+#define T int16
+#include "jagged.inc"
+#undef T
+
+#define T int32
+#include "jagged.inc"
+#undef T
+
+#define T int64
+#include "jagged.inc"
+#undef T
+
+#define T real32
+#include "jagged.inc"
+#undef T
+
+#define T real64
+#include "jagged.inc"
+#undef T
+
+#ifdef _R16
+#define T real128
+#include "jagged.inc"
+#undef T
+#endif
+
+#define T complex32
+#include "jagged.inc"
+#undef T
+
+#define T complex64
+#include "jagged.inc"
+#undef T
+
+#ifdef _R16
+#define T complex128
+#include "jagged.inc"
+#undef T
+#endif
+
+#define T logical
+#include "jagged.inc"
+#undef T
+
+#define T string
+#include "jagged.inc"
+#undef T
+
+#define T equatable
+#include "jagged.inc"
+#undef T
+
+#define T object
+#include "jagged.inc"
+#undef T
+
+#define T any
+#include "jagged.inc"
+#undef T
+
+module collections_jagged
+    use collections_jagged_int8
+    use collections_jagged_int16
+    use collections_jagged_int32
+    use collections_jagged_int64
+    use collections_jagged_real32
+    use collections_jagged_real64
+#ifdef _R16
+    use collections_jagged_real128
+#endif
+    use collections_jagged_complex32
+    use collections_jagged_complex64
+#ifdef _R16
+    use collections_jagged_complex128
+#endif
+    use collections_jagged_logical
+    use collections_jagged_string
+    use collections_jagged_object
+    use collections_jagged_equatable
+    use collections_jagged_any
+end module

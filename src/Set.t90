@@ -1,0 +1,85 @@
+#define T int8
+#include "set.inc"
+#undef T
+
+#define T int16
+#include "set.inc"
+#undef T
+
+#define T int32
+#include "set.inc"
+#undef T
+
+#define T int64
+#include "set.inc"
+#undef T
+
+#define T real32
+#include "set.inc"
+#undef T
+
+#define T real64
+#include "set.inc"
+#undef T
+
+#ifdef _R16
+#define T real128
+#include "set.inc"
+#undef T
+#endif
+
+#define T complex32
+#include "set.inc"
+#undef T
+
+#define T complex64
+#include "set.inc"
+#undef T
+
+#ifdef _R16
+#define T complex128
+#include "set.inc"
+#undef T
+#endif
+
+#define T logical
+#include "set.inc"
+#undef T
+
+#define T string
+#include "set.inc"
+#undef T
+
+#define T equatable
+#include "set.inc"
+#undef T
+
+#define T object
+#include "set.inc"
+#undef T
+
+#define T any
+#include "set.inc"
+#undef T
+
+module collections_set
+    use collections_set_int8
+    use collections_set_int16
+    use collections_set_int32
+    use collections_set_int64
+    use collections_set_real32
+    use collections_set_real64
+#ifdef _R16
+    use collections_set_real128
+#endif
+    use collections_set_complex32
+    use collections_set_complex64
+#ifdef _R16
+    use collections_set_complex128
+#endif
+    use collections_set_logical
+    use collections_set_string
+    use collections_set_object
+    use collections_set_equatable
+    use collections_set_any
+end module

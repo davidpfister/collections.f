@@ -1,0 +1,85 @@
+#define T int8
+#include "stack.inc"
+#undef T
+
+#define T int16
+#include "stack.inc"
+#undef T
+
+#define T int32
+#include "stack.inc"
+#undef T
+
+#define T int64
+#include "stack.inc"
+#undef T
+
+#define T real32
+#include "stack.inc"
+#undef T
+
+#define T real64
+#include "stack.inc"
+#undef T
+
+#ifdef _R16
+#define T real128
+#include "stack.inc"
+#undef T
+#endif
+
+#define T complex32
+#include "stack.inc"
+#undef T
+
+#define T complex64
+#include "stack.inc"
+#undef T
+
+#ifdef _R16
+#define T complex128
+#include "stack.inc"
+#undef T
+#endif
+
+#define T logical
+#include "stack.inc"
+#undef T
+
+#define T string
+#include "stack.inc"
+#undef T
+
+#define T equatable
+#include "stack.inc"
+#undef T
+
+#define T object
+#include "stack.inc"
+#undef T
+
+#define T any
+#include "stack.inc"
+#undef T
+
+module collections_stack
+    use collections_stack_int8
+    use collections_stack_int16
+    use collections_stack_int32
+    use collections_stack_int64
+    use collections_stack_real32
+    use collections_stack_real64
+#ifdef _R16
+    use collections_stack_real128
+#endif
+    use collections_stack_complex32
+    use collections_stack_complex64
+#ifdef _R16
+    use collections_stack_complex128
+#endif
+    use collections_stack_logical
+    use collections_stack_string
+    use collections_stack_object
+    use collections_stack_equatable
+    use collections_stack_any
+end module

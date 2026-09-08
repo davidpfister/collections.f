@@ -1,0 +1,85 @@
+#define T int8
+#include "queue.inc"
+#undef T
+
+#define T int16
+#include "queue.inc"
+#undef T
+
+#define T int32
+#include "queue.inc"
+#undef T
+
+#define T int64
+#include "queue.inc"
+#undef T
+
+#define T real32
+#include "queue.inc"
+#undef T
+
+#define T real64
+#include "queue.inc"
+#undef T
+
+#ifdef _R16
+#define T real128
+#include "queue.inc"
+#undef T
+#endif
+
+#define T complex32
+#include "queue.inc"
+#undef T
+
+#define T complex64
+#include "queue.inc"
+#undef T
+
+#ifdef _R16
+#define T complex128
+#include "queue.inc"
+#undef T
+#endif
+
+#define T logical
+#include "queue.inc"
+#undef T
+
+#define T string
+#include "queue.inc"
+#undef T
+
+#define T equatable
+#include "queue.inc"
+#undef T
+
+#define T object
+#include "queue.inc"
+#undef T
+
+#define T any
+#include "queue.inc"
+#undef T
+
+module collections_queue
+    use collections_queue_int8
+    use collections_queue_int16
+    use collections_queue_int32
+    use collections_queue_int64
+    use collections_queue_real32
+    use collections_queue_real64
+#ifdef _R16
+    use collections_queue_real128
+#endif
+    use collections_queue_complex32
+    use collections_queue_complex64
+#ifdef _R16
+    use collections_queue_complex128
+#endif
+    use collections_queue_logical
+    use collections_queue_string
+    use collections_queue_object
+    use collections_queue_equatable
+    use collections_queue_any
+end module

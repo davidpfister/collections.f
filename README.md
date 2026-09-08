@@ -1,0 +1,136 @@
+<!--! @mainpage -->
+<h1 class="title">
+    <span class="name">Collection</span>
+    <br>
+    <span class="text">Fortran Standard Collections</span>
+    <br>
+    <span class="tagline">
+    Standard, extendable collections for Modern Fortran.
+    </span>
+</h1>
+<br>
+
+<div class="actions">
+    <div class="action">
+        <a class="button medium brand" href="index.html#autotoc_md2">Get Started</a>
+    </div>
+    <div class="action">
+        <a class="button medium alt" href="topics.html">API</a>
+    </div>
+    <div class="action">
+        <a class="button medium alt" href="https://github.com/davidpfister/collections.f" target="_blank" rel="noreferrer">View on GitHub</a>
+    </div>
+</div>
+
+# Introduction
+<!-- ABOUT THE PROJECT -->
+## About the Project
+<center>
+<p align="center">
+  <img src="https://github.com/davidpfister/collections.f/blob/master/.dox/images/logo.png?raw=true" width="300" height="300">
+</p>
+</center>
+
+* [![fpm][fpm]][fpm-url]
+* [![ifort][ifort]][ifort-url]
+* [![gfortran][gfortran]][gfortran-url]
+
+<!-- GETTING STARTED -->
+## Installation
+
+### Requirements
+
+To build that library you need
+
+- a Fortran 2008 compliant compiler, or better, a Fortran 2018 compliant compiler (Intel Fortran and gfortran compilers are known to work well for _collections.f_).
+
+The following compilers are tested on the default branch of _collections.f_:
+
+<center>
+
+| Name |	Version	| Platform	| Architecture |
+|:--:|:--:|:--:|:--:|
+| GCC Fortran (MinGW) | 14 | Windows 10 | x86_64 |
+| Intel oneAPI classic	| 2021.5	| Windows 10 |	x86_64 |
+
+</center>
+
+- a preprocessor. _collections.f_ uses some preprocessor macros. It is known to work both with intel `fpp` and `cpp`. The goal is for `collections` to preproces itself at some point. 
+Unit test rely on the the header file [`assertion.inc`](https://github.com/davidpfister/fortiche/tree/master/src/assertion). Since the whole framework fits in a single file, it has been added directly to the repo. 
+
+### Building
+
+#### Get the code
+```bash
+   git clone https://github.com/davidpfister/collections.f
+   cd collections.f
+```
+
+#### Build with fpm
+
+The repo can be build using _fpm_
+```bash
+   fpm build
+```
+
+Building with ifort requires to specify the compiler name (gfortran by default)
+```bash
+   fpm build --compiler ifort
+```
+Alternatively, the compiler can be set using fpm environment variables.
+```bash
+   set FPM_FC=ifort
+```
+
+The settings to the cpp preprocessor are specified in the file. 
+
+```toml
+[preprocess]
+cpp.suffixes = ["F90", "f90"]
+cpp.macros = ["_FPM"]
+```
+The `_FPM` macro is used to differentiate the build when compiling with _fpm_ or _Visual Studio_. This is mostly present to adapt the hard coded paths that differs in both cases.
+
+#### Build with Visual Studio 2019
+
+The project was originally developed on Windows with Visual Studio 2019. The repo contains the solution file (_Collections.f.sln_) to get you started with Visual Studio 2019. 
+
+
+<!-- USAGE EXAMPLES -->
+
+<!-- CONTRIBUTING -->
+## Contributing
+
+Contributions are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**. So, thank you for considering contributing to _collections.f_.
+Please review and follow these [guidelines](https://github.com/davidpfister/collections.f/tree/master?tab=contributing-ov-file) to make the contribution process simple and effective for all involved. In return, the developers will help address your problem, evaluate changes, and guide you through your pull requests.
+
+By contributing to _collections.f_, you certify that you own or are allowed to share the content of your contribution under the same license.
+
+<!-- LICENSE -->
+## License
+
+Distributed under the MIT License.
+
+[![Contributors][contributors-shield]][contributors-url]
+[![Forks][forks-shield]][forks-url]
+[![Stargazers][stars-shield]][stars-url]
+[![Issues][issues-shield]][issues-url]
+[![MIT License][license-shield]][license-url]
+
+<!-- MARKDOWN LINKS & IMAGES -->
+[contributors-shield]: https://img.shields.io/github/contributors/davidpfister/collections.f.svg?style=for-the-badge
+[contributors-url]: https://github.com/davidpfister/collections.f/graphs/contributors
+[forks-shield]: https://img.shields.io/github/forks/davidpfister/collections.f.svg?style=for-the-badge
+[forks-url]: https://github.com/davidpfister/collections.f/network/members
+[stars-shield]: https://img.shields.io/github/stars/davidpfister/collections.f.svg?style=for-the-badge
+[stars-url]: https://github.com/davidpfister/collections.f/stargazers
+[issues-shield]: https://img.shields.io/github/issues/davidpfister/collections.f.svg?style=for-the-badge
+[issues-url]: https://github.com/davidpfister/collections.f/issues
+[license-shield]: https://img.shields.io/github/license/davidpfister/collections.f.svg?style=for-the-badge
+[license-url]: https://github.com/davidpfister/collections.f/master/LICENSE
+[gfortran]: https://img.shields.io/badge/gfortran-000000?style=for-the-badge&logo=gnu&logoColor=white
+[gfortran-url]: https://gcc.gnu.org/wiki/GFortran
+[ifort]: https://img.shields.io/badge/ifort-000000?style=for-the-badge&logo=Intel&logoColor=61DAFB
+[ifort-url]: https://www.intel.com/content/www/us/en/developer/tools/oneapi/fortran-compiler.html
+[fpm]: https://img.shields.io/badge/fpm-000000?style=for-the-badge&logo=Fortran&logoColor=734F96
+[fpm-url]: https://fpm.fortran-lang.org/

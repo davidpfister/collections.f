@@ -1,0 +1,85 @@
+#define T int8
+#include "list.inc"
+#undef T
+
+#define T int16
+#include "list.inc"
+#undef T
+
+#define T int32
+#include "list.inc"
+#undef T
+
+#define T int64
+#include "list.inc"
+#undef T
+
+#define T real32
+#include "list.inc"
+#undef T
+
+#define T real64
+#include "list.inc"
+#undef T
+
+#ifdef _R16
+#define T real128
+#include "list.inc"
+#undef T
+#endif
+
+#define T complex32
+#include "list.inc"
+#undef T
+
+#define T complex64
+#include "list.inc"
+#undef T
+
+#ifdef _R16
+#define T complex128
+#include "list.inc"
+#undef T
+#endif
+
+#define T logical
+#include "list.inc"
+#undef T
+
+#define T string
+#include "list.inc"
+#undef T
+
+#define T equatable
+#include "list.inc"
+#undef T
+
+#define T object
+#include "list.inc"
+#undef T
+
+#define T any
+#include "list.inc"
+#undef T
+
+module collections_list
+    use collections_list_int8
+    use collections_list_int16
+    use collections_list_int32
+    use collections_list_int64
+    use collections_list_real32
+    use collections_list_real64
+#ifdef _R16
+    use collections_list_real128
+#endif
+    use collections_list_complex32
+    use collections_list_complex64
+#ifdef _R16
+    use collections_list_complex128
+#endif
+    use collections_list_logical
+    use collections_list_string
+    use collections_list_object
+    use collections_list_equatable
+    use collections_list_any
+end module

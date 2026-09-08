@@ -1,0 +1,67 @@
+name = "collections"
+version = "1.2.2"
+maintainer = "David Pfister"
+author = "David Pfister"
+description = "collection library"
+categories = ["collections"]
+keywords = ["collections", "containers"]
+homepage = "https://github.com/davidpfister/collections.f"
+
+[build]
+auto-executables = false
+auto-tests = false
+auto-examples = false
+
+[preprocess]
+cpp.suffixes = ["F90", "f90"]
+cpp.macros = ["_WIN32", "_FPM", "_VERSION='1.2.2'"]
+
+[library]
+source-dir = "src"
+include-dir = ["include"]
+
+[install]
+library = false
+
+[fortran]
+implicit-external = false
+
+[[test]]
+name = "test_deque"
+source-dir = "tests"
+main = "test_deque.f90"
+
+[[test]]
+name = "test_list"
+source-dir = "tests"
+main = "test_list.f90"
+
+[[test]]
+name = "test_map"
+source-dir = "tests"
+main = "test_map.f90"
+
+[[test]]
+name = "test_queue"
+source-dir = "tests"
+main = "test_queue.f90"
+
+[[test]]
+name = "test_set"
+source-dir = "tests"
+main = "test_set.f90"
+
+[[test]]
+name = "test_stack"
+source-dir = "tests"
+main = "test_stack.f90"
+
+[[test]]
+name = "test_where"
+source-dir = "tests"
+main = "test_where.f90"
+
+[extra.fortitude.check]
+select = ["C", "E", "S"]
+ignore = ["S001", "S061", "C121", "C003", "C072"]
+line-length = 132

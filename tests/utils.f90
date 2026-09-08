@@ -1,0 +1,102 @@
+module test_utils
+    use, intrinsic :: iso_fortran_env, only: i4 => int32, i8 => int64, r8 => real64
+    use collections_object, only: object, equatable
+            
+    type, extends(object) :: test_object
+        integer(i4) :: value
+    contains
+        procedure :: to_string => test_object_to_string
+        procedure :: get_hash => test_object_hash
+        procedure :: equals => test_object_equals
+    end type
+    
+contains
+
+    pure function test_object_to_string(this) result(str)
+        class(test_object), intent(in) :: this
+        character(:), allocatable :: str
+
+        write(str,'(I0)') this%value
+    end function
+
+    pure integer(i8) function test_object_hash(this)
+        class(test_object), intent(in) :: this
+
+        test_object_hash = int(this%value, i8)
+    end function
+
+    logical function test_object_equals(lhs, rhs)
+        class(test_object), intent(in) :: lhs
+        class(equatable), intent(in) :: rhs
+
+        test_object_equals = .false.
+
+        select type(rhs)
+        type is(test_object)
+            test_object_equals = lhs%value == rhs%value
+        end select
+    end function
+
+   logical function is_even(value)
+        class(*), intent(in) :: value
+
+        is_even = .false.
+
+        select type (value)
+        type is (integer(i4))
+            is_even = mod(value, 2_i4) == 0_i4
+        end select
+
+    end function
+
+    logical function is_integer_real(value)
+        class(*), intent(in) :: value
+
+        is_integer_real = .false.
+
+        select type (value)
+        type is (real(r8))
+            is_integer_real = value == real(int(value), r8)
+        end select
+
+    end function
+
+    logical function starts_with_a(value)
+        class(*), intent(in) :: value
+
+        starts_with_a = .false.
+
+        select type (value)
+        type is (character(*))
+            if (len_trim(value) > 0) then
+                starts_with_a = value(1:1) == 'a'
+            end if
+        end select
+
+    end function
+
+    logical function greater_than_ten(value)
+        class(*), intent(in) :: value
+
+        greater_than_ten = .false.
+
+        select type (value)
+        type is (integer(i4))
+            greater_than_ten = value > 10_i4
+        end select
+
+    end function
+
+    logical function greater_than_four(value)
+        class(*), intent(in) :: value
+
+        greater_than_four = .false.
+
+        select type (value)
+        type is (integer(i4))
+            greater_than_four = value > 4_i4
+        end select
+
+    end function
+end module
+    
