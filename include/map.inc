@@ -202,7 +202,7 @@
 #define MAP_USE_EQUALS_complex32     0
 #define MAP_USE_EQUALS_complex64     0
 #define MAP_USE_EQUALS_complex128    0
-#define MAP_USE_EQUALS_logical       0
+#define MAP_USE_EQUALS_logical       2
 #define MAP_USE_EQUALS_string        0
 #define MAP_USE_EQUALS_object        0
 #define MAP_USE_EQUALS_equatable     0
@@ -336,6 +336,8 @@ contains
 		MAP_DUMMY(K), intent(in) :: rhs
 #if MAP_USE_EQUALS(K) == 1
     equal = lhs .equals. rhs
+#elif MAP_USE_EQUALS(K) == 2
+	equal = lhs .eqv. rhs
 #else
     equal = lhs == rhs
 #endif
@@ -699,7 +701,7 @@ contains
 	end function
 
 	logical function MAP_TYPE_NAME(K,V)_iterator_move_next(this)
-		class(MAP_TYPE_NAME(K,V)_iterator), intent(inout) :: this
+		class(MAP_TYPE_NAME(K,V)_iterator), target, intent(inout) :: this
 		!private
 		MAP_TYPE_NAME(K,V)_iterator_move_next = .false.
 

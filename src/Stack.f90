@@ -308,7 +308,7 @@ contains
 	end function
 
 	logical function stack_int8_iterator_move_next(this)
-		class(stack_int8_iterator), intent(inout) :: this
+		class(stack_int8_iterator), target, intent(inout) :: this
 
 		stack_int8_iterator_move_next = .false.
 
@@ -774,7 +774,7 @@ contains
 	end function
 
 	logical function stack_int16_iterator_move_next(this)
-		class(stack_int16_iterator), intent(inout) :: this
+		class(stack_int16_iterator), target, intent(inout) :: this
 
 		stack_int16_iterator_move_next = .false.
 
@@ -1240,7 +1240,7 @@ contains
 	end function
 
 	logical function stack_int32_iterator_move_next(this)
-		class(stack_int32_iterator), intent(inout) :: this
+		class(stack_int32_iterator), target, intent(inout) :: this
 
 		stack_int32_iterator_move_next = .false.
 
@@ -1706,7 +1706,7 @@ contains
 	end function
 
 	logical function stack_int64_iterator_move_next(this)
-		class(stack_int64_iterator), intent(inout) :: this
+		class(stack_int64_iterator), target, intent(inout) :: this
 
 		stack_int64_iterator_move_next = .false.
 
@@ -2172,7 +2172,7 @@ contains
 	end function
 
 	logical function stack_real32_iterator_move_next(this)
-		class(stack_real32_iterator), intent(inout) :: this
+		class(stack_real32_iterator), target, intent(inout) :: this
 
 		stack_real32_iterator_move_next = .false.
 
@@ -2638,7 +2638,7 @@ contains
 	end function
 
 	logical function stack_real64_iterator_move_next(this)
-		class(stack_real64_iterator), intent(inout) :: this
+		class(stack_real64_iterator), target, intent(inout) :: this
 
 		stack_real64_iterator_move_next = .false.
 
@@ -3106,7 +3106,7 @@ contains
 	end function
 
 	logical function stack_complex32_iterator_move_next(this)
-		class(stack_complex32_iterator), intent(inout) :: this
+		class(stack_complex32_iterator), target, intent(inout) :: this
 
 		stack_complex32_iterator_move_next = .false.
 
@@ -3572,7 +3572,7 @@ contains
 	end function
 
 	logical function stack_complex64_iterator_move_next(this)
-		class(stack_complex64_iterator), intent(inout) :: this
+		class(stack_complex64_iterator), target, intent(inout) :: this
 
 		stack_complex64_iterator_move_next = .false.
 
@@ -4040,7 +4040,7 @@ contains
 	end function
 
 	logical function stack_logical_iterator_move_next(this)
-		class(stack_logical_iterator), intent(inout) :: this
+		class(stack_logical_iterator), target, intent(inout) :: this
 
 		stack_logical_iterator_move_next = .false.
 
@@ -4519,7 +4519,7 @@ contains
 	end function
 
 	logical function stack_string_iterator_move_next(this)
-		class(stack_string_iterator), intent(inout) :: this
+		class(stack_string_iterator), target, intent(inout) :: this
 
 		stack_string_iterator_move_next = .false.
 
@@ -4998,7 +4998,7 @@ contains
 	end function
 
 	logical function stack_equatable_iterator_move_next(this)
-		class(stack_equatable_iterator), intent(inout) :: this
+		class(stack_equatable_iterator), target, intent(inout) :: this
 
 		stack_equatable_iterator_move_next = .false.
 
@@ -5477,7 +5477,7 @@ contains
 	end function
 
 	logical function stack_object_iterator_move_next(this)
-		class(stack_object_iterator), intent(inout) :: this
+		class(stack_object_iterator), target, intent(inout) :: this
 
 		stack_object_iterator_move_next = .false.
 
@@ -5956,7 +5956,7 @@ contains
 	end function
 
 	logical function stack_any_iterator_move_next(this)
-		class(stack_any_iterator), intent(inout) :: this
+		class(stack_any_iterator), target, intent(inout) :: this
 
 		stack_any_iterator_move_next = .false.
 

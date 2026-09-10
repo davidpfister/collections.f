@@ -534,7 +534,7 @@ contains
 	end function
 
 	logical function set_int8_iterator_move_next(this)
-		class(set_int8_iterator), intent(inout) :: this
+		class(set_int8_iterator), target, intent(inout) :: this
 !private
 		set_int8_iterator_move_next = .false.
 
@@ -1273,7 +1273,7 @@ contains
 	end function
 
 	logical function set_int16_iterator_move_next(this)
-		class(set_int16_iterator), intent(inout) :: this
+		class(set_int16_iterator), target, intent(inout) :: this
 !private
 		set_int16_iterator_move_next = .false.
 
@@ -2012,7 +2012,7 @@ contains
 	end function
 
 	logical function set_int32_iterator_move_next(this)
-		class(set_int32_iterator), intent(inout) :: this
+		class(set_int32_iterator), target, intent(inout) :: this
 !private
 		set_int32_iterator_move_next = .false.
 
@@ -2751,7 +2751,7 @@ contains
 	end function
 
 	logical function set_int64_iterator_move_next(this)
-		class(set_int64_iterator), intent(inout) :: this
+		class(set_int64_iterator), target, intent(inout) :: this
 !private
 		set_int64_iterator_move_next = .false.
 
@@ -3490,7 +3490,7 @@ contains
 	end function
 
 	logical function set_real32_iterator_move_next(this)
-		class(set_real32_iterator), intent(inout) :: this
+		class(set_real32_iterator), target, intent(inout) :: this
 !private
 		set_real32_iterator_move_next = .false.
 
@@ -4229,7 +4229,7 @@ contains
 	end function
 
 	logical function set_real64_iterator_move_next(this)
-		class(set_real64_iterator), intent(inout) :: this
+		class(set_real64_iterator), target, intent(inout) :: this
 !private
 		set_real64_iterator_move_next = .false.
 
@@ -4970,7 +4970,7 @@ contains
 	end function
 
 	logical function set_complex32_iterator_move_next(this)
-		class(set_complex32_iterator), intent(inout) :: this
+		class(set_complex32_iterator), target, intent(inout) :: this
 !private
 		set_complex32_iterator_move_next = .false.
 
@@ -5709,7 +5709,7 @@ contains
 	end function
 
 	logical function set_complex64_iterator_move_next(this)
-		class(set_complex64_iterator), intent(inout) :: this
+		class(set_complex64_iterator), target, intent(inout) :: this
 !private
 		set_complex64_iterator_move_next = .false.
 
@@ -6450,7 +6450,7 @@ contains
 	end function
 
 	logical function set_logical_iterator_move_next(this)
-		class(set_logical_iterator), intent(inout) :: this
+		class(set_logical_iterator), target, intent(inout) :: this
 !private
 		set_logical_iterator_move_next = .false.
 
@@ -7194,7 +7194,7 @@ contains
 	end function
 
 	logical function set_string_iterator_move_next(this)
-		class(set_string_iterator), intent(inout) :: this
+		class(set_string_iterator), target, intent(inout) :: this
 !private
 		set_string_iterator_move_next = .false.
 
@@ -7938,7 +7938,7 @@ contains
 	end function
 
 	logical function set_equatable_iterator_move_next(this)
-		class(set_equatable_iterator), intent(inout) :: this
+		class(set_equatable_iterator), target, intent(inout) :: this
 !private
 		set_equatable_iterator_move_next = .false.
 
@@ -8681,7 +8681,7 @@ contains
 	end function
 
 	logical function set_object_iterator_move_next(this)
-		class(set_object_iterator), intent(inout) :: this
+		class(set_object_iterator), target, intent(inout) :: this
 !private
 		set_object_iterator_move_next = .false.
 
@@ -9425,7 +9425,7 @@ contains
 	end function
 
 	logical function set_any_iterator_move_next(this)
-		class(set_any_iterator), intent(inout) :: this
+		class(set_any_iterator), target, intent(inout) :: this
 !private
 		set_any_iterator_move_next = .false.
 

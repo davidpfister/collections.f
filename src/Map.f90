@@ -1,3 +1,4 @@
+ 
 
 
 
@@ -635,7 +636,7 @@ contains
 	end function
 
 	logical function map_int8_int8_iterator_move_next(this)
-		class(map_int8_int8_iterator), intent(inout) :: this
+		class(map_int8_int8_iterator), target, intent(inout) :: this
 !private
 		map_int8_int8_iterator_move_next = .false.
 
@@ -1477,7 +1478,7 @@ contains
 	end function
 
 	logical function map_int8_int16_iterator_move_next(this)
-		class(map_int8_int16_iterator), intent(inout) :: this
+		class(map_int8_int16_iterator), target, intent(inout) :: this
 !private
 		map_int8_int16_iterator_move_next = .false.
 
@@ -2319,7 +2320,7 @@ contains
 	end function
 
 	logical function map_int8_int32_iterator_move_next(this)
-		class(map_int8_int32_iterator), intent(inout) :: this
+		class(map_int8_int32_iterator), target, intent(inout) :: this
 !private
 		map_int8_int32_iterator_move_next = .false.
 
@@ -3161,7 +3162,7 @@ contains
 	end function
 
 	logical function map_int8_int64_iterator_move_next(this)
-		class(map_int8_int64_iterator), intent(inout) :: this
+		class(map_int8_int64_iterator), target, intent(inout) :: this
 !private
 		map_int8_int64_iterator_move_next = .false.
 
@@ -4003,7 +4004,7 @@ contains
 	end function
 
 	logical function map_int8_real32_iterator_move_next(this)
-		class(map_int8_real32_iterator), intent(inout) :: this
+		class(map_int8_real32_iterator), target, intent(inout) :: this
 !private
 		map_int8_real32_iterator_move_next = .false.
 
@@ -4845,7 +4846,7 @@ contains
 	end function
 
 	logical function map_int8_real64_iterator_move_next(this)
-		class(map_int8_real64_iterator), intent(inout) :: this
+		class(map_int8_real64_iterator), target, intent(inout) :: this
 !private
 		map_int8_real64_iterator_move_next = .false.
 
@@ -5689,7 +5690,7 @@ contains
 	end function
 
 	logical function map_int8_complex32_iterator_move_next(this)
-		class(map_int8_complex32_iterator), intent(inout) :: this
+		class(map_int8_complex32_iterator), target, intent(inout) :: this
 !private
 		map_int8_complex32_iterator_move_next = .false.
 
@@ -6531,7 +6532,7 @@ contains
 	end function
 
 	logical function map_int8_complex64_iterator_move_next(this)
-		class(map_int8_complex64_iterator), intent(inout) :: this
+		class(map_int8_complex64_iterator), target, intent(inout) :: this
 !private
 		map_int8_complex64_iterator_move_next = .false.
 
@@ -7375,7 +7376,7 @@ contains
 	end function
 
 	logical function map_int8_logical_iterator_move_next(this)
-		class(map_int8_logical_iterator), intent(inout) :: this
+		class(map_int8_logical_iterator), target, intent(inout) :: this
 !private
 		map_int8_logical_iterator_move_next = .false.
 
@@ -8221,7 +8222,7 @@ contains
 	end function
 
 	logical function map_int8_string_iterator_move_next(this)
-		class(map_int8_string_iterator), intent(inout) :: this
+		class(map_int8_string_iterator), target, intent(inout) :: this
 !private
 		map_int8_string_iterator_move_next = .false.
 
@@ -9068,7 +9069,7 @@ contains
 	end function
 
 	logical function map_int8_equatable_iterator_move_next(this)
-		class(map_int8_equatable_iterator), intent(inout) :: this
+		class(map_int8_equatable_iterator), target, intent(inout) :: this
 !private
 		map_int8_equatable_iterator_move_next = .false.
 
@@ -9915,7 +9916,7 @@ contains
 	end function
 
 	logical function map_int8_object_iterator_move_next(this)
-		class(map_int8_object_iterator), intent(inout) :: this
+		class(map_int8_object_iterator), target, intent(inout) :: this
 !private
 		map_int8_object_iterator_move_next = .false.
 
@@ -10762,7 +10763,7 @@ contains
 	end function
 
 	logical function map_int8_any_iterator_move_next(this)
-		class(map_int8_any_iterator), intent(inout) :: this
+		class(map_int8_any_iterator), target, intent(inout) :: this
 !private
 		map_int8_any_iterator_move_next = .false.
 
@@ -11605,7 +11606,7 @@ contains
 	end function
 
 	logical function map_int16_int8_iterator_move_next(this)
-		class(map_int16_int8_iterator), intent(inout) :: this
+		class(map_int16_int8_iterator), target, intent(inout) :: this
 !private
 		map_int16_int8_iterator_move_next = .false.
 
@@ -12447,7 +12448,7 @@ contains
 	end function
 
 	logical function map_int16_int16_iterator_move_next(this)
-		class(map_int16_int16_iterator), intent(inout) :: this
+		class(map_int16_int16_iterator), target, intent(inout) :: this
 !private
 		map_int16_int16_iterator_move_next = .false.
 
@@ -13289,7 +13290,7 @@ contains
 	end function
 
 	logical function map_int16_int32_iterator_move_next(this)
-		class(map_int16_int32_iterator), intent(inout) :: this
+		class(map_int16_int32_iterator), target, intent(inout) :: this
 !private
 		map_int16_int32_iterator_move_next = .false.
 
@@ -14131,7 +14132,7 @@ contains
 	end function
 
 	logical function map_int16_int64_iterator_move_next(this)
-		class(map_int16_int64_iterator), intent(inout) :: this
+		class(map_int16_int64_iterator), target, intent(inout) :: this
 !private
 		map_int16_int64_iterator_move_next = .false.
 
@@ -14973,7 +14974,7 @@ contains
 	end function
 
 	logical function map_int16_real32_iterator_move_next(this)
-		class(map_int16_real32_iterator), intent(inout) :: this
+		class(map_int16_real32_iterator), target, intent(inout) :: this
 !private
 		map_int16_real32_iterator_move_next = .false.
 
@@ -15815,7 +15816,7 @@ contains
 	end function
 
 	logical function map_int16_real64_iterator_move_next(this)
-		class(map_int16_real64_iterator), intent(inout) :: this
+		class(map_int16_real64_iterator), target, intent(inout) :: this
 !private
 		map_int16_real64_iterator_move_next = .false.
 
@@ -16659,7 +16660,7 @@ contains
 	end function
 
 	logical function map_int16_complex32_iterator_move_next(this)
-		class(map_int16_complex32_iterator), intent(inout) :: this
+		class(map_int16_complex32_iterator), target, intent(inout) :: this
 !private
 		map_int16_complex32_iterator_move_next = .false.
 
@@ -17501,7 +17502,7 @@ contains
 	end function
 
 	logical function map_int16_complex64_iterator_move_next(this)
-		class(map_int16_complex64_iterator), intent(inout) :: this
+		class(map_int16_complex64_iterator), target, intent(inout) :: this
 !private
 		map_int16_complex64_iterator_move_next = .false.
 
@@ -18345,7 +18346,7 @@ contains
 	end function
 
 	logical function map_int16_logical_iterator_move_next(this)
-		class(map_int16_logical_iterator), intent(inout) :: this
+		class(map_int16_logical_iterator), target, intent(inout) :: this
 !private
 		map_int16_logical_iterator_move_next = .false.
 
@@ -19191,7 +19192,7 @@ contains
 	end function
 
 	logical function map_int16_string_iterator_move_next(this)
-		class(map_int16_string_iterator), intent(inout) :: this
+		class(map_int16_string_iterator), target, intent(inout) :: this
 !private
 		map_int16_string_iterator_move_next = .false.
 
@@ -20038,7 +20039,7 @@ contains
 	end function
 
 	logical function map_int16_equatable_iterator_move_next(this)
-		class(map_int16_equatable_iterator), intent(inout) :: this
+		class(map_int16_equatable_iterator), target, intent(inout) :: this
 !private
 		map_int16_equatable_iterator_move_next = .false.
 
@@ -20885,7 +20886,7 @@ contains
 	end function
 
 	logical function map_int16_object_iterator_move_next(this)
-		class(map_int16_object_iterator), intent(inout) :: this
+		class(map_int16_object_iterator), target, intent(inout) :: this
 !private
 		map_int16_object_iterator_move_next = .false.
 
@@ -21732,7 +21733,7 @@ contains
 	end function
 
 	logical function map_int16_any_iterator_move_next(this)
-		class(map_int16_any_iterator), intent(inout) :: this
+		class(map_int16_any_iterator), target, intent(inout) :: this
 !private
 		map_int16_any_iterator_move_next = .false.
 
@@ -22575,7 +22576,7 @@ contains
 	end function
 
 	logical function map_int32_int8_iterator_move_next(this)
-		class(map_int32_int8_iterator), intent(inout) :: this
+		class(map_int32_int8_iterator), target, intent(inout) :: this
 !private
 		map_int32_int8_iterator_move_next = .false.
 
@@ -23417,7 +23418,7 @@ contains
 	end function
 
 	logical function map_int32_int16_iterator_move_next(this)
-		class(map_int32_int16_iterator), intent(inout) :: this
+		class(map_int32_int16_iterator), target, intent(inout) :: this
 !private
 		map_int32_int16_iterator_move_next = .false.
 
@@ -24259,7 +24260,7 @@ contains
 	end function
 
 	logical function map_int32_int32_iterator_move_next(this)
-		class(map_int32_int32_iterator), intent(inout) :: this
+		class(map_int32_int32_iterator), target, intent(inout) :: this
 !private
 		map_int32_int32_iterator_move_next = .false.
 
@@ -25101,7 +25102,7 @@ contains
 	end function
 
 	logical function map_int32_int64_iterator_move_next(this)
-		class(map_int32_int64_iterator), intent(inout) :: this
+		class(map_int32_int64_iterator), target, intent(inout) :: this
 !private
 		map_int32_int64_iterator_move_next = .false.
 
@@ -25943,7 +25944,7 @@ contains
 	end function
 
 	logical function map_int32_real32_iterator_move_next(this)
-		class(map_int32_real32_iterator), intent(inout) :: this
+		class(map_int32_real32_iterator), target, intent(inout) :: this
 !private
 		map_int32_real32_iterator_move_next = .false.
 
@@ -26785,7 +26786,7 @@ contains
 	end function
 
 	logical function map_int32_real64_iterator_move_next(this)
-		class(map_int32_real64_iterator), intent(inout) :: this
+		class(map_int32_real64_iterator), target, intent(inout) :: this
 !private
 		map_int32_real64_iterator_move_next = .false.
 
@@ -27629,7 +27630,7 @@ contains
 	end function
 
 	logical function map_int32_complex32_iterator_move_next(this)
-		class(map_int32_complex32_iterator), intent(inout) :: this
+		class(map_int32_complex32_iterator), target, intent(inout) :: this
 !private
 		map_int32_complex32_iterator_move_next = .false.
 
@@ -28471,7 +28472,7 @@ contains
 	end function
 
 	logical function map_int32_complex64_iterator_move_next(this)
-		class(map_int32_complex64_iterator), intent(inout) :: this
+		class(map_int32_complex64_iterator), target, intent(inout) :: this
 !private
 		map_int32_complex64_iterator_move_next = .false.
 
@@ -29315,7 +29316,7 @@ contains
 	end function
 
 	logical function map_int32_logical_iterator_move_next(this)
-		class(map_int32_logical_iterator), intent(inout) :: this
+		class(map_int32_logical_iterator), target, intent(inout) :: this
 !private
 		map_int32_logical_iterator_move_next = .false.
 
@@ -30161,7 +30162,7 @@ contains
 	end function
 
 	logical function map_int32_string_iterator_move_next(this)
-		class(map_int32_string_iterator), intent(inout) :: this
+		class(map_int32_string_iterator), target, intent(inout) :: this
 !private
 		map_int32_string_iterator_move_next = .false.
 
@@ -31008,7 +31009,7 @@ contains
 	end function
 
 	logical function map_int32_equatable_iterator_move_next(this)
-		class(map_int32_equatable_iterator), intent(inout) :: this
+		class(map_int32_equatable_iterator), target, intent(inout) :: this
 !private
 		map_int32_equatable_iterator_move_next = .false.
 
@@ -31855,7 +31856,7 @@ contains
 	end function
 
 	logical function map_int32_object_iterator_move_next(this)
-		class(map_int32_object_iterator), intent(inout) :: this
+		class(map_int32_object_iterator), target, intent(inout) :: this
 !private
 		map_int32_object_iterator_move_next = .false.
 
@@ -32702,7 +32703,7 @@ contains
 	end function
 
 	logical function map_int32_any_iterator_move_next(this)
-		class(map_int32_any_iterator), intent(inout) :: this
+		class(map_int32_any_iterator), target, intent(inout) :: this
 !private
 		map_int32_any_iterator_move_next = .false.
 
@@ -33545,7 +33546,7 @@ contains
 	end function
 
 	logical function map_int64_int8_iterator_move_next(this)
-		class(map_int64_int8_iterator), intent(inout) :: this
+		class(map_int64_int8_iterator), target, intent(inout) :: this
 !private
 		map_int64_int8_iterator_move_next = .false.
 
@@ -34387,7 +34388,7 @@ contains
 	end function
 
 	logical function map_int64_int16_iterator_move_next(this)
-		class(map_int64_int16_iterator), intent(inout) :: this
+		class(map_int64_int16_iterator), target, intent(inout) :: this
 !private
 		map_int64_int16_iterator_move_next = .false.
 
@@ -35229,7 +35230,7 @@ contains
 	end function
 
 	logical function map_int64_int32_iterator_move_next(this)
-		class(map_int64_int32_iterator), intent(inout) :: this
+		class(map_int64_int32_iterator), target, intent(inout) :: this
 !private
 		map_int64_int32_iterator_move_next = .false.
 
@@ -36071,7 +36072,7 @@ contains
 	end function
 
 	logical function map_int64_int64_iterator_move_next(this)
-		class(map_int64_int64_iterator), intent(inout) :: this
+		class(map_int64_int64_iterator), target, intent(inout) :: this
 !private
 		map_int64_int64_iterator_move_next = .false.
 
@@ -36913,7 +36914,7 @@ contains
 	end function
 
 	logical function map_int64_real32_iterator_move_next(this)
-		class(map_int64_real32_iterator), intent(inout) :: this
+		class(map_int64_real32_iterator), target, intent(inout) :: this
 !private
 		map_int64_real32_iterator_move_next = .false.
 
@@ -37755,7 +37756,7 @@ contains
 	end function
 
 	logical function map_int64_real64_iterator_move_next(this)
-		class(map_int64_real64_iterator), intent(inout) :: this
+		class(map_int64_real64_iterator), target, intent(inout) :: this
 !private
 		map_int64_real64_iterator_move_next = .false.
 
@@ -38599,7 +38600,7 @@ contains
 	end function
 
 	logical function map_int64_complex32_iterator_move_next(this)
-		class(map_int64_complex32_iterator), intent(inout) :: this
+		class(map_int64_complex32_iterator), target, intent(inout) :: this
 !private
 		map_int64_complex32_iterator_move_next = .false.
 
@@ -39441,7 +39442,7 @@ contains
 	end function
 
 	logical function map_int64_complex64_iterator_move_next(this)
-		class(map_int64_complex64_iterator), intent(inout) :: this
+		class(map_int64_complex64_iterator), target, intent(inout) :: this
 !private
 		map_int64_complex64_iterator_move_next = .false.
 
@@ -40285,7 +40286,7 @@ contains
 	end function
 
 	logical function map_int64_logical_iterator_move_next(this)
-		class(map_int64_logical_iterator), intent(inout) :: this
+		class(map_int64_logical_iterator), target, intent(inout) :: this
 !private
 		map_int64_logical_iterator_move_next = .false.
 
@@ -41131,7 +41132,7 @@ contains
 	end function
 
 	logical function map_int64_string_iterator_move_next(this)
-		class(map_int64_string_iterator), intent(inout) :: this
+		class(map_int64_string_iterator), target, intent(inout) :: this
 !private
 		map_int64_string_iterator_move_next = .false.
 
@@ -41978,7 +41979,7 @@ contains
 	end function
 
 	logical function map_int64_equatable_iterator_move_next(this)
-		class(map_int64_equatable_iterator), intent(inout) :: this
+		class(map_int64_equatable_iterator), target, intent(inout) :: this
 !private
 		map_int64_equatable_iterator_move_next = .false.
 
@@ -42825,7 +42826,7 @@ contains
 	end function
 
 	logical function map_int64_object_iterator_move_next(this)
-		class(map_int64_object_iterator), intent(inout) :: this
+		class(map_int64_object_iterator), target, intent(inout) :: this
 !private
 		map_int64_object_iterator_move_next = .false.
 
@@ -43672,7 +43673,7 @@ contains
 	end function
 
 	logical function map_int64_any_iterator_move_next(this)
-		class(map_int64_any_iterator), intent(inout) :: this
+		class(map_int64_any_iterator), target, intent(inout) :: this
 !private
 		map_int64_any_iterator_move_next = .false.
 
@@ -44515,7 +44516,7 @@ contains
 	end function
 
 	logical function map_real32_int8_iterator_move_next(this)
-		class(map_real32_int8_iterator), intent(inout) :: this
+		class(map_real32_int8_iterator), target, intent(inout) :: this
 !private
 		map_real32_int8_iterator_move_next = .false.
 
@@ -45357,7 +45358,7 @@ contains
 	end function
 
 	logical function map_real32_int16_iterator_move_next(this)
-		class(map_real32_int16_iterator), intent(inout) :: this
+		class(map_real32_int16_iterator), target, intent(inout) :: this
 !private
 		map_real32_int16_iterator_move_next = .false.
 
@@ -46199,7 +46200,7 @@ contains
 	end function
 
 	logical function map_real32_int32_iterator_move_next(this)
-		class(map_real32_int32_iterator), intent(inout) :: this
+		class(map_real32_int32_iterator), target, intent(inout) :: this
 !private
 		map_real32_int32_iterator_move_next = .false.
 
@@ -47041,7 +47042,7 @@ contains
 	end function
 
 	logical function map_real32_int64_iterator_move_next(this)
-		class(map_real32_int64_iterator), intent(inout) :: this
+		class(map_real32_int64_iterator), target, intent(inout) :: this
 !private
 		map_real32_int64_iterator_move_next = .false.
 
@@ -47883,7 +47884,7 @@ contains
 	end function
 
 	logical function map_real32_real32_iterator_move_next(this)
-		class(map_real32_real32_iterator), intent(inout) :: this
+		class(map_real32_real32_iterator), target, intent(inout) :: this
 !private
 		map_real32_real32_iterator_move_next = .false.
 
@@ -48725,7 +48726,7 @@ contains
 	end function
 
 	logical function map_real32_real64_iterator_move_next(this)
-		class(map_real32_real64_iterator), intent(inout) :: this
+		class(map_real32_real64_iterator), target, intent(inout) :: this
 !private
 		map_real32_real64_iterator_move_next = .false.
 
@@ -49569,7 +49570,7 @@ contains
 	end function
 
 	logical function map_real32_complex32_iterator_move_next(this)
-		class(map_real32_complex32_iterator), intent(inout) :: this
+		class(map_real32_complex32_iterator), target, intent(inout) :: this
 !private
 		map_real32_complex32_iterator_move_next = .false.
 
@@ -50411,7 +50412,7 @@ contains
 	end function
 
 	logical function map_real32_complex64_iterator_move_next(this)
-		class(map_real32_complex64_iterator), intent(inout) :: this
+		class(map_real32_complex64_iterator), target, intent(inout) :: this
 !private
 		map_real32_complex64_iterator_move_next = .false.
 
@@ -51255,7 +51256,7 @@ contains
 	end function
 
 	logical function map_real32_logical_iterator_move_next(this)
-		class(map_real32_logical_iterator), intent(inout) :: this
+		class(map_real32_logical_iterator), target, intent(inout) :: this
 !private
 		map_real32_logical_iterator_move_next = .false.
 
@@ -52101,7 +52102,7 @@ contains
 	end function
 
 	logical function map_real32_string_iterator_move_next(this)
-		class(map_real32_string_iterator), intent(inout) :: this
+		class(map_real32_string_iterator), target, intent(inout) :: this
 !private
 		map_real32_string_iterator_move_next = .false.
 
@@ -52948,7 +52949,7 @@ contains
 	end function
 
 	logical function map_real32_equatable_iterator_move_next(this)
-		class(map_real32_equatable_iterator), intent(inout) :: this
+		class(map_real32_equatable_iterator), target, intent(inout) :: this
 !private
 		map_real32_equatable_iterator_move_next = .false.
 
@@ -53795,7 +53796,7 @@ contains
 	end function
 
 	logical function map_real32_object_iterator_move_next(this)
-		class(map_real32_object_iterator), intent(inout) :: this
+		class(map_real32_object_iterator), target, intent(inout) :: this
 !private
 		map_real32_object_iterator_move_next = .false.
 
@@ -54642,7 +54643,7 @@ contains
 	end function
 
 	logical function map_real32_any_iterator_move_next(this)
-		class(map_real32_any_iterator), intent(inout) :: this
+		class(map_real32_any_iterator), target, intent(inout) :: this
 !private
 		map_real32_any_iterator_move_next = .false.
 
@@ -55485,7 +55486,7 @@ contains
 	end function
 
 	logical function map_real64_int8_iterator_move_next(this)
-		class(map_real64_int8_iterator), intent(inout) :: this
+		class(map_real64_int8_iterator), target, intent(inout) :: this
 !private
 		map_real64_int8_iterator_move_next = .false.
 
@@ -56327,7 +56328,7 @@ contains
 	end function
 
 	logical function map_real64_int16_iterator_move_next(this)
-		class(map_real64_int16_iterator), intent(inout) :: this
+		class(map_real64_int16_iterator), target, intent(inout) :: this
 !private
 		map_real64_int16_iterator_move_next = .false.
 
@@ -57169,7 +57170,7 @@ contains
 	end function
 
 	logical function map_real64_int32_iterator_move_next(this)
-		class(map_real64_int32_iterator), intent(inout) :: this
+		class(map_real64_int32_iterator), target, intent(inout) :: this
 !private
 		map_real64_int32_iterator_move_next = .false.
 
@@ -58011,7 +58012,7 @@ contains
 	end function
 
 	logical function map_real64_int64_iterator_move_next(this)
-		class(map_real64_int64_iterator), intent(inout) :: this
+		class(map_real64_int64_iterator), target, intent(inout) :: this
 !private
 		map_real64_int64_iterator_move_next = .false.
 
@@ -58853,7 +58854,7 @@ contains
 	end function
 
 	logical function map_real64_real32_iterator_move_next(this)
-		class(map_real64_real32_iterator), intent(inout) :: this
+		class(map_real64_real32_iterator), target, intent(inout) :: this
 !private
 		map_real64_real32_iterator_move_next = .false.
 
@@ -59695,7 +59696,7 @@ contains
 	end function
 
 	logical function map_real64_real64_iterator_move_next(this)
-		class(map_real64_real64_iterator), intent(inout) :: this
+		class(map_real64_real64_iterator), target, intent(inout) :: this
 !private
 		map_real64_real64_iterator_move_next = .false.
 
@@ -60539,7 +60540,7 @@ contains
 	end function
 
 	logical function map_real64_complex32_iterator_move_next(this)
-		class(map_real64_complex32_iterator), intent(inout) :: this
+		class(map_real64_complex32_iterator), target, intent(inout) :: this
 !private
 		map_real64_complex32_iterator_move_next = .false.
 
@@ -61381,7 +61382,7 @@ contains
 	end function
 
 	logical function map_real64_complex64_iterator_move_next(this)
-		class(map_real64_complex64_iterator), intent(inout) :: this
+		class(map_real64_complex64_iterator), target, intent(inout) :: this
 !private
 		map_real64_complex64_iterator_move_next = .false.
 
@@ -62225,7 +62226,7 @@ contains
 	end function
 
 	logical function map_real64_logical_iterator_move_next(this)
-		class(map_real64_logical_iterator), intent(inout) :: this
+		class(map_real64_logical_iterator), target, intent(inout) :: this
 !private
 		map_real64_logical_iterator_move_next = .false.
 
@@ -63071,7 +63072,7 @@ contains
 	end function
 
 	logical function map_real64_string_iterator_move_next(this)
-		class(map_real64_string_iterator), intent(inout) :: this
+		class(map_real64_string_iterator), target, intent(inout) :: this
 !private
 		map_real64_string_iterator_move_next = .false.
 
@@ -63918,7 +63919,7 @@ contains
 	end function
 
 	logical function map_real64_equatable_iterator_move_next(this)
-		class(map_real64_equatable_iterator), intent(inout) :: this
+		class(map_real64_equatable_iterator), target, intent(inout) :: this
 !private
 		map_real64_equatable_iterator_move_next = .false.
 
@@ -64765,7 +64766,7 @@ contains
 	end function
 
 	logical function map_real64_object_iterator_move_next(this)
-		class(map_real64_object_iterator), intent(inout) :: this
+		class(map_real64_object_iterator), target, intent(inout) :: this
 !private
 		map_real64_object_iterator_move_next = .false.
 
@@ -65612,7 +65613,7 @@ contains
 	end function
 
 	logical function map_real64_any_iterator_move_next(this)
-		class(map_real64_any_iterator), intent(inout) :: this
+		class(map_real64_any_iterator), target, intent(inout) :: this
 !private
 		map_real64_any_iterator_move_next = .false.
 
@@ -66458,7 +66459,7 @@ contains
 	end function
 
 	logical function map_complex32_int8_iterator_move_next(this)
-		class(map_complex32_int8_iterator), intent(inout) :: this
+		class(map_complex32_int8_iterator), target, intent(inout) :: this
 !private
 		map_complex32_int8_iterator_move_next = .false.
 
@@ -67300,7 +67301,7 @@ contains
 	end function
 
 	logical function map_complex32_int16_iterator_move_next(this)
-		class(map_complex32_int16_iterator), intent(inout) :: this
+		class(map_complex32_int16_iterator), target, intent(inout) :: this
 !private
 		map_complex32_int16_iterator_move_next = .false.
 
@@ -68142,7 +68143,7 @@ contains
 	end function
 
 	logical function map_complex32_int32_iterator_move_next(this)
-		class(map_complex32_int32_iterator), intent(inout) :: this
+		class(map_complex32_int32_iterator), target, intent(inout) :: this
 !private
 		map_complex32_int32_iterator_move_next = .false.
 
@@ -68984,7 +68985,7 @@ contains
 	end function
 
 	logical function map_complex32_int64_iterator_move_next(this)
-		class(map_complex32_int64_iterator), intent(inout) :: this
+		class(map_complex32_int64_iterator), target, intent(inout) :: this
 !private
 		map_complex32_int64_iterator_move_next = .false.
 
@@ -69826,7 +69827,7 @@ contains
 	end function
 
 	logical function map_complex32_real32_iterator_move_next(this)
-		class(map_complex32_real32_iterator), intent(inout) :: this
+		class(map_complex32_real32_iterator), target, intent(inout) :: this
 !private
 		map_complex32_real32_iterator_move_next = .false.
 
@@ -70668,7 +70669,7 @@ contains
 	end function
 
 	logical function map_complex32_real64_iterator_move_next(this)
-		class(map_complex32_real64_iterator), intent(inout) :: this
+		class(map_complex32_real64_iterator), target, intent(inout) :: this
 !private
 		map_complex32_real64_iterator_move_next = .false.
 
@@ -71512,7 +71513,7 @@ contains
 	end function
 
 	logical function map_complex32_complex32_iterator_move_next(this)
-		class(map_complex32_complex32_iterator), intent(inout) :: this
+		class(map_complex32_complex32_iterator), target, intent(inout) :: this
 !private
 		map_complex32_complex32_iterator_move_next = .false.
 
@@ -72354,7 +72355,7 @@ contains
 	end function
 
 	logical function map_complex32_complex64_iterator_move_next(this)
-		class(map_complex32_complex64_iterator), intent(inout) :: this
+		class(map_complex32_complex64_iterator), target, intent(inout) :: this
 !private
 		map_complex32_complex64_iterator_move_next = .false.
 
@@ -73198,7 +73199,7 @@ contains
 	end function
 
 	logical function map_complex32_logical_iterator_move_next(this)
-		class(map_complex32_logical_iterator), intent(inout) :: this
+		class(map_complex32_logical_iterator), target, intent(inout) :: this
 !private
 		map_complex32_logical_iterator_move_next = .false.
 
@@ -74044,7 +74045,7 @@ contains
 	end function
 
 	logical function map_complex32_string_iterator_move_next(this)
-		class(map_complex32_string_iterator), intent(inout) :: this
+		class(map_complex32_string_iterator), target, intent(inout) :: this
 !private
 		map_complex32_string_iterator_move_next = .false.
 
@@ -74891,7 +74892,7 @@ contains
 	end function
 
 	logical function map_complex32_equatable_iterator_move_next(this)
-		class(map_complex32_equatable_iterator), intent(inout) :: this
+		class(map_complex32_equatable_iterator), target, intent(inout) :: this
 !private
 		map_complex32_equatable_iterator_move_next = .false.
 
@@ -75738,7 +75739,7 @@ contains
 	end function
 
 	logical function map_complex32_object_iterator_move_next(this)
-		class(map_complex32_object_iterator), intent(inout) :: this
+		class(map_complex32_object_iterator), target, intent(inout) :: this
 !private
 		map_complex32_object_iterator_move_next = .false.
 
@@ -76585,7 +76586,7 @@ contains
 	end function
 
 	logical function map_complex32_any_iterator_move_next(this)
-		class(map_complex32_any_iterator), intent(inout) :: this
+		class(map_complex32_any_iterator), target, intent(inout) :: this
 !private
 		map_complex32_any_iterator_move_next = .false.
 
@@ -77428,7 +77429,7 @@ contains
 	end function
 
 	logical function map_complex64_int8_iterator_move_next(this)
-		class(map_complex64_int8_iterator), intent(inout) :: this
+		class(map_complex64_int8_iterator), target, intent(inout) :: this
 !private
 		map_complex64_int8_iterator_move_next = .false.
 
@@ -78270,7 +78271,7 @@ contains
 	end function
 
 	logical function map_complex64_int16_iterator_move_next(this)
-		class(map_complex64_int16_iterator), intent(inout) :: this
+		class(map_complex64_int16_iterator), target, intent(inout) :: this
 !private
 		map_complex64_int16_iterator_move_next = .false.
 
@@ -79112,7 +79113,7 @@ contains
 	end function
 
 	logical function map_complex64_int32_iterator_move_next(this)
-		class(map_complex64_int32_iterator), intent(inout) :: this
+		class(map_complex64_int32_iterator), target, intent(inout) :: this
 !private
 		map_complex64_int32_iterator_move_next = .false.
 
@@ -79954,7 +79955,7 @@ contains
 	end function
 
 	logical function map_complex64_int64_iterator_move_next(this)
-		class(map_complex64_int64_iterator), intent(inout) :: this
+		class(map_complex64_int64_iterator), target, intent(inout) :: this
 !private
 		map_complex64_int64_iterator_move_next = .false.
 
@@ -80796,7 +80797,7 @@ contains
 	end function
 
 	logical function map_complex64_real32_iterator_move_next(this)
-		class(map_complex64_real32_iterator), intent(inout) :: this
+		class(map_complex64_real32_iterator), target, intent(inout) :: this
 !private
 		map_complex64_real32_iterator_move_next = .false.
 
@@ -81638,7 +81639,7 @@ contains
 	end function
 
 	logical function map_complex64_real64_iterator_move_next(this)
-		class(map_complex64_real64_iterator), intent(inout) :: this
+		class(map_complex64_real64_iterator), target, intent(inout) :: this
 !private
 		map_complex64_real64_iterator_move_next = .false.
 
@@ -82482,7 +82483,7 @@ contains
 	end function
 
 	logical function map_complex64_complex32_iterator_move_next(this)
-		class(map_complex64_complex32_iterator), intent(inout) :: this
+		class(map_complex64_complex32_iterator), target, intent(inout) :: this
 !private
 		map_complex64_complex32_iterator_move_next = .false.
 
@@ -83324,7 +83325,7 @@ contains
 	end function
 
 	logical function map_complex64_complex64_iterator_move_next(this)
-		class(map_complex64_complex64_iterator), intent(inout) :: this
+		class(map_complex64_complex64_iterator), target, intent(inout) :: this
 !private
 		map_complex64_complex64_iterator_move_next = .false.
 
@@ -84168,7 +84169,7 @@ contains
 	end function
 
 	logical function map_complex64_logical_iterator_move_next(this)
-		class(map_complex64_logical_iterator), intent(inout) :: this
+		class(map_complex64_logical_iterator), target, intent(inout) :: this
 !private
 		map_complex64_logical_iterator_move_next = .false.
 
@@ -85014,7 +85015,7 @@ contains
 	end function
 
 	logical function map_complex64_string_iterator_move_next(this)
-		class(map_complex64_string_iterator), intent(inout) :: this
+		class(map_complex64_string_iterator), target, intent(inout) :: this
 !private
 		map_complex64_string_iterator_move_next = .false.
 
@@ -85861,7 +85862,7 @@ contains
 	end function
 
 	logical function map_complex64_equatable_iterator_move_next(this)
-		class(map_complex64_equatable_iterator), intent(inout) :: this
+		class(map_complex64_equatable_iterator), target, intent(inout) :: this
 !private
 		map_complex64_equatable_iterator_move_next = .false.
 
@@ -86708,7 +86709,7 @@ contains
 	end function
 
 	logical function map_complex64_object_iterator_move_next(this)
-		class(map_complex64_object_iterator), intent(inout) :: this
+		class(map_complex64_object_iterator), target, intent(inout) :: this
 !private
 		map_complex64_object_iterator_move_next = .false.
 
@@ -87555,7 +87556,7 @@ contains
 	end function
 
 	logical function map_complex64_any_iterator_move_next(this)
-		class(map_complex64_any_iterator), intent(inout) :: this
+		class(map_complex64_any_iterator), target, intent(inout) :: this
 !private
 		map_complex64_any_iterator_move_next = .false.
 
@@ -88062,7 +88063,7 @@ contains
 		logical, intent(in) :: lhs
 		logical, intent(in) :: rhs
 
-    equal = lhs == rhs
+	equal = lhs .eqv. rhs
 
 	end function
 
@@ -88401,7 +88402,7 @@ contains
 	end function
 
 	logical function map_logical_int8_iterator_move_next(this)
-		class(map_logical_int8_iterator), intent(inout) :: this
+		class(map_logical_int8_iterator), target, intent(inout) :: this
 !private
 		map_logical_int8_iterator_move_next = .false.
 
@@ -88904,7 +88905,7 @@ contains
 		logical, intent(in) :: lhs
 		logical, intent(in) :: rhs
 
-    equal = lhs == rhs
+	equal = lhs .eqv. rhs
 
 	end function
 
@@ -89243,7 +89244,7 @@ contains
 	end function
 
 	logical function map_logical_int16_iterator_move_next(this)
-		class(map_logical_int16_iterator), intent(inout) :: this
+		class(map_logical_int16_iterator), target, intent(inout) :: this
 !private
 		map_logical_int16_iterator_move_next = .false.
 
@@ -89746,7 +89747,7 @@ contains
 		logical, intent(in) :: lhs
 		logical, intent(in) :: rhs
 
-    equal = lhs == rhs
+	equal = lhs .eqv. rhs
 
 	end function
 
@@ -90085,7 +90086,7 @@ contains
 	end function
 
 	logical function map_logical_int32_iterator_move_next(this)
-		class(map_logical_int32_iterator), intent(inout) :: this
+		class(map_logical_int32_iterator), target, intent(inout) :: this
 !private
 		map_logical_int32_iterator_move_next = .false.
 
@@ -90588,7 +90589,7 @@ contains
 		logical, intent(in) :: lhs
 		logical, intent(in) :: rhs
 
-    equal = lhs == rhs
+	equal = lhs .eqv. rhs
 
 	end function
 
@@ -90927,7 +90928,7 @@ contains
 	end function
 
 	logical function map_logical_int64_iterator_move_next(this)
-		class(map_logical_int64_iterator), intent(inout) :: this
+		class(map_logical_int64_iterator), target, intent(inout) :: this
 !private
 		map_logical_int64_iterator_move_next = .false.
 
@@ -91430,7 +91431,7 @@ contains
 		logical, intent(in) :: lhs
 		logical, intent(in) :: rhs
 
-    equal = lhs == rhs
+	equal = lhs .eqv. rhs
 
 	end function
 
@@ -91769,7 +91770,7 @@ contains
 	end function
 
 	logical function map_logical_real32_iterator_move_next(this)
-		class(map_logical_real32_iterator), intent(inout) :: this
+		class(map_logical_real32_iterator), target, intent(inout) :: this
 !private
 		map_logical_real32_iterator_move_next = .false.
 
@@ -92272,7 +92273,7 @@ contains
 		logical, intent(in) :: lhs
 		logical, intent(in) :: rhs
 
-    equal = lhs == rhs
+	equal = lhs .eqv. rhs
 
 	end function
 
@@ -92611,7 +92612,7 @@ contains
 	end function
 
 	logical function map_logical_real64_iterator_move_next(this)
-		class(map_logical_real64_iterator), intent(inout) :: this
+		class(map_logical_real64_iterator), target, intent(inout) :: this
 !private
 		map_logical_real64_iterator_move_next = .false.
 
@@ -93116,7 +93117,7 @@ contains
 		logical, intent(in) :: lhs
 		logical, intent(in) :: rhs
 
-    equal = lhs == rhs
+	equal = lhs .eqv. rhs
 
 	end function
 
@@ -93455,7 +93456,7 @@ contains
 	end function
 
 	logical function map_logical_complex32_iterator_move_next(this)
-		class(map_logical_complex32_iterator), intent(inout) :: this
+		class(map_logical_complex32_iterator), target, intent(inout) :: this
 !private
 		map_logical_complex32_iterator_move_next = .false.
 
@@ -93958,7 +93959,7 @@ contains
 		logical, intent(in) :: lhs
 		logical, intent(in) :: rhs
 
-    equal = lhs == rhs
+	equal = lhs .eqv. rhs
 
 	end function
 
@@ -94297,7 +94298,7 @@ contains
 	end function
 
 	logical function map_logical_complex64_iterator_move_next(this)
-		class(map_logical_complex64_iterator), intent(inout) :: this
+		class(map_logical_complex64_iterator), target, intent(inout) :: this
 !private
 		map_logical_complex64_iterator_move_next = .false.
 
@@ -94802,7 +94803,7 @@ contains
 		logical, intent(in) :: lhs
 		logical, intent(in) :: rhs
 
-    equal = lhs == rhs
+	equal = lhs .eqv. rhs
 
 	end function
 
@@ -95141,7 +95142,7 @@ contains
 	end function
 
 	logical function map_logical_logical_iterator_move_next(this)
-		class(map_logical_logical_iterator), intent(inout) :: this
+		class(map_logical_logical_iterator), target, intent(inout) :: this
 !private
 		map_logical_logical_iterator_move_next = .false.
 
@@ -95644,7 +95645,7 @@ contains
 		logical, intent(in) :: lhs
 		logical, intent(in) :: rhs
 
-    equal = lhs == rhs
+	equal = lhs .eqv. rhs
 
 	end function
 
@@ -95987,7 +95988,7 @@ contains
 	end function
 
 	logical function map_logical_string_iterator_move_next(this)
-		class(map_logical_string_iterator), intent(inout) :: this
+		class(map_logical_string_iterator), target, intent(inout) :: this
 !private
 		map_logical_string_iterator_move_next = .false.
 
@@ -96490,7 +96491,7 @@ contains
 		logical, intent(in) :: lhs
 		logical, intent(in) :: rhs
 
-    equal = lhs == rhs
+	equal = lhs .eqv. rhs
 
 	end function
 
@@ -96834,7 +96835,7 @@ contains
 	end function
 
 	logical function map_logical_equatable_iterator_move_next(this)
-		class(map_logical_equatable_iterator), intent(inout) :: this
+		class(map_logical_equatable_iterator), target, intent(inout) :: this
 !private
 		map_logical_equatable_iterator_move_next = .false.
 
@@ -97337,7 +97338,7 @@ contains
 		logical, intent(in) :: lhs
 		logical, intent(in) :: rhs
 
-    equal = lhs == rhs
+	equal = lhs .eqv. rhs
 
 	end function
 
@@ -97681,7 +97682,7 @@ contains
 	end function
 
 	logical function map_logical_object_iterator_move_next(this)
-		class(map_logical_object_iterator), intent(inout) :: this
+		class(map_logical_object_iterator), target, intent(inout) :: this
 !private
 		map_logical_object_iterator_move_next = .false.
 
@@ -98184,7 +98185,7 @@ contains
 		logical, intent(in) :: lhs
 		logical, intent(in) :: rhs
 
-    equal = lhs == rhs
+	equal = lhs .eqv. rhs
 
 	end function
 
@@ -98528,7 +98529,7 @@ contains
 	end function
 
 	logical function map_logical_any_iterator_move_next(this)
-		class(map_logical_any_iterator), intent(inout) :: this
+		class(map_logical_any_iterator), target, intent(inout) :: this
 !private
 		map_logical_any_iterator_move_next = .false.
 
@@ -99375,7 +99376,7 @@ contains
 	end function
 
 	logical function map_string_int8_iterator_move_next(this)
-		class(map_string_int8_iterator), intent(inout) :: this
+		class(map_string_int8_iterator), target, intent(inout) :: this
 !private
 		map_string_int8_iterator_move_next = .false.
 
@@ -100221,7 +100222,7 @@ contains
 	end function
 
 	logical function map_string_int16_iterator_move_next(this)
-		class(map_string_int16_iterator), intent(inout) :: this
+		class(map_string_int16_iterator), target, intent(inout) :: this
 !private
 		map_string_int16_iterator_move_next = .false.
 
@@ -101067,7 +101068,7 @@ contains
 	end function
 
 	logical function map_string_int32_iterator_move_next(this)
-		class(map_string_int32_iterator), intent(inout) :: this
+		class(map_string_int32_iterator), target, intent(inout) :: this
 !private
 		map_string_int32_iterator_move_next = .false.
 
@@ -101913,7 +101914,7 @@ contains
 	end function
 
 	logical function map_string_int64_iterator_move_next(this)
-		class(map_string_int64_iterator), intent(inout) :: this
+		class(map_string_int64_iterator), target, intent(inout) :: this
 !private
 		map_string_int64_iterator_move_next = .false.
 
@@ -102759,7 +102760,7 @@ contains
 	end function
 
 	logical function map_string_real32_iterator_move_next(this)
-		class(map_string_real32_iterator), intent(inout) :: this
+		class(map_string_real32_iterator), target, intent(inout) :: this
 !private
 		map_string_real32_iterator_move_next = .false.
 
@@ -103605,7 +103606,7 @@ contains
 	end function
 
 	logical function map_string_real64_iterator_move_next(this)
-		class(map_string_real64_iterator), intent(inout) :: this
+		class(map_string_real64_iterator), target, intent(inout) :: this
 !private
 		map_string_real64_iterator_move_next = .false.
 
@@ -104453,7 +104454,7 @@ contains
 	end function
 
 	logical function map_string_complex32_iterator_move_next(this)
-		class(map_string_complex32_iterator), intent(inout) :: this
+		class(map_string_complex32_iterator), target, intent(inout) :: this
 !private
 		map_string_complex32_iterator_move_next = .false.
 
@@ -105299,7 +105300,7 @@ contains
 	end function
 
 	logical function map_string_complex64_iterator_move_next(this)
-		class(map_string_complex64_iterator), intent(inout) :: this
+		class(map_string_complex64_iterator), target, intent(inout) :: this
 !private
 		map_string_complex64_iterator_move_next = .false.
 
@@ -106147,7 +106148,7 @@ contains
 	end function
 
 	logical function map_string_logical_iterator_move_next(this)
-		class(map_string_logical_iterator), intent(inout) :: this
+		class(map_string_logical_iterator), target, intent(inout) :: this
 !private
 		map_string_logical_iterator_move_next = .false.
 
@@ -106997,7 +106998,7 @@ contains
 	end function
 
 	logical function map_string_string_iterator_move_next(this)
-		class(map_string_string_iterator), intent(inout) :: this
+		class(map_string_string_iterator), target, intent(inout) :: this
 !private
 		map_string_string_iterator_move_next = .false.
 
@@ -107848,7 +107849,7 @@ contains
 	end function
 
 	logical function map_string_equatable_iterator_move_next(this)
-		class(map_string_equatable_iterator), intent(inout) :: this
+		class(map_string_equatable_iterator), target, intent(inout) :: this
 !private
 		map_string_equatable_iterator_move_next = .false.
 
@@ -108699,7 +108700,7 @@ contains
 	end function
 
 	logical function map_string_object_iterator_move_next(this)
-		class(map_string_object_iterator), intent(inout) :: this
+		class(map_string_object_iterator), target, intent(inout) :: this
 !private
 		map_string_object_iterator_move_next = .false.
 
@@ -109550,7 +109551,7 @@ contains
 	end function
 
 	logical function map_string_any_iterator_move_next(this)
-		class(map_string_any_iterator), intent(inout) :: this
+		class(map_string_any_iterator), target, intent(inout) :: this
 !private
 		map_string_any_iterator_move_next = .false.
 
@@ -110397,7 +110398,7 @@ contains
 	end function
 
 	logical function map_equatable_int8_iterator_move_next(this)
-		class(map_equatable_int8_iterator), intent(inout) :: this
+		class(map_equatable_int8_iterator), target, intent(inout) :: this
 !private
 		map_equatable_int8_iterator_move_next = .false.
 
@@ -111243,7 +111244,7 @@ contains
 	end function
 
 	logical function map_equatable_int16_iterator_move_next(this)
-		class(map_equatable_int16_iterator), intent(inout) :: this
+		class(map_equatable_int16_iterator), target, intent(inout) :: this
 !private
 		map_equatable_int16_iterator_move_next = .false.
 
@@ -112089,7 +112090,7 @@ contains
 	end function
 
 	logical function map_equatable_int32_iterator_move_next(this)
-		class(map_equatable_int32_iterator), intent(inout) :: this
+		class(map_equatable_int32_iterator), target, intent(inout) :: this
 !private
 		map_equatable_int32_iterator_move_next = .false.
 
@@ -112935,7 +112936,7 @@ contains
 	end function
 
 	logical function map_equatable_int64_iterator_move_next(this)
-		class(map_equatable_int64_iterator), intent(inout) :: this
+		class(map_equatable_int64_iterator), target, intent(inout) :: this
 !private
 		map_equatable_int64_iterator_move_next = .false.
 
@@ -113781,7 +113782,7 @@ contains
 	end function
 
 	logical function map_equatable_real32_iterator_move_next(this)
-		class(map_equatable_real32_iterator), intent(inout) :: this
+		class(map_equatable_real32_iterator), target, intent(inout) :: this
 !private
 		map_equatable_real32_iterator_move_next = .false.
 
@@ -114627,7 +114628,7 @@ contains
 	end function
 
 	logical function map_equatable_real64_iterator_move_next(this)
-		class(map_equatable_real64_iterator), intent(inout) :: this
+		class(map_equatable_real64_iterator), target, intent(inout) :: this
 !private
 		map_equatable_real64_iterator_move_next = .false.
 
@@ -115475,7 +115476,7 @@ contains
 	end function
 
 	logical function map_equatable_complex32_iterator_move_next(this)
-		class(map_equatable_complex32_iterator), intent(inout) :: this
+		class(map_equatable_complex32_iterator), target, intent(inout) :: this
 !private
 		map_equatable_complex32_iterator_move_next = .false.
 
@@ -116321,7 +116322,7 @@ contains
 	end function
 
 	logical function map_equatable_complex64_iterator_move_next(this)
-		class(map_equatable_complex64_iterator), intent(inout) :: this
+		class(map_equatable_complex64_iterator), target, intent(inout) :: this
 !private
 		map_equatable_complex64_iterator_move_next = .false.
 
@@ -117169,7 +117170,7 @@ contains
 	end function
 
 	logical function map_equatable_logical_iterator_move_next(this)
-		class(map_equatable_logical_iterator), intent(inout) :: this
+		class(map_equatable_logical_iterator), target, intent(inout) :: this
 !private
 		map_equatable_logical_iterator_move_next = .false.
 
@@ -118019,7 +118020,7 @@ contains
 	end function
 
 	logical function map_equatable_string_iterator_move_next(this)
-		class(map_equatable_string_iterator), intent(inout) :: this
+		class(map_equatable_string_iterator), target, intent(inout) :: this
 !private
 		map_equatable_string_iterator_move_next = .false.
 
@@ -118870,7 +118871,7 @@ contains
 	end function
 
 	logical function map_equatable_equatable_iterator_move_next(this)
-		class(map_equatable_equatable_iterator), intent(inout) :: this
+		class(map_equatable_equatable_iterator), target, intent(inout) :: this
 !private
 		map_equatable_equatable_iterator_move_next = .false.
 
@@ -119721,7 +119722,7 @@ contains
 	end function
 
 	logical function map_equatable_object_iterator_move_next(this)
-		class(map_equatable_object_iterator), intent(inout) :: this
+		class(map_equatable_object_iterator), target, intent(inout) :: this
 !private
 		map_equatable_object_iterator_move_next = .false.
 
@@ -120572,7 +120573,7 @@ contains
 	end function
 
 	logical function map_equatable_any_iterator_move_next(this)
-		class(map_equatable_any_iterator), intent(inout) :: this
+		class(map_equatable_any_iterator), target, intent(inout) :: this
 !private
 		map_equatable_any_iterator_move_next = .false.
 
@@ -121418,7 +121419,7 @@ contains
 	end function
 
 	logical function map_object_int8_iterator_move_next(this)
-		class(map_object_int8_iterator), intent(inout) :: this
+		class(map_object_int8_iterator), target, intent(inout) :: this
 !private
 		map_object_int8_iterator_move_next = .false.
 
@@ -122263,7 +122264,7 @@ contains
 	end function
 
 	logical function map_object_int16_iterator_move_next(this)
-		class(map_object_int16_iterator), intent(inout) :: this
+		class(map_object_int16_iterator), target, intent(inout) :: this
 !private
 		map_object_int16_iterator_move_next = .false.
 
@@ -123108,7 +123109,7 @@ contains
 	end function
 
 	logical function map_object_int32_iterator_move_next(this)
-		class(map_object_int32_iterator), intent(inout) :: this
+		class(map_object_int32_iterator), target, intent(inout) :: this
 !private
 		map_object_int32_iterator_move_next = .false.
 
@@ -123953,7 +123954,7 @@ contains
 	end function
 
 	logical function map_object_int64_iterator_move_next(this)
-		class(map_object_int64_iterator), intent(inout) :: this
+		class(map_object_int64_iterator), target, intent(inout) :: this
 !private
 		map_object_int64_iterator_move_next = .false.
 
@@ -124798,7 +124799,7 @@ contains
 	end function
 
 	logical function map_object_real32_iterator_move_next(this)
-		class(map_object_real32_iterator), intent(inout) :: this
+		class(map_object_real32_iterator), target, intent(inout) :: this
 !private
 		map_object_real32_iterator_move_next = .false.
 
@@ -125643,7 +125644,7 @@ contains
 	end function
 
 	logical function map_object_real64_iterator_move_next(this)
-		class(map_object_real64_iterator), intent(inout) :: this
+		class(map_object_real64_iterator), target, intent(inout) :: this
 !private
 		map_object_real64_iterator_move_next = .false.
 
@@ -126490,7 +126491,7 @@ contains
 	end function
 
 	logical function map_object_complex32_iterator_move_next(this)
-		class(map_object_complex32_iterator), intent(inout) :: this
+		class(map_object_complex32_iterator), target, intent(inout) :: this
 !private
 		map_object_complex32_iterator_move_next = .false.
 
@@ -127335,7 +127336,7 @@ contains
 	end function
 
 	logical function map_object_complex64_iterator_move_next(this)
-		class(map_object_complex64_iterator), intent(inout) :: this
+		class(map_object_complex64_iterator), target, intent(inout) :: this
 !private
 		map_object_complex64_iterator_move_next = .false.
 
@@ -128182,7 +128183,7 @@ contains
 	end function
 
 	logical function map_object_logical_iterator_move_next(this)
-		class(map_object_logical_iterator), intent(inout) :: this
+		class(map_object_logical_iterator), target, intent(inout) :: this
 !private
 		map_object_logical_iterator_move_next = .false.
 
@@ -129031,7 +129032,7 @@ contains
 	end function
 
 	logical function map_object_string_iterator_move_next(this)
-		class(map_object_string_iterator), intent(inout) :: this
+		class(map_object_string_iterator), target, intent(inout) :: this
 !private
 		map_object_string_iterator_move_next = .false.
 
@@ -129881,7 +129882,7 @@ contains
 	end function
 
 	logical function map_object_equatable_iterator_move_next(this)
-		class(map_object_equatable_iterator), intent(inout) :: this
+		class(map_object_equatable_iterator), target, intent(inout) :: this
 !private
 		map_object_equatable_iterator_move_next = .false.
 
@@ -130731,7 +130732,7 @@ contains
 	end function
 
 	logical function map_object_object_iterator_move_next(this)
-		class(map_object_object_iterator), intent(inout) :: this
+		class(map_object_object_iterator), target, intent(inout) :: this
 !private
 		map_object_object_iterator_move_next = .false.
 
@@ -131581,7 +131582,7 @@ contains
 	end function
 
 	logical function map_object_any_iterator_move_next(this)
-		class(map_object_any_iterator), intent(inout) :: this
+		class(map_object_any_iterator), target, intent(inout) :: this
 !private
 		map_object_any_iterator_move_next = .false.
 
@@ -132428,7 +132429,7 @@ contains
 	end function
 
 	logical function map_any_int8_iterator_move_next(this)
-		class(map_any_int8_iterator), intent(inout) :: this
+		class(map_any_int8_iterator), target, intent(inout) :: this
 !private
 		map_any_int8_iterator_move_next = .false.
 
@@ -133274,7 +133275,7 @@ contains
 	end function
 
 	logical function map_any_int16_iterator_move_next(this)
-		class(map_any_int16_iterator), intent(inout) :: this
+		class(map_any_int16_iterator), target, intent(inout) :: this
 !private
 		map_any_int16_iterator_move_next = .false.
 
@@ -134120,7 +134121,7 @@ contains
 	end function
 
 	logical function map_any_int32_iterator_move_next(this)
-		class(map_any_int32_iterator), intent(inout) :: this
+		class(map_any_int32_iterator), target, intent(inout) :: this
 !private
 		map_any_int32_iterator_move_next = .false.
 
@@ -134966,7 +134967,7 @@ contains
 	end function
 
 	logical function map_any_int64_iterator_move_next(this)
-		class(map_any_int64_iterator), intent(inout) :: this
+		class(map_any_int64_iterator), target, intent(inout) :: this
 !private
 		map_any_int64_iterator_move_next = .false.
 
@@ -135812,7 +135813,7 @@ contains
 	end function
 
 	logical function map_any_real32_iterator_move_next(this)
-		class(map_any_real32_iterator), intent(inout) :: this
+		class(map_any_real32_iterator), target, intent(inout) :: this
 !private
 		map_any_real32_iterator_move_next = .false.
 
@@ -136658,7 +136659,7 @@ contains
 	end function
 
 	logical function map_any_real64_iterator_move_next(this)
-		class(map_any_real64_iterator), intent(inout) :: this
+		class(map_any_real64_iterator), target, intent(inout) :: this
 !private
 		map_any_real64_iterator_move_next = .false.
 
@@ -137506,7 +137507,7 @@ contains
 	end function
 
 	logical function map_any_complex32_iterator_move_next(this)
-		class(map_any_complex32_iterator), intent(inout) :: this
+		class(map_any_complex32_iterator), target, intent(inout) :: this
 !private
 		map_any_complex32_iterator_move_next = .false.
 
@@ -138352,7 +138353,7 @@ contains
 	end function
 
 	logical function map_any_complex64_iterator_move_next(this)
-		class(map_any_complex64_iterator), intent(inout) :: this
+		class(map_any_complex64_iterator), target, intent(inout) :: this
 !private
 		map_any_complex64_iterator_move_next = .false.
 
@@ -139200,7 +139201,7 @@ contains
 	end function
 
 	logical function map_any_logical_iterator_move_next(this)
-		class(map_any_logical_iterator), intent(inout) :: this
+		class(map_any_logical_iterator), target, intent(inout) :: this
 !private
 		map_any_logical_iterator_move_next = .false.
 
@@ -140050,7 +140051,7 @@ contains
 	end function
 
 	logical function map_any_string_iterator_move_next(this)
-		class(map_any_string_iterator), intent(inout) :: this
+		class(map_any_string_iterator), target, intent(inout) :: this
 !private
 		map_any_string_iterator_move_next = .false.
 
@@ -140901,7 +140902,7 @@ contains
 	end function
 
 	logical function map_any_equatable_iterator_move_next(this)
-		class(map_any_equatable_iterator), intent(inout) :: this
+		class(map_any_equatable_iterator), target, intent(inout) :: this
 !private
 		map_any_equatable_iterator_move_next = .false.
 
@@ -141752,7 +141753,7 @@ contains
 	end function
 
 	logical function map_any_object_iterator_move_next(this)
-		class(map_any_object_iterator), intent(inout) :: this
+		class(map_any_object_iterator), target, intent(inout) :: this
 !private
 		map_any_object_iterator_move_next = .false.
 
@@ -142603,7 +142604,7 @@ contains
 	end function
 
 	logical function map_any_any_iterator_move_next(this)
-		class(map_any_any_iterator), intent(inout) :: this
+		class(map_any_any_iterator), target, intent(inout) :: this
 !private
 		map_any_any_iterator_move_next = .false.
 

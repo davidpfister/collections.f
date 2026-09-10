@@ -52,7 +52,7 @@ contains
     end function
 
     logical function array_iterator_move_next(this)
-        class(array_iterator), intent(inout) :: this
+        class(array_iterator), target, intent(inout) :: this
 
         array_iterator_move_next = .false.
         nullify(this%current)

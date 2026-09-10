@@ -1,6 +1,6 @@
+#include <assertion.inc>
 #include <macro.inc>
 #define list(x) type(MACRO_CAT2(list_,x)) 
-#include <assertion.inc>
 
 TESTPROGRAM(test_list)
     

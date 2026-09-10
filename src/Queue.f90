@@ -340,7 +340,7 @@ contains
 	end function
 
 	logical function queue_int8_iterator_move_next(this)
-		class(queue_int8_iterator), intent(inout) :: this
+		class(queue_int8_iterator), target, intent(inout) :: this
 !private
 		integer :: capacity
 
@@ -850,7 +850,7 @@ contains
 	end function
 
 	logical function queue_int16_iterator_move_next(this)
-		class(queue_int16_iterator), intent(inout) :: this
+		class(queue_int16_iterator), target, intent(inout) :: this
 !private
 		integer :: capacity
 
@@ -1360,7 +1360,7 @@ contains
 	end function
 
 	logical function queue_int32_iterator_move_next(this)
-		class(queue_int32_iterator), intent(inout) :: this
+		class(queue_int32_iterator), target, intent(inout) :: this
 !private
 		integer :: capacity
 
@@ -1870,7 +1870,7 @@ contains
 	end function
 
 	logical function queue_int64_iterator_move_next(this)
-		class(queue_int64_iterator), intent(inout) :: this
+		class(queue_int64_iterator), target, intent(inout) :: this
 !private
 		integer :: capacity
 
@@ -2380,7 +2380,7 @@ contains
 	end function
 
 	logical function queue_real32_iterator_move_next(this)
-		class(queue_real32_iterator), intent(inout) :: this
+		class(queue_real32_iterator), target, intent(inout) :: this
 !private
 		integer :: capacity
 
@@ -2890,7 +2890,7 @@ contains
 	end function
 
 	logical function queue_real64_iterator_move_next(this)
-		class(queue_real64_iterator), intent(inout) :: this
+		class(queue_real64_iterator), target, intent(inout) :: this
 !private
 		integer :: capacity
 
@@ -3402,7 +3402,7 @@ contains
 	end function
 
 	logical function queue_complex32_iterator_move_next(this)
-		class(queue_complex32_iterator), intent(inout) :: this
+		class(queue_complex32_iterator), target, intent(inout) :: this
 !private
 		integer :: capacity
 
@@ -3912,7 +3912,7 @@ contains
 	end function
 
 	logical function queue_complex64_iterator_move_next(this)
-		class(queue_complex64_iterator), intent(inout) :: this
+		class(queue_complex64_iterator), target, intent(inout) :: this
 !private
 		integer :: capacity
 
@@ -4424,7 +4424,7 @@ contains
 	end function
 
 	logical function queue_logical_iterator_move_next(this)
-		class(queue_logical_iterator), intent(inout) :: this
+		class(queue_logical_iterator), target, intent(inout) :: this
 !private
 		integer :: capacity
 
@@ -4953,7 +4953,7 @@ contains
 	end function
 
 	logical function queue_string_iterator_move_next(this)
-		class(queue_string_iterator), intent(inout) :: this
+		class(queue_string_iterator), target, intent(inout) :: this
 !private
 		integer :: capacity
 
@@ -5482,7 +5482,7 @@ contains
 	end function
 
 	logical function queue_equatable_iterator_move_next(this)
-		class(queue_equatable_iterator), intent(inout) :: this
+		class(queue_equatable_iterator), target, intent(inout) :: this
 !private
 		integer :: capacity
 
@@ -6011,7 +6011,7 @@ contains
 	end function
 
 	logical function queue_object_iterator_move_next(this)
-		class(queue_object_iterator), intent(inout) :: this
+		class(queue_object_iterator), target, intent(inout) :: this
 !private
 		integer :: capacity
 
@@ -6540,7 +6540,7 @@ contains
 	end function
 
 	logical function queue_any_iterator_move_next(this)
-		class(queue_any_iterator), intent(inout) :: this
+		class(queue_any_iterator), target, intent(inout) :: this
 !private
 		integer :: capacity
 

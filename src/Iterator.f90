@@ -13,7 +13,7 @@ module collections_iterator
         logical function move_next_x(this)
             import :: iterator
             implicit none
-            class(iterator), intent(inout) :: this
+            class(iterator), target, intent(inout) :: this
         end function
 
         subroutine reset_x(this)

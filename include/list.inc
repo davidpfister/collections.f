@@ -591,7 +591,7 @@ contains
 	end function
 
 	logical function LIST_TYPE_NAME(T)_iterator_move_next(this)
-		class(LIST_TYPE_NAME(T)_iterator), intent(inout) :: this
+		class(LIST_TYPE_NAME(T)_iterator), target, intent(inout) :: this
 
 		LIST_TYPE_NAME(T)_iterator_move_next = .false.
 

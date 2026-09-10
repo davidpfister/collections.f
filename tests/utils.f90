@@ -72,7 +72,6 @@ contains
                 starts_with_a = value(1:1) == 'a'
             end if
         end select
-
     end function
 
     logical function greater_than_ten(value)
@@ -84,7 +83,6 @@ contains
         type is (integer(i4))
             greater_than_ten = value > 10_i4
         end select
-
     end function
 
     logical function greater_than_four(value)
@@ -97,6 +95,80 @@ contains
             greater_than_four = value > 4_i4
         end select
 
+    end function
+    
+    function double_integer(value) result(result)
+        class(*), intent(in) :: value
+        class(*), allocatable :: result
+
+        select type (value)
+        type is (integer(i4))
+            allocate(result, source=2_i4 * value)
+        end select
+    end function
+
+    function square_integer(value) result(result)
+        class(*), intent(in) :: value
+        class(*), allocatable :: result
+
+        select type (value)
+        type is (integer(i4))
+            allocate(result, source=value * value)
+        end select
+    end function
+
+    function double_real(value) result(result)
+        class(*), intent(in) :: value
+        class(*), allocatable :: result
+
+        select type (value)
+        type is (real(r8))
+            allocate(result, source=2.0_r8 * value)
+        end select
+    end function
+
+    function integer_to_real(value) result(result)
+        class(*), intent(in) :: value
+        class(*), allocatable :: result
+
+        select type (value)
+        type is (integer(i4))
+            allocate(result, source=real(value, r8))
+        end select
+    end function
+
+    function real_to_integer(value) result(result)
+        class(*), intent(in) :: value
+        class(*), allocatable :: result
+
+        select type (value)
+        type is (real(r8))
+            allocate(result, source=int(value, i4))
+        end select
+    end function
+
+    function string_length(value) result(result)
+        class(*), intent(in) :: value
+        class(*), allocatable :: result
+
+        select type (value)
+        type is (character(*))
+            allocate(result, source=int(len_trim(value), i4))
+        end select
+    end function
+
+    function first_character(value) result(res)
+        class(*), intent(in) :: value
+        class(*), allocatable :: res
+        !private
+        character(1) :: str
+
+        select type (value)
+        type is (character(*))
+            str = value(1:1)
+        end select
+        
+        allocate(res, source = str)
     end function
 end module
     

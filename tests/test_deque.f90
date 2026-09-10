@@ -1,7 +1,6 @@
+#include <assertion.inc>
 #include <macro.inc>
 #define deque(x) type(MACRO_CAT2(deque_,x)) 
-#include <assertion.inc>
-
 TESTPROGRAM(test_deque)
 
     block

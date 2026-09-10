@@ -59,17 +59,21 @@
 		<File RelativePath=".\Deque.f90"/>
 		<File RelativePath=".\Equatable.f90"/>
 		<File RelativePath=".\Iterable.f90"/>
-		<File RelativePath=".\Iterator.f90"/>
-		<File RelativePath=".\Jagged.f90"/>
-		<File RelativePath=".\List.f90"/>
+		<File RelativePath=".\Iterator.f90">
+		</File>
+		<File RelativePath=".\List.f90">
+		</File>
 		<File RelativePath=".\Map.f90"/>
 		<File RelativePath=".\Object.f90"/>
 		<File RelativePath=".\Query.f90"/>
 		<File RelativePath=".\Queue.f90"/>
+		<File RelativePath=".\Select.f90">
+		</File>
 		<File RelativePath=".\Set.f90"/>
 		<File RelativePath=".\Source.f90"/>
 		<File RelativePath=".\Stack.f90"/>
-		<File RelativePath=".\Where.f90"/>
+		<File RelativePath=".\Where.f90">
+		</File>
 	</Files>
 	<Globals/>
 </VisualStudioProject>

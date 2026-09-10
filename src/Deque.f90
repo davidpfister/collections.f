@@ -412,7 +412,7 @@ contains
 	end function
 
 	logical function deque_int8_iterator_move_next(this)
-		class(deque_int8_iterator), intent(inout) :: this
+		class(deque_int8_iterator), target, intent(inout) :: this
 		integer :: capacity
 
 		deque_int8_iterator_move_next = .false.
@@ -990,7 +990,7 @@ contains
 	end function
 
 	logical function deque_int16_iterator_move_next(this)
-		class(deque_int16_iterator), intent(inout) :: this
+		class(deque_int16_iterator), target, intent(inout) :: this
 		integer :: capacity
 
 		deque_int16_iterator_move_next = .false.
@@ -1568,7 +1568,7 @@ contains
 	end function
 
 	logical function deque_int32_iterator_move_next(this)
-		class(deque_int32_iterator), intent(inout) :: this
+		class(deque_int32_iterator), target, intent(inout) :: this
 		integer :: capacity
 
 		deque_int32_iterator_move_next = .false.
@@ -2146,7 +2146,7 @@ contains
 	end function
 
 	logical function deque_int64_iterator_move_next(this)
-		class(deque_int64_iterator), intent(inout) :: this
+		class(deque_int64_iterator), target, intent(inout) :: this
 		integer :: capacity
 
 		deque_int64_iterator_move_next = .false.
@@ -2724,7 +2724,7 @@ contains
 	end function
 
 	logical function deque_real32_iterator_move_next(this)
-		class(deque_real32_iterator), intent(inout) :: this
+		class(deque_real32_iterator), target, intent(inout) :: this
 		integer :: capacity
 
 		deque_real32_iterator_move_next = .false.
@@ -3302,7 +3302,7 @@ contains
 	end function
 
 	logical function deque_real64_iterator_move_next(this)
-		class(deque_real64_iterator), intent(inout) :: this
+		class(deque_real64_iterator), target, intent(inout) :: this
 		integer :: capacity
 
 		deque_real64_iterator_move_next = .false.
@@ -3882,7 +3882,7 @@ contains
 	end function
 
 	logical function deque_complex32_iterator_move_next(this)
-		class(deque_complex32_iterator), intent(inout) :: this
+		class(deque_complex32_iterator), target, intent(inout) :: this
 		integer :: capacity
 
 		deque_complex32_iterator_move_next = .false.
@@ -4460,7 +4460,7 @@ contains
 	end function
 
 	logical function deque_complex64_iterator_move_next(this)
-		class(deque_complex64_iterator), intent(inout) :: this
+		class(deque_complex64_iterator), target, intent(inout) :: this
 		integer :: capacity
 
 		deque_complex64_iterator_move_next = .false.
@@ -5040,7 +5040,7 @@ contains
 	end function
 
 	logical function deque_logical_iterator_move_next(this)
-		class(deque_logical_iterator), intent(inout) :: this
+		class(deque_logical_iterator), target, intent(inout) :: this
 		integer :: capacity
 
 		deque_logical_iterator_move_next = .false.
@@ -5637,7 +5637,7 @@ contains
 	end function
 
 	logical function deque_string_iterator_move_next(this)
-		class(deque_string_iterator), intent(inout) :: this
+		class(deque_string_iterator), target, intent(inout) :: this
 		integer :: capacity
 
 		deque_string_iterator_move_next = .false.
@@ -6234,7 +6234,7 @@ contains
 	end function
 
 	logical function deque_equatable_iterator_move_next(this)
-		class(deque_equatable_iterator), intent(inout) :: this
+		class(deque_equatable_iterator), target, intent(inout) :: this
 		integer :: capacity
 
 		deque_equatable_iterator_move_next = .false.
@@ -6831,7 +6831,7 @@ contains
 	end function
 
 	logical function deque_object_iterator_move_next(this)
-		class(deque_object_iterator), intent(inout) :: this
+		class(deque_object_iterator), target, intent(inout) :: this
 		integer :: capacity
 
 		deque_object_iterator_move_next = .false.
@@ -7428,7 +7428,7 @@ contains
 	end function
 
 	logical function deque_any_iterator_move_next(this)
-		class(deque_any_iterator), intent(inout) :: this
+		class(deque_any_iterator), target, intent(inout) :: this
 		integer :: capacity
 
 		deque_any_iterator_move_next = .false.

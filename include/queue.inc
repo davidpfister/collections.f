@@ -414,7 +414,7 @@ contains
 	end function
 
 	logical function QUEUE_TYPE_NAME(T)_iterator_move_next(this)
-		class(QUEUE_TYPE_NAME(T)_iterator), intent(inout) :: this
+		class(QUEUE_TYPE_NAME(T)_iterator), target, intent(inout) :: this
 		!private
 		integer :: capacity
 

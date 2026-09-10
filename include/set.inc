@@ -589,7 +589,7 @@ contains
 	end function
 
 	logical function SET_TYPE_NAME(T)_iterator_move_next(this)
-		class(SET_TYPE_NAME(T)_iterator), intent(inout) :: this
+		class(SET_TYPE_NAME(T)_iterator), target, intent(inout) :: this
 		!private
 		SET_TYPE_NAME(T)_iterator_move_next = .false.
 

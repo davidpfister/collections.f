@@ -498,7 +498,7 @@ contains
 	end function
 
 	logical function DEQUE_TYPE_NAME(T)_iterator_move_next(this)
-		class(DEQUE_TYPE_NAME(T)_iterator), intent(inout) :: this
+		class(DEQUE_TYPE_NAME(T)_iterator), target, intent(inout) :: this
 		integer :: capacity
 
 		DEQUE_TYPE_NAME(T)_iterator_move_next = .false.

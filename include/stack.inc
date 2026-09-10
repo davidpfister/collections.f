@@ -378,7 +378,7 @@ contains
 	end function
 
 	logical function STACK_TYPE_NAME(T)_iterator_move_next(this)
-		class(STACK_TYPE_NAME(T)_iterator), intent(inout) :: this
+		class(STACK_TYPE_NAME(T)_iterator), target, intent(inout) :: this
 
 		STACK_TYPE_NAME(T)_iterator_move_next = .false.
 

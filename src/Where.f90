@@ -56,11 +56,11 @@ module collections_query_where
     
 contains
 
-    function predicate_new(proc) result(p)
+    function predicate_new(proc) result(res)
         procedure(where_predicate) :: proc
-        type(predicate) :: p
+        type(predicate) :: res
 
-        p%apply => proc
+        res%apply => proc
     end function
 
     function where_iterable(source, p) result(res)
@@ -85,7 +85,6 @@ contains
         class(where_query), target, intent(in) :: this
         class(iterator), allocatable :: it
         !private
-        type(where_iterator), allocatable :: tmp
         class(iterable), pointer :: source
 
         allocate(where_iterator :: it)
@@ -101,22 +100,20 @@ contains
     end function
 
     logical function where_move_next(this)
-        class(where_iterator), intent(inout) :: this
+        class(where_iterator), target, intent(inout) :: this
 
         where_move_next = .false.
         nullify(this%current)
         if (.not. associated(this%query)) return
         if (.not. allocated(this%source_iterator)) return
-
-        do while (this%source_iterator%move_next())
-            if (associated(this%query%p%apply)) then
-                if (this%query%p%apply(this%source_iterator%current)) then
-                    this%current => this%source_iterator%current
-                    where_move_next = .true.
-                    return
-                end if
-            end if
-        end do
+        if (.not. this%source_iterator%move_next()) return
+        if (.not. associated(this%query%p%apply)) return
+        
+        if (this%query%p%apply(this%source_iterator%current)) then
+            this%current => this%source_iterator%current
+            where_move_next = .true.
+            return
+        end if
     end function
 
     subroutine where_reset(this)

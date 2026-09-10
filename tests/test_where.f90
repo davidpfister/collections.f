@@ -1,6 +1,6 @@
 #include <assertion.inc>
 
-TESTPROGRAM(test_array_where)
+TESTPROGRAM(test_where)
 
     block
         use, intrinsic :: iso_fortran_env, only: i1 => int8, i2 => int16, i4 => int32, int8 => int64, &

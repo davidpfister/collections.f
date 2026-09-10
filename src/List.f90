@@ -453,7 +453,7 @@ contains
 	end function
 
 	logical function list_int8_iterator_move_next(this)
-		class(list_int8_iterator), intent(inout) :: this
+		class(list_int8_iterator), target, intent(inout) :: this
 
 		list_int8_iterator_move_next = .false.
 
@@ -1083,7 +1083,7 @@ contains
 	end function
 
 	logical function list_int16_iterator_move_next(this)
-		class(list_int16_iterator), intent(inout) :: this
+		class(list_int16_iterator), target, intent(inout) :: this
 
 		list_int16_iterator_move_next = .false.
 
@@ -1713,7 +1713,7 @@ contains
 	end function
 
 	logical function list_int32_iterator_move_next(this)
-		class(list_int32_iterator), intent(inout) :: this
+		class(list_int32_iterator), target, intent(inout) :: this
 
 		list_int32_iterator_move_next = .false.
 
@@ -2343,7 +2343,7 @@ contains
 	end function
 
 	logical function list_int64_iterator_move_next(this)
-		class(list_int64_iterator), intent(inout) :: this
+		class(list_int64_iterator), target, intent(inout) :: this
 
 		list_int64_iterator_move_next = .false.
 
@@ -2973,7 +2973,7 @@ contains
 	end function
 
 	logical function list_real32_iterator_move_next(this)
-		class(list_real32_iterator), intent(inout) :: this
+		class(list_real32_iterator), target, intent(inout) :: this
 
 		list_real32_iterator_move_next = .false.
 
@@ -3603,7 +3603,7 @@ contains
 	end function
 
 	logical function list_real64_iterator_move_next(this)
-		class(list_real64_iterator), intent(inout) :: this
+		class(list_real64_iterator), target, intent(inout) :: this
 
 		list_real64_iterator_move_next = .false.
 
@@ -4235,7 +4235,7 @@ contains
 	end function
 
 	logical function list_complex32_iterator_move_next(this)
-		class(list_complex32_iterator), intent(inout) :: this
+		class(list_complex32_iterator), target, intent(inout) :: this
 
 		list_complex32_iterator_move_next = .false.
 
@@ -4865,7 +4865,7 @@ contains
 	end function
 
 	logical function list_complex64_iterator_move_next(this)
-		class(list_complex64_iterator), intent(inout) :: this
+		class(list_complex64_iterator), target, intent(inout) :: this
 
 		list_complex64_iterator_move_next = .false.
 
@@ -5497,7 +5497,7 @@ contains
 	end function
 
 	logical function list_logical_iterator_move_next(this)
-		class(list_logical_iterator), intent(inout) :: this
+		class(list_logical_iterator), target, intent(inout) :: this
 
 		list_logical_iterator_move_next = .false.
 
@@ -6148,7 +6148,7 @@ contains
 	end function
 
 	logical function list_string_iterator_move_next(this)
-		class(list_string_iterator), intent(inout) :: this
+		class(list_string_iterator), target, intent(inout) :: this
 
 		list_string_iterator_move_next = .false.
 
@@ -6799,7 +6799,7 @@ contains
 	end function
 
 	logical function list_equatable_iterator_move_next(this)
-		class(list_equatable_iterator), intent(inout) :: this
+		class(list_equatable_iterator), target, intent(inout) :: this
 
 		list_equatable_iterator_move_next = .false.
 
@@ -7450,7 +7450,7 @@ contains
 	end function
 
 	logical function list_object_iterator_move_next(this)
-		class(list_object_iterator), intent(inout) :: this
+		class(list_object_iterator), target, intent(inout) :: this
 
 		list_object_iterator_move_next = .false.
 
@@ -8101,7 +8101,7 @@ contains
 	end function
 
 	logical function list_any_iterator_move_next(this)
-		class(list_any_iterator), intent(inout) :: this
+		class(list_any_iterator), target, intent(inout) :: this
 
 		list_any_iterator_move_next = .false.
 
