@@ -5868,7 +5868,10 @@ contains
 			error stop "STACK_TYPE_NAME(T)" // ": stack is empty"
 		end if
 
-		allocate(value, source=this%items(this%used)%value)
+		if (allocated(this%items(this%used)%value)) then
+			allocate(value, source = this%items(this%used)%value)
+			deallocate(this%items(this%used)%value)
+		end if
 
 		this%used = this%used - 1
 	end function

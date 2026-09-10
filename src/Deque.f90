@@ -7279,7 +7279,10 @@ contains
 			error stop "DEQUE_TYPE_NAME(T)" // ": deque is empty"
 		end if
 
-		call move_alloc(this%items(this%head)%value, value)
+		if (allocated(this%items(this%head)%value)) then
+			allocate(value, source = this%items(this%head)%value)
+			deallocate(this%items(this%head)%value)
+		end if
 
 		capacity = size(this%items)
 		this%head = modulo(this%head,capacity) + 1
@@ -7305,7 +7308,10 @@ contains
 		capacity = size(this%items)
 		index = modulo(this%head + this%used - 2,capacity) + 1
 
-		call move_alloc(this%items(index)%value, value)
+		if (allocated(this%items(index)%value)) then
+			allocate(value, source = this%items(index)%value)
+			deallocate(this%items(index)%value)
+		end if
 
 		this%used = this%used - 1
 		if (this%used == 0) then

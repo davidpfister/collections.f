@@ -277,8 +277,13 @@ contains
 		if (this%used == 0) then
 			error stop macro_stringify(STACK_TYPE_NAME(T)) // ": stack is empty"
 		end if
-#if STACK_IS_OBJECT(T) == 1 || STACK_IS_EQUATABLE(T) == 1 || STACK_IS_ANY(T) == 1 || STACK_IS_STRING(T) == 1
+#if STACK_IS_OBJECT(T) == 1 || STACK_IS_EQUATABLE(T) == 1 || STACK_IS_STRING(T) == 1
 		allocate(value, source=this%items(this%used)%value)
+#elif STACK_IS_ANY(T) == 1
+		if (allocated(this%items(this%used)%value)) then
+			allocate(value, source = this%items(this%used)%value)
+			deallocate(this%items(this%used)%value)
+		end if
 #else
 		value = this%items(this%used)
 #endif

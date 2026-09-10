@@ -330,8 +330,13 @@ contains
 		if (this%used == 0) then
 			error stop macro_stringify(DEQUE_TYPE_NAME(T)) // ": deque is empty"
 		end if
-#if DEQUE_IS_OBJECT(T) == 1 || DEQUE_IS_EQUATABLE(T) == 1 || DEQUE_IS_ANY(T) == 1 || DEQUE_IS_STRING(T) == 1
+#if DEQUE_IS_OBJECT(T) == 1 || DEQUE_IS_EQUATABLE(T) == 1 || DEQUE_IS_STRING(T) == 1
 		call move_alloc(this%items(this%head)%value, value)
+#elif DEQUE_IS_ANY(T) == 1
+		if (allocated(this%items(this%head)%value)) then
+			allocate(value, source = this%items(this%head)%value)
+			deallocate(this%items(this%head)%value)
+		end if
 #else
 		value = this%items(this%head)
 #endif
@@ -360,8 +365,13 @@ contains
 		end if
 		capacity = size(this%items)
 		index = modulo(this%head + this%used - 2,capacity) + 1
-#if DEQUE_IS_OBJECT(T) == 1 || DEQUE_IS_EQUATABLE(T) == 1 || DEQUE_IS_ANY(T) == 1 || DEQUE_IS_STRING(T) == 1
+#if DEQUE_IS_OBJECT(T) == 1 || DEQUE_IS_EQUATABLE(T) == 1 || DEQUE_IS_STRING(T) == 1
 		call move_alloc(this%items(index)%value, value)
+#elif DEQUE_IS_ANY(T) == 1
+		if (allocated(this%items(index)%value)) then
+			allocate(value, source = this%items(index)%value)
+			deallocate(this%items(index)%value)
+		end if
 #else
 		value = this%items(index)
 #endif

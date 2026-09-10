@@ -6423,7 +6423,10 @@ contains
 			error stop "QUEUE_TYPE_NAME(T)" // ": queue is empty"
 		end if
 
-		call move_alloc(this%items(this%head)%value, value)
+		if (allocated(this%items(this%head)%value)) then
+			allocate(value, source = this%items(this%head)%value)
+			deallocate(this%items(this%head)%value)
+		end if
 
 
 		capacity = size(this%items)

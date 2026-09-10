@@ -470,7 +470,6 @@ TESTPROGRAM(test_queue)
         TEST('test_any_mixed')    
             queue(any) :: q
             class(*), allocatable :: value
-            logical :: res
 
             call q%enqueue(42_i4)
             call q%enqueue(3.5_r8)
@@ -480,33 +479,28 @@ TESTPROGRAM(test_queue)
 
             select type(value)
             type is(integer(i4))
-                res = (value == 42_i4)
+                EXPECT_EQ(value, 42_i4)
             class default
-                res = .false.
+                EXPECT_TRUE(.false.)
             end select
-
-            EXPECT_TRUE(res)
 
             value = q%dequeue()
 
             select type(value)
             type is(real(r8))
-                res = (value == 3.5_r8)
+                EXPECT_EQ(value, 3.5_r8)
             class default
-                res = .false.
+                EXPECT_TRUE(.false.)
             end select
-
-            EXPECT_TRUE(res)
 
             value = q%dequeue()
 
             select type(value)
             type is(character(*))
-                res = (value == 'hello')
+                EXPECT_STREQ(value, 'hello')
             class default
-                res = .false.
+                EXPECT_TRUE(.false.)
             end select
-            EXPECT_TRUE(res)
             EXPECT_TRUE(q%is_empty())
         END_TEST
 

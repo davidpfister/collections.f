@@ -176,18 +176,18 @@ TESTPROGRAM(test_deque)
             deque(string) :: d
             character(:), allocatable :: value
 
-            call d%push_back("one")
-            call d%push_front("zero")
-            call d%push_back("two")
+            call d%push_back('one')
+            call d%push_front('zero')
+            call d%push_back('two')
 
             value = d%pop_front()
-            EXPECT_TRUE(value == "zero")
+            EXPECT_TRUE(value == 'zero')
 
             value = d%pop_back()
-            EXPECT_TRUE(value == "two")
+            EXPECT_TRUE(value == 'two')
 
             value = d%peek_front()
-            EXPECT_TRUE(value == "one")
+            EXPECT_TRUE(value == 'one')
 
             EXPECT_TRUE(d%size() == 1)
         END_TEST
@@ -272,13 +272,13 @@ TESTPROGRAM(test_deque)
             class(*), allocatable :: value
 
             call d%push_back(10_i4)
-            call d%push_back("hello")
+            call d%push_back('hello')
             call d%push_front(2.5_r8)
 
             value = d%pop_front()
             select type(value)
             type is(real(r8))
-                EXPECT_TRUE(value == 2.5_r8)
+                EXPECT_EQ(value, 2.5_r8)
             class default
                 EXPECT_TRUE(.false.)
             end select
@@ -286,7 +286,7 @@ TESTPROGRAM(test_deque)
             value = d%pop_front()
             select type(value)
             type is(integer(i4))
-                EXPECT_TRUE(value == 10_i4)
+                EXPECT_EQ(value, 10_i4)
             class default
                 EXPECT_TRUE(.false.)
             end select
@@ -294,7 +294,7 @@ TESTPROGRAM(test_deque)
             value = d%pop_back()
             select type(value)
             type is(character(*))
-                EXPECT_TRUE(value == "hello")
+                EXPECT_STREQ(value, 'hello')
             class default
                 EXPECT_TRUE(.false.)
             end select
@@ -304,7 +304,7 @@ TESTPROGRAM(test_deque)
             deque(any) :: d
 
             call d%push_back(10_i4)
-            call d%push_back("hello")
+            call d%push_back('hello')
             call d%push_front(2.5_r8)
 
             call d%clear()

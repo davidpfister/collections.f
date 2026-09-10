@@ -31,35 +31,40 @@ name = "test_deque"
 source-dir = "tests"
 main = "test_deque.f90"
 
-# [[test]]
-# name = "test_list"
-# source-dir = "tests"
-# main = "test_list.f90"
+[[test]]
+name = "test_list"
+source-dir = "tests"
+main = "test_list.f90"
 
-# [[test]]
-# name = "test_map"
-# source-dir = "tests"
-# main = "test_map.f90"
+[[test]]
+name = "test_map"
+source-dir = "tests"
+main = "test_map.f90"
 
-# [[test]]
-# name = "test_queue"
-# source-dir = "tests"
-# main = "test_queue.f90"
+[[test]]
+name = "test_queue"
+source-dir = "tests"
+main = "test_queue.f90"
 
-# [[test]]
-# name = "test_set"
-# source-dir = "tests"
-# main = "test_set.f90"
+[[test]]
+name = "test_set"
+source-dir = "tests"
+main = "test_set.f90"
 
-# [[test]]
-# name = "test_stack"
-# source-dir = "tests"
-# main = "test_stack.f90"
+[[test]]
+name = "test_stack"
+source-dir = "tests"
+main = "test_stack.f90"
 
-# [[test]]
-# name = "test_where"
-# source-dir = "tests"
-# main = "test_where.f90"
+[[test]]
+name = "test_where"
+source-dir = "tests"
+main = "test_where.f90"
+
+[[test]]
+name = "test_select"
+source-dir = "tests"
+main = "test_select.f90"
 
 [extra.fortitude.check]
 select = ["C", "E", "S"]

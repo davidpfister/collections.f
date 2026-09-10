@@ -286,8 +286,13 @@ contains
 		if (this%used == 0) then
 			error stop macro_stringify(QUEUE_TYPE_NAME(T)) // ": queue is empty"
 		end if
-#if QUEUE_IS_OBJECT(T) == 1 || QUEUE_IS_EQUATABLE(T) == 1 || QUEUE_IS_ANY(T) == 1 || QUEUE_IS_STRING(T) == 1
+#if QUEUE_IS_OBJECT(T) == 1 || QUEUE_IS_EQUATABLE(T) == 1 || QUEUE_IS_STRING(T) == 1
 		call move_alloc(this%items(this%head)%value, value)
+#elif QUEUE_IS_ANY(T) == 1
+		if (allocated(this%items(this%head)%value)) then
+			allocate(value, source = this%items(this%head)%value)
+			deallocate(this%items(this%head)%value)
+		end if
 #else
 		value = this%items(this%head)
 #endif
