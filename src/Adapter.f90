@@ -1,11 +1,16 @@
 module collections_array
     use collections_iterable, only : iterable
     use collections_iterator, only : iterator
+    use collections_common, only: ssize
 
     implicit none; private
 
     public :: array, array_iterable
     
+    type :: string
+        character(:), allocatable :: chars
+    end type
+
     type, extends(iterable) :: array_iterable
     private
         class(*), allocatable :: values(:)
@@ -30,11 +35,25 @@ contains
 
     function array_create(values) result(res)
         class(*), intent(in) :: values(:)
-        type(array_iterable) :: res
+        class(iterable), allocatable :: res
         !private
-        integer :: i 
-        
-        allocate(res%values(size(values)), source=values(:))
+        integer :: i
+        type(string), allocatable :: str(:)
+
+        allocate(array_iterable :: res)
+        select type(res)
+        type is (array_iterable)
+            select type (values)
+            type is (character(*))
+                allocate(str(size(values)))
+                do i = 1, size(values)
+                    str(i) = string(values(i))
+                end do
+                allocate(res%values, source = str)
+            class default
+                allocate(res%values(size(values)), source=values(:))
+            end select
+        end select
     end function
 
     function array_get_iterator(this) result(it)
@@ -58,9 +77,14 @@ contains
         nullify(this%current)
 
         if (.not. associated(this%source)) return
-        if (this%index >= size(this%source%values)) return
+        if (this%index >= ssize(this%source%values)) return
         this%index = this%index + 1
-        this%current => this%source%values(this%index)
+        select type(v => this%source%values(this%index))
+        type is (string)
+            this%current => v%chars
+        class default
+            this%current => v
+        end select
         array_iterator_move_next = .true.
     end function
 

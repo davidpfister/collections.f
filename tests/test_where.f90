@@ -34,28 +34,23 @@ TESTPROGRAM(test_where)
             class(iterator), allocatable :: it
 
             values = [42_i4]
-
             source = array(values)
             it = source%get_iterator()
-
             EXPECT_TRUE(it%move_next())
-
             select type (value => it%current)
             type is (integer(i4))
-                EXPECT_TRUE(value == 42_i4)
+                EXPECT_EQ(value, 42_i4)
             class default
                 EXPECT_TRUE(.false.)
             end select
-
             EXPECT_TRUE(.not. it%move_next())
-
         END_TEST
 
         TEST('test_array_order')        
             integer(i4) :: values(5)
             class(iterable), allocatable :: source
             class(iterator), allocatable :: it
-            integer(i4), dimension(5) :: expected
+            integer(i4) :: expected(5)
             integer :: i
 
             values = [10_i4, 20_i4, 30_i4, 40_i4, 50_i4]
@@ -69,7 +64,7 @@ TESTPROGRAM(test_where)
 
                 select type (value => it%current)
                 type is (integer(i4))
-                    EXPECT_TRUE(value == expected(i))
+                    EXPECT_EQ(value, expected(i))
                 class default
                     EXPECT_TRUE(.false.)
                 end select
@@ -102,9 +97,7 @@ TESTPROGRAM(test_where)
             type is (integer(i4))
                 EXPECT_TRUE(value == 20_i4)
             end select
-
             call it%reset()
-
             EXPECT_TRUE(it%move_next())
 
             select type (value => it%current)
@@ -187,31 +180,31 @@ TESTPROGRAM(test_where)
         END_TEST
         
         TEST('test_where_some')       
-        class(iterable), allocatable :: query
-        class(iterator), allocatable :: it
-        
-        query = ([1_i4, 2_i4, 3_i4, 4_i4, 5_i4, 6_i4]) .where. (predicate(is_even))
-        it = query%get_iterator()
-        
-        EXPECT_TRUE(it%move_next())
-        select type (value => it%current)
-        type is (integer(i4))
-            EXPECT_TRUE(value == 2_i4)
-        end select
-        
-        EXPECT_TRUE(it%move_next())
-        select type (value => it%current)
-        type is (integer(i4))
-            EXPECT_TRUE(value == 4_i4)
-        end select
-        
-        EXPECT_TRUE(it%move_next())
-        select type (value => it%current)
-        type is (integer(i4))
-            EXPECT_TRUE(value == 6_i4)
-        end select
-        
-        EXPECT_TRUE(.not. it%move_next())
+            class(iterable), allocatable :: query
+            class(iterator), allocatable :: it
+            
+            query = ([1_i4, 2_i4, 3_i4, 4_i4, 5_i4, 6_i4]) .where. (predicate(is_even))
+            it = query%get_iterator()
+            
+            EXPECT_TRUE(it%move_next())
+            select type (value => it%current)
+            type is (integer(i4))
+                EXPECT_EQ(value, 2_i4)
+            end select
+            
+            EXPECT_TRUE(it%move_next())
+            select type (value => it%current)
+            type is (integer(i4))
+                EXPECT_EQ(value, 4_i4)
+            end select
+            
+            EXPECT_TRUE(it%move_next())
+            select type (value => it%current)
+            type is (integer(i4))
+                EXPECT_EQ(value, 6_i4)
+            end select
+            
+            EXPECT_TRUE(.not. it%move_next())
         
         END_TEST
         
@@ -302,34 +295,34 @@ TESTPROGRAM(test_where)
         END_TEST
         
         TEST('test_where_string')       
-        class(iterable), allocatable :: query
-        class(iterator), allocatable :: it
-        
-        query = (['apple   ', 'banana  ', 'apricot ', 'orange  ', 'avocado ']) .where. (predicate(starts_with_a))
-        it = query%get_iterator()
-        
-        EXPECT_TRUE(it%move_next())
-        
-        select type (value => it%current)
-        type is (character(*))
-            EXPECT_TRUE(trim(value) == 'apple')
-        end select
-        
-        EXPECT_TRUE(it%move_next())
-        
-        select type (value => it%current)
-        type is (character(*))
-            EXPECT_TRUE(trim(value) == 'apricot')
-        end select
-        
-        EXPECT_TRUE(it%move_next())
-        
-        select type (value => it%current)
-        type is (character(*))
-            EXPECT_TRUE(trim(value) == 'avocado')
-        end select
-        
-        EXPECT_TRUE(.not. it%move_next())
+            class(iterable), allocatable :: query
+            class(iterator), allocatable :: it
+            
+            query = (['apple   ', 'banana  ', 'apricot ', 'orange  ', 'avocado ']) .where. (predicate(starts_with_a))
+            it = query%get_iterator()
+            
+            EXPECT_TRUE(it%move_next())
+            
+            select type (value => it%current)
+            type is (character(*))
+                EXPECT_STREQ(value, 'apple')
+            end select
+            
+            EXPECT_TRUE(it%move_next())
+            
+            select type (value => it%current)
+            type is (character(*))
+                EXPECT_STREQ(value, 'apricot')
+            end select
+            
+            EXPECT_TRUE(it%move_next())
+            
+            select type (value => it%current)
+            type is (character(*))
+                EXPECT_STREQ(value, 'avocado')
+            end select
+            
+            EXPECT_TRUE(.not. it%move_next())
         
         END_TEST
         
@@ -467,78 +460,78 @@ TESTPROGRAM(test_where)
         END_TEST
         
         TEST('test_where_multiple_passes')
-        class(iterable), allocatable :: query
-        class(iterator), allocatable :: it
-        
-        query = ([1_i4, 2_i4, 3_i4, 4_i4, 5_i4]) .where. (predicate(is_even))
-        
-        it = query%get_iterator()
-        
-        EXPECT_TRUE(it%move_next())
-        select type (value => it%current)
-        type is (integer(i4))
-            EXPECT_TRUE(value == 2_i4)
-        end select
-        
-        EXPECT_TRUE(it%move_next())
-        select type (value => it%current)
-        type is (integer(i4))
-            EXPECT_TRUE(value == 4_i4)
-        end select
-        
-        EXPECT_TRUE(.not. it%move_next())
-        
-        ! A new iterator must start from the beginning.
-        it = query%get_iterator()
-        
-        EXPECT_TRUE(it%move_next())
-        select type (value => it%current)
-        type is (integer(i4))
-            EXPECT_TRUE(value == 2_i4)
-        end select
-        
-        EXPECT_TRUE(it%move_next())
-        select type (value => it%current)
-        type is (integer(i4))
-            EXPECT_TRUE(value == 4_i4)
-        end select
-        
-        EXPECT_TRUE(.not. it%move_next())
+            class(iterable), allocatable :: query
+            class(iterator), allocatable :: it
+            
+            query = ([1_i4, 2_i4, 3_i4, 4_i4, 5_i4]) .where. (predicate(is_even))
+            
+            it = query%get_iterator()
+            
+            EXPECT_TRUE(it%move_next())
+            select type (value => it%current)
+            type is (integer(i4))
+                EXPECT_EQ(value, 2_i4)
+            end select
+            
+            EXPECT_TRUE(it%move_next())
+            select type (value => it%current)
+            type is (integer(i4))
+                EXPECT_EQ(value, 4_i4)
+            end select
+            
+            EXPECT_TRUE(.not. it%move_next())
+            
+            ! A new iterator must start from the beginning.
+            it = query%get_iterator()
+            
+            EXPECT_TRUE(it%move_next())
+            select type (value => it%current)
+            type is (integer(i4))
+                EXPECT_EQ(value, 2_i4)
+            end select
+            
+            EXPECT_TRUE(it%move_next())
+            select type (value => it%current)
+            type is (integer(i4))
+                EXPECT_EQ(value, 4_i4)
+            end select
+            
+            EXPECT_TRUE(.not. it%move_next())
         
         END_TEST
         
         TEST('test_where_chained')
-        class(iterable), allocatable :: query
-        class(iterable), allocatable :: query2
-        class(iterator), allocatable :: it
-        
-        ! First query: even values.
-        query = ([1_i4, 2_i4, 3_i4, 4_i4, 5_i4, 6_i4, 7_i4, 8_i4]) .where. (predicate(is_even))
-        
-        ! Second query: values greater than four.
-        query2 = (query) .where. (predicate(greater_than_four))
-        
-        it = query2%get_iterator()
-        
-        EXPECT_TRUE(it%move_next())
-        
-        select type (value => it%current)
-        type is (integer(i4))
-            EXPECT_TRUE(value == 6_i4)
-        class default
-            EXPECT_TRUE(.false.)
-        end select
-        
-        EXPECT_TRUE(it%move_next())
-        
-        select type (value => it%current)
-        type is (integer(i4))
-            EXPECT_TRUE(value == 8_i4)
-        class default
-            EXPECT_TRUE(.false.)
-        end select
-        
-        EXPECT_TRUE(.not. it%move_next())
+            class(iterable), allocatable :: query
+            class(iterable), allocatable :: query2
+            class(iterator), allocatable :: it
+            
+            ! First query: even values.
+            query = ([1_i4, 2_i4, 3_i4, 4_i4, 5_i4, 6_i4, 7_i4, 8_i4]) .where. (predicate(is_even))
+            
+            ! Second query: values greater than four.
+            query2 = (query) .where. (predicate(greater_than_four))
+            
+            it = query2%get_iterator()
+            
+            EXPECT_TRUE(it%move_next())
+            
+            select type (value => it%current)
+            type is (integer(i4))
+                EXPECT_EQ(value, 6_i4)
+            class default
+                EXPECT_TRUE(.false.)
+            end select
+            
+            EXPECT_TRUE(it%move_next())
+            
+            select type (value => it%current)
+            type is (integer(i4))
+                EXPECT_EQ(value, 8_i4)
+            class default
+                EXPECT_TRUE(.false.)
+            end select
+            
+            EXPECT_TRUE(.not. it%move_next())
         
         END_TEST
     end block

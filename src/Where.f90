@@ -106,14 +106,15 @@ contains
         nullify(this%current)
         if (.not. associated(this%query)) return
         if (.not. allocated(this%source_iterator)) return
-        if (.not. this%source_iterator%move_next()) return
         if (.not. associated(this%query%p%apply)) return
         
-        if (this%query%p%apply(this%source_iterator%current)) then
-            this%current => this%source_iterator%current
-            where_move_next = .true.
-            return
-        end if
+        do while (this%source_iterator%move_next())
+            if (this%query%p%apply(this%source_iterator%current)) then  
+                this%current => this%source_iterator%current
+                where_move_next = .true.
+                return
+            end if
+        end do
     end function
 
     subroutine where_reset(this)

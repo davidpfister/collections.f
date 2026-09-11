@@ -147,19 +147,19 @@ end program
 #define EXPECT_TRUE(condition) \
 START_BLOCK(EXPECT_TRUE) \
 if(condition .eqv. .true.) then; \
-END_BLOCK(.true., condition, .false., *)
+END_BLOCK(.true., condition, .false., '(A,L1)')
 #define EXPECT_FALSE(condition) \
 START_BLOCK(EXPECT_FALSE) \
 if(condition .eqv. .false.) then; \
-END_BLOCK(.false., condition, .false., *)
+END_BLOCK(.false., condition, .false., '(A,L1)')
 #define ASSERT_TRUE(condition) \
 START_BLOCK(ASSERT_TRUE) \
 if(condition .eqv. .true.) then; \
-END_BLOCK(.true., condition, .true., *)
+END_BLOCK(.true., condition, .true., '(A,L1)')
 #define ASSERT_FALSE(condition) \
 START_BLOCK(ASSERT_FALSE) \
 if(condition .eqv. .false.) then; \
-END_BLOCK(.false., condition, .true., *)
+END_BLOCK(.false., condition, .true., '(A,L1)')
 /**
   * Macros for testing equalities and inequalities.
   *
