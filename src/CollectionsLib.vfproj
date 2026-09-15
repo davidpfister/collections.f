@@ -56,23 +56,23 @@
 	</Configurations>
 	<Files>
 		<File RelativePath=".\Adapter.f90"/>
-		<File RelativePath=".\Common.f90">
-		</File>
+		<File RelativePath=".\Common.f90"/>
 		<File RelativePath=".\Concat.f90"/>
 		<File RelativePath=".\Deque.f90"/>
+		<File RelativePath=".\Distinct.f90"/>
 		<File RelativePath=".\Equatable.f90"/>
 		<File RelativePath=".\Iterable.f90"/>
 		<File RelativePath=".\Iterator.f90"/>
 		<File RelativePath=".\List.f90"/>
 		<File RelativePath=".\Map.f90"/>
-		<File RelativePath=".\Object.f90"/>
+		<File RelativePath=".\Object.f90">
+		</File>
 		<File RelativePath=".\Query.f90"/>
 		<File RelativePath=".\Queue.f90"/>
 		<File RelativePath=".\Select.f90"/>
 		<File RelativePath=".\Set.f90"/>
 		<File RelativePath=".\Skip.f90"/>
-		<File RelativePath=".\SkipWhile.f90">
-		</File>
+		<File RelativePath=".\SkipWhile.f90"/>
 		<File RelativePath=".\Source.f90"/>
 		<File RelativePath=".\Stack.f90"/>
 		<File RelativePath=".\Take.f90"/>

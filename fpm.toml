@@ -71,6 +71,31 @@ name = "test_where"
 source-dir = "tests"
 main = "test_where.f90"
 
+[[test]]
+name = "test_skip"
+source-dir = "tests"
+main = "test_skip.f90"
+
+[[test]]
+name = "test_skip_while"
+source-dir = "tests"
+main = "test_skip_while.f90"
+
+[[test]]
+name = "test_take"
+source-dir = "tests"
+main = "test_take.f90"
+
+[[test]]
+name = "test_take_while"
+source-dir = "tests"
+main = "test_take_while.f90"
+
+[[test]]
+name = "test_distinct"
+source-dir = "tests"
+main = "test_distinct.f90"
+
 [extra.fortitude.check]
 select = ["C", "E", "S"]
 ignore = ["S001", "S061", "C121", "C003", "C072"]
