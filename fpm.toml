@@ -27,6 +27,11 @@ library = false
 implicit-external = false
 
 [[test]]
+name = "test_concat"
+source-dir = "tests"
+main = "test_concat.f90"
+
+[[test]]
 name = "test_deque"
 source-dir = "tests"
 main = "test_deque.f90"
@@ -47,6 +52,11 @@ source-dir = "tests"
 main = "test_queue.f90"
 
 [[test]]
+name = "test_select"
+source-dir = "tests"
+main = "test_select.f90"
+
+[[test]]
 name = "test_set"
 source-dir = "tests"
 main = "test_set.f90"
@@ -60,11 +70,6 @@ main = "test_stack.f90"
 name = "test_where"
 source-dir = "tests"
 main = "test_where.f90"
-
-[[test]]
-name = "test_select"
-source-dir = "tests"
-main = "test_select.f90"
 
 [extra.fortitude.check]
 select = ["C", "E", "S"]

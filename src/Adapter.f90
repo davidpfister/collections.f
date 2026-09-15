@@ -6,11 +6,12 @@ module collections_array
     implicit none; private
 
     public :: array, array_iterable
-    
+
+#ifdef __GFORTRAN__
     type :: string
         character(:), allocatable :: chars
     end type
-
+#endif
     type, extends(iterable) :: array_iterable
     private
         class(*), allocatable :: values(:)
@@ -35,11 +36,12 @@ contains
 
     function array_create(values) result(res)
         class(*), intent(in) :: values(:)
+#ifdef __GFORTRAN__
         class(iterable), allocatable :: res
         !private
         integer :: i
         type(string), allocatable :: str(:)
-
+        
         allocate(array_iterable :: res)
         select type(res)
         type is (array_iterable)
@@ -54,6 +56,11 @@ contains
                 allocate(res%values(size(values)), source=values(:))
             end select
         end select
+#else
+        type(array_iterable) :: res
+        
+        allocate(res%values(size(values)), source=values(:))
+#endif
     end function
 
     function array_get_iterator(this) result(it)
@@ -80,8 +87,10 @@ contains
         if (this%index >= ssize(this%source%values)) return
         this%index = this%index + 1
         select type(v => this%source%values(this%index))
+#ifdef __GFORTRAN__
         type is (string)
             this%current => v%chars
+#endif
         class default
             this%current => v
         end select

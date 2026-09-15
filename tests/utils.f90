@@ -1,5 +1,5 @@
 module test_utils
-    use, intrinsic :: iso_fortran_env, only: i4 => int32, i8 => int64, r8 => real64
+    use, intrinsic :: iso_fortran_env, only: i4 => int32, i8 => int64, r4 => real32, r8 => real64
     use collections_object, only: object, equatable
             
     type, extends(object) :: test_object
@@ -169,6 +169,109 @@ contains
         end select
         
         allocate(res, source = str)
+    end function
+    
+    logical function is_positive(value)
+        class(*), intent(in) :: value
+
+        select type (value)
+        type is (integer(i4))
+            is_positive = value > 0
+        type is (real(r4))
+            is_positive = value > 0
+        type is (real(r8))
+            is_positive = value > 0
+        class default
+            is_positive = .false.
+        end select
+    end function
+
+
+    logical function is_negative(value)
+        class(*), intent(in) :: value
+
+        select type (value)
+        type is (integer(i4))
+            is_negative = value < 0
+        type is (real(r4))
+            is_negative = value < 0
+        type is (real(r8))
+            is_negative = value < 0
+        class default
+            is_negative = .false.
+        end select
+    end function
+
+
+    logical function is_equal_one(value)
+        class(*), intent(in) :: value
+
+        select type (value)
+        type is (integer(i4))
+            is_equal_one = value == 1
+        class default
+            is_equal_one = .false.
+        end select
+    end function
+
+
+    logical function is_less_than_four(value)
+        class(*), intent(in) :: value
+
+        select type (value)
+        type is (integer(i4))
+            is_less_than_four = value < 4
+        class default
+            is_less_than_four = .false.
+        end select
+    end function
+
+
+    logical function is_less_than_three(value)
+        class(*), intent(in) :: value
+
+        select type (value)
+        type is (integer(i4))
+            is_less_than_three = value < 3
+        class default
+            is_less_than_three = .false.
+        end select
+    end function
+
+
+    logical function is_a(value)
+        class(*), intent(in) :: value
+
+        select type (value)
+        type is (character(*))
+            is_a = value(1:1) == 'a'
+        class default
+            is_a = .false.
+        end select
+    end function
+
+
+    logical function is_less_than_five(value)
+        class(*), intent(in) :: value
+
+        select type (value)
+        type is (integer(i4))
+            is_less_than_five = value < 5
+        class default
+            is_less_than_five = .false.
+        end select
+    end function
+
+
+    logical function is_less_than_300(value)
+        class(*), intent(in) :: value
+
+        select type (value)
+        type is (integer(i4))
+            is_less_than_300 = value < 300
+        class default
+            is_less_than_300 = .false.
+        end select
     end function
 end module
     

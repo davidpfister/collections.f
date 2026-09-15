@@ -6424,8 +6424,13 @@ contains
 		end if
 
 		if (allocated(this%items(this%head)%value)) then
-			allocate(value, source = this%items(this%head)%value)
-			deallocate(this%items(this%head)%value)
+			select type (v => this%items(this%head)%value)
+            type is (character(*))
+                allocate(value, source = v)
+                deallocate(this%items(this%head)%value)
+            class default
+                call move_alloc(this%items(this%head)%value, value)
+            end select
 		end if
 
 

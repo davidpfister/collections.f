@@ -281,8 +281,13 @@ contains
 		allocate(value, source=this%items(this%used)%value)
 #elif STACK_IS_ANY(T) == 1
 		if (allocated(this%items(this%used)%value)) then
-			allocate(value, source = this%items(this%used)%value)
-			deallocate(this%items(this%used)%value)
+			select type (v => this%items(this%used)%value)
+            type is (character(*))
+                allocate(value, source = v)
+                deallocate(this%items(this%used)%value)
+            class default
+                call move_alloc(this%items(this%used)%value, value)
+            end select
 		end if
 #else
 		value = this%items(this%used)

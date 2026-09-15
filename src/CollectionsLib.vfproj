@@ -56,7 +56,9 @@
 	</Configurations>
 	<Files>
 		<File RelativePath=".\Adapter.f90"/>
-		<File RelativePath=".\Common.f90"/>
+		<File RelativePath=".\Common.f90">
+		</File>
+		<File RelativePath=".\Concat.f90"/>
 		<File RelativePath=".\Deque.f90"/>
 		<File RelativePath=".\Equatable.f90"/>
 		<File RelativePath=".\Iterable.f90"/>
@@ -68,9 +70,15 @@
 		<File RelativePath=".\Queue.f90"/>
 		<File RelativePath=".\Select.f90"/>
 		<File RelativePath=".\Set.f90"/>
+		<File RelativePath=".\Skip.f90"/>
+		<File RelativePath=".\SkipWhile.f90">
+		</File>
 		<File RelativePath=".\Source.f90"/>
 		<File RelativePath=".\Stack.f90"/>
-		<File RelativePath=".\Where.f90"/>
+		<File RelativePath=".\Take.f90"/>
+		<File RelativePath=".\TakeWhile.f90"/>
+		<File RelativePath=".\Where.f90">
+		</File>
 	</Files>
 	<Globals/>
 </VisualStudioProject>

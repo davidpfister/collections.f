@@ -2,24 +2,12 @@ module collections_query_where
     use collections_iterable, only : iterable
     use collections_iterator, only : iterator
     use collections_array, only : array
-    use collections_query_source, only : source_handle
+    use collections_query_source, only : source_handle, borrowed_iterable
+    use collections_common, only: function_predicate, predicate
 
     implicit none; private
     
-    public :: operator(.where.)
-
-    abstract interface
-        logical function where_predicate(value)
-            implicit none
-            class(*), intent(in) :: value
-        end function
-    end interface
-    
-    type, public :: predicate
-        procedure(where_predicate), pointer, nopass :: apply => null()
-    contains
-        final :: predicate_finalize
-    end type
+    public :: operator(.where.), where, predicate
 
     type, extends(iterable) :: where_query
     private
@@ -40,35 +28,35 @@ module collections_query_where
         final :: where_iterator_finalize
     end type
     
-    interface predicate
-        module procedure :: predicate_new
-    end interface
-
     interface operator(.where.)
         module procedure :: where_iterable
         module procedure :: where_array
+        module procedure :: where_borrowed_iterable
     end interface
     
     interface where
         module procedure :: where_iterable
         module procedure :: where_array
+        module procedure :: where_borrowed_iterable
     end interface
     
 contains
 
-    function predicate_new(proc) result(res)
-        procedure(where_predicate) :: proc
-        type(predicate) :: res
-
-        res%apply => proc
-    end function
-
     function where_iterable(source, p) result(res)
-        class(iterable), target, intent(in) :: source
+        class(iterable), intent(in) :: source
         type(predicate), intent(in) :: p
         type(where_query) :: res
 
-        call res%handle%borrow(source)
+        call res%handle%own(source)
+        res%p = p
+    end function
+    
+    function where_borrowed_iterable(source, p) result(res)
+        class(borrowed_iterable), intent(in)    :: source
+        type(predicate), intent(in)             :: p
+        type(where_query) :: res
+
+        call res%handle%borrow(source%get())
         res%p = p
     end function
 
@@ -143,10 +131,5 @@ contains
 
         if (associated(this%p%apply)) nullify(this%p%apply)
     end subroutine
-    
-    subroutine predicate_finalize(this)
-        type(predicate), intent(inout) :: this
 
-        if (associated(this%apply)) nullify(this%apply)
-    end subroutine
 end module

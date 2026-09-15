@@ -2,7 +2,7 @@ module collections_query_select
     use collections_iterable, only : iterable
     use collections_iterator, only : iterator
     use collections_array, only : array
-    use collections_query_source, only : source_handle
+    use collections_query_source, only : source_handle, borrowed_iterable
 
     implicit none; private
 
@@ -51,11 +51,13 @@ module collections_query_select
     interface operator(.select.)
         module procedure :: select_iterable
         module procedure :: select_array
+        module procedure :: select_borrow_iterable
     end interface
 
     interface select
         module procedure :: select_iterable
         module procedure :: select_array
+        module procedure :: select_borrow_iterable
     end interface
 
 contains
@@ -76,11 +78,20 @@ contains
     end function
 
     function select_iterable(source, s) result(res)
-        class(iterable), target, intent(in) :: source
-        type(selector), intent(in) :: s
+        class(iterable), intent(in) :: source
+        type(selector), intent(in)  :: s
         type(select_query) :: res
 
-        call res%handle%borrow(source)
+        call res%handle%own(source)
+        res%s = s
+    end function
+    
+    function select_borrow_iterable(source, s) result(res)
+        class(borrowed_iterable), intent(in)  :: source
+        type(selector), intent(in)          :: s
+        type(select_query) :: res
+
+        call res%handle%borrow(source%get())
         res%s = s
     end function
 

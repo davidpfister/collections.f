@@ -438,16 +438,16 @@ block
 
             select type(value)
             type is(character(*))
-                EXPECT_TRUE(value == 'hello')
+                EXPECT_STREQ(value, 'hello')
             class default
                 EXPECT_TRUE(.false.)
             end select
-
+            
             value = s%pop()
 
             select type(value)
             type is(real(r8))
-                EXPECT_TRUE(value == 3.5_r8)
+                EXPECT_EQ(value, 3.5_r8)
             class default
                 EXPECT_TRUE(.false.)
             end select
@@ -456,7 +456,7 @@ block
 
             select type(value)
             type is(integer(i4))
-                EXPECT_TRUE(value == 42_i4)
+                EXPECT_EQ(value, 42_i4)
             class default
                 EXPECT_TRUE(.false.)
             end select
