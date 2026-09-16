@@ -1,12 +1,12 @@
 module collections_query_select
     use collections_iterable, only : iterable
     use collections_iterator, only : iterator
-    use collections_array, only : array
+    use collections_query_array, only : array
     use collections_query_source, only : source_handle, borrowed_iterable
 
     implicit none; private
 
-    public :: operator(.select.)
+    public :: operator(.select.), select
 
     abstract interface
         function select_selector(value) result(res)

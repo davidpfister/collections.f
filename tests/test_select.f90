@@ -7,7 +7,7 @@ TESTPROGRAM(test_select)
         use collections_iterator, only : iterator
         use collections_iterable, only : iterable
         use collections_query_select
-        use collections_array
+        use collections_query_array
         use test_utils    
         
         TEST('test_select_empty')
