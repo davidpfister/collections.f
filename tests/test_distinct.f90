@@ -9,7 +9,7 @@ TESTPROGRAM(test_distinct)
         use collections_query_distinct
         use collections_query_take, only: operator(.take.)
         use collections_query_source, only: borrow
-        use collections_query_array
+        use collections_array
         use test_utils
 
         TEST('test_distinct_empty')

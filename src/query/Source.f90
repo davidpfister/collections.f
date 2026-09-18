@@ -1,6 +1,6 @@
 module collections_query_source
     use collections_iterable, only : iterable
-    use collections_query_array
+    use collections_array
     
     implicit none; private
 

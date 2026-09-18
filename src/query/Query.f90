@@ -1,6 +1,6 @@
 module collections_query
     use collections_common,             only: predicate
-    use collections_query_array,        only: array
+    use collections_array,        only: array
     use collections_query_source,       only: borrow
     !query operators
     use collections_query_concat,       only: operator(.concat.), concat

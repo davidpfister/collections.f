@@ -278,5 +278,30 @@ contains
             is_less_than_300 = .false.
         end select
     end function
+    
+     function add_values(first, second) result(value)
+        class(*), intent(in) :: first
+        class(*), intent(in) :: second
+        class(*), allocatable :: value
+        !private
+        integer(i4) :: a, b
+
+        select type (first)
+        type is (integer(i4))
+            a = first
+        class default
+            error stop 'add_values: unexpected first type'
+        end select
+
+        select type (second)
+        type is (integer(i4))
+            b = second
+        class default
+            error stop 'add_values: unexpected second type'
+        end select
+
+        allocate(value, source=a+b)
+
+    end function
 end module
     

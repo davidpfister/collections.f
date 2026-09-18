@@ -2,7 +2,7 @@ module collections_tuple
     use, intrinsic :: iso_fortran_env, only : i1 => int8, i2 => int16, i4 => int32, i8 => int64, r4 => real32, r8 => real64, r16 => real128
     use collections_object, only : object, fnv1a, to_bytes, operator(.tostring.), operator(.hash.)
     use collections_equatable, only: equatable, operator(.equals.)
-    use collections_query_array, only: array
+    use collections_array, only: array
 
     implicit none; private
     

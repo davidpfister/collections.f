@@ -8,7 +8,7 @@ TESTPROGRAM(test_where)
         use collections_iterator, only : iterator
         use collections_iterable, only : iterable
         use collections_query_where
-        use collections_query_array
+        use collections_array
         use test_utils
 
         TEST('test_array_empty')   

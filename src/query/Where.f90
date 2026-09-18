@@ -1,7 +1,7 @@
 module collections_query_where
     use collections_iterable, only : iterable
     use collections_iterator, only : iterator
-    use collections_query_array, only : array
+    use collections_array, only : array
     use collections_query_source, only : source_handle, borrowed_iterable
     use collections_common, only: function_predicate, predicate
 

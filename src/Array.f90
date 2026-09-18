@@ -1,4 +1,4 @@
-module collections_query_array
+module collections_array
     use collections_iterable, only : iterable
     use collections_iterator, only : iterator
     use collections_common, only: ssize

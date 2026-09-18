@@ -56,8 +56,8 @@
 	</Configurations>
 	<Files>
 		<Filter Name="query">
-			<File RelativePath=".\query\Array.f90"/>
-			<File RelativePath=".\query\Concat.f90"/>
+			<File RelativePath=".\query\Concat.f90">
+			</File>
 			<File RelativePath=".\query\Distinct.f90"/>
 			<File RelativePath=".\query\Query.f90"/>
 			<File RelativePath=".\query\Reverse.f90"/>
@@ -68,24 +68,25 @@
 			<File RelativePath=".\query\Take.f90"/>
 			<File RelativePath=".\query\TakeWhile.f90"/>
 			<File RelativePath=".\query\Where.f90"/>
+			<File RelativePath=".\query\Zip.f90">
+			</File>
 		</Filter>
+		<File RelativePath=".\Array.f90">
+		</File>
 		<File RelativePath=".\Collections.f90"/>
 		<File RelativePath=".\Common.f90"/>
 		<File RelativePath=".\Deque.f90"/>
-		<File RelativePath=".\Equatable.f90">
-		</File>
+		<File RelativePath=".\Equatable.f90"/>
 		<File RelativePath=".\Iterable.f90"/>
 		<File RelativePath=".\Iterator.f90"/>
 		<File RelativePath=".\List.f90"/>
 		<File RelativePath=".\Map.f90"/>
-		<File RelativePath=".\Object.f90">
-		</File>
+		<File RelativePath=".\Object.f90"/>
 		<File RelativePath=".\Queue.f90"/>
 		<File RelativePath=".\Set.f90"/>
 		<File RelativePath=".\Stack.f90"/>
 		<File RelativePath=".\Tuple.f90">
 		</File>
-		<File RelativePath=".\Zip.f90"/>
 	</Files>
 	<Globals/>
 </VisualStudioProject>

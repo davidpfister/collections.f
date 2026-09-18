@@ -7,7 +7,7 @@ TESTPROGRAM(test_takewhile)
         use collections_iterator, only : iterator
         use collections_iterable, only : iterable
         use collections_query_take_while
-        use collections_query_array
+        use collections_array
         use test_utils
 
         TEST('test_takewhile_empty')

@@ -11,7 +11,7 @@ TESTPROGRAM(test_reverse)
         use collections_query_where, only: operator(.where.), predicate
         use collections_query_source, only: borrow
         use collections_query_reverse
-        use collections_query_array
+        use collections_array
         use test_utils
 
         TEST('test_reverse_empty')
