@@ -280,7 +280,7 @@ module SET_MODULE_NAME(T)
 	
 contains
 
-	pure function SET_TYPE_NAME(T)_hash(key) result(hash)
+	function SET_TYPE_NAME(T)_hash(key) result(hash)
 		SET_DUMMY(T), intent(in) :: key
 		!private
 		integer(i8) :: hash

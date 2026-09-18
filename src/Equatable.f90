@@ -24,7 +24,7 @@ module collections_equatable
     end interface
 
     interface operator(.equals.)
-        module procedure valequal
+        module procedure :: valequal
     end interface
 
 contains

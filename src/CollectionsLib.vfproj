@@ -56,51 +56,36 @@
 	</Configurations>
 	<Files>
 		<Filter Name="query">
-			<File RelativePath=".\query\Array.f90">
-			</File>
-			<File RelativePath=".\query\Concat.f90">
-			</File>
-			<File RelativePath=".\query\Distinct.f90">
-			</File>
-			<File RelativePath=".\query\Query.f90">
-			</File>
-			<File RelativePath=".\query\Reverse.f90">
-			</File>
-			<File RelativePath=".\query\Select.f90">
-			</File>
-			<File RelativePath=".\query\Skip.f90">
-			</File>
-			<File RelativePath=".\query\SkipWhile.f90">
-			</File>
-			<File RelativePath=".\query\Source.f90">
-			</File>
-			<File RelativePath=".\query\Take.f90">
-			</File>
-			<File RelativePath=".\query\TakeWhile.f90">
-			</File>
-			<File RelativePath=".\query\Where.f90">
-			</File>
+			<File RelativePath=".\query\Array.f90"/>
+			<File RelativePath=".\query\Concat.f90"/>
+			<File RelativePath=".\query\Distinct.f90"/>
+			<File RelativePath=".\query\Query.f90"/>
+			<File RelativePath=".\query\Reverse.f90"/>
+			<File RelativePath=".\query\Select.f90"/>
+			<File RelativePath=".\query\Skip.f90"/>
+			<File RelativePath=".\query\SkipWhile.f90"/>
+			<File RelativePath=".\query\Source.f90"/>
+			<File RelativePath=".\query\Take.f90"/>
+			<File RelativePath=".\query\TakeWhile.f90"/>
+			<File RelativePath=".\query\Where.f90"/>
 		</Filter>
 		<File RelativePath=".\Collections.f90"/>
-		<File RelativePath=".\Common.f90">
-		</File>
-		<File RelativePath=".\Deque.f90">
-		</File>
+		<File RelativePath=".\Common.f90"/>
+		<File RelativePath=".\Deque.f90"/>
 		<File RelativePath=".\Equatable.f90">
 		</File>
-		<File RelativePath=".\Iterable.f90">
-		</File>
-		<File RelativePath=".\Iterator.f90">
-		</File>
-		<File RelativePath=".\List.f90">
-		</File>
+		<File RelativePath=".\Iterable.f90"/>
+		<File RelativePath=".\Iterator.f90"/>
+		<File RelativePath=".\List.f90"/>
 		<File RelativePath=".\Map.f90"/>
 		<File RelativePath=".\Object.f90">
 		</File>
 		<File RelativePath=".\Queue.f90"/>
 		<File RelativePath=".\Set.f90"/>
-		<File RelativePath=".\Stack.f90">
+		<File RelativePath=".\Stack.f90"/>
+		<File RelativePath=".\Tuple.f90">
 		</File>
+		<File RelativePath=".\Zip.f90"/>
 	</Files>
 	<Globals/>
 </VisualStudioProject>

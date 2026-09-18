@@ -243,7 +243,7 @@ module collections_set_int8
 	
 contains
 
-	pure function set_int8_hash(key) result(hash)
+	function set_int8_hash(key) result(hash)
 		integer(i1), intent(in) :: key
 !private
 		integer(i8) :: hash
@@ -982,7 +982,7 @@ module collections_set_int16
 	
 contains
 
-	pure function set_int16_hash(key) result(hash)
+	function set_int16_hash(key) result(hash)
 		integer(i2), intent(in) :: key
 !private
 		integer(i8) :: hash
@@ -1721,7 +1721,7 @@ module collections_set_int32
 	
 contains
 
-	pure function set_int32_hash(key) result(hash)
+	function set_int32_hash(key) result(hash)
 		integer(i4), intent(in) :: key
 !private
 		integer(i8) :: hash
@@ -2460,7 +2460,7 @@ module collections_set_int64
 	
 contains
 
-	pure function set_int64_hash(key) result(hash)
+	function set_int64_hash(key) result(hash)
 		integer(i8), intent(in) :: key
 !private
 		integer(i8) :: hash
@@ -3199,7 +3199,7 @@ module collections_set_real32
 	
 contains
 
-	pure function set_real32_hash(key) result(hash)
+	function set_real32_hash(key) result(hash)
 		real(r4), intent(in) :: key
 !private
 		integer(i8) :: hash
@@ -3938,7 +3938,7 @@ module collections_set_real64
 	
 contains
 
-	pure function set_real64_hash(key) result(hash)
+	function set_real64_hash(key) result(hash)
 		real(r8), intent(in) :: key
 !private
 		integer(i8) :: hash
@@ -4679,7 +4679,7 @@ module collections_set_complex32
 	
 contains
 
-	pure function set_complex32_hash(key) result(hash)
+	function set_complex32_hash(key) result(hash)
 		complex(r4), intent(in) :: key
 !private
 		integer(i8) :: hash
@@ -5418,7 +5418,7 @@ module collections_set_complex64
 	
 contains
 
-	pure function set_complex64_hash(key) result(hash)
+	function set_complex64_hash(key) result(hash)
 		complex(r8), intent(in) :: key
 !private
 		integer(i8) :: hash
@@ -6159,7 +6159,7 @@ module collections_set_logical
 	
 contains
 
-	pure function set_logical_hash(key) result(hash)
+	function set_logical_hash(key) result(hash)
 		logical, intent(in) :: key
 !private
 		integer(i8) :: hash
@@ -6898,7 +6898,7 @@ module collections_set_string
 	
 contains
 
-	pure function set_string_hash(key) result(hash)
+	function set_string_hash(key) result(hash)
 		character(*), intent(in) :: key
 !private
 		integer(i8) :: hash
@@ -7642,7 +7642,7 @@ module collections_set_equatable
 	
 contains
 
-	pure function set_equatable_hash(key) result(hash)
+	function set_equatable_hash(key) result(hash)
 		class(equatable), intent(in) :: key
 !private
 		integer(i8) :: hash
@@ -8386,7 +8386,7 @@ module collections_set_object
 	
 contains
 
-	pure function set_object_hash(key) result(hash)
+	function set_object_hash(key) result(hash)
 		class(object), intent(in) :: key
 !private
 		integer(i8) :: hash
@@ -9129,7 +9129,7 @@ module collections_set_any
 	
 contains
 
-	pure function set_any_hash(key) result(hash)
+	function set_any_hash(key) result(hash)
 		class(*), intent(in) :: key
 !private
 		integer(i8) :: hash

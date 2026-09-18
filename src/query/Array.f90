@@ -29,12 +29,23 @@ module collections_query_array
     end type
 
     interface array
-        module procedure array_create
+        module procedure :: array_create_from_scalar
+        module procedure :: array_create_from_array
     end interface
 
 contains
 
-    function array_create(values) result(res)
+    function array_create_from_scalar(value) result(res)
+        class(*), intent(in) :: value
+        class(iterable), allocatable :: res
+        !private
+        class(*), allocatable :: tmp(:)
+        
+        allocate(tmp(1), source = value)
+        allocate(res, source = array_create_from_array(tmp))
+    end function
+    
+    function array_create_from_array(values) result(res)
         class(*), intent(in) :: values(:)
 #ifdef __GFORTRAN__
         class(iterable), allocatable :: res

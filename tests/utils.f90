@@ -10,13 +10,18 @@ module test_utils
         procedure :: equals => test_object_equals
     end type
     
+    type :: test_dummy
+    end type
+    
 contains
 
     pure function test_object_to_string(this) result(str)
         class(test_object), intent(in) :: this
         character(:), allocatable :: str
 
+        allocate(character(20)::str)
         write(str,'(I0)') this%value
+        str = trim(adjustl(str))
     end function
 
     pure integer(i8) function test_object_hash(this)

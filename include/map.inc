@@ -318,7 +318,7 @@ module MAP_MODULE_NAME(K,V)
 
 contains
 
-	pure function MAP_TYPE_NAME(K,V)_hash(key) result(hash)
+	function MAP_TYPE_NAME(K,V)_hash(key) result(hash)
 		MAP_DUMMY(K), intent(in) :: key
 		integer(i8) :: hash
 		!private

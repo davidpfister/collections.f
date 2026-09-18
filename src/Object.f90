@@ -1,10 +1,10 @@
 module collections_object
-    use, intrinsic :: iso_fortran_env, only: i1 => int8, i8 => int64
+    use, intrinsic :: iso_fortran_env, only : i1 => int8, i2 => int16, i4 => int32, i8 => int64, r4 => real32, r8 => real64, r16 => real128
     use collections_equatable, only: equatable, operator(.equals.)
 
     implicit none; private
 
-    public :: operator(.equals.)
+    public :: operator(.equals.), operator(.tostring.), operator(.hash.)
     public :: equatable
     public :: to_bytes, &
               fnv1a
@@ -18,18 +18,26 @@ module collections_object
     end type
 
     abstract interface
-        pure function object_to_string_x(this) result(res)
+        function object_to_string_x(this) result(res)
             import
             implicit none
             class(object), intent(in) :: this
             character(:), allocatable :: res
         end function
 
-        pure integer(i8) function object_hash_x(this)
+        integer(i8) function object_hash_x(this)
             import
             implicit none
             class(object), intent(in) :: this
         end function
+    end interface
+    
+    interface operator(.tostring.)
+        module procedure :: object_to_string
+    end interface
+    
+    interface operator(.hash.)
+        module procedure :: object_get_hash
     end interface
 
 contains
@@ -78,4 +86,43 @@ contains
         str = this%to_string()
         write(unit,'(A)', iostat = iostat, iomsg = iomsg) str
     end subroutine
+    
+    function object_to_string(value) result(str)
+        class(*), intent(in) :: value
+        character(:), allocatable :: str
+
+        allocate(character(100)::str)
+        select type (value)
+        type is (integer(i1));  write(str, '(I4)') value
+        type is (integer(i2));  write(str, '(I6)') value
+        type is (integer(i4));  write(str, '(I11)') value
+        type is (integer(i8));  write(str, '(I20)') value
+        type is (real(r4));     write(str, '(E13.6E2)') value
+        type is (real(r8));     write(str, '(E23.15E3)') value
+        type is (real(r16));    write(str, '(E42.33E4)') value
+        type is (complex(r4));  write(str, '(E13.6E2)') value
+        type is (complex(r8));  write(str, '(E23.15E3)') value
+        type is (complex(r16)); write(str, '(E42.33E4)') value
+        type is (logical);      write(str, '(L1)') value
+        type is (character(*)); str = value
+        class is (object);      str = value%to_string()
+        class default;          str = '?'
+        end select
+        str = trim(adjustl(str))
+    end function
+    
+    function object_get_hash(value) result(hash)
+        class(*), intent(in) :: value
+        integer(i8) :: hash
+        !private
+        integer(i1), allocatable :: bytes(:)
+
+        select type (value)
+        class is (object)
+            hash = value%get_hash()
+        class default
+            call to_bytes(value, bytes)
+            hash = fnv1a(bytes)
+        end select
+    end function
 end module

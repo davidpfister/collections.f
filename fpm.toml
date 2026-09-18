@@ -96,6 +96,16 @@ name = "test_distinct"
 source-dir = "tests"
 main = "test_distinct.f90"
 
+[[test]]
+name = "test_reverse"
+source-dir = "tests"
+main = "test_reverse.f90"
+
+[[test]]
+name = "test_tuple"
+source-dir = "tests"
+main = "test_tuple.f90"
+
 [extra.fortitude.check]
 select = ["C", "E", "S"]
 ignore = ["S001", "S061", "C121", "C003", "C072"]

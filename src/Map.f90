@@ -282,7 +282,7 @@ module collections_map_int8_int8
 
 contains
 
-	pure function map_int8_int8_hash(key) result(hash)
+	function map_int8_int8_hash(key) result(hash)
 		integer(i1), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -1124,7 +1124,7 @@ module collections_map_int8_int16
 
 contains
 
-	pure function map_int8_int16_hash(key) result(hash)
+	function map_int8_int16_hash(key) result(hash)
 		integer(i1), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -1966,7 +1966,7 @@ module collections_map_int8_int32
 
 contains
 
-	pure function map_int8_int32_hash(key) result(hash)
+	function map_int8_int32_hash(key) result(hash)
 		integer(i1), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -2808,7 +2808,7 @@ module collections_map_int8_int64
 
 contains
 
-	pure function map_int8_int64_hash(key) result(hash)
+	function map_int8_int64_hash(key) result(hash)
 		integer(i1), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -3650,7 +3650,7 @@ module collections_map_int8_real32
 
 contains
 
-	pure function map_int8_real32_hash(key) result(hash)
+	function map_int8_real32_hash(key) result(hash)
 		integer(i1), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -4492,7 +4492,7 @@ module collections_map_int8_real64
 
 contains
 
-	pure function map_int8_real64_hash(key) result(hash)
+	function map_int8_real64_hash(key) result(hash)
 		integer(i1), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -5336,7 +5336,7 @@ module collections_map_int8_complex32
 
 contains
 
-	pure function map_int8_complex32_hash(key) result(hash)
+	function map_int8_complex32_hash(key) result(hash)
 		integer(i1), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -6178,7 +6178,7 @@ module collections_map_int8_complex64
 
 contains
 
-	pure function map_int8_complex64_hash(key) result(hash)
+	function map_int8_complex64_hash(key) result(hash)
 		integer(i1), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -7022,7 +7022,7 @@ module collections_map_int8_logical
 
 contains
 
-	pure function map_int8_logical_hash(key) result(hash)
+	function map_int8_logical_hash(key) result(hash)
 		integer(i1), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -7864,7 +7864,7 @@ module collections_map_int8_string
 
 contains
 
-	pure function map_int8_string_hash(key) result(hash)
+	function map_int8_string_hash(key) result(hash)
 		integer(i1), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -8710,7 +8710,7 @@ module collections_map_int8_equatable
 
 contains
 
-	pure function map_int8_equatable_hash(key) result(hash)
+	function map_int8_equatable_hash(key) result(hash)
 		integer(i1), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -9557,7 +9557,7 @@ module collections_map_int8_object
 
 contains
 
-	pure function map_int8_object_hash(key) result(hash)
+	function map_int8_object_hash(key) result(hash)
 		integer(i1), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -10404,7 +10404,7 @@ module collections_map_int8_any
 
 contains
 
-	pure function map_int8_any_hash(key) result(hash)
+	function map_int8_any_hash(key) result(hash)
 		integer(i1), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -11252,7 +11252,7 @@ module collections_map_int16_int8
 
 contains
 
-	pure function map_int16_int8_hash(key) result(hash)
+	function map_int16_int8_hash(key) result(hash)
 		integer(i2), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -12094,7 +12094,7 @@ module collections_map_int16_int16
 
 contains
 
-	pure function map_int16_int16_hash(key) result(hash)
+	function map_int16_int16_hash(key) result(hash)
 		integer(i2), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -12936,7 +12936,7 @@ module collections_map_int16_int32
 
 contains
 
-	pure function map_int16_int32_hash(key) result(hash)
+	function map_int16_int32_hash(key) result(hash)
 		integer(i2), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -13778,7 +13778,7 @@ module collections_map_int16_int64
 
 contains
 
-	pure function map_int16_int64_hash(key) result(hash)
+	function map_int16_int64_hash(key) result(hash)
 		integer(i2), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -14620,7 +14620,7 @@ module collections_map_int16_real32
 
 contains
 
-	pure function map_int16_real32_hash(key) result(hash)
+	function map_int16_real32_hash(key) result(hash)
 		integer(i2), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -15462,7 +15462,7 @@ module collections_map_int16_real64
 
 contains
 
-	pure function map_int16_real64_hash(key) result(hash)
+	function map_int16_real64_hash(key) result(hash)
 		integer(i2), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -16306,7 +16306,7 @@ module collections_map_int16_complex32
 
 contains
 
-	pure function map_int16_complex32_hash(key) result(hash)
+	function map_int16_complex32_hash(key) result(hash)
 		integer(i2), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -17148,7 +17148,7 @@ module collections_map_int16_complex64
 
 contains
 
-	pure function map_int16_complex64_hash(key) result(hash)
+	function map_int16_complex64_hash(key) result(hash)
 		integer(i2), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -17992,7 +17992,7 @@ module collections_map_int16_logical
 
 contains
 
-	pure function map_int16_logical_hash(key) result(hash)
+	function map_int16_logical_hash(key) result(hash)
 		integer(i2), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -18834,7 +18834,7 @@ module collections_map_int16_string
 
 contains
 
-	pure function map_int16_string_hash(key) result(hash)
+	function map_int16_string_hash(key) result(hash)
 		integer(i2), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -19680,7 +19680,7 @@ module collections_map_int16_equatable
 
 contains
 
-	pure function map_int16_equatable_hash(key) result(hash)
+	function map_int16_equatable_hash(key) result(hash)
 		integer(i2), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -20527,7 +20527,7 @@ module collections_map_int16_object
 
 contains
 
-	pure function map_int16_object_hash(key) result(hash)
+	function map_int16_object_hash(key) result(hash)
 		integer(i2), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -21374,7 +21374,7 @@ module collections_map_int16_any
 
 contains
 
-	pure function map_int16_any_hash(key) result(hash)
+	function map_int16_any_hash(key) result(hash)
 		integer(i2), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -22222,7 +22222,7 @@ module collections_map_int32_int8
 
 contains
 
-	pure function map_int32_int8_hash(key) result(hash)
+	function map_int32_int8_hash(key) result(hash)
 		integer(i4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -23064,7 +23064,7 @@ module collections_map_int32_int16
 
 contains
 
-	pure function map_int32_int16_hash(key) result(hash)
+	function map_int32_int16_hash(key) result(hash)
 		integer(i4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -23906,7 +23906,7 @@ module collections_map_int32_int32
 
 contains
 
-	pure function map_int32_int32_hash(key) result(hash)
+	function map_int32_int32_hash(key) result(hash)
 		integer(i4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -24748,7 +24748,7 @@ module collections_map_int32_int64
 
 contains
 
-	pure function map_int32_int64_hash(key) result(hash)
+	function map_int32_int64_hash(key) result(hash)
 		integer(i4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -25590,7 +25590,7 @@ module collections_map_int32_real32
 
 contains
 
-	pure function map_int32_real32_hash(key) result(hash)
+	function map_int32_real32_hash(key) result(hash)
 		integer(i4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -26432,7 +26432,7 @@ module collections_map_int32_real64
 
 contains
 
-	pure function map_int32_real64_hash(key) result(hash)
+	function map_int32_real64_hash(key) result(hash)
 		integer(i4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -27276,7 +27276,7 @@ module collections_map_int32_complex32
 
 contains
 
-	pure function map_int32_complex32_hash(key) result(hash)
+	function map_int32_complex32_hash(key) result(hash)
 		integer(i4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -28118,7 +28118,7 @@ module collections_map_int32_complex64
 
 contains
 
-	pure function map_int32_complex64_hash(key) result(hash)
+	function map_int32_complex64_hash(key) result(hash)
 		integer(i4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -28962,7 +28962,7 @@ module collections_map_int32_logical
 
 contains
 
-	pure function map_int32_logical_hash(key) result(hash)
+	function map_int32_logical_hash(key) result(hash)
 		integer(i4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -29804,7 +29804,7 @@ module collections_map_int32_string
 
 contains
 
-	pure function map_int32_string_hash(key) result(hash)
+	function map_int32_string_hash(key) result(hash)
 		integer(i4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -30650,7 +30650,7 @@ module collections_map_int32_equatable
 
 contains
 
-	pure function map_int32_equatable_hash(key) result(hash)
+	function map_int32_equatable_hash(key) result(hash)
 		integer(i4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -31497,7 +31497,7 @@ module collections_map_int32_object
 
 contains
 
-	pure function map_int32_object_hash(key) result(hash)
+	function map_int32_object_hash(key) result(hash)
 		integer(i4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -32344,7 +32344,7 @@ module collections_map_int32_any
 
 contains
 
-	pure function map_int32_any_hash(key) result(hash)
+	function map_int32_any_hash(key) result(hash)
 		integer(i4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -33192,7 +33192,7 @@ module collections_map_int64_int8
 
 contains
 
-	pure function map_int64_int8_hash(key) result(hash)
+	function map_int64_int8_hash(key) result(hash)
 		integer(i8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -34034,7 +34034,7 @@ module collections_map_int64_int16
 
 contains
 
-	pure function map_int64_int16_hash(key) result(hash)
+	function map_int64_int16_hash(key) result(hash)
 		integer(i8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -34876,7 +34876,7 @@ module collections_map_int64_int32
 
 contains
 
-	pure function map_int64_int32_hash(key) result(hash)
+	function map_int64_int32_hash(key) result(hash)
 		integer(i8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -35718,7 +35718,7 @@ module collections_map_int64_int64
 
 contains
 
-	pure function map_int64_int64_hash(key) result(hash)
+	function map_int64_int64_hash(key) result(hash)
 		integer(i8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -36560,7 +36560,7 @@ module collections_map_int64_real32
 
 contains
 
-	pure function map_int64_real32_hash(key) result(hash)
+	function map_int64_real32_hash(key) result(hash)
 		integer(i8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -37402,7 +37402,7 @@ module collections_map_int64_real64
 
 contains
 
-	pure function map_int64_real64_hash(key) result(hash)
+	function map_int64_real64_hash(key) result(hash)
 		integer(i8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -38246,7 +38246,7 @@ module collections_map_int64_complex32
 
 contains
 
-	pure function map_int64_complex32_hash(key) result(hash)
+	function map_int64_complex32_hash(key) result(hash)
 		integer(i8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -39088,7 +39088,7 @@ module collections_map_int64_complex64
 
 contains
 
-	pure function map_int64_complex64_hash(key) result(hash)
+	function map_int64_complex64_hash(key) result(hash)
 		integer(i8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -39932,7 +39932,7 @@ module collections_map_int64_logical
 
 contains
 
-	pure function map_int64_logical_hash(key) result(hash)
+	function map_int64_logical_hash(key) result(hash)
 		integer(i8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -40774,7 +40774,7 @@ module collections_map_int64_string
 
 contains
 
-	pure function map_int64_string_hash(key) result(hash)
+	function map_int64_string_hash(key) result(hash)
 		integer(i8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -41620,7 +41620,7 @@ module collections_map_int64_equatable
 
 contains
 
-	pure function map_int64_equatable_hash(key) result(hash)
+	function map_int64_equatable_hash(key) result(hash)
 		integer(i8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -42467,7 +42467,7 @@ module collections_map_int64_object
 
 contains
 
-	pure function map_int64_object_hash(key) result(hash)
+	function map_int64_object_hash(key) result(hash)
 		integer(i8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -43314,7 +43314,7 @@ module collections_map_int64_any
 
 contains
 
-	pure function map_int64_any_hash(key) result(hash)
+	function map_int64_any_hash(key) result(hash)
 		integer(i8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -44162,7 +44162,7 @@ module collections_map_real32_int8
 
 contains
 
-	pure function map_real32_int8_hash(key) result(hash)
+	function map_real32_int8_hash(key) result(hash)
 		real(r4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -45004,7 +45004,7 @@ module collections_map_real32_int16
 
 contains
 
-	pure function map_real32_int16_hash(key) result(hash)
+	function map_real32_int16_hash(key) result(hash)
 		real(r4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -45846,7 +45846,7 @@ module collections_map_real32_int32
 
 contains
 
-	pure function map_real32_int32_hash(key) result(hash)
+	function map_real32_int32_hash(key) result(hash)
 		real(r4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -46688,7 +46688,7 @@ module collections_map_real32_int64
 
 contains
 
-	pure function map_real32_int64_hash(key) result(hash)
+	function map_real32_int64_hash(key) result(hash)
 		real(r4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -47530,7 +47530,7 @@ module collections_map_real32_real32
 
 contains
 
-	pure function map_real32_real32_hash(key) result(hash)
+	function map_real32_real32_hash(key) result(hash)
 		real(r4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -48372,7 +48372,7 @@ module collections_map_real32_real64
 
 contains
 
-	pure function map_real32_real64_hash(key) result(hash)
+	function map_real32_real64_hash(key) result(hash)
 		real(r4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -49216,7 +49216,7 @@ module collections_map_real32_complex32
 
 contains
 
-	pure function map_real32_complex32_hash(key) result(hash)
+	function map_real32_complex32_hash(key) result(hash)
 		real(r4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -50058,7 +50058,7 @@ module collections_map_real32_complex64
 
 contains
 
-	pure function map_real32_complex64_hash(key) result(hash)
+	function map_real32_complex64_hash(key) result(hash)
 		real(r4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -50902,7 +50902,7 @@ module collections_map_real32_logical
 
 contains
 
-	pure function map_real32_logical_hash(key) result(hash)
+	function map_real32_logical_hash(key) result(hash)
 		real(r4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -51744,7 +51744,7 @@ module collections_map_real32_string
 
 contains
 
-	pure function map_real32_string_hash(key) result(hash)
+	function map_real32_string_hash(key) result(hash)
 		real(r4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -52590,7 +52590,7 @@ module collections_map_real32_equatable
 
 contains
 
-	pure function map_real32_equatable_hash(key) result(hash)
+	function map_real32_equatable_hash(key) result(hash)
 		real(r4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -53437,7 +53437,7 @@ module collections_map_real32_object
 
 contains
 
-	pure function map_real32_object_hash(key) result(hash)
+	function map_real32_object_hash(key) result(hash)
 		real(r4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -54284,7 +54284,7 @@ module collections_map_real32_any
 
 contains
 
-	pure function map_real32_any_hash(key) result(hash)
+	function map_real32_any_hash(key) result(hash)
 		real(r4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -55132,7 +55132,7 @@ module collections_map_real64_int8
 
 contains
 
-	pure function map_real64_int8_hash(key) result(hash)
+	function map_real64_int8_hash(key) result(hash)
 		real(r8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -55974,7 +55974,7 @@ module collections_map_real64_int16
 
 contains
 
-	pure function map_real64_int16_hash(key) result(hash)
+	function map_real64_int16_hash(key) result(hash)
 		real(r8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -56816,7 +56816,7 @@ module collections_map_real64_int32
 
 contains
 
-	pure function map_real64_int32_hash(key) result(hash)
+	function map_real64_int32_hash(key) result(hash)
 		real(r8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -57658,7 +57658,7 @@ module collections_map_real64_int64
 
 contains
 
-	pure function map_real64_int64_hash(key) result(hash)
+	function map_real64_int64_hash(key) result(hash)
 		real(r8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -58500,7 +58500,7 @@ module collections_map_real64_real32
 
 contains
 
-	pure function map_real64_real32_hash(key) result(hash)
+	function map_real64_real32_hash(key) result(hash)
 		real(r8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -59342,7 +59342,7 @@ module collections_map_real64_real64
 
 contains
 
-	pure function map_real64_real64_hash(key) result(hash)
+	function map_real64_real64_hash(key) result(hash)
 		real(r8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -60186,7 +60186,7 @@ module collections_map_real64_complex32
 
 contains
 
-	pure function map_real64_complex32_hash(key) result(hash)
+	function map_real64_complex32_hash(key) result(hash)
 		real(r8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -61028,7 +61028,7 @@ module collections_map_real64_complex64
 
 contains
 
-	pure function map_real64_complex64_hash(key) result(hash)
+	function map_real64_complex64_hash(key) result(hash)
 		real(r8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -61872,7 +61872,7 @@ module collections_map_real64_logical
 
 contains
 
-	pure function map_real64_logical_hash(key) result(hash)
+	function map_real64_logical_hash(key) result(hash)
 		real(r8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -62714,7 +62714,7 @@ module collections_map_real64_string
 
 contains
 
-	pure function map_real64_string_hash(key) result(hash)
+	function map_real64_string_hash(key) result(hash)
 		real(r8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -63560,7 +63560,7 @@ module collections_map_real64_equatable
 
 contains
 
-	pure function map_real64_equatable_hash(key) result(hash)
+	function map_real64_equatable_hash(key) result(hash)
 		real(r8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -64407,7 +64407,7 @@ module collections_map_real64_object
 
 contains
 
-	pure function map_real64_object_hash(key) result(hash)
+	function map_real64_object_hash(key) result(hash)
 		real(r8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -65254,7 +65254,7 @@ module collections_map_real64_any
 
 contains
 
-	pure function map_real64_any_hash(key) result(hash)
+	function map_real64_any_hash(key) result(hash)
 		real(r8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -66105,7 +66105,7 @@ module collections_map_complex32_int8
 
 contains
 
-	pure function map_complex32_int8_hash(key) result(hash)
+	function map_complex32_int8_hash(key) result(hash)
 		complex(r4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -66947,7 +66947,7 @@ module collections_map_complex32_int16
 
 contains
 
-	pure function map_complex32_int16_hash(key) result(hash)
+	function map_complex32_int16_hash(key) result(hash)
 		complex(r4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -67789,7 +67789,7 @@ module collections_map_complex32_int32
 
 contains
 
-	pure function map_complex32_int32_hash(key) result(hash)
+	function map_complex32_int32_hash(key) result(hash)
 		complex(r4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -68631,7 +68631,7 @@ module collections_map_complex32_int64
 
 contains
 
-	pure function map_complex32_int64_hash(key) result(hash)
+	function map_complex32_int64_hash(key) result(hash)
 		complex(r4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -69473,7 +69473,7 @@ module collections_map_complex32_real32
 
 contains
 
-	pure function map_complex32_real32_hash(key) result(hash)
+	function map_complex32_real32_hash(key) result(hash)
 		complex(r4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -70315,7 +70315,7 @@ module collections_map_complex32_real64
 
 contains
 
-	pure function map_complex32_real64_hash(key) result(hash)
+	function map_complex32_real64_hash(key) result(hash)
 		complex(r4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -71159,7 +71159,7 @@ module collections_map_complex32_complex32
 
 contains
 
-	pure function map_complex32_complex32_hash(key) result(hash)
+	function map_complex32_complex32_hash(key) result(hash)
 		complex(r4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -72001,7 +72001,7 @@ module collections_map_complex32_complex64
 
 contains
 
-	pure function map_complex32_complex64_hash(key) result(hash)
+	function map_complex32_complex64_hash(key) result(hash)
 		complex(r4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -72845,7 +72845,7 @@ module collections_map_complex32_logical
 
 contains
 
-	pure function map_complex32_logical_hash(key) result(hash)
+	function map_complex32_logical_hash(key) result(hash)
 		complex(r4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -73687,7 +73687,7 @@ module collections_map_complex32_string
 
 contains
 
-	pure function map_complex32_string_hash(key) result(hash)
+	function map_complex32_string_hash(key) result(hash)
 		complex(r4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -74533,7 +74533,7 @@ module collections_map_complex32_equatable
 
 contains
 
-	pure function map_complex32_equatable_hash(key) result(hash)
+	function map_complex32_equatable_hash(key) result(hash)
 		complex(r4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -75380,7 +75380,7 @@ module collections_map_complex32_object
 
 contains
 
-	pure function map_complex32_object_hash(key) result(hash)
+	function map_complex32_object_hash(key) result(hash)
 		complex(r4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -76227,7 +76227,7 @@ module collections_map_complex32_any
 
 contains
 
-	pure function map_complex32_any_hash(key) result(hash)
+	function map_complex32_any_hash(key) result(hash)
 		complex(r4), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -77075,7 +77075,7 @@ module collections_map_complex64_int8
 
 contains
 
-	pure function map_complex64_int8_hash(key) result(hash)
+	function map_complex64_int8_hash(key) result(hash)
 		complex(r8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -77917,7 +77917,7 @@ module collections_map_complex64_int16
 
 contains
 
-	pure function map_complex64_int16_hash(key) result(hash)
+	function map_complex64_int16_hash(key) result(hash)
 		complex(r8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -78759,7 +78759,7 @@ module collections_map_complex64_int32
 
 contains
 
-	pure function map_complex64_int32_hash(key) result(hash)
+	function map_complex64_int32_hash(key) result(hash)
 		complex(r8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -79601,7 +79601,7 @@ module collections_map_complex64_int64
 
 contains
 
-	pure function map_complex64_int64_hash(key) result(hash)
+	function map_complex64_int64_hash(key) result(hash)
 		complex(r8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -80443,7 +80443,7 @@ module collections_map_complex64_real32
 
 contains
 
-	pure function map_complex64_real32_hash(key) result(hash)
+	function map_complex64_real32_hash(key) result(hash)
 		complex(r8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -81285,7 +81285,7 @@ module collections_map_complex64_real64
 
 contains
 
-	pure function map_complex64_real64_hash(key) result(hash)
+	function map_complex64_real64_hash(key) result(hash)
 		complex(r8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -82129,7 +82129,7 @@ module collections_map_complex64_complex32
 
 contains
 
-	pure function map_complex64_complex32_hash(key) result(hash)
+	function map_complex64_complex32_hash(key) result(hash)
 		complex(r8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -82971,7 +82971,7 @@ module collections_map_complex64_complex64
 
 contains
 
-	pure function map_complex64_complex64_hash(key) result(hash)
+	function map_complex64_complex64_hash(key) result(hash)
 		complex(r8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -83815,7 +83815,7 @@ module collections_map_complex64_logical
 
 contains
 
-	pure function map_complex64_logical_hash(key) result(hash)
+	function map_complex64_logical_hash(key) result(hash)
 		complex(r8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -84657,7 +84657,7 @@ module collections_map_complex64_string
 
 contains
 
-	pure function map_complex64_string_hash(key) result(hash)
+	function map_complex64_string_hash(key) result(hash)
 		complex(r8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -85503,7 +85503,7 @@ module collections_map_complex64_equatable
 
 contains
 
-	pure function map_complex64_equatable_hash(key) result(hash)
+	function map_complex64_equatable_hash(key) result(hash)
 		complex(r8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -86350,7 +86350,7 @@ module collections_map_complex64_object
 
 contains
 
-	pure function map_complex64_object_hash(key) result(hash)
+	function map_complex64_object_hash(key) result(hash)
 		complex(r8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -87197,7 +87197,7 @@ module collections_map_complex64_any
 
 contains
 
-	pure function map_complex64_any_hash(key) result(hash)
+	function map_complex64_any_hash(key) result(hash)
 		complex(r8), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -88048,7 +88048,7 @@ module collections_map_logical_int8
 
 contains
 
-	pure function map_logical_int8_hash(key) result(hash)
+	function map_logical_int8_hash(key) result(hash)
 		logical, intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -88890,7 +88890,7 @@ module collections_map_logical_int16
 
 contains
 
-	pure function map_logical_int16_hash(key) result(hash)
+	function map_logical_int16_hash(key) result(hash)
 		logical, intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -89732,7 +89732,7 @@ module collections_map_logical_int32
 
 contains
 
-	pure function map_logical_int32_hash(key) result(hash)
+	function map_logical_int32_hash(key) result(hash)
 		logical, intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -90574,7 +90574,7 @@ module collections_map_logical_int64
 
 contains
 
-	pure function map_logical_int64_hash(key) result(hash)
+	function map_logical_int64_hash(key) result(hash)
 		logical, intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -91416,7 +91416,7 @@ module collections_map_logical_real32
 
 contains
 
-	pure function map_logical_real32_hash(key) result(hash)
+	function map_logical_real32_hash(key) result(hash)
 		logical, intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -92258,7 +92258,7 @@ module collections_map_logical_real64
 
 contains
 
-	pure function map_logical_real64_hash(key) result(hash)
+	function map_logical_real64_hash(key) result(hash)
 		logical, intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -93102,7 +93102,7 @@ module collections_map_logical_complex32
 
 contains
 
-	pure function map_logical_complex32_hash(key) result(hash)
+	function map_logical_complex32_hash(key) result(hash)
 		logical, intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -93944,7 +93944,7 @@ module collections_map_logical_complex64
 
 contains
 
-	pure function map_logical_complex64_hash(key) result(hash)
+	function map_logical_complex64_hash(key) result(hash)
 		logical, intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -94788,7 +94788,7 @@ module collections_map_logical_logical
 
 contains
 
-	pure function map_logical_logical_hash(key) result(hash)
+	function map_logical_logical_hash(key) result(hash)
 		logical, intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -95630,7 +95630,7 @@ module collections_map_logical_string
 
 contains
 
-	pure function map_logical_string_hash(key) result(hash)
+	function map_logical_string_hash(key) result(hash)
 		logical, intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -96476,7 +96476,7 @@ module collections_map_logical_equatable
 
 contains
 
-	pure function map_logical_equatable_hash(key) result(hash)
+	function map_logical_equatable_hash(key) result(hash)
 		logical, intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -97323,7 +97323,7 @@ module collections_map_logical_object
 
 contains
 
-	pure function map_logical_object_hash(key) result(hash)
+	function map_logical_object_hash(key) result(hash)
 		logical, intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -98170,7 +98170,7 @@ module collections_map_logical_any
 
 contains
 
-	pure function map_logical_any_hash(key) result(hash)
+	function map_logical_any_hash(key) result(hash)
 		logical, intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -99018,7 +99018,7 @@ module collections_map_string_int8
 
 contains
 
-	pure function map_string_int8_hash(key) result(hash)
+	function map_string_int8_hash(key) result(hash)
 		character(*), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -99864,7 +99864,7 @@ module collections_map_string_int16
 
 contains
 
-	pure function map_string_int16_hash(key) result(hash)
+	function map_string_int16_hash(key) result(hash)
 		character(*), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -100710,7 +100710,7 @@ module collections_map_string_int32
 
 contains
 
-	pure function map_string_int32_hash(key) result(hash)
+	function map_string_int32_hash(key) result(hash)
 		character(*), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -101556,7 +101556,7 @@ module collections_map_string_int64
 
 contains
 
-	pure function map_string_int64_hash(key) result(hash)
+	function map_string_int64_hash(key) result(hash)
 		character(*), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -102402,7 +102402,7 @@ module collections_map_string_real32
 
 contains
 
-	pure function map_string_real32_hash(key) result(hash)
+	function map_string_real32_hash(key) result(hash)
 		character(*), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -103248,7 +103248,7 @@ module collections_map_string_real64
 
 contains
 
-	pure function map_string_real64_hash(key) result(hash)
+	function map_string_real64_hash(key) result(hash)
 		character(*), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -104096,7 +104096,7 @@ module collections_map_string_complex32
 
 contains
 
-	pure function map_string_complex32_hash(key) result(hash)
+	function map_string_complex32_hash(key) result(hash)
 		character(*), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -104942,7 +104942,7 @@ module collections_map_string_complex64
 
 contains
 
-	pure function map_string_complex64_hash(key) result(hash)
+	function map_string_complex64_hash(key) result(hash)
 		character(*), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -105790,7 +105790,7 @@ module collections_map_string_logical
 
 contains
 
-	pure function map_string_logical_hash(key) result(hash)
+	function map_string_logical_hash(key) result(hash)
 		character(*), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -106636,7 +106636,7 @@ module collections_map_string_string
 
 contains
 
-	pure function map_string_string_hash(key) result(hash)
+	function map_string_string_hash(key) result(hash)
 		character(*), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -107486,7 +107486,7 @@ module collections_map_string_equatable
 
 contains
 
-	pure function map_string_equatable_hash(key) result(hash)
+	function map_string_equatable_hash(key) result(hash)
 		character(*), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -108337,7 +108337,7 @@ module collections_map_string_object
 
 contains
 
-	pure function map_string_object_hash(key) result(hash)
+	function map_string_object_hash(key) result(hash)
 		character(*), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -109188,7 +109188,7 @@ module collections_map_string_any
 
 contains
 
-	pure function map_string_any_hash(key) result(hash)
+	function map_string_any_hash(key) result(hash)
 		character(*), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -110040,7 +110040,7 @@ module collections_map_equatable_int8
 
 contains
 
-	pure function map_equatable_int8_hash(key) result(hash)
+	function map_equatable_int8_hash(key) result(hash)
 		class(equatable), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -110886,7 +110886,7 @@ module collections_map_equatable_int16
 
 contains
 
-	pure function map_equatable_int16_hash(key) result(hash)
+	function map_equatable_int16_hash(key) result(hash)
 		class(equatable), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -111732,7 +111732,7 @@ module collections_map_equatable_int32
 
 contains
 
-	pure function map_equatable_int32_hash(key) result(hash)
+	function map_equatable_int32_hash(key) result(hash)
 		class(equatable), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -112578,7 +112578,7 @@ module collections_map_equatable_int64
 
 contains
 
-	pure function map_equatable_int64_hash(key) result(hash)
+	function map_equatable_int64_hash(key) result(hash)
 		class(equatable), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -113424,7 +113424,7 @@ module collections_map_equatable_real32
 
 contains
 
-	pure function map_equatable_real32_hash(key) result(hash)
+	function map_equatable_real32_hash(key) result(hash)
 		class(equatable), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -114270,7 +114270,7 @@ module collections_map_equatable_real64
 
 contains
 
-	pure function map_equatable_real64_hash(key) result(hash)
+	function map_equatable_real64_hash(key) result(hash)
 		class(equatable), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -115118,7 +115118,7 @@ module collections_map_equatable_complex32
 
 contains
 
-	pure function map_equatable_complex32_hash(key) result(hash)
+	function map_equatable_complex32_hash(key) result(hash)
 		class(equatable), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -115964,7 +115964,7 @@ module collections_map_equatable_complex64
 
 contains
 
-	pure function map_equatable_complex64_hash(key) result(hash)
+	function map_equatable_complex64_hash(key) result(hash)
 		class(equatable), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -116812,7 +116812,7 @@ module collections_map_equatable_logical
 
 contains
 
-	pure function map_equatable_logical_hash(key) result(hash)
+	function map_equatable_logical_hash(key) result(hash)
 		class(equatable), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -117658,7 +117658,7 @@ module collections_map_equatable_string
 
 contains
 
-	pure function map_equatable_string_hash(key) result(hash)
+	function map_equatable_string_hash(key) result(hash)
 		class(equatable), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -118508,7 +118508,7 @@ module collections_map_equatable_equatable
 
 contains
 
-	pure function map_equatable_equatable_hash(key) result(hash)
+	function map_equatable_equatable_hash(key) result(hash)
 		class(equatable), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -119359,7 +119359,7 @@ module collections_map_equatable_object
 
 contains
 
-	pure function map_equatable_object_hash(key) result(hash)
+	function map_equatable_object_hash(key) result(hash)
 		class(equatable), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -120210,7 +120210,7 @@ module collections_map_equatable_any
 
 contains
 
-	pure function map_equatable_any_hash(key) result(hash)
+	function map_equatable_any_hash(key) result(hash)
 		class(equatable), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -121062,7 +121062,7 @@ module collections_map_object_int8
 
 contains
 
-	pure function map_object_int8_hash(key) result(hash)
+	function map_object_int8_hash(key) result(hash)
 		class(object), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -121907,7 +121907,7 @@ module collections_map_object_int16
 
 contains
 
-	pure function map_object_int16_hash(key) result(hash)
+	function map_object_int16_hash(key) result(hash)
 		class(object), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -122752,7 +122752,7 @@ module collections_map_object_int32
 
 contains
 
-	pure function map_object_int32_hash(key) result(hash)
+	function map_object_int32_hash(key) result(hash)
 		class(object), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -123597,7 +123597,7 @@ module collections_map_object_int64
 
 contains
 
-	pure function map_object_int64_hash(key) result(hash)
+	function map_object_int64_hash(key) result(hash)
 		class(object), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -124442,7 +124442,7 @@ module collections_map_object_real32
 
 contains
 
-	pure function map_object_real32_hash(key) result(hash)
+	function map_object_real32_hash(key) result(hash)
 		class(object), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -125287,7 +125287,7 @@ module collections_map_object_real64
 
 contains
 
-	pure function map_object_real64_hash(key) result(hash)
+	function map_object_real64_hash(key) result(hash)
 		class(object), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -126134,7 +126134,7 @@ module collections_map_object_complex32
 
 contains
 
-	pure function map_object_complex32_hash(key) result(hash)
+	function map_object_complex32_hash(key) result(hash)
 		class(object), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -126979,7 +126979,7 @@ module collections_map_object_complex64
 
 contains
 
-	pure function map_object_complex64_hash(key) result(hash)
+	function map_object_complex64_hash(key) result(hash)
 		class(object), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -127826,7 +127826,7 @@ module collections_map_object_logical
 
 contains
 
-	pure function map_object_logical_hash(key) result(hash)
+	function map_object_logical_hash(key) result(hash)
 		class(object), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -128671,7 +128671,7 @@ module collections_map_object_string
 
 contains
 
-	pure function map_object_string_hash(key) result(hash)
+	function map_object_string_hash(key) result(hash)
 		class(object), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -129520,7 +129520,7 @@ module collections_map_object_equatable
 
 contains
 
-	pure function map_object_equatable_hash(key) result(hash)
+	function map_object_equatable_hash(key) result(hash)
 		class(object), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -130370,7 +130370,7 @@ module collections_map_object_object
 
 contains
 
-	pure function map_object_object_hash(key) result(hash)
+	function map_object_object_hash(key) result(hash)
 		class(object), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -131220,7 +131220,7 @@ module collections_map_object_any
 
 contains
 
-	pure function map_object_any_hash(key) result(hash)
+	function map_object_any_hash(key) result(hash)
 		class(object), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -132071,7 +132071,7 @@ module collections_map_any_int8
 
 contains
 
-	pure function map_any_int8_hash(key) result(hash)
+	function map_any_int8_hash(key) result(hash)
 		class(*), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -132917,7 +132917,7 @@ module collections_map_any_int16
 
 contains
 
-	pure function map_any_int16_hash(key) result(hash)
+	function map_any_int16_hash(key) result(hash)
 		class(*), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -133763,7 +133763,7 @@ module collections_map_any_int32
 
 contains
 
-	pure function map_any_int32_hash(key) result(hash)
+	function map_any_int32_hash(key) result(hash)
 		class(*), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -134609,7 +134609,7 @@ module collections_map_any_int64
 
 contains
 
-	pure function map_any_int64_hash(key) result(hash)
+	function map_any_int64_hash(key) result(hash)
 		class(*), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -135455,7 +135455,7 @@ module collections_map_any_real32
 
 contains
 
-	pure function map_any_real32_hash(key) result(hash)
+	function map_any_real32_hash(key) result(hash)
 		class(*), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -136301,7 +136301,7 @@ module collections_map_any_real64
 
 contains
 
-	pure function map_any_real64_hash(key) result(hash)
+	function map_any_real64_hash(key) result(hash)
 		class(*), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -137149,7 +137149,7 @@ module collections_map_any_complex32
 
 contains
 
-	pure function map_any_complex32_hash(key) result(hash)
+	function map_any_complex32_hash(key) result(hash)
 		class(*), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -137995,7 +137995,7 @@ module collections_map_any_complex64
 
 contains
 
-	pure function map_any_complex64_hash(key) result(hash)
+	function map_any_complex64_hash(key) result(hash)
 		class(*), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -138843,7 +138843,7 @@ module collections_map_any_logical
 
 contains
 
-	pure function map_any_logical_hash(key) result(hash)
+	function map_any_logical_hash(key) result(hash)
 		class(*), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -139689,7 +139689,7 @@ module collections_map_any_string
 
 contains
 
-	pure function map_any_string_hash(key) result(hash)
+	function map_any_string_hash(key) result(hash)
 		class(*), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -140539,7 +140539,7 @@ module collections_map_any_equatable
 
 contains
 
-	pure function map_any_equatable_hash(key) result(hash)
+	function map_any_equatable_hash(key) result(hash)
 		class(*), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -141390,7 +141390,7 @@ module collections_map_any_object
 
 contains
 
-	pure function map_any_object_hash(key) result(hash)
+	function map_any_object_hash(key) result(hash)
 		class(*), intent(in) :: key
 		integer(i8) :: hash
 !private
@@ -142241,7 +142241,7 @@ module collections_map_any_any
 
 contains
 
-	pure function map_any_any_hash(key) result(hash)
+	function map_any_any_hash(key) result(hash)
 		class(*), intent(in) :: key
 		integer(i8) :: hash
 !private
