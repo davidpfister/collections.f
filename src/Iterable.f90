@@ -1,8 +1,9 @@
 module collections_iterable
-    use, intrinsic :: iso_fortran_env, only : i8 => int64
+    use, intrinsic :: iso_fortran_env, only: i1 => int8, i2 => int16, i4 => int32, i8 => int64, r4 => real32, r8 => real64, r16 => real128
     use collections_iterator, only : iterator
     use collections_equatable, only: equatable, operator(.equals.)
     use collections_object, only : object, fnv1a, to_bytes, operator(.tostring.), operator(.hash.)
+    use collections_common, only: predicate, function_predicate, reducer, function_reducer
     
     implicit none; private
     
@@ -12,9 +13,40 @@ module collections_iterable
     type, abstract, extends(object), public :: iterable
     contains
         procedure(get_iterator_x), deferred, public :: get_iterator
-        procedure, pass(lhs), public                :: equals => iterable_equals
-        procedure, pass(this), public               :: to_string => iterable_to_string
-        procedure, pass(this), public               :: get_hash => iterable_get_hash
+        procedure, pass(lhs), public                :: equals               => iterable_equals
+        procedure, pass(this), public               :: to_string            => iterable_to_string
+        procedure, pass(this), public               :: get_hash             => iterable_get_hash
+        procedure, pass(this), public               :: count                => iterable_count
+        procedure, pass(this), public               :: is_empty             => iterable_is_empty
+        procedure, pass(this), public               :: includes             => iterable_includes
+        procedure, pass(this), private              :: iterable_any_no_predicate
+        procedure, pass(this), private              :: iterable_any_predicate
+        procedure, pass(this), private              :: iterable_any_function_predicate
+        generic, public :: any => iterable_any_no_predicate, iterable_any_predicate, iterable_any_function_predicate
+        procedure, pass(this), private              :: iterable_all_predicate
+        procedure, pass(this), private              :: iterable_all_function_predicate
+        generic, public :: all => iterable_all_predicate, iterable_all_function_predicate
+        procedure, pass(this), private              :: iterable_none_predicate
+        procedure, pass(this), private              :: iterable_none_function_predicate
+        generic, public :: none => iterable_none_predicate, iterable_none_function_predicate
+        procedure, pass(this), public               :: first                => iterable_first
+        procedure, pass(this), public               :: last                 => iterable_last
+        procedure, pass(this), private              :: iterable_single
+        procedure, pass(this), private              :: iterable_single_predicate
+        procedure, pass(this), private              :: iterable_single_function_predicate
+        generic, public :: single => iterable_single, iterable_single_predicate, iterable_single_function_predicate
+        procedure, pass(this), public               :: first_or_default     => iterable_first_or_default
+        procedure, pass(this), public               :: last_or_default      => iterable_last_or_default
+        procedure, pass(this), private              :: iterable_single_or_default
+        procedure, pass(this), private              :: iterable_single_or_default_predicate
+        procedure, pass(this), private              :: iterable_single_or_default_function_predicate
+        generic, public :: single_or_default => iterable_single_or_default, iterable_single_or_default_predicate, iterable_single_or_default_function_predicate
+        procedure, pass(this), public               :: sum                  => iterable_sum
+        procedure, pass(this), public               :: product              => iterable_product
+        procedure, pass(this), public               :: min                  => iterable_min
+        procedure, pass(this), public               :: max                  => iterable_max
+        procedure, pass(this), public               :: average              => iterable_average
+        !procedure, pass(this), public               :: reduce               => iterable_reduce
     end type
 
     abstract interface
@@ -89,4 +121,931 @@ contains
             hash = hash * FNV_PRIME
         end do
     end function
+    
+    integer function iterable_count(this) result(res)
+        class(iterable), intent(in) :: this
+        !private
+        class(iterator), allocatable :: it
+        
+        res = 0
+        it = this%get_iterator()
+        do while (it%move_next())
+            res = res + 1
+        end do
+    end function
+    
+    logical function iterable_is_empty(this) result(res)
+        class(iterable), intent(in) :: this
+        !private
+        class(iterator), allocatable :: it
+        
+        res = .false.
+        it = this%get_iterator()
+        res = .not. it%move_next()
+    end function
+    
+    logical function iterable_includes(this, value) result(res)
+        class(iterable), intent(in) :: this
+        class(*), intent(in)        :: value
+        !private
+        class(iterator), allocatable :: it
+        
+        res = .false.
+        it = this%get_iterator()
+        do while (it%move_next())
+            res = it%current .equals. value
+            if (res) return
+        end do
+    end function
+    
+    logical function iterable_any_no_predicate(this) result(res)
+        class(iterable), intent(in) :: this
+        !private
+        class(iterator), allocatable :: it
+        
+        it = this%get_iterator()
+        res = it%move_next()
+    end function
+    
+    logical function iterable_any_predicate(this, p) result(res)
+        class(iterable), intent(in) :: this
+        type(predicate), intent(in) :: p
+        !private
+        class(iterator), allocatable :: it
+        
+        if (.not. associated(p%apply)) then
+            error stop 'iterable%any: predicate is not associated'
+        end if
+
+        res = .false.
+        it = this%get_iterator()
+
+        do while (it%move_next())
+            if (p%apply(it%current)) then
+                res = .true.
+                return
+            end if
+        end do
+    end function
+    
+    logical function iterable_any_function_predicate(this, f) result(res)
+        class(iterable), intent(in)     :: this
+        procedure(function_predicate)   :: f
+        !private
+        class(iterator), allocatable :: it
+
+        res = .false.
+        it = this%get_iterator()
+
+        do while (it%move_next())
+            if (f(it%current)) then
+                res = .true.
+                return
+            end if
+        end do
+    end function
+    
+    logical function iterable_all_predicate(this, p) result(res)
+        class(iterable), intent(in) :: this
+        type(predicate), intent(in) :: p
+        !private
+        class(iterator), allocatable :: it
+
+        if (.not. associated(p%apply)) then
+            error stop 'iterable%all: predicate is not associated'
+        end if
+
+        res = .true.
+        it = this%get_iterator()
+
+        do while (it%move_next())
+            if (.not. p%apply(it%current)) then
+                res = .false.
+                return
+            end if
+        end do
+    end function
+    
+    logical function iterable_all_function_predicate(this, f) result(res)
+        class(iterable), intent(in)     :: this
+        procedure(function_predicate)   :: f
+        !private
+        class(iterator), allocatable :: it
+
+        res = .true.
+        it = this%get_iterator()
+
+        do while (it%move_next())
+            if (.not. f(it%current)) then
+                res = .false.
+                return
+            end if
+        end do
+    end function
+    
+    logical function iterable_none_predicate(this, p) result(res)
+        class(iterable), intent(in) :: this
+        type(predicate), intent(in) :: p
+        !private
+        class(iterator), allocatable :: it
+
+        if (.not. associated(p%apply)) then
+            error stop 'iterable%none: predicate is not associated'
+        end if
+
+        res = .true.
+        it = this%get_iterator()
+
+        do while (it%move_next())
+            if (p%apply(it%current)) then
+                res = .false.
+                return
+            end if
+        end do
+    end function
+    
+    logical function iterable_none_function_predicate(this, f) result(res)
+        class(iterable), intent(in)     :: this
+        procedure(function_predicate)   :: f
+        !private
+        class(iterator), allocatable :: it
+
+        res = .true.
+        it = this%get_iterator()
+
+        do while (it%move_next())
+            if (f(it%current)) then
+                res = .false.
+                return
+            end if
+        end do
+    end function
+
+    function iterable_first(this) result(value)
+        class(iterable), intent(in) :: this
+        class(*), allocatable :: value
+        !private
+        class(iterator), allocatable :: it
+
+        it = this%get_iterator()
+
+        if (.not. it%move_next()) then
+            error stop 'iterable%first: sequence contains no elements'
+        end if
+
+        allocate(value, source=it%current)
+    end function
+    
+    function iterable_last(this) result(value)
+        class(iterable), intent(in) :: this
+        class(*), allocatable :: value
+        !private
+        class(iterator), allocatable :: it
+        integer :: count, i
+        logical :: next
+        
+        it = this%get_iterator()
+        count = this%count()
+
+        if (count == 0) then
+            error stop 'iterable%last: sequence contains no elements'
+        end if
+
+        i = 0
+        do while (i < count)
+            next = it%move_next()
+            i = i + 1
+        end do
+        allocate(value, source=it%current)
+    end function
+    
+    function iterable_single(this) result(value)
+        class(iterable), intent(in) :: this
+        class(*), allocatable :: value
+        !private
+        class(iterator), allocatable :: it
+
+        it = this%get_iterator()
+
+        if (.not. it%move_next()) then
+            error stop 'iterable%single: sequence contains no elements'
+        end if
+
+        allocate(value, source=it%current)
+        if (it%move_next()) then
+            error stop 'iterable%single: sequence contains more than one element'
+        end if
+    end function
+    
+    function iterable_single_predicate(this, p) result(value)
+        class(iterable), intent(in) :: this
+        type(predicate), intent(in) :: p
+        class(*), allocatable :: value
+        !private
+        class(iterator), allocatable :: it
+
+        it = this%get_iterator()
+
+        if (.not. associated(p%apply)) then
+            error stop 'iterable%none: predicate is not associated'
+        end if
+
+        it = this%get_iterator()
+        do while (it%move_next())
+            if (p%apply(it%current)) then
+                if (allocated(value)) then
+                    error stop 'iterable%single: sequence contains more than one element'
+                end if
+                allocate(value, source=it%current)
+            end if
+        end do
+    end function
+    
+    function iterable_single_function_predicate(this, f) result(value)
+        class(iterable), intent(in)     :: this
+        procedure(function_predicate)   :: f
+        class(*), allocatable :: value
+        !private
+        class(iterator), allocatable :: it
+
+        it = this%get_iterator()
+
+        do while (it%move_next())
+            if (f(it%current)) then
+                if (allocated(value)) then
+                    error stop 'iterable%single: sequence contains more than one element'
+                end if
+                allocate(value, source=it%current)
+            end if
+        end do
+    end function
+    
+    function iterable_first_or_default(this) result(value)
+        class(iterable), intent(in) :: this
+        class(*), allocatable :: value
+        !private
+        class(iterator), allocatable :: it
+
+        it = this%get_iterator()
+
+        if (it%move_next()) then
+            allocate(value, source=it%current)
+        end if
+    end function
+    
+    function iterable_last_or_default(this) result(value)
+        class(iterable), intent(in) :: this
+        class(*), allocatable :: value
+        !private
+        class(iterator), allocatable :: it
+        integer :: count, i
+        logical :: next
+        
+        it = this%get_iterator()
+        count = this%count()
+        if (count == 0) return
+        
+        i = 0
+        do while (i < count)
+            next = it%move_next()
+            i = i + 1
+        end do
+        allocate(value, source=it%current)
+    end function
+    
+    function iterable_single_or_default(this) result(value)
+        class(iterable), intent(in) :: this
+        class(*), allocatable :: value
+        !private
+        class(iterator), allocatable :: it
+
+        it = this%get_iterator()
+
+        if (.not. it%move_next()) return
+
+        allocate(value, source=it%current)
+        if (it%move_next()) then
+            error stop 'iterable%single_or_default: sequence contains more than one element'
+        end if
+    end function
+    
+    function iterable_single_or_default_predicate(this, p) result(value)
+        class(iterable), intent(in) :: this
+        type(predicate), intent(in) :: p
+        class(*), allocatable :: value
+        !private
+        class(iterator), allocatable :: it
+
+        it = this%get_iterator()
+
+        it = this%get_iterator()
+        do while (it%move_next())
+            if (p%apply(it%current)) then
+                if (allocated(value)) then
+                    error stop 'iterable%single_or_default: sequence contains more than one element'
+                end if
+                allocate(value, source=it%current)
+            end if
+        end do
+    end function
+    
+    function iterable_single_or_default_function_predicate(this, f) result(value)
+        class(iterable), intent(in)     :: this
+        procedure(function_predicate)   :: f
+        class(*), allocatable :: value
+        !private
+        class(iterator), allocatable :: it
+
+        it = this%get_iterator()
+
+        do while (it%move_next())
+            if (f(it%current)) then
+                if (allocated(value)) then
+                    error stop 'iterable%single_or_default: sequence contains more than one element'
+                end if
+                allocate(value, source=it%current)
+            end if
+        end do
+    end function
+    
+    subroutine iterable_sum(this, res)
+        class(iterable), intent(in) :: this
+        class(*), intent(inout)     :: res
+        !private
+        class(iterator), allocatable :: it
+        class(*), allocatable :: current
+        integer :: count
+        
+        it = this%get_iterator()
+
+        count = 0
+        do while (it%move_next())
+            count = count + 1
+            select type (res)
+            type is (integer(i1))
+                select type (v => it%current)
+                type is (integer(i1))
+                    if (count == 1) then 
+                        res = v
+                        cycle
+                    end if
+                    res = res + v
+                class default
+                    error stop 'iterable%sum: inconsistent element type'
+                end select
+            type is (integer(i2))
+                select type (v => it%current)
+                type is (integer(i2))
+                    if (count == 1) then 
+                        res = v
+                        cycle
+                    end if
+                    res = res + v
+                class default
+                    error stop 'iterable%sum: inconsistent element type'
+                end select
+            type is (integer(i4))
+                select type (v => it%current)
+                type is (integer(i4))
+                    if (count == 1) then 
+                        res = v
+                        cycle
+                    end if
+                    res = res + v
+                class default
+                    error stop 'iterable%sum: inconsistent element type'
+                end select
+            type is (integer(i8))
+                select type (v => it%current)
+                type is (integer(i8))
+                    if (count == 1) then 
+                        res = v
+                        cycle
+                    end if
+                    res = res + v
+                class default
+                    error stop 'iterable%sum: inconsistent element type'
+                end select
+            type is (real(r4))
+                select type (v => it%current)
+                type is (real(r4))
+                    if (count == 1) then 
+                        res = v
+                        cycle
+                    end if
+                    res = res + v
+                class default
+                    error stop 'iterable%sum: inconsistent element type'
+                end select
+            type is (real(r8))
+                select type (v => it%current)
+                type is (real(r8))
+                    if (count == 1) then 
+                        res = v
+                        cycle
+                    end if
+                    res = res + v
+                class default
+                    error stop 'iterable%sum: inconsistent element type'
+                end select
+            type is (real(r16))
+                select type (v => it%current)
+                type is (real(r16))
+                    if (count == 1) then 
+                        res = v
+                        cycle
+                    end if
+                    res = res + v
+                class default
+                    error stop 'iterable%sum: inconsistent element type'
+                end select
+            type is (complex(r4))
+                select type (v => it%current)
+                type is (complex(r4))
+                    if (count == 1) then 
+                        res = v
+                        cycle
+                    end if
+                    res = res + v
+                class default
+                    error stop 'iterable%sum: inconsistent element type'
+                end select
+            type is (complex(r8))
+                select type (v => it%current)
+                type is (complex(r8))
+                    if (count == 1) then 
+                        res = v
+                        cycle
+                    end if
+                    res = res + v
+                class default
+                    error stop 'iterable%sum: inconsistent element type'
+                end select
+            type is (complex(r16))
+                select type (v => it%current)
+                type is (complex(r16))
+                    if (count == 1) then 
+                        res = v
+                        cycle
+                    end if
+                    res = res + v
+                class default
+                    error stop 'iterable%sum: inconsistent element type'
+                end select
+            class default
+                error stop 'iterable%sum: unsupported element type'
+            end select
+        end do
+    end subroutine
+    
+    subroutine iterable_product(this, res)
+        class(iterable), intent(in) :: this
+        class(*), intent(inout)     :: res
+        !private
+        class(iterator), allocatable :: it
+        class(*), allocatable :: current
+        integer :: count
+        
+        it = this%get_iterator()
+
+        count = 0
+        do while (it%move_next())
+            count = count + 1
+            select type (res)
+            type is (integer(i1))
+                select type (v => it%current)
+                type is (integer(i1))
+                    if (count == 1) then 
+                        res = v
+                        cycle
+                    end if
+                    res = res * v
+                class default
+                    error stop 'iterable%product: inconsistent element type'
+                end select
+            type is (integer(i2))
+                select type (v => it%current)
+                type is (integer(i2))
+                    if (count == 1) then 
+                        res = v
+                        cycle
+                    end if
+                    res = res * v
+                class default
+                    error stop 'iterable%product: inconsistent element type'
+                end select
+            type is (integer(i4))
+                select type (v => it%current)
+                type is (integer(i4))
+                    if (count == 1) then 
+                        res = v
+                        cycle
+                    end if
+                    res = res * v
+                class default
+                    error stop 'iterable%product: inconsistent element type'
+                end select
+            type is (integer(i8))
+                select type (v => it%current)
+                type is (integer(i8))
+                    if (count == 1) then 
+                        res = v
+                        cycle
+                    end if
+                    res = res * v
+                class default
+                    error stop 'iterable%product: inconsistent element type'
+                end select
+            type is (real(r4))
+                select type (v => it%current)
+                type is (real(r4))
+                    if (count == 1) then 
+                        res = v
+                        cycle
+                    end if
+                    res = res * v
+                class default
+                    error stop 'iterable%product: inconsistent element type'
+                end select
+            type is (real(r8))
+                select type (v => it%current)
+                type is (real(r8))
+                    if (count == 1) then 
+                        res = v
+                        cycle
+                    end if
+                    res = res * v
+                class default
+                    error stop 'iterable%product: inconsistent element type'
+                end select
+            type is (real(r16))
+                select type (v => it%current)
+                type is (real(r16))
+                    if (count == 1) then 
+                        res = v
+                        cycle
+                    end if
+                    res = res * v
+                class default
+                    error stop 'iterable%product: inconsistent element type'
+                end select
+            type is (complex(r4))
+                select type (v => it%current)
+                type is (complex(r4))
+                    if (count == 1) then 
+                        res = v
+                        cycle
+                    end if
+                    res = res * v
+                class default
+                    error stop 'iterable%product: inconsistent element type'
+                end select
+            type is (complex(r8))
+                select type (v => it%current)
+                type is (complex(r8))
+                    if (count == 1) then 
+                        res = v
+                        cycle
+                    end if
+                    res = res * v
+                class default
+                    error stop 'iterable%product: inconsistent element type'
+                end select
+            type is (complex(r16))
+                select type (v => it%current)
+                type is (complex(r16))
+                    if (count == 1) then 
+                        res = v
+                        cycle
+                    end if
+                    res = res * v
+                class default
+                    error stop 'iterable%product: inconsistent element type'
+                end select
+            class default
+                error stop 'iterable%sum: unsupported element type'
+            end select
+        end do
+    end subroutine
+    
+    subroutine iterable_min(this, value)
+        class(iterable), intent(in) :: this
+        class(*), intent(inout)     :: value
+        !private
+        class(iterator), allocatable :: it
+        integer :: count
+        
+        it = this%get_iterator()
+
+        count = 0
+        do while (it%move_next())
+            count = count + 1
+            select type (value)
+            type is (integer(i1))
+                select type (v => it%current)
+                type is (integer(i1))
+                    if (count == 1) then
+                        value = v
+                        cycle
+                    end if
+                    if (value < v) value = v
+                class default
+                    error stop 'iterable%min: inconsistent element type'
+                end select
+            type is (integer(i2))
+                select type (v => it%current)
+                type is (integer(i2))
+                    if (count == 1) then
+                        value = v
+                        cycle
+                    end if
+                    if (value < v) value = v
+                class default
+                    error stop 'iterable%min: inconsistent element type'
+                end select
+            type is (integer(i4))
+                select type (v => it%current)
+                type is (integer(i4))
+                    if (count == 1) then
+                        value = v
+                        cycle
+                    end if
+                    if (value < v) value = v
+                class default
+                    error stop 'iterable%min: inconsistent element type'
+                end select
+            type is (integer(i8))
+                select type (v => it%current)
+                type is (integer(i8))
+                    if (count == 1) then
+                        value = v
+                        cycle
+                    end if
+                    if (value < v) value = v
+                class default
+                    error stop 'iterable%min: inconsistent element type'
+                end select
+            type is (real(r4))
+                select type (v => it%current)
+                type is (real(r4))
+                    if (count == 1) then
+                        value = v
+                        cycle
+                    end if
+                    if (value < v) value = v
+                class default
+                    error stop 'iterable%min: inconsistent element type'
+                end select
+            type is (real(r8))
+                select type (v => it%current)
+                type is (real(r8))
+                    if (count == 1) then
+                        value = v
+                        cycle
+                    end if
+                    if (value < v) value = v
+                class default
+                    error stop 'iterable%min: inconsistent element type'
+                end select
+            type is (real(r16))
+                select type (v => it%current)
+                type is (real(r16))
+                    if (count == 1) then
+                        value = v
+                        cycle
+                    end if
+                    if (value < v) value = v
+                class default
+                    error stop 'iterable%min: inconsistent element type'
+                end select
+            type is (character(*))
+                select type (v => it%current)
+                type is (character(*))
+                    if (count == 1) then
+                        value = v
+                        cycle
+                    end if
+                    if (value < v) value = v
+                class default
+                    error stop 'iterable%min: inconsistent element type'
+                end select
+            class default
+                error stop 'iterable%min: element type is not ordered'
+            end select
+        end do
+    end subroutine
+    
+    subroutine iterable_max(this, value)
+        class(iterable), intent(in) :: this
+        class(*), intent(inout)     :: value
+        !private
+        class(iterator), allocatable :: it
+        integer :: count
+        
+        it = this%get_iterator()
+
+        count = 0
+        do while (it%move_next())
+            count = count + 1
+            select type (value)
+            type is (integer(i1))
+                select type (v => it%current)
+                type is (integer(i1))
+                    if (count == 1) then
+                        value = v
+                        cycle
+                    end if
+                    if (value > v) value = v
+                class default
+                    error stop 'iterable%min: inconsistent element type'
+                end select
+            type is (integer(i2))
+                select type (v => it%current)
+                type is (integer(i2))
+                    if (count == 1) then
+                        value = v
+                        cycle
+                    end if
+                    if (value > v) value = v
+                class default
+                    error stop 'iterable%min: inconsistent element type'
+                end select
+            type is (integer(i4))
+                select type (v => it%current)
+                type is (integer(i4))
+                    if (count == 1) then
+                        value = v
+                        cycle
+                    end if
+                    if (value > v) value = v
+                class default
+                    error stop 'iterable%min: inconsistent element type'
+                end select
+            type is (integer(i8))
+                select type (v => it%current)
+                type is (integer(i8))
+                    if (count == 1) then
+                        value = v
+                        cycle
+                    end if
+                    if (value > v) value = v
+                class default
+                    error stop 'iterable%min: inconsistent element type'
+                end select
+            type is (real(r4))
+                select type (v => it%current)
+                type is (real(r4))
+                    if (count == 1) then
+                        value = v
+                        cycle
+                    end if
+                    if (value > v) value = v
+                class default
+                    error stop 'iterable%min: inconsistent element type'
+                end select
+            type is (real(r8))
+                select type (v => it%current)
+                type is (real(r8))
+                    if (count == 1) then
+                        value = v
+                        cycle
+                    end if
+                    if (value > v) value = v
+                class default
+                    error stop 'iterable%min: inconsistent element type'
+                end select
+            type is (real(r16))
+                select type (v => it%current)
+                type is (real(r16))
+                    if (count == 1) then
+                        value = v
+                        cycle
+                    end if
+                    if (value > v) value = v
+                class default
+                    error stop 'iterable%min: inconsistent element type'
+                end select
+            type is (character(*))
+                select type (v => it%current)
+                type is (character(*))
+                    if (count == 1) then
+                        value = v
+                        cycle
+                    end if
+                    if (value > v) value = v
+                class default
+                    error stop 'iterable%min: inconsistent element type'
+                end select
+            class default
+                error stop 'iterable%min: element type is not ordered'
+            end select
+        end do
+    end subroutine
+    
+    subroutine iterable_average(this, value)
+        class(iterable), intent(in) :: this
+        real(r8), intent(inout)     :: value
+        !private
+        class(iterator), allocatable :: it
+        integer :: n
+        real(r8) :: total
+        
+        it = this%get_iterator()
+
+        select type (x => it%current)
+        type is (integer(i1))
+            total = real(x, r8)
+            n = 1
+            do while (it%move_next())
+                select type (x => it%current)
+                type is (integer(i1))
+                    total = total + real(x, r8)
+                class default
+                    error stop 'iterable%average: inconsistent element type'
+                end select
+                n = n + 1
+            end do
+            value = total / real(n, r8)
+        type is (integer(i2))
+            total = real(x, r8)
+            n = 1
+            do while (it%move_next())
+                select type (x => it%current)
+                type is (integer(i2))
+                    total = total + real(x, r8)
+                class default
+                    error stop 'iterable%average: inconsistent element type'
+                end select
+                n = n + 1
+            end do
+            value = total / real(n, r8)
+        type is (integer(i4))
+            total = real(x, r8)
+            n = 1
+            do while (it%move_next())
+                select type (x => it%current)
+                type is (integer(i4))
+                    total = total + real(x, r8)
+                class default
+                    error stop 'iterable%average: inconsistent element type'
+                end select
+                n = n + 1
+            end do
+            value = total / real(n, r8)
+        type is (integer(i8))
+            total = real(x, r8)
+            n = 1
+            do while (it%move_next())
+                select type (x => it%current)
+                type is (integer(i8))
+                    total = total + real(x, r8)
+                class default
+                    error stop 'iterable%average: inconsistent element type'
+                end select
+                n = n + 1
+            end do
+            value = total / real(n, r8)
+        type is (real(r4))
+            total = x
+            n = 1
+            do while (it%move_next())
+                select type (x => it%current)
+                type is (real(r4))
+                    total = total + x
+                class default
+                    error stop 'iterable%average: inconsistent element type'
+                end select
+                n = n + 1
+            end do
+            value =total / real(n, r8)
+        type is (real(r8))
+            total = x
+            n = 1
+            do while (it%move_next())
+                select type (x => it%current)
+                type is (real(r8))
+                    total = total + x
+                class default
+                    error stop 'iterable%average: inconsistent element type'
+                end select
+                n = n + 1
+            end do
+            value = total / real(n, r8)
+        type is (real(r16))
+            total = x
+            n = 1
+            do while (it%move_next())
+                select type (x => it%current)
+                type is (real(r16))
+                    total = total + x
+                class default
+                    error stop 'iterable%average: inconsistent element type'
+                end select
+                n = n + 1
+            end do
+            value = total / real(n, r8)
+        class default
+            error stop 'iterable%average: unsupported element type'
+        end select
+    end subroutine
 end module

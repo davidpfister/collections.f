@@ -11,7 +11,7 @@ module collections_query_skip
     type, extends(iterable) :: skip_query
     private
         type(source_handle) :: handle
-        integer :: count = 0
+        integer :: n = 0
     contains
         procedure, pass(this), public :: get_iterator => skip_get_iterator
         final :: skip_finalize
@@ -48,7 +48,7 @@ contains
         type(skip_query) :: res
 
         call res%handle%own(source)
-        res%count = count
+        res%n = count
     end function
 
     function skip_borrowed_iterable(source, count) result(res)
@@ -57,7 +57,7 @@ contains
         type(skip_query) :: res
 
         call res%handle%borrow(source%get())
-        res%count = count
+        res%n = count
     end function
 
     function skip_array(values, count) result(res)
@@ -66,7 +66,7 @@ contains
         type(skip_query) :: res
 
         call res%handle%own(array(values))
-        res%count = count
+        res%n = count
     end function
 
     function skip_get_iterator(this) result(it)
@@ -78,7 +78,7 @@ contains
         select type(it)
         type is (skip_iterator)
             it%query => this
-            it%remaining = this%count
+            it%remaining = this%n
 
             source => this%handle%get()
 
@@ -115,7 +115,7 @@ contains
         this%remaining = 0
 
         if (associated(this%query)) then
-            this%remaining = this%query%count
+            this%remaining = this%query%n
         end if
 
         if (allocated(this%source_iterator)) then

@@ -11,7 +11,7 @@ module collections_query_take
     type, extends(iterable) :: take_query
     private
         type(source_handle) :: handle
-        integer :: count = 0
+        integer :: n = 0
     contains
         procedure, pass(this), public :: get_iterator => take_get_iterator
         final :: take_finalize
@@ -48,7 +48,7 @@ contains
         type(take_query) :: res
 
         call res%handle%own(source)
-        res%count = count
+        res%n = count
     end function
 
     function take_borrowed_iterable(source, count) result(res)
@@ -57,7 +57,7 @@ contains
         type(take_query) :: res
 
         call res%handle%borrow(source%get())
-        res%count = count
+        res%n = count
     end function
 
     function take_array(values, count) result(res)
@@ -66,7 +66,7 @@ contains
         type(take_query) :: res
 
         call res%handle%own(array(values))
-        res%count = count
+        res%n = count
     end function
 
     function take_get_iterator(this) result(it)
@@ -78,7 +78,7 @@ contains
         select type(it)
         type is (take_iterator)
             it%query => this
-            it%remaining = max(0, this%count)
+            it%remaining = max(0, this%n)
 
             source => this%handle%get()
 
@@ -112,7 +112,7 @@ contains
         this%remaining = 0
 
         if (associated(this%query)) then
-            this%remaining = max(0, this%query%count)
+            this%remaining = max(0, this%query%n)
         end if
 
         if (allocated(this%source_iterator)) then
