@@ -180,6 +180,7 @@ module collections_map_int8_int8
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -280,7 +281,97 @@ module collections_map_int8_int8
 		module procedure :: map_int8_int8_get_iterator
 	end interface
 
+	interface map_int8_int8
+		module procedure :: map_int8_int8_from_array
+		module procedure :: map_int8_int8_from_iterable
+		module procedure :: map_int8_int8_from_array_selector
+		module procedure :: map_int8_int8_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int8_int8_from_array(values) result(this)
+    	type(map_int8_int8) :: this
+		type(map_int8_int8_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int8_int8_from_iterable(source) result(this)
+		type(map_int8_int8) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int8_int8_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int8_int8_from_array_selector(values, f) result(this)
+		type(map_int8_int8) :: this
+		integer(i1), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i1))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int8_int8_from_iterable_selector(source, f) result(this)
+		type(map_int8_int8) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i1))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i1))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int8_int8_hash(key) result(hash)
 		integer(i1), intent(in) :: key
@@ -1022,6 +1113,7 @@ module collections_map_int8_int16
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -1122,7 +1214,97 @@ module collections_map_int8_int16
 		module procedure :: map_int8_int16_get_iterator
 	end interface
 
+	interface map_int8_int16
+		module procedure :: map_int8_int16_from_array
+		module procedure :: map_int8_int16_from_iterable
+		module procedure :: map_int8_int16_from_array_selector
+		module procedure :: map_int8_int16_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int8_int16_from_array(values) result(this)
+    	type(map_int8_int16) :: this
+		type(map_int8_int16_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int8_int16_from_iterable(source) result(this)
+		type(map_int8_int16) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int8_int16_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int8_int16_from_array_selector(values, f) result(this)
+		type(map_int8_int16) :: this
+		integer(i2), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i1))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int8_int16_from_iterable_selector(source, f) result(this)
+		type(map_int8_int16) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i1))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i2))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int8_int16_hash(key) result(hash)
 		integer(i1), intent(in) :: key
@@ -1864,6 +2046,7 @@ module collections_map_int8_int32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -1964,7 +2147,97 @@ module collections_map_int8_int32
 		module procedure :: map_int8_int32_get_iterator
 	end interface
 
+	interface map_int8_int32
+		module procedure :: map_int8_int32_from_array
+		module procedure :: map_int8_int32_from_iterable
+		module procedure :: map_int8_int32_from_array_selector
+		module procedure :: map_int8_int32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int8_int32_from_array(values) result(this)
+    	type(map_int8_int32) :: this
+		type(map_int8_int32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int8_int32_from_iterable(source) result(this)
+		type(map_int8_int32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int8_int32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int8_int32_from_array_selector(values, f) result(this)
+		type(map_int8_int32) :: this
+		integer(i4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i1))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int8_int32_from_iterable_selector(source, f) result(this)
+		type(map_int8_int32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i1))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int8_int32_hash(key) result(hash)
 		integer(i1), intent(in) :: key
@@ -2706,6 +2979,7 @@ module collections_map_int8_int64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -2806,7 +3080,97 @@ module collections_map_int8_int64
 		module procedure :: map_int8_int64_get_iterator
 	end interface
 
+	interface map_int8_int64
+		module procedure :: map_int8_int64_from_array
+		module procedure :: map_int8_int64_from_iterable
+		module procedure :: map_int8_int64_from_array_selector
+		module procedure :: map_int8_int64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int8_int64_from_array(values) result(this)
+    	type(map_int8_int64) :: this
+		type(map_int8_int64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int8_int64_from_iterable(source) result(this)
+		type(map_int8_int64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int8_int64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int8_int64_from_array_selector(values, f) result(this)
+		type(map_int8_int64) :: this
+		integer(i8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i1))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int8_int64_from_iterable_selector(source, f) result(this)
+		type(map_int8_int64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i1))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int8_int64_hash(key) result(hash)
 		integer(i1), intent(in) :: key
@@ -3548,6 +3912,7 @@ module collections_map_int8_real32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -3648,7 +4013,97 @@ module collections_map_int8_real32
 		module procedure :: map_int8_real32_get_iterator
 	end interface
 
+	interface map_int8_real32
+		module procedure :: map_int8_real32_from_array
+		module procedure :: map_int8_real32_from_iterable
+		module procedure :: map_int8_real32_from_array_selector
+		module procedure :: map_int8_real32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int8_real32_from_array(values) result(this)
+    	type(map_int8_real32) :: this
+		type(map_int8_real32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int8_real32_from_iterable(source) result(this)
+		type(map_int8_real32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int8_real32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int8_real32_from_array_selector(values, f) result(this)
+		type(map_int8_real32) :: this
+		real(r4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i1))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int8_real32_from_iterable_selector(source, f) result(this)
+		type(map_int8_real32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i1))
+
+
+
+				select type (value => it%current)
+
+				type is (real(r4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int8_real32_hash(key) result(hash)
 		integer(i1), intent(in) :: key
@@ -4390,6 +4845,7 @@ module collections_map_int8_real64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -4490,7 +4946,97 @@ module collections_map_int8_real64
 		module procedure :: map_int8_real64_get_iterator
 	end interface
 
+	interface map_int8_real64
+		module procedure :: map_int8_real64_from_array
+		module procedure :: map_int8_real64_from_iterable
+		module procedure :: map_int8_real64_from_array_selector
+		module procedure :: map_int8_real64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int8_real64_from_array(values) result(this)
+    	type(map_int8_real64) :: this
+		type(map_int8_real64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int8_real64_from_iterable(source) result(this)
+		type(map_int8_real64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int8_real64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int8_real64_from_array_selector(values, f) result(this)
+		type(map_int8_real64) :: this
+		real(r8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i1))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int8_real64_from_iterable_selector(source, f) result(this)
+		type(map_int8_real64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i1))
+
+
+
+				select type (value => it%current)
+
+				type is (real(r8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int8_real64_hash(key) result(hash)
 		integer(i1), intent(in) :: key
@@ -5234,6 +5780,7 @@ module collections_map_int8_complex32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -5334,7 +5881,97 @@ module collections_map_int8_complex32
 		module procedure :: map_int8_complex32_get_iterator
 	end interface
 
+	interface map_int8_complex32
+		module procedure :: map_int8_complex32_from_array
+		module procedure :: map_int8_complex32_from_iterable
+		module procedure :: map_int8_complex32_from_array_selector
+		module procedure :: map_int8_complex32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int8_complex32_from_array(values) result(this)
+    	type(map_int8_complex32) :: this
+		type(map_int8_complex32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int8_complex32_from_iterable(source) result(this)
+		type(map_int8_complex32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int8_complex32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int8_complex32_from_array_selector(values, f) result(this)
+		type(map_int8_complex32) :: this
+		complex(r4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i1))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int8_complex32_from_iterable_selector(source, f) result(this)
+		type(map_int8_complex32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i1))
+
+
+
+				select type (value => it%current)
+
+				type is (complex(r4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int8_complex32_hash(key) result(hash)
 		integer(i1), intent(in) :: key
@@ -6076,6 +6713,7 @@ module collections_map_int8_complex64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -6176,7 +6814,97 @@ module collections_map_int8_complex64
 		module procedure :: map_int8_complex64_get_iterator
 	end interface
 
+	interface map_int8_complex64
+		module procedure :: map_int8_complex64_from_array
+		module procedure :: map_int8_complex64_from_iterable
+		module procedure :: map_int8_complex64_from_array_selector
+		module procedure :: map_int8_complex64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int8_complex64_from_array(values) result(this)
+    	type(map_int8_complex64) :: this
+		type(map_int8_complex64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int8_complex64_from_iterable(source) result(this)
+		type(map_int8_complex64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int8_complex64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int8_complex64_from_array_selector(values, f) result(this)
+		type(map_int8_complex64) :: this
+		complex(r8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i1))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int8_complex64_from_iterable_selector(source, f) result(this)
+		type(map_int8_complex64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i1))
+
+
+
+				select type (value => it%current)
+
+				type is (complex(r8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int8_complex64_hash(key) result(hash)
 		integer(i1), intent(in) :: key
@@ -6920,6 +7648,7 @@ module collections_map_int8_logical
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -7020,7 +7749,97 @@ module collections_map_int8_logical
 		module procedure :: map_int8_logical_get_iterator
 	end interface
 
+	interface map_int8_logical
+		module procedure :: map_int8_logical_from_array
+		module procedure :: map_int8_logical_from_iterable
+		module procedure :: map_int8_logical_from_array_selector
+		module procedure :: map_int8_logical_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int8_logical_from_array(values) result(this)
+    	type(map_int8_logical) :: this
+		type(map_int8_logical_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int8_logical_from_iterable(source) result(this)
+		type(map_int8_logical) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int8_logical_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int8_logical_from_array_selector(values, f) result(this)
+		type(map_int8_logical) :: this
+		logical, intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i1))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int8_logical_from_iterable_selector(source, f) result(this)
+		type(map_int8_logical) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i1))
+
+
+
+				select type (value => it%current)
+
+				type is (logical)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int8_logical_hash(key) result(hash)
 		integer(i1), intent(in) :: key
@@ -7762,6 +8581,7 @@ module collections_map_int8_string
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -7862,7 +8682,97 @@ module collections_map_int8_string
 		module procedure :: map_int8_string_get_iterator
 	end interface
 
+	interface map_int8_string
+		module procedure :: map_int8_string_from_array
+		module procedure :: map_int8_string_from_iterable
+		module procedure :: map_int8_string_from_array_selector
+		module procedure :: map_int8_string_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int8_string_from_array(values) result(this)
+    	type(map_int8_string) :: this
+		type(map_int8_string_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int8_string_from_iterable(source) result(this)
+		type(map_int8_string) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int8_string_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int8_string_from_array_selector(values, f) result(this)
+		type(map_int8_string) :: this
+		character(*), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i1))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int8_string_from_iterable_selector(source, f) result(this)
+		type(map_int8_string) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i1))
+
+
+
+				select type (value => it%current)
+
+				type is (character(*))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int8_string_hash(key) result(hash)
 		integer(i1), intent(in) :: key
@@ -8608,6 +9518,7 @@ module collections_map_int8_equatable
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -8708,7 +9619,97 @@ module collections_map_int8_equatable
 		module procedure :: map_int8_equatable_get_iterator
 	end interface
 
+	interface map_int8_equatable
+		module procedure :: map_int8_equatable_from_array
+		module procedure :: map_int8_equatable_from_iterable
+		module procedure :: map_int8_equatable_from_array_selector
+		module procedure :: map_int8_equatable_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int8_equatable_from_array(values) result(this)
+    	type(map_int8_equatable) :: this
+		type(map_int8_equatable_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int8_equatable_from_iterable(source) result(this)
+		type(map_int8_equatable) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int8_equatable_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int8_equatable_from_array_selector(values, f) result(this)
+		type(map_int8_equatable) :: this
+		class(equatable), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i1))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int8_equatable_from_iterable_selector(source, f) result(this)
+		type(map_int8_equatable) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i1))
+
+
+
+				select type (value => it%current)
+
+				class is (equatable)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int8_equatable_hash(key) result(hash)
 		integer(i1), intent(in) :: key
@@ -9455,6 +10456,7 @@ module collections_map_int8_object
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -9555,7 +10557,97 @@ module collections_map_int8_object
 		module procedure :: map_int8_object_get_iterator
 	end interface
 
+	interface map_int8_object
+		module procedure :: map_int8_object_from_array
+		module procedure :: map_int8_object_from_iterable
+		module procedure :: map_int8_object_from_array_selector
+		module procedure :: map_int8_object_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int8_object_from_array(values) result(this)
+    	type(map_int8_object) :: this
+		type(map_int8_object_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int8_object_from_iterable(source) result(this)
+		type(map_int8_object) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int8_object_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int8_object_from_array_selector(values, f) result(this)
+		type(map_int8_object) :: this
+		class(object), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i1))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int8_object_from_iterable_selector(source, f) result(this)
+		type(map_int8_object) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i1))
+
+
+
+				select type (value => it%current)
+
+				class is (object)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int8_object_hash(key) result(hash)
 		integer(i1), intent(in) :: key
@@ -10302,6 +11394,7 @@ module collections_map_int8_any
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -10402,7 +11495,97 @@ module collections_map_int8_any
 		module procedure :: map_int8_any_get_iterator
 	end interface
 
+	interface map_int8_any
+		module procedure :: map_int8_any_from_array
+		module procedure :: map_int8_any_from_iterable
+		module procedure :: map_int8_any_from_array_selector
+		module procedure :: map_int8_any_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int8_any_from_array(values) result(this)
+    	type(map_int8_any) :: this
+		type(map_int8_any_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int8_any_from_iterable(source) result(this)
+		type(map_int8_any) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int8_any_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int8_any_from_array_selector(values, f) result(this)
+		type(map_int8_any) :: this
+		class(*), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i1))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int8_any_from_iterable_selector(source, f) result(this)
+		type(map_int8_any) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i1))
+
+
+
+				select type (value => it%current)
+
+				class default
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int8_any_hash(key) result(hash)
 		integer(i1), intent(in) :: key
@@ -11150,6 +12333,7 @@ module collections_map_int16_int8
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -11250,7 +12434,97 @@ module collections_map_int16_int8
 		module procedure :: map_int16_int8_get_iterator
 	end interface
 
+	interface map_int16_int8
+		module procedure :: map_int16_int8_from_array
+		module procedure :: map_int16_int8_from_iterable
+		module procedure :: map_int16_int8_from_array_selector
+		module procedure :: map_int16_int8_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int16_int8_from_array(values) result(this)
+    	type(map_int16_int8) :: this
+		type(map_int16_int8_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int16_int8_from_iterable(source) result(this)
+		type(map_int16_int8) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int16_int8_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int16_int8_from_array_selector(values, f) result(this)
+		type(map_int16_int8) :: this
+		integer(i1), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i2))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int16_int8_from_iterable_selector(source, f) result(this)
+		type(map_int16_int8) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i2))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i1))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int16_int8_hash(key) result(hash)
 		integer(i2), intent(in) :: key
@@ -11992,6 +13266,7 @@ module collections_map_int16_int16
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -12092,7 +13367,97 @@ module collections_map_int16_int16
 		module procedure :: map_int16_int16_get_iterator
 	end interface
 
+	interface map_int16_int16
+		module procedure :: map_int16_int16_from_array
+		module procedure :: map_int16_int16_from_iterable
+		module procedure :: map_int16_int16_from_array_selector
+		module procedure :: map_int16_int16_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int16_int16_from_array(values) result(this)
+    	type(map_int16_int16) :: this
+		type(map_int16_int16_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int16_int16_from_iterable(source) result(this)
+		type(map_int16_int16) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int16_int16_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int16_int16_from_array_selector(values, f) result(this)
+		type(map_int16_int16) :: this
+		integer(i2), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i2))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int16_int16_from_iterable_selector(source, f) result(this)
+		type(map_int16_int16) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i2))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i2))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int16_int16_hash(key) result(hash)
 		integer(i2), intent(in) :: key
@@ -12834,6 +14199,7 @@ module collections_map_int16_int32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -12934,7 +14300,97 @@ module collections_map_int16_int32
 		module procedure :: map_int16_int32_get_iterator
 	end interface
 
+	interface map_int16_int32
+		module procedure :: map_int16_int32_from_array
+		module procedure :: map_int16_int32_from_iterable
+		module procedure :: map_int16_int32_from_array_selector
+		module procedure :: map_int16_int32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int16_int32_from_array(values) result(this)
+    	type(map_int16_int32) :: this
+		type(map_int16_int32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int16_int32_from_iterable(source) result(this)
+		type(map_int16_int32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int16_int32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int16_int32_from_array_selector(values, f) result(this)
+		type(map_int16_int32) :: this
+		integer(i4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i2))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int16_int32_from_iterable_selector(source, f) result(this)
+		type(map_int16_int32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i2))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int16_int32_hash(key) result(hash)
 		integer(i2), intent(in) :: key
@@ -13676,6 +15132,7 @@ module collections_map_int16_int64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -13776,7 +15233,97 @@ module collections_map_int16_int64
 		module procedure :: map_int16_int64_get_iterator
 	end interface
 
+	interface map_int16_int64
+		module procedure :: map_int16_int64_from_array
+		module procedure :: map_int16_int64_from_iterable
+		module procedure :: map_int16_int64_from_array_selector
+		module procedure :: map_int16_int64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int16_int64_from_array(values) result(this)
+    	type(map_int16_int64) :: this
+		type(map_int16_int64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int16_int64_from_iterable(source) result(this)
+		type(map_int16_int64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int16_int64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int16_int64_from_array_selector(values, f) result(this)
+		type(map_int16_int64) :: this
+		integer(i8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i2))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int16_int64_from_iterable_selector(source, f) result(this)
+		type(map_int16_int64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i2))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int16_int64_hash(key) result(hash)
 		integer(i2), intent(in) :: key
@@ -14518,6 +16065,7 @@ module collections_map_int16_real32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -14618,7 +16166,97 @@ module collections_map_int16_real32
 		module procedure :: map_int16_real32_get_iterator
 	end interface
 
+	interface map_int16_real32
+		module procedure :: map_int16_real32_from_array
+		module procedure :: map_int16_real32_from_iterable
+		module procedure :: map_int16_real32_from_array_selector
+		module procedure :: map_int16_real32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int16_real32_from_array(values) result(this)
+    	type(map_int16_real32) :: this
+		type(map_int16_real32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int16_real32_from_iterable(source) result(this)
+		type(map_int16_real32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int16_real32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int16_real32_from_array_selector(values, f) result(this)
+		type(map_int16_real32) :: this
+		real(r4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i2))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int16_real32_from_iterable_selector(source, f) result(this)
+		type(map_int16_real32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i2))
+
+
+
+				select type (value => it%current)
+
+				type is (real(r4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int16_real32_hash(key) result(hash)
 		integer(i2), intent(in) :: key
@@ -15360,6 +16998,7 @@ module collections_map_int16_real64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -15460,7 +17099,97 @@ module collections_map_int16_real64
 		module procedure :: map_int16_real64_get_iterator
 	end interface
 
+	interface map_int16_real64
+		module procedure :: map_int16_real64_from_array
+		module procedure :: map_int16_real64_from_iterable
+		module procedure :: map_int16_real64_from_array_selector
+		module procedure :: map_int16_real64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int16_real64_from_array(values) result(this)
+    	type(map_int16_real64) :: this
+		type(map_int16_real64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int16_real64_from_iterable(source) result(this)
+		type(map_int16_real64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int16_real64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int16_real64_from_array_selector(values, f) result(this)
+		type(map_int16_real64) :: this
+		real(r8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i2))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int16_real64_from_iterable_selector(source, f) result(this)
+		type(map_int16_real64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i2))
+
+
+
+				select type (value => it%current)
+
+				type is (real(r8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int16_real64_hash(key) result(hash)
 		integer(i2), intent(in) :: key
@@ -16204,6 +17933,7 @@ module collections_map_int16_complex32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -16304,7 +18034,97 @@ module collections_map_int16_complex32
 		module procedure :: map_int16_complex32_get_iterator
 	end interface
 
+	interface map_int16_complex32
+		module procedure :: map_int16_complex32_from_array
+		module procedure :: map_int16_complex32_from_iterable
+		module procedure :: map_int16_complex32_from_array_selector
+		module procedure :: map_int16_complex32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int16_complex32_from_array(values) result(this)
+    	type(map_int16_complex32) :: this
+		type(map_int16_complex32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int16_complex32_from_iterable(source) result(this)
+		type(map_int16_complex32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int16_complex32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int16_complex32_from_array_selector(values, f) result(this)
+		type(map_int16_complex32) :: this
+		complex(r4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i2))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int16_complex32_from_iterable_selector(source, f) result(this)
+		type(map_int16_complex32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i2))
+
+
+
+				select type (value => it%current)
+
+				type is (complex(r4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int16_complex32_hash(key) result(hash)
 		integer(i2), intent(in) :: key
@@ -17046,6 +18866,7 @@ module collections_map_int16_complex64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -17146,7 +18967,97 @@ module collections_map_int16_complex64
 		module procedure :: map_int16_complex64_get_iterator
 	end interface
 
+	interface map_int16_complex64
+		module procedure :: map_int16_complex64_from_array
+		module procedure :: map_int16_complex64_from_iterable
+		module procedure :: map_int16_complex64_from_array_selector
+		module procedure :: map_int16_complex64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int16_complex64_from_array(values) result(this)
+    	type(map_int16_complex64) :: this
+		type(map_int16_complex64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int16_complex64_from_iterable(source) result(this)
+		type(map_int16_complex64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int16_complex64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int16_complex64_from_array_selector(values, f) result(this)
+		type(map_int16_complex64) :: this
+		complex(r8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i2))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int16_complex64_from_iterable_selector(source, f) result(this)
+		type(map_int16_complex64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i2))
+
+
+
+				select type (value => it%current)
+
+				type is (complex(r8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int16_complex64_hash(key) result(hash)
 		integer(i2), intent(in) :: key
@@ -17890,6 +19801,7 @@ module collections_map_int16_logical
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -17990,7 +19902,97 @@ module collections_map_int16_logical
 		module procedure :: map_int16_logical_get_iterator
 	end interface
 
+	interface map_int16_logical
+		module procedure :: map_int16_logical_from_array
+		module procedure :: map_int16_logical_from_iterable
+		module procedure :: map_int16_logical_from_array_selector
+		module procedure :: map_int16_logical_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int16_logical_from_array(values) result(this)
+    	type(map_int16_logical) :: this
+		type(map_int16_logical_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int16_logical_from_iterable(source) result(this)
+		type(map_int16_logical) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int16_logical_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int16_logical_from_array_selector(values, f) result(this)
+		type(map_int16_logical) :: this
+		logical, intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i2))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int16_logical_from_iterable_selector(source, f) result(this)
+		type(map_int16_logical) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i2))
+
+
+
+				select type (value => it%current)
+
+				type is (logical)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int16_logical_hash(key) result(hash)
 		integer(i2), intent(in) :: key
@@ -18732,6 +20734,7 @@ module collections_map_int16_string
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -18832,7 +20835,97 @@ module collections_map_int16_string
 		module procedure :: map_int16_string_get_iterator
 	end interface
 
+	interface map_int16_string
+		module procedure :: map_int16_string_from_array
+		module procedure :: map_int16_string_from_iterable
+		module procedure :: map_int16_string_from_array_selector
+		module procedure :: map_int16_string_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int16_string_from_array(values) result(this)
+    	type(map_int16_string) :: this
+		type(map_int16_string_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int16_string_from_iterable(source) result(this)
+		type(map_int16_string) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int16_string_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int16_string_from_array_selector(values, f) result(this)
+		type(map_int16_string) :: this
+		character(*), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i2))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int16_string_from_iterable_selector(source, f) result(this)
+		type(map_int16_string) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i2))
+
+
+
+				select type (value => it%current)
+
+				type is (character(*))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int16_string_hash(key) result(hash)
 		integer(i2), intent(in) :: key
@@ -19578,6 +21671,7 @@ module collections_map_int16_equatable
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -19678,7 +21772,97 @@ module collections_map_int16_equatable
 		module procedure :: map_int16_equatable_get_iterator
 	end interface
 
+	interface map_int16_equatable
+		module procedure :: map_int16_equatable_from_array
+		module procedure :: map_int16_equatable_from_iterable
+		module procedure :: map_int16_equatable_from_array_selector
+		module procedure :: map_int16_equatable_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int16_equatable_from_array(values) result(this)
+    	type(map_int16_equatable) :: this
+		type(map_int16_equatable_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int16_equatable_from_iterable(source) result(this)
+		type(map_int16_equatable) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int16_equatable_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int16_equatable_from_array_selector(values, f) result(this)
+		type(map_int16_equatable) :: this
+		class(equatable), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i2))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int16_equatable_from_iterable_selector(source, f) result(this)
+		type(map_int16_equatable) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i2))
+
+
+
+				select type (value => it%current)
+
+				class is (equatable)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int16_equatable_hash(key) result(hash)
 		integer(i2), intent(in) :: key
@@ -20425,6 +22609,7 @@ module collections_map_int16_object
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -20525,7 +22710,97 @@ module collections_map_int16_object
 		module procedure :: map_int16_object_get_iterator
 	end interface
 
+	interface map_int16_object
+		module procedure :: map_int16_object_from_array
+		module procedure :: map_int16_object_from_iterable
+		module procedure :: map_int16_object_from_array_selector
+		module procedure :: map_int16_object_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int16_object_from_array(values) result(this)
+    	type(map_int16_object) :: this
+		type(map_int16_object_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int16_object_from_iterable(source) result(this)
+		type(map_int16_object) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int16_object_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int16_object_from_array_selector(values, f) result(this)
+		type(map_int16_object) :: this
+		class(object), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i2))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int16_object_from_iterable_selector(source, f) result(this)
+		type(map_int16_object) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i2))
+
+
+
+				select type (value => it%current)
+
+				class is (object)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int16_object_hash(key) result(hash)
 		integer(i2), intent(in) :: key
@@ -21272,6 +23547,7 @@ module collections_map_int16_any
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -21372,7 +23648,97 @@ module collections_map_int16_any
 		module procedure :: map_int16_any_get_iterator
 	end interface
 
+	interface map_int16_any
+		module procedure :: map_int16_any_from_array
+		module procedure :: map_int16_any_from_iterable
+		module procedure :: map_int16_any_from_array_selector
+		module procedure :: map_int16_any_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int16_any_from_array(values) result(this)
+    	type(map_int16_any) :: this
+		type(map_int16_any_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int16_any_from_iterable(source) result(this)
+		type(map_int16_any) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int16_any_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int16_any_from_array_selector(values, f) result(this)
+		type(map_int16_any) :: this
+		class(*), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i2))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int16_any_from_iterable_selector(source, f) result(this)
+		type(map_int16_any) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i2))
+
+
+
+				select type (value => it%current)
+
+				class default
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int16_any_hash(key) result(hash)
 		integer(i2), intent(in) :: key
@@ -22120,6 +24486,7 @@ module collections_map_int32_int8
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -22220,7 +24587,97 @@ module collections_map_int32_int8
 		module procedure :: map_int32_int8_get_iterator
 	end interface
 
+	interface map_int32_int8
+		module procedure :: map_int32_int8_from_array
+		module procedure :: map_int32_int8_from_iterable
+		module procedure :: map_int32_int8_from_array_selector
+		module procedure :: map_int32_int8_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int32_int8_from_array(values) result(this)
+    	type(map_int32_int8) :: this
+		type(map_int32_int8_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int32_int8_from_iterable(source) result(this)
+		type(map_int32_int8) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int32_int8_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int32_int8_from_array_selector(values, f) result(this)
+		type(map_int32_int8) :: this
+		integer(i1), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int32_int8_from_iterable_selector(source, f) result(this)
+		type(map_int32_int8) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i4))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i1))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int32_int8_hash(key) result(hash)
 		integer(i4), intent(in) :: key
@@ -22962,6 +25419,7 @@ module collections_map_int32_int16
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -23062,7 +25520,97 @@ module collections_map_int32_int16
 		module procedure :: map_int32_int16_get_iterator
 	end interface
 
+	interface map_int32_int16
+		module procedure :: map_int32_int16_from_array
+		module procedure :: map_int32_int16_from_iterable
+		module procedure :: map_int32_int16_from_array_selector
+		module procedure :: map_int32_int16_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int32_int16_from_array(values) result(this)
+    	type(map_int32_int16) :: this
+		type(map_int32_int16_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int32_int16_from_iterable(source) result(this)
+		type(map_int32_int16) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int32_int16_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int32_int16_from_array_selector(values, f) result(this)
+		type(map_int32_int16) :: this
+		integer(i2), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int32_int16_from_iterable_selector(source, f) result(this)
+		type(map_int32_int16) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i4))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i2))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int32_int16_hash(key) result(hash)
 		integer(i4), intent(in) :: key
@@ -23804,6 +26352,7 @@ module collections_map_int32_int32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -23904,7 +26453,97 @@ module collections_map_int32_int32
 		module procedure :: map_int32_int32_get_iterator
 	end interface
 
+	interface map_int32_int32
+		module procedure :: map_int32_int32_from_array
+		module procedure :: map_int32_int32_from_iterable
+		module procedure :: map_int32_int32_from_array_selector
+		module procedure :: map_int32_int32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int32_int32_from_array(values) result(this)
+    	type(map_int32_int32) :: this
+		type(map_int32_int32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int32_int32_from_iterable(source) result(this)
+		type(map_int32_int32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int32_int32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int32_int32_from_array_selector(values, f) result(this)
+		type(map_int32_int32) :: this
+		integer(i4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int32_int32_from_iterable_selector(source, f) result(this)
+		type(map_int32_int32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i4))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int32_int32_hash(key) result(hash)
 		integer(i4), intent(in) :: key
@@ -24646,6 +27285,7 @@ module collections_map_int32_int64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -24746,7 +27386,97 @@ module collections_map_int32_int64
 		module procedure :: map_int32_int64_get_iterator
 	end interface
 
+	interface map_int32_int64
+		module procedure :: map_int32_int64_from_array
+		module procedure :: map_int32_int64_from_iterable
+		module procedure :: map_int32_int64_from_array_selector
+		module procedure :: map_int32_int64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int32_int64_from_array(values) result(this)
+    	type(map_int32_int64) :: this
+		type(map_int32_int64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int32_int64_from_iterable(source) result(this)
+		type(map_int32_int64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int32_int64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int32_int64_from_array_selector(values, f) result(this)
+		type(map_int32_int64) :: this
+		integer(i8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int32_int64_from_iterable_selector(source, f) result(this)
+		type(map_int32_int64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i4))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int32_int64_hash(key) result(hash)
 		integer(i4), intent(in) :: key
@@ -25488,6 +28218,7 @@ module collections_map_int32_real32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -25588,7 +28319,97 @@ module collections_map_int32_real32
 		module procedure :: map_int32_real32_get_iterator
 	end interface
 
+	interface map_int32_real32
+		module procedure :: map_int32_real32_from_array
+		module procedure :: map_int32_real32_from_iterable
+		module procedure :: map_int32_real32_from_array_selector
+		module procedure :: map_int32_real32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int32_real32_from_array(values) result(this)
+    	type(map_int32_real32) :: this
+		type(map_int32_real32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int32_real32_from_iterable(source) result(this)
+		type(map_int32_real32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int32_real32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int32_real32_from_array_selector(values, f) result(this)
+		type(map_int32_real32) :: this
+		real(r4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int32_real32_from_iterable_selector(source, f) result(this)
+		type(map_int32_real32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i4))
+
+
+
+				select type (value => it%current)
+
+				type is (real(r4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int32_real32_hash(key) result(hash)
 		integer(i4), intent(in) :: key
@@ -26330,6 +29151,7 @@ module collections_map_int32_real64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -26430,7 +29252,97 @@ module collections_map_int32_real64
 		module procedure :: map_int32_real64_get_iterator
 	end interface
 
+	interface map_int32_real64
+		module procedure :: map_int32_real64_from_array
+		module procedure :: map_int32_real64_from_iterable
+		module procedure :: map_int32_real64_from_array_selector
+		module procedure :: map_int32_real64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int32_real64_from_array(values) result(this)
+    	type(map_int32_real64) :: this
+		type(map_int32_real64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int32_real64_from_iterable(source) result(this)
+		type(map_int32_real64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int32_real64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int32_real64_from_array_selector(values, f) result(this)
+		type(map_int32_real64) :: this
+		real(r8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int32_real64_from_iterable_selector(source, f) result(this)
+		type(map_int32_real64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i4))
+
+
+
+				select type (value => it%current)
+
+				type is (real(r8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int32_real64_hash(key) result(hash)
 		integer(i4), intent(in) :: key
@@ -27174,6 +30086,7 @@ module collections_map_int32_complex32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -27274,7 +30187,97 @@ module collections_map_int32_complex32
 		module procedure :: map_int32_complex32_get_iterator
 	end interface
 
+	interface map_int32_complex32
+		module procedure :: map_int32_complex32_from_array
+		module procedure :: map_int32_complex32_from_iterable
+		module procedure :: map_int32_complex32_from_array_selector
+		module procedure :: map_int32_complex32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int32_complex32_from_array(values) result(this)
+    	type(map_int32_complex32) :: this
+		type(map_int32_complex32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int32_complex32_from_iterable(source) result(this)
+		type(map_int32_complex32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int32_complex32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int32_complex32_from_array_selector(values, f) result(this)
+		type(map_int32_complex32) :: this
+		complex(r4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int32_complex32_from_iterable_selector(source, f) result(this)
+		type(map_int32_complex32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i4))
+
+
+
+				select type (value => it%current)
+
+				type is (complex(r4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int32_complex32_hash(key) result(hash)
 		integer(i4), intent(in) :: key
@@ -28016,6 +31019,7 @@ module collections_map_int32_complex64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -28116,7 +31120,97 @@ module collections_map_int32_complex64
 		module procedure :: map_int32_complex64_get_iterator
 	end interface
 
+	interface map_int32_complex64
+		module procedure :: map_int32_complex64_from_array
+		module procedure :: map_int32_complex64_from_iterable
+		module procedure :: map_int32_complex64_from_array_selector
+		module procedure :: map_int32_complex64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int32_complex64_from_array(values) result(this)
+    	type(map_int32_complex64) :: this
+		type(map_int32_complex64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int32_complex64_from_iterable(source) result(this)
+		type(map_int32_complex64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int32_complex64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int32_complex64_from_array_selector(values, f) result(this)
+		type(map_int32_complex64) :: this
+		complex(r8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int32_complex64_from_iterable_selector(source, f) result(this)
+		type(map_int32_complex64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i4))
+
+
+
+				select type (value => it%current)
+
+				type is (complex(r8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int32_complex64_hash(key) result(hash)
 		integer(i4), intent(in) :: key
@@ -28860,6 +31954,7 @@ module collections_map_int32_logical
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -28960,7 +32055,97 @@ module collections_map_int32_logical
 		module procedure :: map_int32_logical_get_iterator
 	end interface
 
+	interface map_int32_logical
+		module procedure :: map_int32_logical_from_array
+		module procedure :: map_int32_logical_from_iterable
+		module procedure :: map_int32_logical_from_array_selector
+		module procedure :: map_int32_logical_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int32_logical_from_array(values) result(this)
+    	type(map_int32_logical) :: this
+		type(map_int32_logical_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int32_logical_from_iterable(source) result(this)
+		type(map_int32_logical) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int32_logical_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int32_logical_from_array_selector(values, f) result(this)
+		type(map_int32_logical) :: this
+		logical, intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int32_logical_from_iterable_selector(source, f) result(this)
+		type(map_int32_logical) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i4))
+
+
+
+				select type (value => it%current)
+
+				type is (logical)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int32_logical_hash(key) result(hash)
 		integer(i4), intent(in) :: key
@@ -29702,6 +32887,7 @@ module collections_map_int32_string
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -29802,7 +32988,97 @@ module collections_map_int32_string
 		module procedure :: map_int32_string_get_iterator
 	end interface
 
+	interface map_int32_string
+		module procedure :: map_int32_string_from_array
+		module procedure :: map_int32_string_from_iterable
+		module procedure :: map_int32_string_from_array_selector
+		module procedure :: map_int32_string_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int32_string_from_array(values) result(this)
+    	type(map_int32_string) :: this
+		type(map_int32_string_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int32_string_from_iterable(source) result(this)
+		type(map_int32_string) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int32_string_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int32_string_from_array_selector(values, f) result(this)
+		type(map_int32_string) :: this
+		character(*), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int32_string_from_iterable_selector(source, f) result(this)
+		type(map_int32_string) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i4))
+
+
+
+				select type (value => it%current)
+
+				type is (character(*))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int32_string_hash(key) result(hash)
 		integer(i4), intent(in) :: key
@@ -30548,6 +33824,7 @@ module collections_map_int32_equatable
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -30648,7 +33925,97 @@ module collections_map_int32_equatable
 		module procedure :: map_int32_equatable_get_iterator
 	end interface
 
+	interface map_int32_equatable
+		module procedure :: map_int32_equatable_from_array
+		module procedure :: map_int32_equatable_from_iterable
+		module procedure :: map_int32_equatable_from_array_selector
+		module procedure :: map_int32_equatable_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int32_equatable_from_array(values) result(this)
+    	type(map_int32_equatable) :: this
+		type(map_int32_equatable_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int32_equatable_from_iterable(source) result(this)
+		type(map_int32_equatable) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int32_equatable_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int32_equatable_from_array_selector(values, f) result(this)
+		type(map_int32_equatable) :: this
+		class(equatable), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int32_equatable_from_iterable_selector(source, f) result(this)
+		type(map_int32_equatable) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i4))
+
+
+
+				select type (value => it%current)
+
+				class is (equatable)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int32_equatable_hash(key) result(hash)
 		integer(i4), intent(in) :: key
@@ -31395,6 +34762,7 @@ module collections_map_int32_object
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -31495,7 +34863,97 @@ module collections_map_int32_object
 		module procedure :: map_int32_object_get_iterator
 	end interface
 
+	interface map_int32_object
+		module procedure :: map_int32_object_from_array
+		module procedure :: map_int32_object_from_iterable
+		module procedure :: map_int32_object_from_array_selector
+		module procedure :: map_int32_object_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int32_object_from_array(values) result(this)
+    	type(map_int32_object) :: this
+		type(map_int32_object_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int32_object_from_iterable(source) result(this)
+		type(map_int32_object) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int32_object_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int32_object_from_array_selector(values, f) result(this)
+		type(map_int32_object) :: this
+		class(object), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int32_object_from_iterable_selector(source, f) result(this)
+		type(map_int32_object) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i4))
+
+
+
+				select type (value => it%current)
+
+				class is (object)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int32_object_hash(key) result(hash)
 		integer(i4), intent(in) :: key
@@ -32242,6 +35700,7 @@ module collections_map_int32_any
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -32342,7 +35801,97 @@ module collections_map_int32_any
 		module procedure :: map_int32_any_get_iterator
 	end interface
 
+	interface map_int32_any
+		module procedure :: map_int32_any_from_array
+		module procedure :: map_int32_any_from_iterable
+		module procedure :: map_int32_any_from_array_selector
+		module procedure :: map_int32_any_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int32_any_from_array(values) result(this)
+    	type(map_int32_any) :: this
+		type(map_int32_any_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int32_any_from_iterable(source) result(this)
+		type(map_int32_any) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int32_any_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int32_any_from_array_selector(values, f) result(this)
+		type(map_int32_any) :: this
+		class(*), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int32_any_from_iterable_selector(source, f) result(this)
+		type(map_int32_any) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i4))
+
+
+
+				select type (value => it%current)
+
+				class default
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int32_any_hash(key) result(hash)
 		integer(i4), intent(in) :: key
@@ -33090,6 +36639,7 @@ module collections_map_int64_int8
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -33190,7 +36740,97 @@ module collections_map_int64_int8
 		module procedure :: map_int64_int8_get_iterator
 	end interface
 
+	interface map_int64_int8
+		module procedure :: map_int64_int8_from_array
+		module procedure :: map_int64_int8_from_iterable
+		module procedure :: map_int64_int8_from_array_selector
+		module procedure :: map_int64_int8_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int64_int8_from_array(values) result(this)
+    	type(map_int64_int8) :: this
+		type(map_int64_int8_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int64_int8_from_iterable(source) result(this)
+		type(map_int64_int8) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int64_int8_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int64_int8_from_array_selector(values, f) result(this)
+		type(map_int64_int8) :: this
+		integer(i1), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int64_int8_from_iterable_selector(source, f) result(this)
+		type(map_int64_int8) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i8))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i1))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int64_int8_hash(key) result(hash)
 		integer(i8), intent(in) :: key
@@ -33932,6 +37572,7 @@ module collections_map_int64_int16
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -34032,7 +37673,97 @@ module collections_map_int64_int16
 		module procedure :: map_int64_int16_get_iterator
 	end interface
 
+	interface map_int64_int16
+		module procedure :: map_int64_int16_from_array
+		module procedure :: map_int64_int16_from_iterable
+		module procedure :: map_int64_int16_from_array_selector
+		module procedure :: map_int64_int16_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int64_int16_from_array(values) result(this)
+    	type(map_int64_int16) :: this
+		type(map_int64_int16_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int64_int16_from_iterable(source) result(this)
+		type(map_int64_int16) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int64_int16_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int64_int16_from_array_selector(values, f) result(this)
+		type(map_int64_int16) :: this
+		integer(i2), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int64_int16_from_iterable_selector(source, f) result(this)
+		type(map_int64_int16) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i8))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i2))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int64_int16_hash(key) result(hash)
 		integer(i8), intent(in) :: key
@@ -34774,6 +38505,7 @@ module collections_map_int64_int32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -34874,7 +38606,97 @@ module collections_map_int64_int32
 		module procedure :: map_int64_int32_get_iterator
 	end interface
 
+	interface map_int64_int32
+		module procedure :: map_int64_int32_from_array
+		module procedure :: map_int64_int32_from_iterable
+		module procedure :: map_int64_int32_from_array_selector
+		module procedure :: map_int64_int32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int64_int32_from_array(values) result(this)
+    	type(map_int64_int32) :: this
+		type(map_int64_int32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int64_int32_from_iterable(source) result(this)
+		type(map_int64_int32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int64_int32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int64_int32_from_array_selector(values, f) result(this)
+		type(map_int64_int32) :: this
+		integer(i4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int64_int32_from_iterable_selector(source, f) result(this)
+		type(map_int64_int32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i8))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int64_int32_hash(key) result(hash)
 		integer(i8), intent(in) :: key
@@ -35616,6 +39438,7 @@ module collections_map_int64_int64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -35716,7 +39539,97 @@ module collections_map_int64_int64
 		module procedure :: map_int64_int64_get_iterator
 	end interface
 
+	interface map_int64_int64
+		module procedure :: map_int64_int64_from_array
+		module procedure :: map_int64_int64_from_iterable
+		module procedure :: map_int64_int64_from_array_selector
+		module procedure :: map_int64_int64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int64_int64_from_array(values) result(this)
+    	type(map_int64_int64) :: this
+		type(map_int64_int64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int64_int64_from_iterable(source) result(this)
+		type(map_int64_int64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int64_int64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int64_int64_from_array_selector(values, f) result(this)
+		type(map_int64_int64) :: this
+		integer(i8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int64_int64_from_iterable_selector(source, f) result(this)
+		type(map_int64_int64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i8))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int64_int64_hash(key) result(hash)
 		integer(i8), intent(in) :: key
@@ -36458,6 +40371,7 @@ module collections_map_int64_real32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -36558,7 +40472,97 @@ module collections_map_int64_real32
 		module procedure :: map_int64_real32_get_iterator
 	end interface
 
+	interface map_int64_real32
+		module procedure :: map_int64_real32_from_array
+		module procedure :: map_int64_real32_from_iterable
+		module procedure :: map_int64_real32_from_array_selector
+		module procedure :: map_int64_real32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int64_real32_from_array(values) result(this)
+    	type(map_int64_real32) :: this
+		type(map_int64_real32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int64_real32_from_iterable(source) result(this)
+		type(map_int64_real32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int64_real32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int64_real32_from_array_selector(values, f) result(this)
+		type(map_int64_real32) :: this
+		real(r4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int64_real32_from_iterable_selector(source, f) result(this)
+		type(map_int64_real32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i8))
+
+
+
+				select type (value => it%current)
+
+				type is (real(r4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int64_real32_hash(key) result(hash)
 		integer(i8), intent(in) :: key
@@ -37300,6 +41304,7 @@ module collections_map_int64_real64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -37400,7 +41405,97 @@ module collections_map_int64_real64
 		module procedure :: map_int64_real64_get_iterator
 	end interface
 
+	interface map_int64_real64
+		module procedure :: map_int64_real64_from_array
+		module procedure :: map_int64_real64_from_iterable
+		module procedure :: map_int64_real64_from_array_selector
+		module procedure :: map_int64_real64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int64_real64_from_array(values) result(this)
+    	type(map_int64_real64) :: this
+		type(map_int64_real64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int64_real64_from_iterable(source) result(this)
+		type(map_int64_real64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int64_real64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int64_real64_from_array_selector(values, f) result(this)
+		type(map_int64_real64) :: this
+		real(r8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int64_real64_from_iterable_selector(source, f) result(this)
+		type(map_int64_real64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i8))
+
+
+
+				select type (value => it%current)
+
+				type is (real(r8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int64_real64_hash(key) result(hash)
 		integer(i8), intent(in) :: key
@@ -38144,6 +42239,7 @@ module collections_map_int64_complex32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -38244,7 +42340,97 @@ module collections_map_int64_complex32
 		module procedure :: map_int64_complex32_get_iterator
 	end interface
 
+	interface map_int64_complex32
+		module procedure :: map_int64_complex32_from_array
+		module procedure :: map_int64_complex32_from_iterable
+		module procedure :: map_int64_complex32_from_array_selector
+		module procedure :: map_int64_complex32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int64_complex32_from_array(values) result(this)
+    	type(map_int64_complex32) :: this
+		type(map_int64_complex32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int64_complex32_from_iterable(source) result(this)
+		type(map_int64_complex32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int64_complex32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int64_complex32_from_array_selector(values, f) result(this)
+		type(map_int64_complex32) :: this
+		complex(r4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int64_complex32_from_iterable_selector(source, f) result(this)
+		type(map_int64_complex32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i8))
+
+
+
+				select type (value => it%current)
+
+				type is (complex(r4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int64_complex32_hash(key) result(hash)
 		integer(i8), intent(in) :: key
@@ -38986,6 +43172,7 @@ module collections_map_int64_complex64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -39086,7 +43273,97 @@ module collections_map_int64_complex64
 		module procedure :: map_int64_complex64_get_iterator
 	end interface
 
+	interface map_int64_complex64
+		module procedure :: map_int64_complex64_from_array
+		module procedure :: map_int64_complex64_from_iterable
+		module procedure :: map_int64_complex64_from_array_selector
+		module procedure :: map_int64_complex64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int64_complex64_from_array(values) result(this)
+    	type(map_int64_complex64) :: this
+		type(map_int64_complex64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int64_complex64_from_iterable(source) result(this)
+		type(map_int64_complex64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int64_complex64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int64_complex64_from_array_selector(values, f) result(this)
+		type(map_int64_complex64) :: this
+		complex(r8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int64_complex64_from_iterable_selector(source, f) result(this)
+		type(map_int64_complex64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i8))
+
+
+
+				select type (value => it%current)
+
+				type is (complex(r8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int64_complex64_hash(key) result(hash)
 		integer(i8), intent(in) :: key
@@ -39830,6 +44107,7 @@ module collections_map_int64_logical
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -39930,7 +44208,97 @@ module collections_map_int64_logical
 		module procedure :: map_int64_logical_get_iterator
 	end interface
 
+	interface map_int64_logical
+		module procedure :: map_int64_logical_from_array
+		module procedure :: map_int64_logical_from_iterable
+		module procedure :: map_int64_logical_from_array_selector
+		module procedure :: map_int64_logical_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int64_logical_from_array(values) result(this)
+    	type(map_int64_logical) :: this
+		type(map_int64_logical_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int64_logical_from_iterable(source) result(this)
+		type(map_int64_logical) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int64_logical_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int64_logical_from_array_selector(values, f) result(this)
+		type(map_int64_logical) :: this
+		logical, intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int64_logical_from_iterable_selector(source, f) result(this)
+		type(map_int64_logical) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i8))
+
+
+
+				select type (value => it%current)
+
+				type is (logical)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int64_logical_hash(key) result(hash)
 		integer(i8), intent(in) :: key
@@ -40672,6 +45040,7 @@ module collections_map_int64_string
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -40772,7 +45141,97 @@ module collections_map_int64_string
 		module procedure :: map_int64_string_get_iterator
 	end interface
 
+	interface map_int64_string
+		module procedure :: map_int64_string_from_array
+		module procedure :: map_int64_string_from_iterable
+		module procedure :: map_int64_string_from_array_selector
+		module procedure :: map_int64_string_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int64_string_from_array(values) result(this)
+    	type(map_int64_string) :: this
+		type(map_int64_string_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int64_string_from_iterable(source) result(this)
+		type(map_int64_string) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int64_string_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int64_string_from_array_selector(values, f) result(this)
+		type(map_int64_string) :: this
+		character(*), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int64_string_from_iterable_selector(source, f) result(this)
+		type(map_int64_string) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i8))
+
+
+
+				select type (value => it%current)
+
+				type is (character(*))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int64_string_hash(key) result(hash)
 		integer(i8), intent(in) :: key
@@ -41518,6 +45977,7 @@ module collections_map_int64_equatable
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -41618,7 +46078,97 @@ module collections_map_int64_equatable
 		module procedure :: map_int64_equatable_get_iterator
 	end interface
 
+	interface map_int64_equatable
+		module procedure :: map_int64_equatable_from_array
+		module procedure :: map_int64_equatable_from_iterable
+		module procedure :: map_int64_equatable_from_array_selector
+		module procedure :: map_int64_equatable_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int64_equatable_from_array(values) result(this)
+    	type(map_int64_equatable) :: this
+		type(map_int64_equatable_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int64_equatable_from_iterable(source) result(this)
+		type(map_int64_equatable) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int64_equatable_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int64_equatable_from_array_selector(values, f) result(this)
+		type(map_int64_equatable) :: this
+		class(equatable), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int64_equatable_from_iterable_selector(source, f) result(this)
+		type(map_int64_equatable) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i8))
+
+
+
+				select type (value => it%current)
+
+				class is (equatable)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int64_equatable_hash(key) result(hash)
 		integer(i8), intent(in) :: key
@@ -42365,6 +46915,7 @@ module collections_map_int64_object
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -42465,7 +47016,97 @@ module collections_map_int64_object
 		module procedure :: map_int64_object_get_iterator
 	end interface
 
+	interface map_int64_object
+		module procedure :: map_int64_object_from_array
+		module procedure :: map_int64_object_from_iterable
+		module procedure :: map_int64_object_from_array_selector
+		module procedure :: map_int64_object_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int64_object_from_array(values) result(this)
+    	type(map_int64_object) :: this
+		type(map_int64_object_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int64_object_from_iterable(source) result(this)
+		type(map_int64_object) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int64_object_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int64_object_from_array_selector(values, f) result(this)
+		type(map_int64_object) :: this
+		class(object), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int64_object_from_iterable_selector(source, f) result(this)
+		type(map_int64_object) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i8))
+
+
+
+				select type (value => it%current)
+
+				class is (object)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int64_object_hash(key) result(hash)
 		integer(i8), intent(in) :: key
@@ -43212,6 +47853,7 @@ module collections_map_int64_any
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -43312,7 +47954,97 @@ module collections_map_int64_any
 		module procedure :: map_int64_any_get_iterator
 	end interface
 
+	interface map_int64_any
+		module procedure :: map_int64_any_from_array
+		module procedure :: map_int64_any_from_iterable
+		module procedure :: map_int64_any_from_array_selector
+		module procedure :: map_int64_any_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_int64_any_from_array(values) result(this)
+    	type(map_int64_any) :: this
+		type(map_int64_any_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_int64_any_from_iterable(source) result(this)
+		type(map_int64_any) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_int64_any_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_int64_any_from_array_selector(values, f) result(this)
+		type(map_int64_any) :: this
+		class(*), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (integer(i8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_int64_any_from_iterable_selector(source, f) result(this)
+		type(map_int64_any) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (integer(i8))
+
+
+
+				select type (value => it%current)
+
+				class default
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_int64_any_hash(key) result(hash)
 		integer(i8), intent(in) :: key
@@ -44060,6 +48792,7 @@ module collections_map_real32_int8
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -44160,7 +48893,97 @@ module collections_map_real32_int8
 		module procedure :: map_real32_int8_get_iterator
 	end interface
 
+	interface map_real32_int8
+		module procedure :: map_real32_int8_from_array
+		module procedure :: map_real32_int8_from_iterable
+		module procedure :: map_real32_int8_from_array_selector
+		module procedure :: map_real32_int8_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_real32_int8_from_array(values) result(this)
+    	type(map_real32_int8) :: this
+		type(map_real32_int8_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_real32_int8_from_iterable(source) result(this)
+		type(map_real32_int8) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_real32_int8_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_real32_int8_from_array_selector(values, f) result(this)
+		type(map_real32_int8) :: this
+		integer(i1), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (real(r4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_real32_int8_from_iterable_selector(source, f) result(this)
+		type(map_real32_int8) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (real(r4))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i1))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_real32_int8_hash(key) result(hash)
 		real(r4), intent(in) :: key
@@ -44902,6 +49725,7 @@ module collections_map_real32_int16
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -45002,7 +49826,97 @@ module collections_map_real32_int16
 		module procedure :: map_real32_int16_get_iterator
 	end interface
 
+	interface map_real32_int16
+		module procedure :: map_real32_int16_from_array
+		module procedure :: map_real32_int16_from_iterable
+		module procedure :: map_real32_int16_from_array_selector
+		module procedure :: map_real32_int16_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_real32_int16_from_array(values) result(this)
+    	type(map_real32_int16) :: this
+		type(map_real32_int16_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_real32_int16_from_iterable(source) result(this)
+		type(map_real32_int16) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_real32_int16_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_real32_int16_from_array_selector(values, f) result(this)
+		type(map_real32_int16) :: this
+		integer(i2), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (real(r4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_real32_int16_from_iterable_selector(source, f) result(this)
+		type(map_real32_int16) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (real(r4))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i2))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_real32_int16_hash(key) result(hash)
 		real(r4), intent(in) :: key
@@ -45744,6 +50658,7 @@ module collections_map_real32_int32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -45844,7 +50759,97 @@ module collections_map_real32_int32
 		module procedure :: map_real32_int32_get_iterator
 	end interface
 
+	interface map_real32_int32
+		module procedure :: map_real32_int32_from_array
+		module procedure :: map_real32_int32_from_iterable
+		module procedure :: map_real32_int32_from_array_selector
+		module procedure :: map_real32_int32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_real32_int32_from_array(values) result(this)
+    	type(map_real32_int32) :: this
+		type(map_real32_int32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_real32_int32_from_iterable(source) result(this)
+		type(map_real32_int32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_real32_int32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_real32_int32_from_array_selector(values, f) result(this)
+		type(map_real32_int32) :: this
+		integer(i4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (real(r4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_real32_int32_from_iterable_selector(source, f) result(this)
+		type(map_real32_int32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (real(r4))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_real32_int32_hash(key) result(hash)
 		real(r4), intent(in) :: key
@@ -46586,6 +51591,7 @@ module collections_map_real32_int64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -46686,7 +51692,97 @@ module collections_map_real32_int64
 		module procedure :: map_real32_int64_get_iterator
 	end interface
 
+	interface map_real32_int64
+		module procedure :: map_real32_int64_from_array
+		module procedure :: map_real32_int64_from_iterable
+		module procedure :: map_real32_int64_from_array_selector
+		module procedure :: map_real32_int64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_real32_int64_from_array(values) result(this)
+    	type(map_real32_int64) :: this
+		type(map_real32_int64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_real32_int64_from_iterable(source) result(this)
+		type(map_real32_int64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_real32_int64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_real32_int64_from_array_selector(values, f) result(this)
+		type(map_real32_int64) :: this
+		integer(i8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (real(r4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_real32_int64_from_iterable_selector(source, f) result(this)
+		type(map_real32_int64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (real(r4))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_real32_int64_hash(key) result(hash)
 		real(r4), intent(in) :: key
@@ -47428,6 +52524,7 @@ module collections_map_real32_real32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -47528,7 +52625,97 @@ module collections_map_real32_real32
 		module procedure :: map_real32_real32_get_iterator
 	end interface
 
+	interface map_real32_real32
+		module procedure :: map_real32_real32_from_array
+		module procedure :: map_real32_real32_from_iterable
+		module procedure :: map_real32_real32_from_array_selector
+		module procedure :: map_real32_real32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_real32_real32_from_array(values) result(this)
+    	type(map_real32_real32) :: this
+		type(map_real32_real32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_real32_real32_from_iterable(source) result(this)
+		type(map_real32_real32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_real32_real32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_real32_real32_from_array_selector(values, f) result(this)
+		type(map_real32_real32) :: this
+		real(r4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (real(r4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_real32_real32_from_iterable_selector(source, f) result(this)
+		type(map_real32_real32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (real(r4))
+
+
+
+				select type (value => it%current)
+
+				type is (real(r4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_real32_real32_hash(key) result(hash)
 		real(r4), intent(in) :: key
@@ -48270,6 +53457,7 @@ module collections_map_real32_real64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -48370,7 +53558,97 @@ module collections_map_real32_real64
 		module procedure :: map_real32_real64_get_iterator
 	end interface
 
+	interface map_real32_real64
+		module procedure :: map_real32_real64_from_array
+		module procedure :: map_real32_real64_from_iterable
+		module procedure :: map_real32_real64_from_array_selector
+		module procedure :: map_real32_real64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_real32_real64_from_array(values) result(this)
+    	type(map_real32_real64) :: this
+		type(map_real32_real64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_real32_real64_from_iterable(source) result(this)
+		type(map_real32_real64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_real32_real64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_real32_real64_from_array_selector(values, f) result(this)
+		type(map_real32_real64) :: this
+		real(r8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (real(r4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_real32_real64_from_iterable_selector(source, f) result(this)
+		type(map_real32_real64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (real(r4))
+
+
+
+				select type (value => it%current)
+
+				type is (real(r8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_real32_real64_hash(key) result(hash)
 		real(r4), intent(in) :: key
@@ -49114,6 +54392,7 @@ module collections_map_real32_complex32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -49214,7 +54493,97 @@ module collections_map_real32_complex32
 		module procedure :: map_real32_complex32_get_iterator
 	end interface
 
+	interface map_real32_complex32
+		module procedure :: map_real32_complex32_from_array
+		module procedure :: map_real32_complex32_from_iterable
+		module procedure :: map_real32_complex32_from_array_selector
+		module procedure :: map_real32_complex32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_real32_complex32_from_array(values) result(this)
+    	type(map_real32_complex32) :: this
+		type(map_real32_complex32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_real32_complex32_from_iterable(source) result(this)
+		type(map_real32_complex32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_real32_complex32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_real32_complex32_from_array_selector(values, f) result(this)
+		type(map_real32_complex32) :: this
+		complex(r4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (real(r4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_real32_complex32_from_iterable_selector(source, f) result(this)
+		type(map_real32_complex32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (real(r4))
+
+
+
+				select type (value => it%current)
+
+				type is (complex(r4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_real32_complex32_hash(key) result(hash)
 		real(r4), intent(in) :: key
@@ -49956,6 +55325,7 @@ module collections_map_real32_complex64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -50056,7 +55426,97 @@ module collections_map_real32_complex64
 		module procedure :: map_real32_complex64_get_iterator
 	end interface
 
+	interface map_real32_complex64
+		module procedure :: map_real32_complex64_from_array
+		module procedure :: map_real32_complex64_from_iterable
+		module procedure :: map_real32_complex64_from_array_selector
+		module procedure :: map_real32_complex64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_real32_complex64_from_array(values) result(this)
+    	type(map_real32_complex64) :: this
+		type(map_real32_complex64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_real32_complex64_from_iterable(source) result(this)
+		type(map_real32_complex64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_real32_complex64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_real32_complex64_from_array_selector(values, f) result(this)
+		type(map_real32_complex64) :: this
+		complex(r8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (real(r4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_real32_complex64_from_iterable_selector(source, f) result(this)
+		type(map_real32_complex64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (real(r4))
+
+
+
+				select type (value => it%current)
+
+				type is (complex(r8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_real32_complex64_hash(key) result(hash)
 		real(r4), intent(in) :: key
@@ -50800,6 +56260,7 @@ module collections_map_real32_logical
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -50900,7 +56361,97 @@ module collections_map_real32_logical
 		module procedure :: map_real32_logical_get_iterator
 	end interface
 
+	interface map_real32_logical
+		module procedure :: map_real32_logical_from_array
+		module procedure :: map_real32_logical_from_iterable
+		module procedure :: map_real32_logical_from_array_selector
+		module procedure :: map_real32_logical_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_real32_logical_from_array(values) result(this)
+    	type(map_real32_logical) :: this
+		type(map_real32_logical_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_real32_logical_from_iterable(source) result(this)
+		type(map_real32_logical) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_real32_logical_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_real32_logical_from_array_selector(values, f) result(this)
+		type(map_real32_logical) :: this
+		logical, intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (real(r4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_real32_logical_from_iterable_selector(source, f) result(this)
+		type(map_real32_logical) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (real(r4))
+
+
+
+				select type (value => it%current)
+
+				type is (logical)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_real32_logical_hash(key) result(hash)
 		real(r4), intent(in) :: key
@@ -51642,6 +57193,7 @@ module collections_map_real32_string
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -51742,7 +57294,97 @@ module collections_map_real32_string
 		module procedure :: map_real32_string_get_iterator
 	end interface
 
+	interface map_real32_string
+		module procedure :: map_real32_string_from_array
+		module procedure :: map_real32_string_from_iterable
+		module procedure :: map_real32_string_from_array_selector
+		module procedure :: map_real32_string_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_real32_string_from_array(values) result(this)
+    	type(map_real32_string) :: this
+		type(map_real32_string_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_real32_string_from_iterable(source) result(this)
+		type(map_real32_string) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_real32_string_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_real32_string_from_array_selector(values, f) result(this)
+		type(map_real32_string) :: this
+		character(*), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (real(r4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_real32_string_from_iterable_selector(source, f) result(this)
+		type(map_real32_string) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (real(r4))
+
+
+
+				select type (value => it%current)
+
+				type is (character(*))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_real32_string_hash(key) result(hash)
 		real(r4), intent(in) :: key
@@ -52488,6 +58130,7 @@ module collections_map_real32_equatable
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -52588,7 +58231,97 @@ module collections_map_real32_equatable
 		module procedure :: map_real32_equatable_get_iterator
 	end interface
 
+	interface map_real32_equatable
+		module procedure :: map_real32_equatable_from_array
+		module procedure :: map_real32_equatable_from_iterable
+		module procedure :: map_real32_equatable_from_array_selector
+		module procedure :: map_real32_equatable_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_real32_equatable_from_array(values) result(this)
+    	type(map_real32_equatable) :: this
+		type(map_real32_equatable_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_real32_equatable_from_iterable(source) result(this)
+		type(map_real32_equatable) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_real32_equatable_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_real32_equatable_from_array_selector(values, f) result(this)
+		type(map_real32_equatable) :: this
+		class(equatable), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (real(r4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_real32_equatable_from_iterable_selector(source, f) result(this)
+		type(map_real32_equatable) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (real(r4))
+
+
+
+				select type (value => it%current)
+
+				class is (equatable)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_real32_equatable_hash(key) result(hash)
 		real(r4), intent(in) :: key
@@ -53335,6 +59068,7 @@ module collections_map_real32_object
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -53435,7 +59169,97 @@ module collections_map_real32_object
 		module procedure :: map_real32_object_get_iterator
 	end interface
 
+	interface map_real32_object
+		module procedure :: map_real32_object_from_array
+		module procedure :: map_real32_object_from_iterable
+		module procedure :: map_real32_object_from_array_selector
+		module procedure :: map_real32_object_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_real32_object_from_array(values) result(this)
+    	type(map_real32_object) :: this
+		type(map_real32_object_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_real32_object_from_iterable(source) result(this)
+		type(map_real32_object) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_real32_object_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_real32_object_from_array_selector(values, f) result(this)
+		type(map_real32_object) :: this
+		class(object), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (real(r4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_real32_object_from_iterable_selector(source, f) result(this)
+		type(map_real32_object) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (real(r4))
+
+
+
+				select type (value => it%current)
+
+				class is (object)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_real32_object_hash(key) result(hash)
 		real(r4), intent(in) :: key
@@ -54182,6 +60006,7 @@ module collections_map_real32_any
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -54282,7 +60107,97 @@ module collections_map_real32_any
 		module procedure :: map_real32_any_get_iterator
 	end interface
 
+	interface map_real32_any
+		module procedure :: map_real32_any_from_array
+		module procedure :: map_real32_any_from_iterable
+		module procedure :: map_real32_any_from_array_selector
+		module procedure :: map_real32_any_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_real32_any_from_array(values) result(this)
+    	type(map_real32_any) :: this
+		type(map_real32_any_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_real32_any_from_iterable(source) result(this)
+		type(map_real32_any) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_real32_any_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_real32_any_from_array_selector(values, f) result(this)
+		type(map_real32_any) :: this
+		class(*), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (real(r4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_real32_any_from_iterable_selector(source, f) result(this)
+		type(map_real32_any) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (real(r4))
+
+
+
+				select type (value => it%current)
+
+				class default
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_real32_any_hash(key) result(hash)
 		real(r4), intent(in) :: key
@@ -55030,6 +60945,7 @@ module collections_map_real64_int8
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -55130,7 +61046,97 @@ module collections_map_real64_int8
 		module procedure :: map_real64_int8_get_iterator
 	end interface
 
+	interface map_real64_int8
+		module procedure :: map_real64_int8_from_array
+		module procedure :: map_real64_int8_from_iterable
+		module procedure :: map_real64_int8_from_array_selector
+		module procedure :: map_real64_int8_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_real64_int8_from_array(values) result(this)
+    	type(map_real64_int8) :: this
+		type(map_real64_int8_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_real64_int8_from_iterable(source) result(this)
+		type(map_real64_int8) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_real64_int8_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_real64_int8_from_array_selector(values, f) result(this)
+		type(map_real64_int8) :: this
+		integer(i1), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (real(r8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_real64_int8_from_iterable_selector(source, f) result(this)
+		type(map_real64_int8) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (real(r8))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i1))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_real64_int8_hash(key) result(hash)
 		real(r8), intent(in) :: key
@@ -55872,6 +61878,7 @@ module collections_map_real64_int16
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -55972,7 +61979,97 @@ module collections_map_real64_int16
 		module procedure :: map_real64_int16_get_iterator
 	end interface
 
+	interface map_real64_int16
+		module procedure :: map_real64_int16_from_array
+		module procedure :: map_real64_int16_from_iterable
+		module procedure :: map_real64_int16_from_array_selector
+		module procedure :: map_real64_int16_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_real64_int16_from_array(values) result(this)
+    	type(map_real64_int16) :: this
+		type(map_real64_int16_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_real64_int16_from_iterable(source) result(this)
+		type(map_real64_int16) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_real64_int16_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_real64_int16_from_array_selector(values, f) result(this)
+		type(map_real64_int16) :: this
+		integer(i2), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (real(r8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_real64_int16_from_iterable_selector(source, f) result(this)
+		type(map_real64_int16) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (real(r8))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i2))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_real64_int16_hash(key) result(hash)
 		real(r8), intent(in) :: key
@@ -56714,6 +62811,7 @@ module collections_map_real64_int32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -56814,7 +62912,97 @@ module collections_map_real64_int32
 		module procedure :: map_real64_int32_get_iterator
 	end interface
 
+	interface map_real64_int32
+		module procedure :: map_real64_int32_from_array
+		module procedure :: map_real64_int32_from_iterable
+		module procedure :: map_real64_int32_from_array_selector
+		module procedure :: map_real64_int32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_real64_int32_from_array(values) result(this)
+    	type(map_real64_int32) :: this
+		type(map_real64_int32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_real64_int32_from_iterable(source) result(this)
+		type(map_real64_int32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_real64_int32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_real64_int32_from_array_selector(values, f) result(this)
+		type(map_real64_int32) :: this
+		integer(i4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (real(r8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_real64_int32_from_iterable_selector(source, f) result(this)
+		type(map_real64_int32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (real(r8))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_real64_int32_hash(key) result(hash)
 		real(r8), intent(in) :: key
@@ -57556,6 +63744,7 @@ module collections_map_real64_int64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -57656,7 +63845,97 @@ module collections_map_real64_int64
 		module procedure :: map_real64_int64_get_iterator
 	end interface
 
+	interface map_real64_int64
+		module procedure :: map_real64_int64_from_array
+		module procedure :: map_real64_int64_from_iterable
+		module procedure :: map_real64_int64_from_array_selector
+		module procedure :: map_real64_int64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_real64_int64_from_array(values) result(this)
+    	type(map_real64_int64) :: this
+		type(map_real64_int64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_real64_int64_from_iterable(source) result(this)
+		type(map_real64_int64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_real64_int64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_real64_int64_from_array_selector(values, f) result(this)
+		type(map_real64_int64) :: this
+		integer(i8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (real(r8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_real64_int64_from_iterable_selector(source, f) result(this)
+		type(map_real64_int64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (real(r8))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_real64_int64_hash(key) result(hash)
 		real(r8), intent(in) :: key
@@ -58398,6 +64677,7 @@ module collections_map_real64_real32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -58498,7 +64778,97 @@ module collections_map_real64_real32
 		module procedure :: map_real64_real32_get_iterator
 	end interface
 
+	interface map_real64_real32
+		module procedure :: map_real64_real32_from_array
+		module procedure :: map_real64_real32_from_iterable
+		module procedure :: map_real64_real32_from_array_selector
+		module procedure :: map_real64_real32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_real64_real32_from_array(values) result(this)
+    	type(map_real64_real32) :: this
+		type(map_real64_real32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_real64_real32_from_iterable(source) result(this)
+		type(map_real64_real32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_real64_real32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_real64_real32_from_array_selector(values, f) result(this)
+		type(map_real64_real32) :: this
+		real(r4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (real(r8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_real64_real32_from_iterable_selector(source, f) result(this)
+		type(map_real64_real32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (real(r8))
+
+
+
+				select type (value => it%current)
+
+				type is (real(r4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_real64_real32_hash(key) result(hash)
 		real(r8), intent(in) :: key
@@ -59240,6 +65610,7 @@ module collections_map_real64_real64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -59340,7 +65711,97 @@ module collections_map_real64_real64
 		module procedure :: map_real64_real64_get_iterator
 	end interface
 
+	interface map_real64_real64
+		module procedure :: map_real64_real64_from_array
+		module procedure :: map_real64_real64_from_iterable
+		module procedure :: map_real64_real64_from_array_selector
+		module procedure :: map_real64_real64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_real64_real64_from_array(values) result(this)
+    	type(map_real64_real64) :: this
+		type(map_real64_real64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_real64_real64_from_iterable(source) result(this)
+		type(map_real64_real64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_real64_real64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_real64_real64_from_array_selector(values, f) result(this)
+		type(map_real64_real64) :: this
+		real(r8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (real(r8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_real64_real64_from_iterable_selector(source, f) result(this)
+		type(map_real64_real64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (real(r8))
+
+
+
+				select type (value => it%current)
+
+				type is (real(r8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_real64_real64_hash(key) result(hash)
 		real(r8), intent(in) :: key
@@ -60084,6 +66545,7 @@ module collections_map_real64_complex32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -60184,7 +66646,97 @@ module collections_map_real64_complex32
 		module procedure :: map_real64_complex32_get_iterator
 	end interface
 
+	interface map_real64_complex32
+		module procedure :: map_real64_complex32_from_array
+		module procedure :: map_real64_complex32_from_iterable
+		module procedure :: map_real64_complex32_from_array_selector
+		module procedure :: map_real64_complex32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_real64_complex32_from_array(values) result(this)
+    	type(map_real64_complex32) :: this
+		type(map_real64_complex32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_real64_complex32_from_iterable(source) result(this)
+		type(map_real64_complex32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_real64_complex32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_real64_complex32_from_array_selector(values, f) result(this)
+		type(map_real64_complex32) :: this
+		complex(r4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (real(r8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_real64_complex32_from_iterable_selector(source, f) result(this)
+		type(map_real64_complex32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (real(r8))
+
+
+
+				select type (value => it%current)
+
+				type is (complex(r4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_real64_complex32_hash(key) result(hash)
 		real(r8), intent(in) :: key
@@ -60926,6 +67478,7 @@ module collections_map_real64_complex64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -61026,7 +67579,97 @@ module collections_map_real64_complex64
 		module procedure :: map_real64_complex64_get_iterator
 	end interface
 
+	interface map_real64_complex64
+		module procedure :: map_real64_complex64_from_array
+		module procedure :: map_real64_complex64_from_iterable
+		module procedure :: map_real64_complex64_from_array_selector
+		module procedure :: map_real64_complex64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_real64_complex64_from_array(values) result(this)
+    	type(map_real64_complex64) :: this
+		type(map_real64_complex64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_real64_complex64_from_iterable(source) result(this)
+		type(map_real64_complex64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_real64_complex64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_real64_complex64_from_array_selector(values, f) result(this)
+		type(map_real64_complex64) :: this
+		complex(r8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (real(r8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_real64_complex64_from_iterable_selector(source, f) result(this)
+		type(map_real64_complex64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (real(r8))
+
+
+
+				select type (value => it%current)
+
+				type is (complex(r8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_real64_complex64_hash(key) result(hash)
 		real(r8), intent(in) :: key
@@ -61770,6 +68413,7 @@ module collections_map_real64_logical
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -61870,7 +68514,97 @@ module collections_map_real64_logical
 		module procedure :: map_real64_logical_get_iterator
 	end interface
 
+	interface map_real64_logical
+		module procedure :: map_real64_logical_from_array
+		module procedure :: map_real64_logical_from_iterable
+		module procedure :: map_real64_logical_from_array_selector
+		module procedure :: map_real64_logical_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_real64_logical_from_array(values) result(this)
+    	type(map_real64_logical) :: this
+		type(map_real64_logical_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_real64_logical_from_iterable(source) result(this)
+		type(map_real64_logical) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_real64_logical_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_real64_logical_from_array_selector(values, f) result(this)
+		type(map_real64_logical) :: this
+		logical, intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (real(r8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_real64_logical_from_iterable_selector(source, f) result(this)
+		type(map_real64_logical) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (real(r8))
+
+
+
+				select type (value => it%current)
+
+				type is (logical)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_real64_logical_hash(key) result(hash)
 		real(r8), intent(in) :: key
@@ -62612,6 +69346,7 @@ module collections_map_real64_string
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -62712,7 +69447,97 @@ module collections_map_real64_string
 		module procedure :: map_real64_string_get_iterator
 	end interface
 
+	interface map_real64_string
+		module procedure :: map_real64_string_from_array
+		module procedure :: map_real64_string_from_iterable
+		module procedure :: map_real64_string_from_array_selector
+		module procedure :: map_real64_string_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_real64_string_from_array(values) result(this)
+    	type(map_real64_string) :: this
+		type(map_real64_string_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_real64_string_from_iterable(source) result(this)
+		type(map_real64_string) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_real64_string_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_real64_string_from_array_selector(values, f) result(this)
+		type(map_real64_string) :: this
+		character(*), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (real(r8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_real64_string_from_iterable_selector(source, f) result(this)
+		type(map_real64_string) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (real(r8))
+
+
+
+				select type (value => it%current)
+
+				type is (character(*))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_real64_string_hash(key) result(hash)
 		real(r8), intent(in) :: key
@@ -63458,6 +70283,7 @@ module collections_map_real64_equatable
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -63558,7 +70384,97 @@ module collections_map_real64_equatable
 		module procedure :: map_real64_equatable_get_iterator
 	end interface
 
+	interface map_real64_equatable
+		module procedure :: map_real64_equatable_from_array
+		module procedure :: map_real64_equatable_from_iterable
+		module procedure :: map_real64_equatable_from_array_selector
+		module procedure :: map_real64_equatable_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_real64_equatable_from_array(values) result(this)
+    	type(map_real64_equatable) :: this
+		type(map_real64_equatable_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_real64_equatable_from_iterable(source) result(this)
+		type(map_real64_equatable) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_real64_equatable_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_real64_equatable_from_array_selector(values, f) result(this)
+		type(map_real64_equatable) :: this
+		class(equatable), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (real(r8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_real64_equatable_from_iterable_selector(source, f) result(this)
+		type(map_real64_equatable) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (real(r8))
+
+
+
+				select type (value => it%current)
+
+				class is (equatable)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_real64_equatable_hash(key) result(hash)
 		real(r8), intent(in) :: key
@@ -64305,6 +71221,7 @@ module collections_map_real64_object
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -64405,7 +71322,97 @@ module collections_map_real64_object
 		module procedure :: map_real64_object_get_iterator
 	end interface
 
+	interface map_real64_object
+		module procedure :: map_real64_object_from_array
+		module procedure :: map_real64_object_from_iterable
+		module procedure :: map_real64_object_from_array_selector
+		module procedure :: map_real64_object_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_real64_object_from_array(values) result(this)
+    	type(map_real64_object) :: this
+		type(map_real64_object_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_real64_object_from_iterable(source) result(this)
+		type(map_real64_object) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_real64_object_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_real64_object_from_array_selector(values, f) result(this)
+		type(map_real64_object) :: this
+		class(object), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (real(r8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_real64_object_from_iterable_selector(source, f) result(this)
+		type(map_real64_object) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (real(r8))
+
+
+
+				select type (value => it%current)
+
+				class is (object)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_real64_object_hash(key) result(hash)
 		real(r8), intent(in) :: key
@@ -65152,6 +72159,7 @@ module collections_map_real64_any
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -65252,7 +72260,97 @@ module collections_map_real64_any
 		module procedure :: map_real64_any_get_iterator
 	end interface
 
+	interface map_real64_any
+		module procedure :: map_real64_any_from_array
+		module procedure :: map_real64_any_from_iterable
+		module procedure :: map_real64_any_from_array_selector
+		module procedure :: map_real64_any_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_real64_any_from_array(values) result(this)
+    	type(map_real64_any) :: this
+		type(map_real64_any_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_real64_any_from_iterable(source) result(this)
+		type(map_real64_any) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_real64_any_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_real64_any_from_array_selector(values, f) result(this)
+		type(map_real64_any) :: this
+		class(*), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (real(r8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_real64_any_from_iterable_selector(source, f) result(this)
+		type(map_real64_any) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (real(r8))
+
+
+
+				select type (value => it%current)
+
+				class default
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_real64_any_hash(key) result(hash)
 		real(r8), intent(in) :: key
@@ -66003,6 +73101,7 @@ module collections_map_complex32_int8
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -66103,7 +73202,97 @@ module collections_map_complex32_int8
 		module procedure :: map_complex32_int8_get_iterator
 	end interface
 
+	interface map_complex32_int8
+		module procedure :: map_complex32_int8_from_array
+		module procedure :: map_complex32_int8_from_iterable
+		module procedure :: map_complex32_int8_from_array_selector
+		module procedure :: map_complex32_int8_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_complex32_int8_from_array(values) result(this)
+    	type(map_complex32_int8) :: this
+		type(map_complex32_int8_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_complex32_int8_from_iterable(source) result(this)
+		type(map_complex32_int8) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_complex32_int8_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_complex32_int8_from_array_selector(values, f) result(this)
+		type(map_complex32_int8) :: this
+		integer(i1), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (complex(r4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_complex32_int8_from_iterable_selector(source, f) result(this)
+		type(map_complex32_int8) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (complex(r4))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i1))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_complex32_int8_hash(key) result(hash)
 		complex(r4), intent(in) :: key
@@ -66845,6 +74034,7 @@ module collections_map_complex32_int16
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -66945,7 +74135,97 @@ module collections_map_complex32_int16
 		module procedure :: map_complex32_int16_get_iterator
 	end interface
 
+	interface map_complex32_int16
+		module procedure :: map_complex32_int16_from_array
+		module procedure :: map_complex32_int16_from_iterable
+		module procedure :: map_complex32_int16_from_array_selector
+		module procedure :: map_complex32_int16_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_complex32_int16_from_array(values) result(this)
+    	type(map_complex32_int16) :: this
+		type(map_complex32_int16_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_complex32_int16_from_iterable(source) result(this)
+		type(map_complex32_int16) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_complex32_int16_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_complex32_int16_from_array_selector(values, f) result(this)
+		type(map_complex32_int16) :: this
+		integer(i2), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (complex(r4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_complex32_int16_from_iterable_selector(source, f) result(this)
+		type(map_complex32_int16) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (complex(r4))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i2))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_complex32_int16_hash(key) result(hash)
 		complex(r4), intent(in) :: key
@@ -67687,6 +74967,7 @@ module collections_map_complex32_int32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -67787,7 +75068,97 @@ module collections_map_complex32_int32
 		module procedure :: map_complex32_int32_get_iterator
 	end interface
 
+	interface map_complex32_int32
+		module procedure :: map_complex32_int32_from_array
+		module procedure :: map_complex32_int32_from_iterable
+		module procedure :: map_complex32_int32_from_array_selector
+		module procedure :: map_complex32_int32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_complex32_int32_from_array(values) result(this)
+    	type(map_complex32_int32) :: this
+		type(map_complex32_int32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_complex32_int32_from_iterable(source) result(this)
+		type(map_complex32_int32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_complex32_int32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_complex32_int32_from_array_selector(values, f) result(this)
+		type(map_complex32_int32) :: this
+		integer(i4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (complex(r4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_complex32_int32_from_iterable_selector(source, f) result(this)
+		type(map_complex32_int32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (complex(r4))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_complex32_int32_hash(key) result(hash)
 		complex(r4), intent(in) :: key
@@ -68529,6 +75900,7 @@ module collections_map_complex32_int64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -68629,7 +76001,97 @@ module collections_map_complex32_int64
 		module procedure :: map_complex32_int64_get_iterator
 	end interface
 
+	interface map_complex32_int64
+		module procedure :: map_complex32_int64_from_array
+		module procedure :: map_complex32_int64_from_iterable
+		module procedure :: map_complex32_int64_from_array_selector
+		module procedure :: map_complex32_int64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_complex32_int64_from_array(values) result(this)
+    	type(map_complex32_int64) :: this
+		type(map_complex32_int64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_complex32_int64_from_iterable(source) result(this)
+		type(map_complex32_int64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_complex32_int64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_complex32_int64_from_array_selector(values, f) result(this)
+		type(map_complex32_int64) :: this
+		integer(i8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (complex(r4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_complex32_int64_from_iterable_selector(source, f) result(this)
+		type(map_complex32_int64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (complex(r4))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_complex32_int64_hash(key) result(hash)
 		complex(r4), intent(in) :: key
@@ -69371,6 +76833,7 @@ module collections_map_complex32_real32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -69471,7 +76934,97 @@ module collections_map_complex32_real32
 		module procedure :: map_complex32_real32_get_iterator
 	end interface
 
+	interface map_complex32_real32
+		module procedure :: map_complex32_real32_from_array
+		module procedure :: map_complex32_real32_from_iterable
+		module procedure :: map_complex32_real32_from_array_selector
+		module procedure :: map_complex32_real32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_complex32_real32_from_array(values) result(this)
+    	type(map_complex32_real32) :: this
+		type(map_complex32_real32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_complex32_real32_from_iterable(source) result(this)
+		type(map_complex32_real32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_complex32_real32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_complex32_real32_from_array_selector(values, f) result(this)
+		type(map_complex32_real32) :: this
+		real(r4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (complex(r4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_complex32_real32_from_iterable_selector(source, f) result(this)
+		type(map_complex32_real32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (complex(r4))
+
+
+
+				select type (value => it%current)
+
+				type is (real(r4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_complex32_real32_hash(key) result(hash)
 		complex(r4), intent(in) :: key
@@ -70213,6 +77766,7 @@ module collections_map_complex32_real64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -70313,7 +77867,97 @@ module collections_map_complex32_real64
 		module procedure :: map_complex32_real64_get_iterator
 	end interface
 
+	interface map_complex32_real64
+		module procedure :: map_complex32_real64_from_array
+		module procedure :: map_complex32_real64_from_iterable
+		module procedure :: map_complex32_real64_from_array_selector
+		module procedure :: map_complex32_real64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_complex32_real64_from_array(values) result(this)
+    	type(map_complex32_real64) :: this
+		type(map_complex32_real64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_complex32_real64_from_iterable(source) result(this)
+		type(map_complex32_real64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_complex32_real64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_complex32_real64_from_array_selector(values, f) result(this)
+		type(map_complex32_real64) :: this
+		real(r8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (complex(r4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_complex32_real64_from_iterable_selector(source, f) result(this)
+		type(map_complex32_real64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (complex(r4))
+
+
+
+				select type (value => it%current)
+
+				type is (real(r8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_complex32_real64_hash(key) result(hash)
 		complex(r4), intent(in) :: key
@@ -71057,6 +78701,7 @@ module collections_map_complex32_complex32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -71157,7 +78802,97 @@ module collections_map_complex32_complex32
 		module procedure :: map_complex32_complex32_get_iterator
 	end interface
 
+	interface map_complex32_complex32
+		module procedure :: map_complex32_complex32_from_array
+		module procedure :: map_complex32_complex32_from_iterable
+		module procedure :: map_complex32_complex32_from_array_selector
+		module procedure :: map_complex32_complex32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_complex32_complex32_from_array(values) result(this)
+    	type(map_complex32_complex32) :: this
+		type(map_complex32_complex32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_complex32_complex32_from_iterable(source) result(this)
+		type(map_complex32_complex32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_complex32_complex32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_complex32_complex32_from_array_selector(values, f) result(this)
+		type(map_complex32_complex32) :: this
+		complex(r4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (complex(r4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_complex32_complex32_from_iterable_selector(source, f) result(this)
+		type(map_complex32_complex32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (complex(r4))
+
+
+
+				select type (value => it%current)
+
+				type is (complex(r4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_complex32_complex32_hash(key) result(hash)
 		complex(r4), intent(in) :: key
@@ -71899,6 +79634,7 @@ module collections_map_complex32_complex64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -71999,7 +79735,97 @@ module collections_map_complex32_complex64
 		module procedure :: map_complex32_complex64_get_iterator
 	end interface
 
+	interface map_complex32_complex64
+		module procedure :: map_complex32_complex64_from_array
+		module procedure :: map_complex32_complex64_from_iterable
+		module procedure :: map_complex32_complex64_from_array_selector
+		module procedure :: map_complex32_complex64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_complex32_complex64_from_array(values) result(this)
+    	type(map_complex32_complex64) :: this
+		type(map_complex32_complex64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_complex32_complex64_from_iterable(source) result(this)
+		type(map_complex32_complex64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_complex32_complex64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_complex32_complex64_from_array_selector(values, f) result(this)
+		type(map_complex32_complex64) :: this
+		complex(r8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (complex(r4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_complex32_complex64_from_iterable_selector(source, f) result(this)
+		type(map_complex32_complex64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (complex(r4))
+
+
+
+				select type (value => it%current)
+
+				type is (complex(r8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_complex32_complex64_hash(key) result(hash)
 		complex(r4), intent(in) :: key
@@ -72743,6 +80569,7 @@ module collections_map_complex32_logical
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -72843,7 +80670,97 @@ module collections_map_complex32_logical
 		module procedure :: map_complex32_logical_get_iterator
 	end interface
 
+	interface map_complex32_logical
+		module procedure :: map_complex32_logical_from_array
+		module procedure :: map_complex32_logical_from_iterable
+		module procedure :: map_complex32_logical_from_array_selector
+		module procedure :: map_complex32_logical_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_complex32_logical_from_array(values) result(this)
+    	type(map_complex32_logical) :: this
+		type(map_complex32_logical_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_complex32_logical_from_iterable(source) result(this)
+		type(map_complex32_logical) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_complex32_logical_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_complex32_logical_from_array_selector(values, f) result(this)
+		type(map_complex32_logical) :: this
+		logical, intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (complex(r4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_complex32_logical_from_iterable_selector(source, f) result(this)
+		type(map_complex32_logical) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (complex(r4))
+
+
+
+				select type (value => it%current)
+
+				type is (logical)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_complex32_logical_hash(key) result(hash)
 		complex(r4), intent(in) :: key
@@ -73585,6 +81502,7 @@ module collections_map_complex32_string
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -73685,7 +81603,97 @@ module collections_map_complex32_string
 		module procedure :: map_complex32_string_get_iterator
 	end interface
 
+	interface map_complex32_string
+		module procedure :: map_complex32_string_from_array
+		module procedure :: map_complex32_string_from_iterable
+		module procedure :: map_complex32_string_from_array_selector
+		module procedure :: map_complex32_string_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_complex32_string_from_array(values) result(this)
+    	type(map_complex32_string) :: this
+		type(map_complex32_string_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_complex32_string_from_iterable(source) result(this)
+		type(map_complex32_string) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_complex32_string_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_complex32_string_from_array_selector(values, f) result(this)
+		type(map_complex32_string) :: this
+		character(*), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (complex(r4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_complex32_string_from_iterable_selector(source, f) result(this)
+		type(map_complex32_string) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (complex(r4))
+
+
+
+				select type (value => it%current)
+
+				type is (character(*))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_complex32_string_hash(key) result(hash)
 		complex(r4), intent(in) :: key
@@ -74431,6 +82439,7 @@ module collections_map_complex32_equatable
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -74531,7 +82540,97 @@ module collections_map_complex32_equatable
 		module procedure :: map_complex32_equatable_get_iterator
 	end interface
 
+	interface map_complex32_equatable
+		module procedure :: map_complex32_equatable_from_array
+		module procedure :: map_complex32_equatable_from_iterable
+		module procedure :: map_complex32_equatable_from_array_selector
+		module procedure :: map_complex32_equatable_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_complex32_equatable_from_array(values) result(this)
+    	type(map_complex32_equatable) :: this
+		type(map_complex32_equatable_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_complex32_equatable_from_iterable(source) result(this)
+		type(map_complex32_equatable) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_complex32_equatable_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_complex32_equatable_from_array_selector(values, f) result(this)
+		type(map_complex32_equatable) :: this
+		class(equatable), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (complex(r4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_complex32_equatable_from_iterable_selector(source, f) result(this)
+		type(map_complex32_equatable) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (complex(r4))
+
+
+
+				select type (value => it%current)
+
+				class is (equatable)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_complex32_equatable_hash(key) result(hash)
 		complex(r4), intent(in) :: key
@@ -75278,6 +83377,7 @@ module collections_map_complex32_object
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -75378,7 +83478,97 @@ module collections_map_complex32_object
 		module procedure :: map_complex32_object_get_iterator
 	end interface
 
+	interface map_complex32_object
+		module procedure :: map_complex32_object_from_array
+		module procedure :: map_complex32_object_from_iterable
+		module procedure :: map_complex32_object_from_array_selector
+		module procedure :: map_complex32_object_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_complex32_object_from_array(values) result(this)
+    	type(map_complex32_object) :: this
+		type(map_complex32_object_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_complex32_object_from_iterable(source) result(this)
+		type(map_complex32_object) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_complex32_object_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_complex32_object_from_array_selector(values, f) result(this)
+		type(map_complex32_object) :: this
+		class(object), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (complex(r4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_complex32_object_from_iterable_selector(source, f) result(this)
+		type(map_complex32_object) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (complex(r4))
+
+
+
+				select type (value => it%current)
+
+				class is (object)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_complex32_object_hash(key) result(hash)
 		complex(r4), intent(in) :: key
@@ -76125,6 +84315,7 @@ module collections_map_complex32_any
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -76225,7 +84416,97 @@ module collections_map_complex32_any
 		module procedure :: map_complex32_any_get_iterator
 	end interface
 
+	interface map_complex32_any
+		module procedure :: map_complex32_any_from_array
+		module procedure :: map_complex32_any_from_iterable
+		module procedure :: map_complex32_any_from_array_selector
+		module procedure :: map_complex32_any_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_complex32_any_from_array(values) result(this)
+    	type(map_complex32_any) :: this
+		type(map_complex32_any_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_complex32_any_from_iterable(source) result(this)
+		type(map_complex32_any) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_complex32_any_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_complex32_any_from_array_selector(values, f) result(this)
+		type(map_complex32_any) :: this
+		class(*), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (complex(r4))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_complex32_any_from_iterable_selector(source, f) result(this)
+		type(map_complex32_any) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (complex(r4))
+
+
+
+				select type (value => it%current)
+
+				class default
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_complex32_any_hash(key) result(hash)
 		complex(r4), intent(in) :: key
@@ -76973,6 +85254,7 @@ module collections_map_complex64_int8
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -77073,7 +85355,97 @@ module collections_map_complex64_int8
 		module procedure :: map_complex64_int8_get_iterator
 	end interface
 
+	interface map_complex64_int8
+		module procedure :: map_complex64_int8_from_array
+		module procedure :: map_complex64_int8_from_iterable
+		module procedure :: map_complex64_int8_from_array_selector
+		module procedure :: map_complex64_int8_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_complex64_int8_from_array(values) result(this)
+    	type(map_complex64_int8) :: this
+		type(map_complex64_int8_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_complex64_int8_from_iterable(source) result(this)
+		type(map_complex64_int8) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_complex64_int8_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_complex64_int8_from_array_selector(values, f) result(this)
+		type(map_complex64_int8) :: this
+		integer(i1), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (complex(r8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_complex64_int8_from_iterable_selector(source, f) result(this)
+		type(map_complex64_int8) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (complex(r8))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i1))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_complex64_int8_hash(key) result(hash)
 		complex(r8), intent(in) :: key
@@ -77815,6 +86187,7 @@ module collections_map_complex64_int16
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -77915,7 +86288,97 @@ module collections_map_complex64_int16
 		module procedure :: map_complex64_int16_get_iterator
 	end interface
 
+	interface map_complex64_int16
+		module procedure :: map_complex64_int16_from_array
+		module procedure :: map_complex64_int16_from_iterable
+		module procedure :: map_complex64_int16_from_array_selector
+		module procedure :: map_complex64_int16_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_complex64_int16_from_array(values) result(this)
+    	type(map_complex64_int16) :: this
+		type(map_complex64_int16_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_complex64_int16_from_iterable(source) result(this)
+		type(map_complex64_int16) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_complex64_int16_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_complex64_int16_from_array_selector(values, f) result(this)
+		type(map_complex64_int16) :: this
+		integer(i2), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (complex(r8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_complex64_int16_from_iterable_selector(source, f) result(this)
+		type(map_complex64_int16) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (complex(r8))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i2))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_complex64_int16_hash(key) result(hash)
 		complex(r8), intent(in) :: key
@@ -78657,6 +87120,7 @@ module collections_map_complex64_int32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -78757,7 +87221,97 @@ module collections_map_complex64_int32
 		module procedure :: map_complex64_int32_get_iterator
 	end interface
 
+	interface map_complex64_int32
+		module procedure :: map_complex64_int32_from_array
+		module procedure :: map_complex64_int32_from_iterable
+		module procedure :: map_complex64_int32_from_array_selector
+		module procedure :: map_complex64_int32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_complex64_int32_from_array(values) result(this)
+    	type(map_complex64_int32) :: this
+		type(map_complex64_int32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_complex64_int32_from_iterable(source) result(this)
+		type(map_complex64_int32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_complex64_int32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_complex64_int32_from_array_selector(values, f) result(this)
+		type(map_complex64_int32) :: this
+		integer(i4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (complex(r8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_complex64_int32_from_iterable_selector(source, f) result(this)
+		type(map_complex64_int32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (complex(r8))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_complex64_int32_hash(key) result(hash)
 		complex(r8), intent(in) :: key
@@ -79499,6 +88053,7 @@ module collections_map_complex64_int64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -79599,7 +88154,97 @@ module collections_map_complex64_int64
 		module procedure :: map_complex64_int64_get_iterator
 	end interface
 
+	interface map_complex64_int64
+		module procedure :: map_complex64_int64_from_array
+		module procedure :: map_complex64_int64_from_iterable
+		module procedure :: map_complex64_int64_from_array_selector
+		module procedure :: map_complex64_int64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_complex64_int64_from_array(values) result(this)
+    	type(map_complex64_int64) :: this
+		type(map_complex64_int64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_complex64_int64_from_iterable(source) result(this)
+		type(map_complex64_int64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_complex64_int64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_complex64_int64_from_array_selector(values, f) result(this)
+		type(map_complex64_int64) :: this
+		integer(i8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (complex(r8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_complex64_int64_from_iterable_selector(source, f) result(this)
+		type(map_complex64_int64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (complex(r8))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_complex64_int64_hash(key) result(hash)
 		complex(r8), intent(in) :: key
@@ -80341,6 +88986,7 @@ module collections_map_complex64_real32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -80441,7 +89087,97 @@ module collections_map_complex64_real32
 		module procedure :: map_complex64_real32_get_iterator
 	end interface
 
+	interface map_complex64_real32
+		module procedure :: map_complex64_real32_from_array
+		module procedure :: map_complex64_real32_from_iterable
+		module procedure :: map_complex64_real32_from_array_selector
+		module procedure :: map_complex64_real32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_complex64_real32_from_array(values) result(this)
+    	type(map_complex64_real32) :: this
+		type(map_complex64_real32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_complex64_real32_from_iterable(source) result(this)
+		type(map_complex64_real32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_complex64_real32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_complex64_real32_from_array_selector(values, f) result(this)
+		type(map_complex64_real32) :: this
+		real(r4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (complex(r8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_complex64_real32_from_iterable_selector(source, f) result(this)
+		type(map_complex64_real32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (complex(r8))
+
+
+
+				select type (value => it%current)
+
+				type is (real(r4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_complex64_real32_hash(key) result(hash)
 		complex(r8), intent(in) :: key
@@ -81183,6 +89919,7 @@ module collections_map_complex64_real64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -81283,7 +90020,97 @@ module collections_map_complex64_real64
 		module procedure :: map_complex64_real64_get_iterator
 	end interface
 
+	interface map_complex64_real64
+		module procedure :: map_complex64_real64_from_array
+		module procedure :: map_complex64_real64_from_iterable
+		module procedure :: map_complex64_real64_from_array_selector
+		module procedure :: map_complex64_real64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_complex64_real64_from_array(values) result(this)
+    	type(map_complex64_real64) :: this
+		type(map_complex64_real64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_complex64_real64_from_iterable(source) result(this)
+		type(map_complex64_real64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_complex64_real64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_complex64_real64_from_array_selector(values, f) result(this)
+		type(map_complex64_real64) :: this
+		real(r8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (complex(r8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_complex64_real64_from_iterable_selector(source, f) result(this)
+		type(map_complex64_real64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (complex(r8))
+
+
+
+				select type (value => it%current)
+
+				type is (real(r8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_complex64_real64_hash(key) result(hash)
 		complex(r8), intent(in) :: key
@@ -82027,6 +90854,7 @@ module collections_map_complex64_complex32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -82127,7 +90955,97 @@ module collections_map_complex64_complex32
 		module procedure :: map_complex64_complex32_get_iterator
 	end interface
 
+	interface map_complex64_complex32
+		module procedure :: map_complex64_complex32_from_array
+		module procedure :: map_complex64_complex32_from_iterable
+		module procedure :: map_complex64_complex32_from_array_selector
+		module procedure :: map_complex64_complex32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_complex64_complex32_from_array(values) result(this)
+    	type(map_complex64_complex32) :: this
+		type(map_complex64_complex32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_complex64_complex32_from_iterable(source) result(this)
+		type(map_complex64_complex32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_complex64_complex32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_complex64_complex32_from_array_selector(values, f) result(this)
+		type(map_complex64_complex32) :: this
+		complex(r4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (complex(r8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_complex64_complex32_from_iterable_selector(source, f) result(this)
+		type(map_complex64_complex32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (complex(r8))
+
+
+
+				select type (value => it%current)
+
+				type is (complex(r4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_complex64_complex32_hash(key) result(hash)
 		complex(r8), intent(in) :: key
@@ -82869,6 +91787,7 @@ module collections_map_complex64_complex64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -82969,7 +91888,97 @@ module collections_map_complex64_complex64
 		module procedure :: map_complex64_complex64_get_iterator
 	end interface
 
+	interface map_complex64_complex64
+		module procedure :: map_complex64_complex64_from_array
+		module procedure :: map_complex64_complex64_from_iterable
+		module procedure :: map_complex64_complex64_from_array_selector
+		module procedure :: map_complex64_complex64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_complex64_complex64_from_array(values) result(this)
+    	type(map_complex64_complex64) :: this
+		type(map_complex64_complex64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_complex64_complex64_from_iterable(source) result(this)
+		type(map_complex64_complex64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_complex64_complex64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_complex64_complex64_from_array_selector(values, f) result(this)
+		type(map_complex64_complex64) :: this
+		complex(r8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (complex(r8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_complex64_complex64_from_iterable_selector(source, f) result(this)
+		type(map_complex64_complex64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (complex(r8))
+
+
+
+				select type (value => it%current)
+
+				type is (complex(r8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_complex64_complex64_hash(key) result(hash)
 		complex(r8), intent(in) :: key
@@ -83713,6 +92722,7 @@ module collections_map_complex64_logical
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -83813,7 +92823,97 @@ module collections_map_complex64_logical
 		module procedure :: map_complex64_logical_get_iterator
 	end interface
 
+	interface map_complex64_logical
+		module procedure :: map_complex64_logical_from_array
+		module procedure :: map_complex64_logical_from_iterable
+		module procedure :: map_complex64_logical_from_array_selector
+		module procedure :: map_complex64_logical_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_complex64_logical_from_array(values) result(this)
+    	type(map_complex64_logical) :: this
+		type(map_complex64_logical_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_complex64_logical_from_iterable(source) result(this)
+		type(map_complex64_logical) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_complex64_logical_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_complex64_logical_from_array_selector(values, f) result(this)
+		type(map_complex64_logical) :: this
+		logical, intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (complex(r8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_complex64_logical_from_iterable_selector(source, f) result(this)
+		type(map_complex64_logical) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (complex(r8))
+
+
+
+				select type (value => it%current)
+
+				type is (logical)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_complex64_logical_hash(key) result(hash)
 		complex(r8), intent(in) :: key
@@ -84555,6 +93655,7 @@ module collections_map_complex64_string
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -84655,7 +93756,97 @@ module collections_map_complex64_string
 		module procedure :: map_complex64_string_get_iterator
 	end interface
 
+	interface map_complex64_string
+		module procedure :: map_complex64_string_from_array
+		module procedure :: map_complex64_string_from_iterable
+		module procedure :: map_complex64_string_from_array_selector
+		module procedure :: map_complex64_string_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_complex64_string_from_array(values) result(this)
+    	type(map_complex64_string) :: this
+		type(map_complex64_string_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_complex64_string_from_iterable(source) result(this)
+		type(map_complex64_string) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_complex64_string_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_complex64_string_from_array_selector(values, f) result(this)
+		type(map_complex64_string) :: this
+		character(*), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (complex(r8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_complex64_string_from_iterable_selector(source, f) result(this)
+		type(map_complex64_string) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (complex(r8))
+
+
+
+				select type (value => it%current)
+
+				type is (character(*))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_complex64_string_hash(key) result(hash)
 		complex(r8), intent(in) :: key
@@ -85401,6 +94592,7 @@ module collections_map_complex64_equatable
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -85501,7 +94693,97 @@ module collections_map_complex64_equatable
 		module procedure :: map_complex64_equatable_get_iterator
 	end interface
 
+	interface map_complex64_equatable
+		module procedure :: map_complex64_equatable_from_array
+		module procedure :: map_complex64_equatable_from_iterable
+		module procedure :: map_complex64_equatable_from_array_selector
+		module procedure :: map_complex64_equatable_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_complex64_equatable_from_array(values) result(this)
+    	type(map_complex64_equatable) :: this
+		type(map_complex64_equatable_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_complex64_equatable_from_iterable(source) result(this)
+		type(map_complex64_equatable) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_complex64_equatable_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_complex64_equatable_from_array_selector(values, f) result(this)
+		type(map_complex64_equatable) :: this
+		class(equatable), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (complex(r8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_complex64_equatable_from_iterable_selector(source, f) result(this)
+		type(map_complex64_equatable) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (complex(r8))
+
+
+
+				select type (value => it%current)
+
+				class is (equatable)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_complex64_equatable_hash(key) result(hash)
 		complex(r8), intent(in) :: key
@@ -86248,6 +95530,7 @@ module collections_map_complex64_object
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -86348,7 +95631,97 @@ module collections_map_complex64_object
 		module procedure :: map_complex64_object_get_iterator
 	end interface
 
+	interface map_complex64_object
+		module procedure :: map_complex64_object_from_array
+		module procedure :: map_complex64_object_from_iterable
+		module procedure :: map_complex64_object_from_array_selector
+		module procedure :: map_complex64_object_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_complex64_object_from_array(values) result(this)
+    	type(map_complex64_object) :: this
+		type(map_complex64_object_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_complex64_object_from_iterable(source) result(this)
+		type(map_complex64_object) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_complex64_object_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_complex64_object_from_array_selector(values, f) result(this)
+		type(map_complex64_object) :: this
+		class(object), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (complex(r8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_complex64_object_from_iterable_selector(source, f) result(this)
+		type(map_complex64_object) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (complex(r8))
+
+
+
+				select type (value => it%current)
+
+				class is (object)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_complex64_object_hash(key) result(hash)
 		complex(r8), intent(in) :: key
@@ -87095,6 +96468,7 @@ module collections_map_complex64_any
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -87195,7 +96569,97 @@ module collections_map_complex64_any
 		module procedure :: map_complex64_any_get_iterator
 	end interface
 
+	interface map_complex64_any
+		module procedure :: map_complex64_any_from_array
+		module procedure :: map_complex64_any_from_iterable
+		module procedure :: map_complex64_any_from_array_selector
+		module procedure :: map_complex64_any_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_complex64_any_from_array(values) result(this)
+    	type(map_complex64_any) :: this
+		type(map_complex64_any_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_complex64_any_from_iterable(source) result(this)
+		type(map_complex64_any) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_complex64_any_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_complex64_any_from_array_selector(values, f) result(this)
+		type(map_complex64_any) :: this
+		class(*), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (complex(r8))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_complex64_any_from_iterable_selector(source, f) result(this)
+		type(map_complex64_any) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (complex(r8))
+
+
+
+				select type (value => it%current)
+
+				class default
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_complex64_any_hash(key) result(hash)
 		complex(r8), intent(in) :: key
@@ -87946,6 +97410,7 @@ module collections_map_logical_int8
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -88046,7 +97511,97 @@ module collections_map_logical_int8
 		module procedure :: map_logical_int8_get_iterator
 	end interface
 
+	interface map_logical_int8
+		module procedure :: map_logical_int8_from_array
+		module procedure :: map_logical_int8_from_iterable
+		module procedure :: map_logical_int8_from_array_selector
+		module procedure :: map_logical_int8_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_logical_int8_from_array(values) result(this)
+    	type(map_logical_int8) :: this
+		type(map_logical_int8_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_logical_int8_from_iterable(source) result(this)
+		type(map_logical_int8) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_logical_int8_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_logical_int8_from_array_selector(values, f) result(this)
+		type(map_logical_int8) :: this
+		integer(i1), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (logical)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_logical_int8_from_iterable_selector(source, f) result(this)
+		type(map_logical_int8) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (logical)
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i1))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_logical_int8_hash(key) result(hash)
 		logical, intent(in) :: key
@@ -88788,6 +98343,7 @@ module collections_map_logical_int16
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -88888,7 +98444,97 @@ module collections_map_logical_int16
 		module procedure :: map_logical_int16_get_iterator
 	end interface
 
+	interface map_logical_int16
+		module procedure :: map_logical_int16_from_array
+		module procedure :: map_logical_int16_from_iterable
+		module procedure :: map_logical_int16_from_array_selector
+		module procedure :: map_logical_int16_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_logical_int16_from_array(values) result(this)
+    	type(map_logical_int16) :: this
+		type(map_logical_int16_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_logical_int16_from_iterable(source) result(this)
+		type(map_logical_int16) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_logical_int16_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_logical_int16_from_array_selector(values, f) result(this)
+		type(map_logical_int16) :: this
+		integer(i2), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (logical)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_logical_int16_from_iterable_selector(source, f) result(this)
+		type(map_logical_int16) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (logical)
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i2))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_logical_int16_hash(key) result(hash)
 		logical, intent(in) :: key
@@ -89630,6 +99276,7 @@ module collections_map_logical_int32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -89730,7 +99377,97 @@ module collections_map_logical_int32
 		module procedure :: map_logical_int32_get_iterator
 	end interface
 
+	interface map_logical_int32
+		module procedure :: map_logical_int32_from_array
+		module procedure :: map_logical_int32_from_iterable
+		module procedure :: map_logical_int32_from_array_selector
+		module procedure :: map_logical_int32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_logical_int32_from_array(values) result(this)
+    	type(map_logical_int32) :: this
+		type(map_logical_int32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_logical_int32_from_iterable(source) result(this)
+		type(map_logical_int32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_logical_int32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_logical_int32_from_array_selector(values, f) result(this)
+		type(map_logical_int32) :: this
+		integer(i4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (logical)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_logical_int32_from_iterable_selector(source, f) result(this)
+		type(map_logical_int32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (logical)
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_logical_int32_hash(key) result(hash)
 		logical, intent(in) :: key
@@ -90472,6 +100209,7 @@ module collections_map_logical_int64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -90572,7 +100310,97 @@ module collections_map_logical_int64
 		module procedure :: map_logical_int64_get_iterator
 	end interface
 
+	interface map_logical_int64
+		module procedure :: map_logical_int64_from_array
+		module procedure :: map_logical_int64_from_iterable
+		module procedure :: map_logical_int64_from_array_selector
+		module procedure :: map_logical_int64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_logical_int64_from_array(values) result(this)
+    	type(map_logical_int64) :: this
+		type(map_logical_int64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_logical_int64_from_iterable(source) result(this)
+		type(map_logical_int64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_logical_int64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_logical_int64_from_array_selector(values, f) result(this)
+		type(map_logical_int64) :: this
+		integer(i8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (logical)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_logical_int64_from_iterable_selector(source, f) result(this)
+		type(map_logical_int64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (logical)
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_logical_int64_hash(key) result(hash)
 		logical, intent(in) :: key
@@ -91314,6 +101142,7 @@ module collections_map_logical_real32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -91414,7 +101243,97 @@ module collections_map_logical_real32
 		module procedure :: map_logical_real32_get_iterator
 	end interface
 
+	interface map_logical_real32
+		module procedure :: map_logical_real32_from_array
+		module procedure :: map_logical_real32_from_iterable
+		module procedure :: map_logical_real32_from_array_selector
+		module procedure :: map_logical_real32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_logical_real32_from_array(values) result(this)
+    	type(map_logical_real32) :: this
+		type(map_logical_real32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_logical_real32_from_iterable(source) result(this)
+		type(map_logical_real32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_logical_real32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_logical_real32_from_array_selector(values, f) result(this)
+		type(map_logical_real32) :: this
+		real(r4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (logical)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_logical_real32_from_iterable_selector(source, f) result(this)
+		type(map_logical_real32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (logical)
+
+
+
+				select type (value => it%current)
+
+				type is (real(r4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_logical_real32_hash(key) result(hash)
 		logical, intent(in) :: key
@@ -92156,6 +102075,7 @@ module collections_map_logical_real64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -92256,7 +102176,97 @@ module collections_map_logical_real64
 		module procedure :: map_logical_real64_get_iterator
 	end interface
 
+	interface map_logical_real64
+		module procedure :: map_logical_real64_from_array
+		module procedure :: map_logical_real64_from_iterable
+		module procedure :: map_logical_real64_from_array_selector
+		module procedure :: map_logical_real64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_logical_real64_from_array(values) result(this)
+    	type(map_logical_real64) :: this
+		type(map_logical_real64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_logical_real64_from_iterable(source) result(this)
+		type(map_logical_real64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_logical_real64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_logical_real64_from_array_selector(values, f) result(this)
+		type(map_logical_real64) :: this
+		real(r8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (logical)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_logical_real64_from_iterable_selector(source, f) result(this)
+		type(map_logical_real64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (logical)
+
+
+
+				select type (value => it%current)
+
+				type is (real(r8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_logical_real64_hash(key) result(hash)
 		logical, intent(in) :: key
@@ -93000,6 +103010,7 @@ module collections_map_logical_complex32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -93100,7 +103111,97 @@ module collections_map_logical_complex32
 		module procedure :: map_logical_complex32_get_iterator
 	end interface
 
+	interface map_logical_complex32
+		module procedure :: map_logical_complex32_from_array
+		module procedure :: map_logical_complex32_from_iterable
+		module procedure :: map_logical_complex32_from_array_selector
+		module procedure :: map_logical_complex32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_logical_complex32_from_array(values) result(this)
+    	type(map_logical_complex32) :: this
+		type(map_logical_complex32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_logical_complex32_from_iterable(source) result(this)
+		type(map_logical_complex32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_logical_complex32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_logical_complex32_from_array_selector(values, f) result(this)
+		type(map_logical_complex32) :: this
+		complex(r4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (logical)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_logical_complex32_from_iterable_selector(source, f) result(this)
+		type(map_logical_complex32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (logical)
+
+
+
+				select type (value => it%current)
+
+				type is (complex(r4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_logical_complex32_hash(key) result(hash)
 		logical, intent(in) :: key
@@ -93842,6 +103943,7 @@ module collections_map_logical_complex64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -93942,7 +104044,97 @@ module collections_map_logical_complex64
 		module procedure :: map_logical_complex64_get_iterator
 	end interface
 
+	interface map_logical_complex64
+		module procedure :: map_logical_complex64_from_array
+		module procedure :: map_logical_complex64_from_iterable
+		module procedure :: map_logical_complex64_from_array_selector
+		module procedure :: map_logical_complex64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_logical_complex64_from_array(values) result(this)
+    	type(map_logical_complex64) :: this
+		type(map_logical_complex64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_logical_complex64_from_iterable(source) result(this)
+		type(map_logical_complex64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_logical_complex64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_logical_complex64_from_array_selector(values, f) result(this)
+		type(map_logical_complex64) :: this
+		complex(r8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (logical)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_logical_complex64_from_iterable_selector(source, f) result(this)
+		type(map_logical_complex64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (logical)
+
+
+
+				select type (value => it%current)
+
+				type is (complex(r8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_logical_complex64_hash(key) result(hash)
 		logical, intent(in) :: key
@@ -94686,6 +104878,7 @@ module collections_map_logical_logical
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -94786,7 +104979,97 @@ module collections_map_logical_logical
 		module procedure :: map_logical_logical_get_iterator
 	end interface
 
+	interface map_logical_logical
+		module procedure :: map_logical_logical_from_array
+		module procedure :: map_logical_logical_from_iterable
+		module procedure :: map_logical_logical_from_array_selector
+		module procedure :: map_logical_logical_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_logical_logical_from_array(values) result(this)
+    	type(map_logical_logical) :: this
+		type(map_logical_logical_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_logical_logical_from_iterable(source) result(this)
+		type(map_logical_logical) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_logical_logical_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_logical_logical_from_array_selector(values, f) result(this)
+		type(map_logical_logical) :: this
+		logical, intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (logical)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_logical_logical_from_iterable_selector(source, f) result(this)
+		type(map_logical_logical) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (logical)
+
+
+
+				select type (value => it%current)
+
+				type is (logical)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_logical_logical_hash(key) result(hash)
 		logical, intent(in) :: key
@@ -95528,6 +105811,7 @@ module collections_map_logical_string
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -95628,7 +105912,97 @@ module collections_map_logical_string
 		module procedure :: map_logical_string_get_iterator
 	end interface
 
+	interface map_logical_string
+		module procedure :: map_logical_string_from_array
+		module procedure :: map_logical_string_from_iterable
+		module procedure :: map_logical_string_from_array_selector
+		module procedure :: map_logical_string_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_logical_string_from_array(values) result(this)
+    	type(map_logical_string) :: this
+		type(map_logical_string_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_logical_string_from_iterable(source) result(this)
+		type(map_logical_string) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_logical_string_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_logical_string_from_array_selector(values, f) result(this)
+		type(map_logical_string) :: this
+		character(*), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (logical)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_logical_string_from_iterable_selector(source, f) result(this)
+		type(map_logical_string) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (logical)
+
+
+
+				select type (value => it%current)
+
+				type is (character(*))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_logical_string_hash(key) result(hash)
 		logical, intent(in) :: key
@@ -96374,6 +106748,7 @@ module collections_map_logical_equatable
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -96474,7 +106849,97 @@ module collections_map_logical_equatable
 		module procedure :: map_logical_equatable_get_iterator
 	end interface
 
+	interface map_logical_equatable
+		module procedure :: map_logical_equatable_from_array
+		module procedure :: map_logical_equatable_from_iterable
+		module procedure :: map_logical_equatable_from_array_selector
+		module procedure :: map_logical_equatable_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_logical_equatable_from_array(values) result(this)
+    	type(map_logical_equatable) :: this
+		type(map_logical_equatable_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_logical_equatable_from_iterable(source) result(this)
+		type(map_logical_equatable) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_logical_equatable_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_logical_equatable_from_array_selector(values, f) result(this)
+		type(map_logical_equatable) :: this
+		class(equatable), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (logical)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_logical_equatable_from_iterable_selector(source, f) result(this)
+		type(map_logical_equatable) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (logical)
+
+
+
+				select type (value => it%current)
+
+				class is (equatable)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_logical_equatable_hash(key) result(hash)
 		logical, intent(in) :: key
@@ -97221,6 +107686,7 @@ module collections_map_logical_object
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -97321,7 +107787,97 @@ module collections_map_logical_object
 		module procedure :: map_logical_object_get_iterator
 	end interface
 
+	interface map_logical_object
+		module procedure :: map_logical_object_from_array
+		module procedure :: map_logical_object_from_iterable
+		module procedure :: map_logical_object_from_array_selector
+		module procedure :: map_logical_object_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_logical_object_from_array(values) result(this)
+    	type(map_logical_object) :: this
+		type(map_logical_object_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_logical_object_from_iterable(source) result(this)
+		type(map_logical_object) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_logical_object_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_logical_object_from_array_selector(values, f) result(this)
+		type(map_logical_object) :: this
+		class(object), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (logical)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_logical_object_from_iterable_selector(source, f) result(this)
+		type(map_logical_object) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (logical)
+
+
+
+				select type (value => it%current)
+
+				class is (object)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_logical_object_hash(key) result(hash)
 		logical, intent(in) :: key
@@ -98068,6 +108624,7 @@ module collections_map_logical_any
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -98168,7 +108725,97 @@ module collections_map_logical_any
 		module procedure :: map_logical_any_get_iterator
 	end interface
 
+	interface map_logical_any
+		module procedure :: map_logical_any_from_array
+		module procedure :: map_logical_any_from_iterable
+		module procedure :: map_logical_any_from_array_selector
+		module procedure :: map_logical_any_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_logical_any_from_array(values) result(this)
+    	type(map_logical_any) :: this
+		type(map_logical_any_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_logical_any_from_iterable(source) result(this)
+		type(map_logical_any) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_logical_any_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_logical_any_from_array_selector(values, f) result(this)
+		type(map_logical_any) :: this
+		class(*), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (logical)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_logical_any_from_iterable_selector(source, f) result(this)
+		type(map_logical_any) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (logical)
+
+
+
+				select type (value => it%current)
+
+				class default
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_logical_any_hash(key) result(hash)
 		logical, intent(in) :: key
@@ -98916,6 +109563,7 @@ module collections_map_string_int8
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -99016,7 +109664,97 @@ module collections_map_string_int8
 		module procedure :: map_string_int8_get_iterator
 	end interface
 
+	interface map_string_int8
+		module procedure :: map_string_int8_from_array
+		module procedure :: map_string_int8_from_iterable
+		module procedure :: map_string_int8_from_array_selector
+		module procedure :: map_string_int8_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_string_int8_from_array(values) result(this)
+    	type(map_string_int8) :: this
+		type(map_string_int8_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_string_int8_from_iterable(source) result(this)
+		type(map_string_int8) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_string_int8_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_string_int8_from_array_selector(values, f) result(this)
+		type(map_string_int8) :: this
+		integer(i1), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (character(*))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_string_int8_from_iterable_selector(source, f) result(this)
+		type(map_string_int8) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (character(*))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i1))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_string_int8_hash(key) result(hash)
 		character(*), intent(in) :: key
@@ -99762,6 +110500,7 @@ module collections_map_string_int16
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -99862,7 +110601,97 @@ module collections_map_string_int16
 		module procedure :: map_string_int16_get_iterator
 	end interface
 
+	interface map_string_int16
+		module procedure :: map_string_int16_from_array
+		module procedure :: map_string_int16_from_iterable
+		module procedure :: map_string_int16_from_array_selector
+		module procedure :: map_string_int16_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_string_int16_from_array(values) result(this)
+    	type(map_string_int16) :: this
+		type(map_string_int16_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_string_int16_from_iterable(source) result(this)
+		type(map_string_int16) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_string_int16_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_string_int16_from_array_selector(values, f) result(this)
+		type(map_string_int16) :: this
+		integer(i2), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (character(*))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_string_int16_from_iterable_selector(source, f) result(this)
+		type(map_string_int16) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (character(*))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i2))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_string_int16_hash(key) result(hash)
 		character(*), intent(in) :: key
@@ -100608,6 +111437,7 @@ module collections_map_string_int32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -100708,7 +111538,97 @@ module collections_map_string_int32
 		module procedure :: map_string_int32_get_iterator
 	end interface
 
+	interface map_string_int32
+		module procedure :: map_string_int32_from_array
+		module procedure :: map_string_int32_from_iterable
+		module procedure :: map_string_int32_from_array_selector
+		module procedure :: map_string_int32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_string_int32_from_array(values) result(this)
+    	type(map_string_int32) :: this
+		type(map_string_int32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_string_int32_from_iterable(source) result(this)
+		type(map_string_int32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_string_int32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_string_int32_from_array_selector(values, f) result(this)
+		type(map_string_int32) :: this
+		integer(i4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (character(*))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_string_int32_from_iterable_selector(source, f) result(this)
+		type(map_string_int32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (character(*))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_string_int32_hash(key) result(hash)
 		character(*), intent(in) :: key
@@ -101454,6 +112374,7 @@ module collections_map_string_int64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -101554,7 +112475,97 @@ module collections_map_string_int64
 		module procedure :: map_string_int64_get_iterator
 	end interface
 
+	interface map_string_int64
+		module procedure :: map_string_int64_from_array
+		module procedure :: map_string_int64_from_iterable
+		module procedure :: map_string_int64_from_array_selector
+		module procedure :: map_string_int64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_string_int64_from_array(values) result(this)
+    	type(map_string_int64) :: this
+		type(map_string_int64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_string_int64_from_iterable(source) result(this)
+		type(map_string_int64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_string_int64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_string_int64_from_array_selector(values, f) result(this)
+		type(map_string_int64) :: this
+		integer(i8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (character(*))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_string_int64_from_iterable_selector(source, f) result(this)
+		type(map_string_int64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (character(*))
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_string_int64_hash(key) result(hash)
 		character(*), intent(in) :: key
@@ -102300,6 +113311,7 @@ module collections_map_string_real32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -102400,7 +113412,97 @@ module collections_map_string_real32
 		module procedure :: map_string_real32_get_iterator
 	end interface
 
+	interface map_string_real32
+		module procedure :: map_string_real32_from_array
+		module procedure :: map_string_real32_from_iterable
+		module procedure :: map_string_real32_from_array_selector
+		module procedure :: map_string_real32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_string_real32_from_array(values) result(this)
+    	type(map_string_real32) :: this
+		type(map_string_real32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_string_real32_from_iterable(source) result(this)
+		type(map_string_real32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_string_real32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_string_real32_from_array_selector(values, f) result(this)
+		type(map_string_real32) :: this
+		real(r4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (character(*))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_string_real32_from_iterable_selector(source, f) result(this)
+		type(map_string_real32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (character(*))
+
+
+
+				select type (value => it%current)
+
+				type is (real(r4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_string_real32_hash(key) result(hash)
 		character(*), intent(in) :: key
@@ -103146,6 +114248,7 @@ module collections_map_string_real64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -103246,7 +114349,97 @@ module collections_map_string_real64
 		module procedure :: map_string_real64_get_iterator
 	end interface
 
+	interface map_string_real64
+		module procedure :: map_string_real64_from_array
+		module procedure :: map_string_real64_from_iterable
+		module procedure :: map_string_real64_from_array_selector
+		module procedure :: map_string_real64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_string_real64_from_array(values) result(this)
+    	type(map_string_real64) :: this
+		type(map_string_real64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_string_real64_from_iterable(source) result(this)
+		type(map_string_real64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_string_real64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_string_real64_from_array_selector(values, f) result(this)
+		type(map_string_real64) :: this
+		real(r8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (character(*))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_string_real64_from_iterable_selector(source, f) result(this)
+		type(map_string_real64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (character(*))
+
+
+
+				select type (value => it%current)
+
+				type is (real(r8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_string_real64_hash(key) result(hash)
 		character(*), intent(in) :: key
@@ -103994,6 +115187,7 @@ module collections_map_string_complex32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -104094,7 +115288,97 @@ module collections_map_string_complex32
 		module procedure :: map_string_complex32_get_iterator
 	end interface
 
+	interface map_string_complex32
+		module procedure :: map_string_complex32_from_array
+		module procedure :: map_string_complex32_from_iterable
+		module procedure :: map_string_complex32_from_array_selector
+		module procedure :: map_string_complex32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_string_complex32_from_array(values) result(this)
+    	type(map_string_complex32) :: this
+		type(map_string_complex32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_string_complex32_from_iterable(source) result(this)
+		type(map_string_complex32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_string_complex32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_string_complex32_from_array_selector(values, f) result(this)
+		type(map_string_complex32) :: this
+		complex(r4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (character(*))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_string_complex32_from_iterable_selector(source, f) result(this)
+		type(map_string_complex32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (character(*))
+
+
+
+				select type (value => it%current)
+
+				type is (complex(r4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_string_complex32_hash(key) result(hash)
 		character(*), intent(in) :: key
@@ -104840,6 +116124,7 @@ module collections_map_string_complex64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -104940,7 +116225,97 @@ module collections_map_string_complex64
 		module procedure :: map_string_complex64_get_iterator
 	end interface
 
+	interface map_string_complex64
+		module procedure :: map_string_complex64_from_array
+		module procedure :: map_string_complex64_from_iterable
+		module procedure :: map_string_complex64_from_array_selector
+		module procedure :: map_string_complex64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_string_complex64_from_array(values) result(this)
+    	type(map_string_complex64) :: this
+		type(map_string_complex64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_string_complex64_from_iterable(source) result(this)
+		type(map_string_complex64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_string_complex64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_string_complex64_from_array_selector(values, f) result(this)
+		type(map_string_complex64) :: this
+		complex(r8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (character(*))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_string_complex64_from_iterable_selector(source, f) result(this)
+		type(map_string_complex64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (character(*))
+
+
+
+				select type (value => it%current)
+
+				type is (complex(r8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_string_complex64_hash(key) result(hash)
 		character(*), intent(in) :: key
@@ -105688,6 +117063,7 @@ module collections_map_string_logical
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -105788,7 +117164,97 @@ module collections_map_string_logical
 		module procedure :: map_string_logical_get_iterator
 	end interface
 
+	interface map_string_logical
+		module procedure :: map_string_logical_from_array
+		module procedure :: map_string_logical_from_iterable
+		module procedure :: map_string_logical_from_array_selector
+		module procedure :: map_string_logical_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_string_logical_from_array(values) result(this)
+    	type(map_string_logical) :: this
+		type(map_string_logical_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_string_logical_from_iterable(source) result(this)
+		type(map_string_logical) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_string_logical_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_string_logical_from_array_selector(values, f) result(this)
+		type(map_string_logical) :: this
+		logical, intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (character(*))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_string_logical_from_iterable_selector(source, f) result(this)
+		type(map_string_logical) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (character(*))
+
+
+
+				select type (value => it%current)
+
+				type is (logical)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_string_logical_hash(key) result(hash)
 		character(*), intent(in) :: key
@@ -106534,6 +118000,7 @@ module collections_map_string_string
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -106634,7 +118101,97 @@ module collections_map_string_string
 		module procedure :: map_string_string_get_iterator
 	end interface
 
+	interface map_string_string
+		module procedure :: map_string_string_from_array
+		module procedure :: map_string_string_from_iterable
+		module procedure :: map_string_string_from_array_selector
+		module procedure :: map_string_string_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_string_string_from_array(values) result(this)
+    	type(map_string_string) :: this
+		type(map_string_string_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_string_string_from_iterable(source) result(this)
+		type(map_string_string) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_string_string_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_string_string_from_array_selector(values, f) result(this)
+		type(map_string_string) :: this
+		character(*), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (character(*))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_string_string_from_iterable_selector(source, f) result(this)
+		type(map_string_string) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (character(*))
+
+
+
+				select type (value => it%current)
+
+				type is (character(*))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_string_string_hash(key) result(hash)
 		character(*), intent(in) :: key
@@ -107384,6 +118941,7 @@ module collections_map_string_equatable
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -107484,7 +119042,97 @@ module collections_map_string_equatable
 		module procedure :: map_string_equatable_get_iterator
 	end interface
 
+	interface map_string_equatable
+		module procedure :: map_string_equatable_from_array
+		module procedure :: map_string_equatable_from_iterable
+		module procedure :: map_string_equatable_from_array_selector
+		module procedure :: map_string_equatable_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_string_equatable_from_array(values) result(this)
+    	type(map_string_equatable) :: this
+		type(map_string_equatable_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_string_equatable_from_iterable(source) result(this)
+		type(map_string_equatable) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_string_equatable_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_string_equatable_from_array_selector(values, f) result(this)
+		type(map_string_equatable) :: this
+		class(equatable), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (character(*))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_string_equatable_from_iterable_selector(source, f) result(this)
+		type(map_string_equatable) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (character(*))
+
+
+
+				select type (value => it%current)
+
+				class is (equatable)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_string_equatable_hash(key) result(hash)
 		character(*), intent(in) :: key
@@ -108235,6 +119883,7 @@ module collections_map_string_object
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -108335,7 +119984,97 @@ module collections_map_string_object
 		module procedure :: map_string_object_get_iterator
 	end interface
 
+	interface map_string_object
+		module procedure :: map_string_object_from_array
+		module procedure :: map_string_object_from_iterable
+		module procedure :: map_string_object_from_array_selector
+		module procedure :: map_string_object_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_string_object_from_array(values) result(this)
+    	type(map_string_object) :: this
+		type(map_string_object_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_string_object_from_iterable(source) result(this)
+		type(map_string_object) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_string_object_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_string_object_from_array_selector(values, f) result(this)
+		type(map_string_object) :: this
+		class(object), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (character(*))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_string_object_from_iterable_selector(source, f) result(this)
+		type(map_string_object) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (character(*))
+
+
+
+				select type (value => it%current)
+
+				class is (object)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_string_object_hash(key) result(hash)
 		character(*), intent(in) :: key
@@ -109086,6 +120825,7 @@ module collections_map_string_any
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -109186,7 +120926,97 @@ module collections_map_string_any
 		module procedure :: map_string_any_get_iterator
 	end interface
 
+	interface map_string_any
+		module procedure :: map_string_any_from_array
+		module procedure :: map_string_any_from_iterable
+		module procedure :: map_string_any_from_array_selector
+		module procedure :: map_string_any_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_string_any_from_array(values) result(this)
+    	type(map_string_any) :: this
+		type(map_string_any_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_string_any_from_iterable(source) result(this)
+		type(map_string_any) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_string_any_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_string_any_from_array_selector(values, f) result(this)
+		type(map_string_any) :: this
+		class(*), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			type is (character(*))
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_string_any_from_iterable_selector(source, f) result(this)
+		type(map_string_any) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			type is (character(*))
+
+
+
+				select type (value => it%current)
+
+				class default
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_string_any_hash(key) result(hash)
 		character(*), intent(in) :: key
@@ -109938,6 +121768,7 @@ module collections_map_equatable_int8
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -110038,7 +121869,97 @@ module collections_map_equatable_int8
 		module procedure :: map_equatable_int8_get_iterator
 	end interface
 
+	interface map_equatable_int8
+		module procedure :: map_equatable_int8_from_array
+		module procedure :: map_equatable_int8_from_iterable
+		module procedure :: map_equatable_int8_from_array_selector
+		module procedure :: map_equatable_int8_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_equatable_int8_from_array(values) result(this)
+    	type(map_equatable_int8) :: this
+		type(map_equatable_int8_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_equatable_int8_from_iterable(source) result(this)
+		type(map_equatable_int8) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_equatable_int8_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_equatable_int8_from_array_selector(values, f) result(this)
+		type(map_equatable_int8) :: this
+		integer(i1), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			class is (equatable)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_equatable_int8_from_iterable_selector(source, f) result(this)
+		type(map_equatable_int8) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			class is (equatable)
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i1))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_equatable_int8_hash(key) result(hash)
 		class(equatable), intent(in) :: key
@@ -110784,6 +122705,7 @@ module collections_map_equatable_int16
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -110884,7 +122806,97 @@ module collections_map_equatable_int16
 		module procedure :: map_equatable_int16_get_iterator
 	end interface
 
+	interface map_equatable_int16
+		module procedure :: map_equatable_int16_from_array
+		module procedure :: map_equatable_int16_from_iterable
+		module procedure :: map_equatable_int16_from_array_selector
+		module procedure :: map_equatable_int16_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_equatable_int16_from_array(values) result(this)
+    	type(map_equatable_int16) :: this
+		type(map_equatable_int16_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_equatable_int16_from_iterable(source) result(this)
+		type(map_equatable_int16) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_equatable_int16_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_equatable_int16_from_array_selector(values, f) result(this)
+		type(map_equatable_int16) :: this
+		integer(i2), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			class is (equatable)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_equatable_int16_from_iterable_selector(source, f) result(this)
+		type(map_equatable_int16) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			class is (equatable)
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i2))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_equatable_int16_hash(key) result(hash)
 		class(equatable), intent(in) :: key
@@ -111630,6 +123642,7 @@ module collections_map_equatable_int32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -111730,7 +123743,97 @@ module collections_map_equatable_int32
 		module procedure :: map_equatable_int32_get_iterator
 	end interface
 
+	interface map_equatable_int32
+		module procedure :: map_equatable_int32_from_array
+		module procedure :: map_equatable_int32_from_iterable
+		module procedure :: map_equatable_int32_from_array_selector
+		module procedure :: map_equatable_int32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_equatable_int32_from_array(values) result(this)
+    	type(map_equatable_int32) :: this
+		type(map_equatable_int32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_equatable_int32_from_iterable(source) result(this)
+		type(map_equatable_int32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_equatable_int32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_equatable_int32_from_array_selector(values, f) result(this)
+		type(map_equatable_int32) :: this
+		integer(i4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			class is (equatable)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_equatable_int32_from_iterable_selector(source, f) result(this)
+		type(map_equatable_int32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			class is (equatable)
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_equatable_int32_hash(key) result(hash)
 		class(equatable), intent(in) :: key
@@ -112476,6 +124579,7 @@ module collections_map_equatable_int64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -112576,7 +124680,97 @@ module collections_map_equatable_int64
 		module procedure :: map_equatable_int64_get_iterator
 	end interface
 
+	interface map_equatable_int64
+		module procedure :: map_equatable_int64_from_array
+		module procedure :: map_equatable_int64_from_iterable
+		module procedure :: map_equatable_int64_from_array_selector
+		module procedure :: map_equatable_int64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_equatable_int64_from_array(values) result(this)
+    	type(map_equatable_int64) :: this
+		type(map_equatable_int64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_equatable_int64_from_iterable(source) result(this)
+		type(map_equatable_int64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_equatable_int64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_equatable_int64_from_array_selector(values, f) result(this)
+		type(map_equatable_int64) :: this
+		integer(i8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			class is (equatable)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_equatable_int64_from_iterable_selector(source, f) result(this)
+		type(map_equatable_int64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			class is (equatable)
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_equatable_int64_hash(key) result(hash)
 		class(equatable), intent(in) :: key
@@ -113322,6 +125516,7 @@ module collections_map_equatable_real32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -113422,7 +125617,97 @@ module collections_map_equatable_real32
 		module procedure :: map_equatable_real32_get_iterator
 	end interface
 
+	interface map_equatable_real32
+		module procedure :: map_equatable_real32_from_array
+		module procedure :: map_equatable_real32_from_iterable
+		module procedure :: map_equatable_real32_from_array_selector
+		module procedure :: map_equatable_real32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_equatable_real32_from_array(values) result(this)
+    	type(map_equatable_real32) :: this
+		type(map_equatable_real32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_equatable_real32_from_iterable(source) result(this)
+		type(map_equatable_real32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_equatable_real32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_equatable_real32_from_array_selector(values, f) result(this)
+		type(map_equatable_real32) :: this
+		real(r4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			class is (equatable)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_equatable_real32_from_iterable_selector(source, f) result(this)
+		type(map_equatable_real32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			class is (equatable)
+
+
+
+				select type (value => it%current)
+
+				type is (real(r4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_equatable_real32_hash(key) result(hash)
 		class(equatable), intent(in) :: key
@@ -114168,6 +126453,7 @@ module collections_map_equatable_real64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -114268,7 +126554,97 @@ module collections_map_equatable_real64
 		module procedure :: map_equatable_real64_get_iterator
 	end interface
 
+	interface map_equatable_real64
+		module procedure :: map_equatable_real64_from_array
+		module procedure :: map_equatable_real64_from_iterable
+		module procedure :: map_equatable_real64_from_array_selector
+		module procedure :: map_equatable_real64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_equatable_real64_from_array(values) result(this)
+    	type(map_equatable_real64) :: this
+		type(map_equatable_real64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_equatable_real64_from_iterable(source) result(this)
+		type(map_equatable_real64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_equatable_real64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_equatable_real64_from_array_selector(values, f) result(this)
+		type(map_equatable_real64) :: this
+		real(r8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			class is (equatable)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_equatable_real64_from_iterable_selector(source, f) result(this)
+		type(map_equatable_real64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			class is (equatable)
+
+
+
+				select type (value => it%current)
+
+				type is (real(r8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_equatable_real64_hash(key) result(hash)
 		class(equatable), intent(in) :: key
@@ -115016,6 +127392,7 @@ module collections_map_equatable_complex32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -115116,7 +127493,97 @@ module collections_map_equatable_complex32
 		module procedure :: map_equatable_complex32_get_iterator
 	end interface
 
+	interface map_equatable_complex32
+		module procedure :: map_equatable_complex32_from_array
+		module procedure :: map_equatable_complex32_from_iterable
+		module procedure :: map_equatable_complex32_from_array_selector
+		module procedure :: map_equatable_complex32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_equatable_complex32_from_array(values) result(this)
+    	type(map_equatable_complex32) :: this
+		type(map_equatable_complex32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_equatable_complex32_from_iterable(source) result(this)
+		type(map_equatable_complex32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_equatable_complex32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_equatable_complex32_from_array_selector(values, f) result(this)
+		type(map_equatable_complex32) :: this
+		complex(r4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			class is (equatable)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_equatable_complex32_from_iterable_selector(source, f) result(this)
+		type(map_equatable_complex32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			class is (equatable)
+
+
+
+				select type (value => it%current)
+
+				type is (complex(r4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_equatable_complex32_hash(key) result(hash)
 		class(equatable), intent(in) :: key
@@ -115862,6 +128329,7 @@ module collections_map_equatable_complex64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -115962,7 +128430,97 @@ module collections_map_equatable_complex64
 		module procedure :: map_equatable_complex64_get_iterator
 	end interface
 
+	interface map_equatable_complex64
+		module procedure :: map_equatable_complex64_from_array
+		module procedure :: map_equatable_complex64_from_iterable
+		module procedure :: map_equatable_complex64_from_array_selector
+		module procedure :: map_equatable_complex64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_equatable_complex64_from_array(values) result(this)
+    	type(map_equatable_complex64) :: this
+		type(map_equatable_complex64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_equatable_complex64_from_iterable(source) result(this)
+		type(map_equatable_complex64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_equatable_complex64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_equatable_complex64_from_array_selector(values, f) result(this)
+		type(map_equatable_complex64) :: this
+		complex(r8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			class is (equatable)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_equatable_complex64_from_iterable_selector(source, f) result(this)
+		type(map_equatable_complex64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			class is (equatable)
+
+
+
+				select type (value => it%current)
+
+				type is (complex(r8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_equatable_complex64_hash(key) result(hash)
 		class(equatable), intent(in) :: key
@@ -116710,6 +129268,7 @@ module collections_map_equatable_logical
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -116810,7 +129369,97 @@ module collections_map_equatable_logical
 		module procedure :: map_equatable_logical_get_iterator
 	end interface
 
+	interface map_equatable_logical
+		module procedure :: map_equatable_logical_from_array
+		module procedure :: map_equatable_logical_from_iterable
+		module procedure :: map_equatable_logical_from_array_selector
+		module procedure :: map_equatable_logical_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_equatable_logical_from_array(values) result(this)
+    	type(map_equatable_logical) :: this
+		type(map_equatable_logical_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_equatable_logical_from_iterable(source) result(this)
+		type(map_equatable_logical) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_equatable_logical_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_equatable_logical_from_array_selector(values, f) result(this)
+		type(map_equatable_logical) :: this
+		logical, intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			class is (equatable)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_equatable_logical_from_iterable_selector(source, f) result(this)
+		type(map_equatable_logical) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			class is (equatable)
+
+
+
+				select type (value => it%current)
+
+				type is (logical)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_equatable_logical_hash(key) result(hash)
 		class(equatable), intent(in) :: key
@@ -117556,6 +130205,7 @@ module collections_map_equatable_string
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -117656,7 +130306,97 @@ module collections_map_equatable_string
 		module procedure :: map_equatable_string_get_iterator
 	end interface
 
+	interface map_equatable_string
+		module procedure :: map_equatable_string_from_array
+		module procedure :: map_equatable_string_from_iterable
+		module procedure :: map_equatable_string_from_array_selector
+		module procedure :: map_equatable_string_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_equatable_string_from_array(values) result(this)
+    	type(map_equatable_string) :: this
+		type(map_equatable_string_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_equatable_string_from_iterable(source) result(this)
+		type(map_equatable_string) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_equatable_string_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_equatable_string_from_array_selector(values, f) result(this)
+		type(map_equatable_string) :: this
+		character(*), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			class is (equatable)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_equatable_string_from_iterable_selector(source, f) result(this)
+		type(map_equatable_string) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			class is (equatable)
+
+
+
+				select type (value => it%current)
+
+				type is (character(*))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_equatable_string_hash(key) result(hash)
 		class(equatable), intent(in) :: key
@@ -118406,6 +131146,7 @@ module collections_map_equatable_equatable
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -118506,7 +131247,97 @@ module collections_map_equatable_equatable
 		module procedure :: map_equatable_equatable_get_iterator
 	end interface
 
+	interface map_equatable_equatable
+		module procedure :: map_equatable_equatable_from_array
+		module procedure :: map_equatable_equatable_from_iterable
+		module procedure :: map_equatable_equatable_from_array_selector
+		module procedure :: map_equatable_equatable_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_equatable_equatable_from_array(values) result(this)
+    	type(map_equatable_equatable) :: this
+		type(map_equatable_equatable_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_equatable_equatable_from_iterable(source) result(this)
+		type(map_equatable_equatable) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_equatable_equatable_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_equatable_equatable_from_array_selector(values, f) result(this)
+		type(map_equatable_equatable) :: this
+		class(equatable), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			class is (equatable)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_equatable_equatable_from_iterable_selector(source, f) result(this)
+		type(map_equatable_equatable) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			class is (equatable)
+
+
+
+				select type (value => it%current)
+
+				class is (equatable)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_equatable_equatable_hash(key) result(hash)
 		class(equatable), intent(in) :: key
@@ -119257,6 +132088,7 @@ module collections_map_equatable_object
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -119357,7 +132189,97 @@ module collections_map_equatable_object
 		module procedure :: map_equatable_object_get_iterator
 	end interface
 
+	interface map_equatable_object
+		module procedure :: map_equatable_object_from_array
+		module procedure :: map_equatable_object_from_iterable
+		module procedure :: map_equatable_object_from_array_selector
+		module procedure :: map_equatable_object_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_equatable_object_from_array(values) result(this)
+    	type(map_equatable_object) :: this
+		type(map_equatable_object_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_equatable_object_from_iterable(source) result(this)
+		type(map_equatable_object) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_equatable_object_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_equatable_object_from_array_selector(values, f) result(this)
+		type(map_equatable_object) :: this
+		class(object), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			class is (equatable)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_equatable_object_from_iterable_selector(source, f) result(this)
+		type(map_equatable_object) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			class is (equatable)
+
+
+
+				select type (value => it%current)
+
+				class is (object)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_equatable_object_hash(key) result(hash)
 		class(equatable), intent(in) :: key
@@ -120108,6 +133030,7 @@ module collections_map_equatable_any
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -120208,7 +133131,97 @@ module collections_map_equatable_any
 		module procedure :: map_equatable_any_get_iterator
 	end interface
 
+	interface map_equatable_any
+		module procedure :: map_equatable_any_from_array
+		module procedure :: map_equatable_any_from_iterable
+		module procedure :: map_equatable_any_from_array_selector
+		module procedure :: map_equatable_any_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_equatable_any_from_array(values) result(this)
+    	type(map_equatable_any) :: this
+		type(map_equatable_any_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_equatable_any_from_iterable(source) result(this)
+		type(map_equatable_any) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_equatable_any_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_equatable_any_from_array_selector(values, f) result(this)
+		type(map_equatable_any) :: this
+		class(*), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			class is (equatable)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_equatable_any_from_iterable_selector(source, f) result(this)
+		type(map_equatable_any) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			class is (equatable)
+
+
+
+				select type (value => it%current)
+
+				class default
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_equatable_any_hash(key) result(hash)
 		class(equatable), intent(in) :: key
@@ -120960,6 +133973,7 @@ module collections_map_object_int8
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -121060,7 +134074,97 @@ module collections_map_object_int8
 		module procedure :: map_object_int8_get_iterator
 	end interface
 
+	interface map_object_int8
+		module procedure :: map_object_int8_from_array
+		module procedure :: map_object_int8_from_iterable
+		module procedure :: map_object_int8_from_array_selector
+		module procedure :: map_object_int8_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_object_int8_from_array(values) result(this)
+    	type(map_object_int8) :: this
+		type(map_object_int8_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_object_int8_from_iterable(source) result(this)
+		type(map_object_int8) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_object_int8_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_object_int8_from_array_selector(values, f) result(this)
+		type(map_object_int8) :: this
+		integer(i1), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			class is (object)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_object_int8_from_iterable_selector(source, f) result(this)
+		type(map_object_int8) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			class is (object)
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i1))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_object_int8_hash(key) result(hash)
 		class(object), intent(in) :: key
@@ -121805,6 +134909,7 @@ module collections_map_object_int16
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -121905,7 +135010,97 @@ module collections_map_object_int16
 		module procedure :: map_object_int16_get_iterator
 	end interface
 
+	interface map_object_int16
+		module procedure :: map_object_int16_from_array
+		module procedure :: map_object_int16_from_iterable
+		module procedure :: map_object_int16_from_array_selector
+		module procedure :: map_object_int16_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_object_int16_from_array(values) result(this)
+    	type(map_object_int16) :: this
+		type(map_object_int16_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_object_int16_from_iterable(source) result(this)
+		type(map_object_int16) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_object_int16_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_object_int16_from_array_selector(values, f) result(this)
+		type(map_object_int16) :: this
+		integer(i2), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			class is (object)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_object_int16_from_iterable_selector(source, f) result(this)
+		type(map_object_int16) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			class is (object)
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i2))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_object_int16_hash(key) result(hash)
 		class(object), intent(in) :: key
@@ -122650,6 +135845,7 @@ module collections_map_object_int32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -122750,7 +135946,97 @@ module collections_map_object_int32
 		module procedure :: map_object_int32_get_iterator
 	end interface
 
+	interface map_object_int32
+		module procedure :: map_object_int32_from_array
+		module procedure :: map_object_int32_from_iterable
+		module procedure :: map_object_int32_from_array_selector
+		module procedure :: map_object_int32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_object_int32_from_array(values) result(this)
+    	type(map_object_int32) :: this
+		type(map_object_int32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_object_int32_from_iterable(source) result(this)
+		type(map_object_int32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_object_int32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_object_int32_from_array_selector(values, f) result(this)
+		type(map_object_int32) :: this
+		integer(i4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			class is (object)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_object_int32_from_iterable_selector(source, f) result(this)
+		type(map_object_int32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			class is (object)
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_object_int32_hash(key) result(hash)
 		class(object), intent(in) :: key
@@ -123495,6 +136781,7 @@ module collections_map_object_int64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -123595,7 +136882,97 @@ module collections_map_object_int64
 		module procedure :: map_object_int64_get_iterator
 	end interface
 
+	interface map_object_int64
+		module procedure :: map_object_int64_from_array
+		module procedure :: map_object_int64_from_iterable
+		module procedure :: map_object_int64_from_array_selector
+		module procedure :: map_object_int64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_object_int64_from_array(values) result(this)
+    	type(map_object_int64) :: this
+		type(map_object_int64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_object_int64_from_iterable(source) result(this)
+		type(map_object_int64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_object_int64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_object_int64_from_array_selector(values, f) result(this)
+		type(map_object_int64) :: this
+		integer(i8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			class is (object)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_object_int64_from_iterable_selector(source, f) result(this)
+		type(map_object_int64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			class is (object)
+
+
+
+				select type (value => it%current)
+
+				type is (integer(i8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_object_int64_hash(key) result(hash)
 		class(object), intent(in) :: key
@@ -124340,6 +137717,7 @@ module collections_map_object_real32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -124440,7 +137818,97 @@ module collections_map_object_real32
 		module procedure :: map_object_real32_get_iterator
 	end interface
 
+	interface map_object_real32
+		module procedure :: map_object_real32_from_array
+		module procedure :: map_object_real32_from_iterable
+		module procedure :: map_object_real32_from_array_selector
+		module procedure :: map_object_real32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_object_real32_from_array(values) result(this)
+    	type(map_object_real32) :: this
+		type(map_object_real32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_object_real32_from_iterable(source) result(this)
+		type(map_object_real32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_object_real32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_object_real32_from_array_selector(values, f) result(this)
+		type(map_object_real32) :: this
+		real(r4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			class is (object)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_object_real32_from_iterable_selector(source, f) result(this)
+		type(map_object_real32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			class is (object)
+
+
+
+				select type (value => it%current)
+
+				type is (real(r4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_object_real32_hash(key) result(hash)
 		class(object), intent(in) :: key
@@ -125185,6 +138653,7 @@ module collections_map_object_real64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -125285,7 +138754,97 @@ module collections_map_object_real64
 		module procedure :: map_object_real64_get_iterator
 	end interface
 
+	interface map_object_real64
+		module procedure :: map_object_real64_from_array
+		module procedure :: map_object_real64_from_iterable
+		module procedure :: map_object_real64_from_array_selector
+		module procedure :: map_object_real64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_object_real64_from_array(values) result(this)
+    	type(map_object_real64) :: this
+		type(map_object_real64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_object_real64_from_iterable(source) result(this)
+		type(map_object_real64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_object_real64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_object_real64_from_array_selector(values, f) result(this)
+		type(map_object_real64) :: this
+		real(r8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			class is (object)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_object_real64_from_iterable_selector(source, f) result(this)
+		type(map_object_real64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			class is (object)
+
+
+
+				select type (value => it%current)
+
+				type is (real(r8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_object_real64_hash(key) result(hash)
 		class(object), intent(in) :: key
@@ -126032,6 +139591,7 @@ module collections_map_object_complex32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -126132,7 +139692,97 @@ module collections_map_object_complex32
 		module procedure :: map_object_complex32_get_iterator
 	end interface
 
+	interface map_object_complex32
+		module procedure :: map_object_complex32_from_array
+		module procedure :: map_object_complex32_from_iterable
+		module procedure :: map_object_complex32_from_array_selector
+		module procedure :: map_object_complex32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_object_complex32_from_array(values) result(this)
+    	type(map_object_complex32) :: this
+		type(map_object_complex32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_object_complex32_from_iterable(source) result(this)
+		type(map_object_complex32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_object_complex32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_object_complex32_from_array_selector(values, f) result(this)
+		type(map_object_complex32) :: this
+		complex(r4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			class is (object)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_object_complex32_from_iterable_selector(source, f) result(this)
+		type(map_object_complex32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			class is (object)
+
+
+
+				select type (value => it%current)
+
+				type is (complex(r4))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_object_complex32_hash(key) result(hash)
 		class(object), intent(in) :: key
@@ -126877,6 +140527,7 @@ module collections_map_object_complex64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -126977,7 +140628,97 @@ module collections_map_object_complex64
 		module procedure :: map_object_complex64_get_iterator
 	end interface
 
+	interface map_object_complex64
+		module procedure :: map_object_complex64_from_array
+		module procedure :: map_object_complex64_from_iterable
+		module procedure :: map_object_complex64_from_array_selector
+		module procedure :: map_object_complex64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_object_complex64_from_array(values) result(this)
+    	type(map_object_complex64) :: this
+		type(map_object_complex64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_object_complex64_from_iterable(source) result(this)
+		type(map_object_complex64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_object_complex64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_object_complex64_from_array_selector(values, f) result(this)
+		type(map_object_complex64) :: this
+		complex(r8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			class is (object)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_object_complex64_from_iterable_selector(source, f) result(this)
+		type(map_object_complex64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			class is (object)
+
+
+
+				select type (value => it%current)
+
+				type is (complex(r8))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_object_complex64_hash(key) result(hash)
 		class(object), intent(in) :: key
@@ -127724,6 +141465,7 @@ module collections_map_object_logical
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -127824,7 +141566,97 @@ module collections_map_object_logical
 		module procedure :: map_object_logical_get_iterator
 	end interface
 
+	interface map_object_logical
+		module procedure :: map_object_logical_from_array
+		module procedure :: map_object_logical_from_iterable
+		module procedure :: map_object_logical_from_array_selector
+		module procedure :: map_object_logical_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_object_logical_from_array(values) result(this)
+    	type(map_object_logical) :: this
+		type(map_object_logical_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_object_logical_from_iterable(source) result(this)
+		type(map_object_logical) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_object_logical_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_object_logical_from_array_selector(values, f) result(this)
+		type(map_object_logical) :: this
+		logical, intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			class is (object)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_object_logical_from_iterable_selector(source, f) result(this)
+		type(map_object_logical) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			class is (object)
+
+
+
+				select type (value => it%current)
+
+				type is (logical)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_object_logical_hash(key) result(hash)
 		class(object), intent(in) :: key
@@ -128569,6 +142401,7 @@ module collections_map_object_string
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -128669,7 +142502,97 @@ module collections_map_object_string
 		module procedure :: map_object_string_get_iterator
 	end interface
 
+	interface map_object_string
+		module procedure :: map_object_string_from_array
+		module procedure :: map_object_string_from_iterable
+		module procedure :: map_object_string_from_array_selector
+		module procedure :: map_object_string_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_object_string_from_array(values) result(this)
+    	type(map_object_string) :: this
+		type(map_object_string_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_object_string_from_iterable(source) result(this)
+		type(map_object_string) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_object_string_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_object_string_from_array_selector(values, f) result(this)
+		type(map_object_string) :: this
+		character(*), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			class is (object)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_object_string_from_iterable_selector(source, f) result(this)
+		type(map_object_string) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			class is (object)
+
+
+
+				select type (value => it%current)
+
+				type is (character(*))
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_object_string_hash(key) result(hash)
 		class(object), intent(in) :: key
@@ -129418,6 +143341,7 @@ module collections_map_object_equatable
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -129518,7 +143442,97 @@ module collections_map_object_equatable
 		module procedure :: map_object_equatable_get_iterator
 	end interface
 
+	interface map_object_equatable
+		module procedure :: map_object_equatable_from_array
+		module procedure :: map_object_equatable_from_iterable
+		module procedure :: map_object_equatable_from_array_selector
+		module procedure :: map_object_equatable_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_object_equatable_from_array(values) result(this)
+    	type(map_object_equatable) :: this
+		type(map_object_equatable_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_object_equatable_from_iterable(source) result(this)
+		type(map_object_equatable) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_object_equatable_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_object_equatable_from_array_selector(values, f) result(this)
+		type(map_object_equatable) :: this
+		class(equatable), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			class is (object)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_object_equatable_from_iterable_selector(source, f) result(this)
+		type(map_object_equatable) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			class is (object)
+
+
+
+				select type (value => it%current)
+
+				class is (equatable)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_object_equatable_hash(key) result(hash)
 		class(object), intent(in) :: key
@@ -130268,6 +144282,7 @@ module collections_map_object_object
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -130368,7 +144383,97 @@ module collections_map_object_object
 		module procedure :: map_object_object_get_iterator
 	end interface
 
+	interface map_object_object
+		module procedure :: map_object_object_from_array
+		module procedure :: map_object_object_from_iterable
+		module procedure :: map_object_object_from_array_selector
+		module procedure :: map_object_object_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_object_object_from_array(values) result(this)
+    	type(map_object_object) :: this
+		type(map_object_object_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_object_object_from_iterable(source) result(this)
+		type(map_object_object) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_object_object_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_object_object_from_array_selector(values, f) result(this)
+		type(map_object_object) :: this
+		class(object), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			class is (object)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_object_object_from_iterable_selector(source, f) result(this)
+		type(map_object_object) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			class is (object)
+
+
+
+				select type (value => it%current)
+
+				class is (object)
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_object_object_hash(key) result(hash)
 		class(object), intent(in) :: key
@@ -131118,6 +145223,7 @@ module collections_map_object_any
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -131218,7 +145324,97 @@ module collections_map_object_any
 		module procedure :: map_object_any_get_iterator
 	end interface
 
+	interface map_object_any
+		module procedure :: map_object_any_from_array
+		module procedure :: map_object_any_from_iterable
+		module procedure :: map_object_any_from_array_selector
+		module procedure :: map_object_any_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_object_any_from_array(values) result(this)
+    	type(map_object_any) :: this
+		type(map_object_any_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_object_any_from_iterable(source) result(this)
+		type(map_object_any) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_object_any_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_object_any_from_array_selector(values, f) result(this)
+		type(map_object_any) :: this
+		class(*), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+			class is (object)
+
+
+				call this%add(key, values(i))
+
+			class default
+
+				error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
+
+	function map_object_any_from_iterable_selector(source, f) result(this)
+		type(map_object_any) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+			class is (object)
+
+
+
+				select type (value => it%current)
+
+				class default
+
+					call this%add(key, value)
+				end select
+
+			class default
+
+					error stop "map: key element is not compatible"
+
+			end select
+		end do
+	end function
 
 	function map_object_any_hash(key) result(hash)
 		class(object), intent(in) :: key
@@ -131969,6 +146165,7 @@ module collections_map_any_int8
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -132069,7 +146266,93 @@ module collections_map_any_int8
 		module procedure :: map_any_int8_get_iterator
 	end interface
 
+	interface map_any_int8
+		module procedure :: map_any_int8_from_array
+		module procedure :: map_any_int8_from_iterable
+		module procedure :: map_any_int8_from_array_selector
+		module procedure :: map_any_int8_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_any_int8_from_array(values) result(this)
+    	type(map_any_int8) :: this
+		type(map_any_int8_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_any_int8_from_iterable(source) result(this)
+		type(map_any_int8) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_any_int8_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_any_int8_from_array_selector(values, f) result(this)
+		type(map_any_int8) :: this
+		integer(i1), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+
+
+
+			class default
+
+				call this%add(key, values(i))
+
+			end select
+		end do
+	end function
+
+	function map_any_int8_from_iterable_selector(source, f) result(this)
+		type(map_any_int8) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+
+
+
+
+			class default
+
+				select type (value => it%current)
+
+				type is (integer(i1))
+
+					call this%add(key, value)
+				end select
+
+			end select
+		end do
+	end function
 
 	function map_any_int8_hash(key) result(hash)
 		class(*), intent(in) :: key
@@ -132815,6 +147098,7 @@ module collections_map_any_int16
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -132915,7 +147199,93 @@ module collections_map_any_int16
 		module procedure :: map_any_int16_get_iterator
 	end interface
 
+	interface map_any_int16
+		module procedure :: map_any_int16_from_array
+		module procedure :: map_any_int16_from_iterable
+		module procedure :: map_any_int16_from_array_selector
+		module procedure :: map_any_int16_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_any_int16_from_array(values) result(this)
+    	type(map_any_int16) :: this
+		type(map_any_int16_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_any_int16_from_iterable(source) result(this)
+		type(map_any_int16) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_any_int16_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_any_int16_from_array_selector(values, f) result(this)
+		type(map_any_int16) :: this
+		integer(i2), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+
+
+
+			class default
+
+				call this%add(key, values(i))
+
+			end select
+		end do
+	end function
+
+	function map_any_int16_from_iterable_selector(source, f) result(this)
+		type(map_any_int16) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+
+
+
+
+			class default
+
+				select type (value => it%current)
+
+				type is (integer(i2))
+
+					call this%add(key, value)
+				end select
+
+			end select
+		end do
+	end function
 
 	function map_any_int16_hash(key) result(hash)
 		class(*), intent(in) :: key
@@ -133661,6 +148031,7 @@ module collections_map_any_int32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -133761,7 +148132,93 @@ module collections_map_any_int32
 		module procedure :: map_any_int32_get_iterator
 	end interface
 
+	interface map_any_int32
+		module procedure :: map_any_int32_from_array
+		module procedure :: map_any_int32_from_iterable
+		module procedure :: map_any_int32_from_array_selector
+		module procedure :: map_any_int32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_any_int32_from_array(values) result(this)
+    	type(map_any_int32) :: this
+		type(map_any_int32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_any_int32_from_iterable(source) result(this)
+		type(map_any_int32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_any_int32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_any_int32_from_array_selector(values, f) result(this)
+		type(map_any_int32) :: this
+		integer(i4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+
+
+
+			class default
+
+				call this%add(key, values(i))
+
+			end select
+		end do
+	end function
+
+	function map_any_int32_from_iterable_selector(source, f) result(this)
+		type(map_any_int32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+
+
+
+
+			class default
+
+				select type (value => it%current)
+
+				type is (integer(i4))
+
+					call this%add(key, value)
+				end select
+
+			end select
+		end do
+	end function
 
 	function map_any_int32_hash(key) result(hash)
 		class(*), intent(in) :: key
@@ -134507,6 +148964,7 @@ module collections_map_any_int64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -134607,7 +149065,93 @@ module collections_map_any_int64
 		module procedure :: map_any_int64_get_iterator
 	end interface
 
+	interface map_any_int64
+		module procedure :: map_any_int64_from_array
+		module procedure :: map_any_int64_from_iterable
+		module procedure :: map_any_int64_from_array_selector
+		module procedure :: map_any_int64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_any_int64_from_array(values) result(this)
+    	type(map_any_int64) :: this
+		type(map_any_int64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_any_int64_from_iterable(source) result(this)
+		type(map_any_int64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_any_int64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_any_int64_from_array_selector(values, f) result(this)
+		type(map_any_int64) :: this
+		integer(i8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+
+
+
+			class default
+
+				call this%add(key, values(i))
+
+			end select
+		end do
+	end function
+
+	function map_any_int64_from_iterable_selector(source, f) result(this)
+		type(map_any_int64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+
+
+
+
+			class default
+
+				select type (value => it%current)
+
+				type is (integer(i8))
+
+					call this%add(key, value)
+				end select
+
+			end select
+		end do
+	end function
 
 	function map_any_int64_hash(key) result(hash)
 		class(*), intent(in) :: key
@@ -135353,6 +149897,7 @@ module collections_map_any_real32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -135453,7 +149998,93 @@ module collections_map_any_real32
 		module procedure :: map_any_real32_get_iterator
 	end interface
 
+	interface map_any_real32
+		module procedure :: map_any_real32_from_array
+		module procedure :: map_any_real32_from_iterable
+		module procedure :: map_any_real32_from_array_selector
+		module procedure :: map_any_real32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_any_real32_from_array(values) result(this)
+    	type(map_any_real32) :: this
+		type(map_any_real32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_any_real32_from_iterable(source) result(this)
+		type(map_any_real32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_any_real32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_any_real32_from_array_selector(values, f) result(this)
+		type(map_any_real32) :: this
+		real(r4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+
+
+
+			class default
+
+				call this%add(key, values(i))
+
+			end select
+		end do
+	end function
+
+	function map_any_real32_from_iterable_selector(source, f) result(this)
+		type(map_any_real32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+
+
+
+
+			class default
+
+				select type (value => it%current)
+
+				type is (real(r4))
+
+					call this%add(key, value)
+				end select
+
+			end select
+		end do
+	end function
 
 	function map_any_real32_hash(key) result(hash)
 		class(*), intent(in) :: key
@@ -136199,6 +150830,7 @@ module collections_map_any_real64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -136299,7 +150931,93 @@ module collections_map_any_real64
 		module procedure :: map_any_real64_get_iterator
 	end interface
 
+	interface map_any_real64
+		module procedure :: map_any_real64_from_array
+		module procedure :: map_any_real64_from_iterable
+		module procedure :: map_any_real64_from_array_selector
+		module procedure :: map_any_real64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_any_real64_from_array(values) result(this)
+    	type(map_any_real64) :: this
+		type(map_any_real64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_any_real64_from_iterable(source) result(this)
+		type(map_any_real64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_any_real64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_any_real64_from_array_selector(values, f) result(this)
+		type(map_any_real64) :: this
+		real(r8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+
+
+
+			class default
+
+				call this%add(key, values(i))
+
+			end select
+		end do
+	end function
+
+	function map_any_real64_from_iterable_selector(source, f) result(this)
+		type(map_any_real64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+
+
+
+
+			class default
+
+				select type (value => it%current)
+
+				type is (real(r8))
+
+					call this%add(key, value)
+				end select
+
+			end select
+		end do
+	end function
 
 	function map_any_real64_hash(key) result(hash)
 		class(*), intent(in) :: key
@@ -137047,6 +151765,7 @@ module collections_map_any_complex32
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -137147,7 +151866,93 @@ module collections_map_any_complex32
 		module procedure :: map_any_complex32_get_iterator
 	end interface
 
+	interface map_any_complex32
+		module procedure :: map_any_complex32_from_array
+		module procedure :: map_any_complex32_from_iterable
+		module procedure :: map_any_complex32_from_array_selector
+		module procedure :: map_any_complex32_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_any_complex32_from_array(values) result(this)
+    	type(map_any_complex32) :: this
+		type(map_any_complex32_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_any_complex32_from_iterable(source) result(this)
+		type(map_any_complex32) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_any_complex32_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_any_complex32_from_array_selector(values, f) result(this)
+		type(map_any_complex32) :: this
+		complex(r4), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+
+
+
+			class default
+
+				call this%add(key, values(i))
+
+			end select
+		end do
+	end function
+
+	function map_any_complex32_from_iterable_selector(source, f) result(this)
+		type(map_any_complex32) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+
+
+
+
+			class default
+
+				select type (value => it%current)
+
+				type is (complex(r4))
+
+					call this%add(key, value)
+				end select
+
+			end select
+		end do
+	end function
 
 	function map_any_complex32_hash(key) result(hash)
 		class(*), intent(in) :: key
@@ -137893,6 +152698,7 @@ module collections_map_any_complex64
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -137993,7 +152799,93 @@ module collections_map_any_complex64
 		module procedure :: map_any_complex64_get_iterator
 	end interface
 
+	interface map_any_complex64
+		module procedure :: map_any_complex64_from_array
+		module procedure :: map_any_complex64_from_iterable
+		module procedure :: map_any_complex64_from_array_selector
+		module procedure :: map_any_complex64_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_any_complex64_from_array(values) result(this)
+    	type(map_any_complex64) :: this
+		type(map_any_complex64_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_any_complex64_from_iterable(source) result(this)
+		type(map_any_complex64) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_any_complex64_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_any_complex64_from_array_selector(values, f) result(this)
+		type(map_any_complex64) :: this
+		complex(r8), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+
+
+
+			class default
+
+				call this%add(key, values(i))
+
+			end select
+		end do
+	end function
+
+	function map_any_complex64_from_iterable_selector(source, f) result(this)
+		type(map_any_complex64) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+
+
+
+
+			class default
+
+				select type (value => it%current)
+
+				type is (complex(r8))
+
+					call this%add(key, value)
+				end select
+
+			end select
+		end do
+	end function
 
 	function map_any_complex64_hash(key) result(hash)
 		class(*), intent(in) :: key
@@ -138741,6 +153633,7 @@ module collections_map_any_logical
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -138841,7 +153734,93 @@ module collections_map_any_logical
 		module procedure :: map_any_logical_get_iterator
 	end interface
 
+	interface map_any_logical
+		module procedure :: map_any_logical_from_array
+		module procedure :: map_any_logical_from_iterable
+		module procedure :: map_any_logical_from_array_selector
+		module procedure :: map_any_logical_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_any_logical_from_array(values) result(this)
+    	type(map_any_logical) :: this
+		type(map_any_logical_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_any_logical_from_iterable(source) result(this)
+		type(map_any_logical) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_any_logical_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_any_logical_from_array_selector(values, f) result(this)
+		type(map_any_logical) :: this
+		logical, intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+
+
+
+			class default
+
+				call this%add(key, values(i))
+
+			end select
+		end do
+	end function
+
+	function map_any_logical_from_iterable_selector(source, f) result(this)
+		type(map_any_logical) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+
+
+
+
+			class default
+
+				select type (value => it%current)
+
+				type is (logical)
+
+					call this%add(key, value)
+				end select
+
+			end select
+		end do
+	end function
 
 	function map_any_logical_hash(key) result(hash)
 		class(*), intent(in) :: key
@@ -139587,6 +154566,7 @@ module collections_map_any_string
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -139687,7 +154667,93 @@ module collections_map_any_string
 		module procedure :: map_any_string_get_iterator
 	end interface
 
+	interface map_any_string
+		module procedure :: map_any_string_from_array
+		module procedure :: map_any_string_from_iterable
+		module procedure :: map_any_string_from_array_selector
+		module procedure :: map_any_string_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_any_string_from_array(values) result(this)
+    	type(map_any_string) :: this
+		type(map_any_string_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_any_string_from_iterable(source) result(this)
+		type(map_any_string) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_any_string_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_any_string_from_array_selector(values, f) result(this)
+		type(map_any_string) :: this
+		character(*), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+
+
+
+			class default
+
+				call this%add(key, values(i))
+
+			end select
+		end do
+	end function
+
+	function map_any_string_from_iterable_selector(source, f) result(this)
+		type(map_any_string) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+
+
+
+
+			class default
+
+				select type (value => it%current)
+
+				type is (character(*))
+
+					call this%add(key, value)
+				end select
+
+			end select
+		end do
+	end function
 
 	function map_any_string_hash(key) result(hash)
 		class(*), intent(in) :: key
@@ -140437,6 +155503,7 @@ module collections_map_any_equatable
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -140537,7 +155604,93 @@ module collections_map_any_equatable
 		module procedure :: map_any_equatable_get_iterator
 	end interface
 
+	interface map_any_equatable
+		module procedure :: map_any_equatable_from_array
+		module procedure :: map_any_equatable_from_iterable
+		module procedure :: map_any_equatable_from_array_selector
+		module procedure :: map_any_equatable_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_any_equatable_from_array(values) result(this)
+    	type(map_any_equatable) :: this
+		type(map_any_equatable_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_any_equatable_from_iterable(source) result(this)
+		type(map_any_equatable) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_any_equatable_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_any_equatable_from_array_selector(values, f) result(this)
+		type(map_any_equatable) :: this
+		class(equatable), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+
+
+
+			class default
+
+				call this%add(key, values(i))
+
+			end select
+		end do
+	end function
+
+	function map_any_equatable_from_iterable_selector(source, f) result(this)
+		type(map_any_equatable) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+
+
+
+
+			class default
+
+				select type (value => it%current)
+
+				class is (equatable)
+
+					call this%add(key, value)
+				end select
+
+			end select
+		end do
+	end function
 
 	function map_any_equatable_hash(key) result(hash)
 		class(*), intent(in) :: key
@@ -141288,6 +156441,7 @@ module collections_map_any_object
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -141388,7 +156542,93 @@ module collections_map_any_object
 		module procedure :: map_any_object_get_iterator
 	end interface
 
+	interface map_any_object
+		module procedure :: map_any_object_from_array
+		module procedure :: map_any_object_from_iterable
+		module procedure :: map_any_object_from_array_selector
+		module procedure :: map_any_object_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_any_object_from_array(values) result(this)
+    	type(map_any_object) :: this
+		type(map_any_object_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_any_object_from_iterable(source) result(this)
+		type(map_any_object) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_any_object_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_any_object_from_array_selector(values, f) result(this)
+		type(map_any_object) :: this
+		class(object), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+
+
+
+			class default
+
+				call this%add(key, values(i))
+
+			end select
+		end do
+	end function
+
+	function map_any_object_from_iterable_selector(source, f) result(this)
+		type(map_any_object) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+
+
+
+
+			class default
+
+				select type (value => it%current)
+
+				class is (object)
+
+					call this%add(key, value)
+				end select
+
+			end select
+		end do
+	end function
 
 	function map_any_object_hash(key) result(hash)
 		class(*), intent(in) :: key
@@ -142139,6 +157379,7 @@ module collections_map_any_any
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -142239,7 +157480,93 @@ module collections_map_any_any
 		module procedure :: map_any_any_get_iterator
 	end interface
 
+	interface map_any_any
+		module procedure :: map_any_any_from_array
+		module procedure :: map_any_any_from_iterable
+		module procedure :: map_any_any_from_array_selector
+		module procedure :: map_any_any_from_iterable_selector
+	end interface
+
 contains
+	
+	function map_any_any_from_array(values) result(this)
+    	type(map_any_any) :: this
+		type(map_any_any_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function map_any_any_from_iterable(source) result(this)
+		type(map_any_any) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (map_any_any_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function map_any_any_from_array_selector(values, f) result(this)
+		type(map_any_any) :: this
+		class(*), intent(in) :: values(:)
+		procedure(function_selector) :: f
+!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+
+
+
+
+			class default
+
+				call this%add(key, values(i))
+
+			end select
+		end do
+	end function
+
+	function map_any_any_from_iterable_selector(source, f) result(this)
+		type(map_any_any) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+
+
+
+
+
+			class default
+
+				select type (value => it%current)
+
+				class default
+
+					call this%add(key, value)
+				end select
+
+			end select
+		end do
+	end function
 
 	function map_any_any_hash(key) result(hash)
 		class(*), intent(in) :: key

@@ -50,6 +50,8 @@ contains
         select type (value)
         type is (integer(i4))
             is_even = mod(value, 2_i4) == 0_i4
+        class default
+            error stop 'is_even: unexpected type'
         end select
 
     end function
@@ -302,6 +304,54 @@ contains
 
         allocate(value, source=a+b)
 
+    end function
+    
+    function multiply_values(first, second) result(value)
+        class(*), intent(in) :: first
+        class(*), intent(in) :: second
+        class(*), allocatable :: value
+
+        integer(i4) :: a, b
+
+        select type (first)
+        type is (integer(i4))
+            a = first
+        class default
+            error stop 'multiply_values: unexpected first type'
+        end select
+
+        select type (second)
+        type is (integer(i4))
+            b = second
+        class default
+            error stop 'multiply_values: unexpected second type'
+        end select
+
+        allocate(value, source=a*b)
+    end function
+    
+    function subtract_values(first, second) result(value)
+        class(*), intent(in) :: first
+        class(*), intent(in) :: second
+        class(*), allocatable :: value
+
+        integer(i4) :: a, b
+
+        select type (first)
+        type is (integer(i4))
+            a = first
+        class default
+            error stop 'subtract_values: unexpected first type'
+        end select
+
+        select type (second)
+        type is (integer(i4))
+            b = second
+        class default
+            error stop 'subtract_values: unexpected second type'
+        end select
+
+        allocate(value, source=a-b)
     end function
 end module
     

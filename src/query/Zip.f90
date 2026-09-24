@@ -20,11 +20,13 @@ module collections_query_zip
 
     type :: zip_selector
     private
-        procedure(zip_selector_x), pointer, nopass :: procedure => null()
+        procedure(zip_selector_x), pointer, nopass :: apply => null()
+    contains
+        procedure, pass(this), public :: associated => zip_selector_associated
     end type
 
     interface zip_selector
-        module procedure make_zip_selector
+        module procedure :: zip_selector_new
     end interface
 
     type, extends(iterable), public :: zip_query
@@ -50,22 +52,31 @@ module collections_query_zip
     end type
 
     interface operator(.zip.)
-        module procedure zip_unary
-        module procedure zip_binary
+        module procedure :: zip_unary
+        module procedure :: zip_binary_from_tuple
     end interface
     
     interface zip
-        module procedure zip_unary
-        module procedure zip_binary
+        module procedure :: zip_unary
+        module procedure :: zip_binary
+        module procedure :: zip_binary_from_tuple
     end interface
 
 contains
 
-    function make_zip_selector(procedure) result(selector)
+    function zip_selector_new(procedure) result(selector)
         procedure(zip_selector_x) :: procedure
         type(zip_selector) :: selector
 
-        selector%procedure => procedure
+        selector%apply => procedure
+    end function
+
+    logical function zip_selector_associated(this) result(res)
+        use, intrinsic :: iso_c_binding
+        class(zip_selector), intent(in) :: this
+        
+        !bug in gfortran with `associated`
+        res = c_associated(c_funloc(this%apply))
     end function
 
     function zip_unary(sources) result(query)
@@ -90,8 +101,21 @@ contains
             error stop 'zip: unsupported type'
         end select
     end function
+    
+    function zip_binary(source1, source2, f) result(query)
+        class(iterable), intent(in) :: source1
+        class(iterable), intent(in) :: source2
+        procedure(zip_selector_x) :: f
+        type(zip_query) :: query
 
-    function zip_binary(sources, selector) result(query)
+        call query%first_source%own(source1)
+        call query%second_source%own(source2)
+
+        query%selector = zip_selector(f)
+        query%has_selector = .true.
+    end function
+
+    function zip_binary_from_tuple(sources, selector) result(query)
         type(tuple), intent(in) :: sources
         type(zip_selector), intent(in) :: selector
         type(zip_query) :: query
@@ -100,7 +124,7 @@ contains
             error stop 'zip: exactly two sources are required'
         end if
 
-        if (.not. associated(selector%procedure)) then
+        if (.not. selector%associated()) then
             error stop 'zip: selector is not associated'
         end if
 
@@ -170,7 +194,7 @@ contains
         second => this%second_iterator%current
 
         if (this%query%has_selector) then
-            this%value = this%query%selector%procedure(first, second)
+            this%value = this%query%selector%apply(first, second)
         else
             this%value = tuple(first, second)
         end if

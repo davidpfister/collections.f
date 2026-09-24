@@ -198,8 +198,46 @@ module collections_stack_int8
 	interface get_iterator
 		module procedure :: stack_int8_get_iterator
 	end interface
+
+	interface stack_int8
+		module procedure :: stack_int8_from_array
+		module procedure :: stack_int8_from_iterable
+	end interface
 	
 contains
+
+	function stack_int8_from_array(values) result(this)
+
+		integer(i1), intent(in) :: values(:)
+
+		type(stack_int8) :: this
+		integer :: i
+
+		do i = 1, size(values)
+			call this%push(values(i))
+		end do
+	end function
+
+
+	function stack_int8_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(stack_int8) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (integer(i1))
+				call this%push(value)
+			class default
+				error stop "STACK_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine stack_int8_push(this, value)
 		class(stack_int8), intent(inout) :: this
@@ -664,8 +702,46 @@ module collections_stack_int16
 	interface get_iterator
 		module procedure :: stack_int16_get_iterator
 	end interface
+
+	interface stack_int16
+		module procedure :: stack_int16_from_array
+		module procedure :: stack_int16_from_iterable
+	end interface
 	
 contains
+
+	function stack_int16_from_array(values) result(this)
+
+		integer(i2), intent(in) :: values(:)
+
+		type(stack_int16) :: this
+		integer :: i
+
+		do i = 1, size(values)
+			call this%push(values(i))
+		end do
+	end function
+
+
+	function stack_int16_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(stack_int16) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (integer(i2))
+				call this%push(value)
+			class default
+				error stop "STACK_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine stack_int16_push(this, value)
 		class(stack_int16), intent(inout) :: this
@@ -1130,8 +1206,46 @@ module collections_stack_int32
 	interface get_iterator
 		module procedure :: stack_int32_get_iterator
 	end interface
+
+	interface stack_int32
+		module procedure :: stack_int32_from_array
+		module procedure :: stack_int32_from_iterable
+	end interface
 	
 contains
+
+	function stack_int32_from_array(values) result(this)
+
+		integer(i4), intent(in) :: values(:)
+
+		type(stack_int32) :: this
+		integer :: i
+
+		do i = 1, size(values)
+			call this%push(values(i))
+		end do
+	end function
+
+
+	function stack_int32_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(stack_int32) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (integer(i4))
+				call this%push(value)
+			class default
+				error stop "STACK_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine stack_int32_push(this, value)
 		class(stack_int32), intent(inout) :: this
@@ -1596,8 +1710,46 @@ module collections_stack_int64
 	interface get_iterator
 		module procedure :: stack_int64_get_iterator
 	end interface
+
+	interface stack_int64
+		module procedure :: stack_int64_from_array
+		module procedure :: stack_int64_from_iterable
+	end interface
 	
 contains
+
+	function stack_int64_from_array(values) result(this)
+
+		integer(i8), intent(in) :: values(:)
+
+		type(stack_int64) :: this
+		integer :: i
+
+		do i = 1, size(values)
+			call this%push(values(i))
+		end do
+	end function
+
+
+	function stack_int64_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(stack_int64) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (integer(i8))
+				call this%push(value)
+			class default
+				error stop "STACK_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine stack_int64_push(this, value)
 		class(stack_int64), intent(inout) :: this
@@ -2062,8 +2214,46 @@ module collections_stack_real32
 	interface get_iterator
 		module procedure :: stack_real32_get_iterator
 	end interface
+
+	interface stack_real32
+		module procedure :: stack_real32_from_array
+		module procedure :: stack_real32_from_iterable
+	end interface
 	
 contains
+
+	function stack_real32_from_array(values) result(this)
+
+		real(r4), intent(in) :: values(:)
+
+		type(stack_real32) :: this
+		integer :: i
+
+		do i = 1, size(values)
+			call this%push(values(i))
+		end do
+	end function
+
+
+	function stack_real32_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(stack_real32) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (real(r4))
+				call this%push(value)
+			class default
+				error stop "STACK_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine stack_real32_push(this, value)
 		class(stack_real32), intent(inout) :: this
@@ -2528,8 +2718,46 @@ module collections_stack_real64
 	interface get_iterator
 		module procedure :: stack_real64_get_iterator
 	end interface
+
+	interface stack_real64
+		module procedure :: stack_real64_from_array
+		module procedure :: stack_real64_from_iterable
+	end interface
 	
 contains
+
+	function stack_real64_from_array(values) result(this)
+
+		real(r8), intent(in) :: values(:)
+
+		type(stack_real64) :: this
+		integer :: i
+
+		do i = 1, size(values)
+			call this%push(values(i))
+		end do
+	end function
+
+
+	function stack_real64_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(stack_real64) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (real(r8))
+				call this%push(value)
+			class default
+				error stop "STACK_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine stack_real64_push(this, value)
 		class(stack_real64), intent(inout) :: this
@@ -2996,8 +3224,46 @@ module collections_stack_complex32
 	interface get_iterator
 		module procedure :: stack_complex32_get_iterator
 	end interface
+
+	interface stack_complex32
+		module procedure :: stack_complex32_from_array
+		module procedure :: stack_complex32_from_iterable
+	end interface
 	
 contains
+
+	function stack_complex32_from_array(values) result(this)
+
+		complex(r4), intent(in) :: values(:)
+
+		type(stack_complex32) :: this
+		integer :: i
+
+		do i = 1, size(values)
+			call this%push(values(i))
+		end do
+	end function
+
+
+	function stack_complex32_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(stack_complex32) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (complex(r4))
+				call this%push(value)
+			class default
+				error stop "STACK_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine stack_complex32_push(this, value)
 		class(stack_complex32), intent(inout) :: this
@@ -3462,8 +3728,46 @@ module collections_stack_complex64
 	interface get_iterator
 		module procedure :: stack_complex64_get_iterator
 	end interface
+
+	interface stack_complex64
+		module procedure :: stack_complex64_from_array
+		module procedure :: stack_complex64_from_iterable
+	end interface
 	
 contains
+
+	function stack_complex64_from_array(values) result(this)
+
+		complex(r8), intent(in) :: values(:)
+
+		type(stack_complex64) :: this
+		integer :: i
+
+		do i = 1, size(values)
+			call this%push(values(i))
+		end do
+	end function
+
+
+	function stack_complex64_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(stack_complex64) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (complex(r8))
+				call this%push(value)
+			class default
+				error stop "STACK_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine stack_complex64_push(this, value)
 		class(stack_complex64), intent(inout) :: this
@@ -3930,8 +4234,46 @@ module collections_stack_logical
 	interface get_iterator
 		module procedure :: stack_logical_get_iterator
 	end interface
+
+	interface stack_logical
+		module procedure :: stack_logical_from_array
+		module procedure :: stack_logical_from_iterable
+	end interface
 	
 contains
+
+	function stack_logical_from_array(values) result(this)
+
+		logical, intent(in) :: values(:)
+
+		type(stack_logical) :: this
+		integer :: i
+
+		do i = 1, size(values)
+			call this%push(values(i))
+		end do
+	end function
+
+
+	function stack_logical_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(stack_logical) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (logical)
+				call this%push(value)
+			class default
+				error stop "STACK_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine stack_logical_push(this, value)
 		class(stack_logical), intent(inout) :: this
@@ -4400,8 +4742,46 @@ module collections_stack_string
 	interface get_iterator
 		module procedure :: stack_string_get_iterator
 	end interface
+
+	interface stack_string
+		module procedure :: stack_string_from_array
+		module procedure :: stack_string_from_iterable
+	end interface
 	
 contains
+
+	function stack_string_from_array(values) result(this)
+
+		character(*), intent(in) :: values(:)
+
+		type(stack_string) :: this
+		integer :: i
+
+		do i = 1, size(values)
+			call this%push(values(i))
+		end do
+	end function
+
+
+	function stack_string_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(stack_string) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (character(*))
+				call this%push(value)
+			class default
+				error stop "STACK_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine stack_string_push(this, value)
 		class(stack_string), intent(inout) :: this
@@ -4879,8 +5259,46 @@ module collections_stack_equatable
 	interface get_iterator
 		module procedure :: stack_equatable_get_iterator
 	end interface
+
+	interface stack_equatable
+		module procedure :: stack_equatable_from_array
+		module procedure :: stack_equatable_from_iterable
+	end interface
 	
 contains
+
+	function stack_equatable_from_array(values) result(this)
+
+		class(equatable), intent(in) :: values(:)
+
+		type(stack_equatable) :: this
+		integer :: i
+
+		do i = 1, size(values)
+			call this%push(values(i))
+		end do
+	end function
+
+
+	function stack_equatable_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(stack_equatable) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			class is (equatable)
+				call this%push(value)
+			class default
+				error stop "STACK_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine stack_equatable_push(this, value)
 		class(stack_equatable), intent(inout) :: this
@@ -5358,8 +5776,46 @@ module collections_stack_object
 	interface get_iterator
 		module procedure :: stack_object_get_iterator
 	end interface
+
+	interface stack_object
+		module procedure :: stack_object_from_array
+		module procedure :: stack_object_from_iterable
+	end interface
 	
 contains
+
+	function stack_object_from_array(values) result(this)
+
+		class(object), intent(in) :: values(:)
+
+		type(stack_object) :: this
+		integer :: i
+
+		do i = 1, size(values)
+			call this%push(values(i))
+		end do
+	end function
+
+
+	function stack_object_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(stack_object) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			class is (object)
+				call this%push(value)
+			class default
+				error stop "STACK_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine stack_object_push(this, value)
 		class(stack_object), intent(inout) :: this
@@ -5837,8 +6293,40 @@ module collections_stack_any
 	interface get_iterator
 		module procedure :: stack_any_get_iterator
 	end interface
+
+	interface stack_any
+		module procedure :: stack_any_from_array
+		module procedure :: stack_any_from_iterable
+	end interface
 	
 contains
+
+	function stack_any_from_array(values) result(this)
+
+		class(*), intent(in) :: values(:)
+
+		type(stack_any) :: this
+		integer :: i
+
+		do i = 1, size(values)
+			call this%push(values(i))
+		end do
+	end function
+
+
+	function stack_any_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(stack_any) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			call this%push(it%current)
+
+		end do
+	end function
 
 	subroutine stack_any_push(this, value)
 		class(stack_any), intent(inout) :: this

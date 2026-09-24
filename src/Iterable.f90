@@ -9,6 +9,8 @@ module collections_iterable
     
     integer(i8), parameter :: FNV_OFFSET = int(z'CBF29CE484222325', i8)
     integer(i8), parameter :: FNV_PRIME  = int(z'100000001B3', i8)
+    
+    public :: predicate, reducer
 
     type, abstract, extends(object), public :: iterable
     contains
@@ -46,7 +48,9 @@ module collections_iterable
         procedure, pass(this), public               :: min                  => iterable_min
         procedure, pass(this), public               :: max                  => iterable_max
         procedure, pass(this), public               :: average              => iterable_average
-        !procedure, pass(this), public               :: reduce               => iterable_reduce
+        procedure, pass(this), private              :: iterable_reduce_reducer
+        procedure, pass(this), private              :: iterable_reduce_function_reducer
+        generic, public :: reduce => iterable_reduce_reducer, iterable_reduce_function_reducer
     end type
 
     abstract interface
@@ -173,7 +177,7 @@ contains
         !private
         class(iterator), allocatable :: it
         
-        if (.not. associated(p%apply)) then
+        if (.not. p%associated()) then
             error stop 'iterable%any: predicate is not associated'
         end if
 
@@ -748,7 +752,7 @@ contains
                         value = v
                         cycle
                     end if
-                    if (value < v) value = v
+                    if (v < value) value = v
                 class default
                     error stop 'iterable%min: inconsistent element type'
                 end select
@@ -759,7 +763,7 @@ contains
                         value = v
                         cycle
                     end if
-                    if (value < v) value = v
+                    if (v < value) value = v
                 class default
                     error stop 'iterable%min: inconsistent element type'
                 end select
@@ -770,7 +774,7 @@ contains
                         value = v
                         cycle
                     end if
-                    if (value < v) value = v
+                    if (v < value) value = v
                 class default
                     error stop 'iterable%min: inconsistent element type'
                 end select
@@ -781,7 +785,7 @@ contains
                         value = v
                         cycle
                     end if
-                    if (value < v) value = v
+                    if (v < value) value = v
                 class default
                     error stop 'iterable%min: inconsistent element type'
                 end select
@@ -792,7 +796,7 @@ contains
                         value = v
                         cycle
                     end if
-                    if (value < v) value = v
+                    if (v < value) value = v
                 class default
                     error stop 'iterable%min: inconsistent element type'
                 end select
@@ -803,7 +807,7 @@ contains
                         value = v
                         cycle
                     end if
-                    if (value < v) value = v
+                    if (v < value) value = v
                 class default
                     error stop 'iterable%min: inconsistent element type'
                 end select
@@ -814,7 +818,7 @@ contains
                         value = v
                         cycle
                     end if
-                    if (value < v) value = v
+                    if (v < value) value = v
                 class default
                     error stop 'iterable%min: inconsistent element type'
                 end select
@@ -825,7 +829,7 @@ contains
                         value = v
                         cycle
                     end if
-                    if (value < v) value = v
+                    if (v < value) value = v
                 class default
                     error stop 'iterable%min: inconsistent element type'
                 end select
@@ -855,7 +859,7 @@ contains
                         value = v
                         cycle
                     end if
-                    if (value > v) value = v
+                    if (v > value) value = v
                 class default
                     error stop 'iterable%min: inconsistent element type'
                 end select
@@ -866,7 +870,7 @@ contains
                         value = v
                         cycle
                     end if
-                    if (value > v) value = v
+                    if (v > value) value = v
                 class default
                     error stop 'iterable%min: inconsistent element type'
                 end select
@@ -877,7 +881,7 @@ contains
                         value = v
                         cycle
                     end if
-                    if (value > v) value = v
+                    if (v > value) value = v
                 class default
                     error stop 'iterable%min: inconsistent element type'
                 end select
@@ -888,7 +892,7 @@ contains
                         value = v
                         cycle
                     end if
-                    if (value > v) value = v
+                    if (v > value) value = v
                 class default
                     error stop 'iterable%min: inconsistent element type'
                 end select
@@ -899,7 +903,7 @@ contains
                         value = v
                         cycle
                     end if
-                    if (value > v) value = v
+                    if (v > value) value = v
                 class default
                     error stop 'iterable%min: inconsistent element type'
                 end select
@@ -910,7 +914,7 @@ contains
                         value = v
                         cycle
                     end if
-                    if (value > v) value = v
+                    if (v > value) value = v
                 class default
                     error stop 'iterable%min: inconsistent element type'
                 end select
@@ -921,7 +925,7 @@ contains
                         value = v
                         cycle
                     end if
-                    if (value > v) value = v
+                    if (v > value) value = v
                 class default
                     error stop 'iterable%min: inconsistent element type'
                 end select
@@ -932,7 +936,7 @@ contains
                         value = v
                         cycle
                     end if
-                    if (value > v) value = v
+                    if (v > value) value = v
                 class default
                     error stop 'iterable%min: inconsistent element type'
                 end select
@@ -951,6 +955,9 @@ contains
         real(r8) :: total
         
         it = this%get_iterator()
+        if (.not. it%move_next()) then
+            error stop 'iterable%average: sequence contains no elements'
+        end if
 
         select type (x => it%current)
         type is (integer(i1))
@@ -1047,5 +1054,51 @@ contains
         class default
             error stop 'iterable%average: unsupported element type'
         end select
+    end subroutine
+    
+    subroutine iterable_reduce_reducer(this, r, value)
+        class(iterable), intent(in)         :: this
+        type(reducer), intent(in)           :: r
+        class(*), allocatable, intent(out)  :: value
+        !private
+        class(iterator), allocatable :: it
+        class(*), allocatable :: next
+
+        if (.not. r%associated()) then
+            error stop 'iterable%reduce: reducer is not associated'
+        end if
+
+        it = this%get_iterator()
+
+        if (.not. it%move_next()) then
+            error stop 'iterable%reduce: sequence contains no elements'
+        end if
+
+        allocate(value, source=it%current)
+        do while (it%move_next())
+            next = r%apply(value, it%current)
+            call move_alloc(next, value)
+        end do
+    end subroutine
+    
+    subroutine iterable_reduce_function_reducer(this, f, value)
+        class(iterable), intent(in)         :: this
+        procedure(function_reducer)         :: f
+        class(*), allocatable, intent(out)  :: value
+        !private
+        class(iterator), allocatable :: it
+        class(*), allocatable :: next
+
+        it = this%get_iterator()
+
+        if (.not. it%move_next()) then
+            error stop 'iterable%reduce: sequence contains no elements'
+        end if
+
+        allocate(value, source=it%current)
+        do while (it%move_next())
+            next = f(value, it%current)
+            call move_alloc(next, value)
+        end do
     end subroutine
 end module

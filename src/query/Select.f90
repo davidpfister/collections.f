@@ -3,26 +3,11 @@ module collections_query_select
     use collections_iterator, only : iterator
     use collections_array, only : array
     use collections_query_source, only : source_handle, borrowed_iterable
+    use collections_common, only: function_selector, selector
 
     implicit none; private
 
-    public :: operator(.select.), select
-
-    abstract interface
-        function select_selector(value) result(res)
-            implicit none
-            class(*), intent(in) :: value
-            class(*), allocatable :: res
-        end function
-    end interface
-
-    type, public :: selector
-        procedure(select_selector), pointer, nopass :: apply => null()
-    contains
-    private
-        procedure, pass(this) :: associated => selected_associated
-        final :: selector_finalize
-    end type
+    public :: operator(.select.), select, selector
 
     type, extends(iterable) :: select_query
     private
@@ -44,10 +29,6 @@ module collections_query_select
         final :: select_iterator_finalize
     end type
 
-    interface selector
-        module procedure :: selector_new
-    end interface
-
     interface operator(.select.)
         module procedure :: select_iterable
         module procedure :: select_array
@@ -61,21 +42,6 @@ module collections_query_select
     end interface
 
 contains
-
-    function selector_new(proc) result(res)
-        procedure(select_selector) :: proc
-        type(selector) :: res
-
-        res%apply => proc
-    end function
-
-    logical function selected_associated(this) result(res)
-        use, intrinsic :: iso_c_binding
-        class(selector), intent(in) :: this
-        
-        !bug in gfortran with `associated`
-        res = c_associated(c_funloc(this%apply))
-    end function
 
     function select_iterable(source, s) result(res)
         class(iterable), intent(in) :: source
@@ -175,12 +141,6 @@ contains
         type(select_query), intent(inout) :: this
 
         nullify(this%s%apply)
-    end subroutine
-
-    subroutine selector_finalize(this)
-        type(selector), intent(inout) :: this
-
-        nullify(this%apply)
     end subroutine
     
 end module

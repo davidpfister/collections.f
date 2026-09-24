@@ -241,8 +241,74 @@ module STACK_MODULE_NAME(T)
 	interface get_iterator
 		module procedure :: STACK_TYPE_NAME(T)_get_iterator
 	end interface
+
+	interface STACK_TYPE_NAME(T)
+		module procedure :: STACK_TYPE_NAME(T)_from_array
+		module procedure :: STACK_TYPE_NAME(T)_from_iterable
+	end interface
 	
 contains
+
+	function STACK_TYPE_NAME(T)_from_array(values) result(this)
+#if STACK_IS_STRING(T) == 1
+		character(*), intent(in) :: values(:)
+#else
+		STACK_TYPE(T), intent(in) :: values(:)
+#endif
+		type(STACK_TYPE_NAME(T)) :: this
+		integer :: i
+
+		do i = 1, size(values)
+			call this%push(values(i))
+		end do
+	end function
+
+
+	function STACK_TYPE_NAME(T)_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(STACK_TYPE_NAME(T)) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+#if STACK_IS_OBJECT(T) == 1
+			select type (value => it%current)
+			class is (object)
+				call this%push(value)
+			class default
+				error stop macro_stringify(STACK_TYPE_NAME(T)) // &
+					": incompatible iterable element type"
+			end select
+#elif STACK_IS_EQUATABLE(T) == 1
+			select type (value => it%current)
+			class is (equatable)
+				call this%push(value)
+			class default
+				error stop macro_stringify(STACK_TYPE_NAME(T)) // &
+					": incompatible iterable element type"
+			end select
+#elif STACK_IS_ANY(T) == 1
+			call this%push(it%current)
+#elif STACK_IS_STRING(T) == 1
+			select type (value => it%current)
+			type is (character(*))
+				call this%push(value)
+			class default
+				error stop macro_stringify(STACK_TYPE_NAME(T)) // &
+					": incompatible iterable element type"
+			end select
+#else
+			select type (value => it%current)
+			type is (STACK_TYPE(T))
+				call this%push(value)
+			class default
+				error stop macro_stringify(STACK_TYPE_NAME(T)) // &
+					": incompatible iterable element type"
+			end select
+#endif
+		end do
+	end function
 
 	subroutine STACK_TYPE_NAME(T)_push(this, value)
 		class(STACK_TYPE_NAME(T)), intent(inout) :: this

@@ -216,6 +216,7 @@ module MAP_MODULE_NAME(K,V)
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+	use collections_common, only: function_selector
 
 	implicit none; private
 
@@ -316,7 +317,130 @@ module MAP_MODULE_NAME(K,V)
 		module procedure :: MAP_TYPE_NAME(K,V)_get_iterator
 	end interface
 
+	interface MAP_TYPE_NAME(K,V)
+		module procedure :: MAP_TYPE_NAME(K,V)_from_array
+		module procedure :: MAP_TYPE_NAME(K,V)_from_iterable
+		module procedure :: MAP_TYPE_NAME(K,V)_from_array_selector
+		module procedure :: MAP_TYPE_NAME(K,V)_from_iterable_selector
+	end interface
+
 contains
+	
+	function MAP_TYPE_NAME(K,V)_from_array(values) result(this)
+    	type(MAP_TYPE_NAME(K,V)) :: this
+		type(MAP_TYPE_NAME(K,V)_pair), intent(in) :: values(:)
+
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i)%key, values(i)%value)
+		end do
+	end function
+
+	function MAP_TYPE_NAME(K,V)_from_iterable(source) result(this)
+		type(MAP_TYPE_NAME(K,V)) :: this
+		class(iterable), intent(in) :: source
+
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (pair => it%current)
+			type is (MAP_TYPE_NAME(K,V)_pair)
+				call this%add(pair%key, pair%value)
+			class default
+				error stop "map: iterable element is not a key-value pair"
+			end select
+		end do
+	end function
+
+	function MAP_TYPE_NAME(K,V)_from_array_selector(values, f) result(this)
+		type(MAP_TYPE_NAME(K,V)) :: this
+		MAP_DUMMY(V), intent(in) :: values(:)
+		procedure(function_selector) :: f
+		!private
+		integer :: i
+
+		do i = 1, size(values)
+			select type (key => f(values(i)))
+#if MAP_IS_OBJECT(K) == 1
+			class is (object)
+#elif MAP_IS_EQUATABLE(K) == 1
+			class is (equatable)
+#elif MAP_IS_ANY(K) == 1
+
+#else
+			type is (MAP_DUMMY(K))
+#endif
+#if MAP_IS_ANY(K) == 0
+				call this%add(key, values(i))
+#endif
+			class default
+#if MAP_IS_ANY(K) == 1
+				call this%add(key, values(i))
+#else
+				error stop "map: key element is not compatible"
+#endif
+			end select
+		end do
+	end function
+
+	function MAP_TYPE_NAME(K,V)_from_iterable_selector(source, f) result(this)
+		type(MAP_TYPE_NAME(K,V)) :: this
+		class(iterable), intent(in) :: source
+		procedure(function_selector) :: f
+		!private
+		class(iterator), allocatable :: it
+		
+		it = source%get_iterator()
+
+		do while (it%move_next())
+			select type (key => f(it%current))
+#if MAP_IS_OBJECT(K) == 1
+			class is (object)
+#elif MAP_IS_EQUATABLE(K) == 1
+			class is (equatable)
+#elif MAP_IS_ANY(K) == 1
+
+#else
+			type is (MAP_DUMMY(K))
+#endif
+
+#if MAP_IS_ANY(K) == 0
+				select type (value => it%current)
+#if MAP_IS_OBJECT(V) == 1
+				class is (object)
+#elif MAP_IS_EQUATABLE(V) == 1
+				class is (equatable)
+#elif MAP_IS_ANY(V) == 1
+				class default
+#else
+				type is (MAP_DUMMY(V))
+#endif
+					call this%add(key, value)
+				end select
+#endif
+			class default
+#if MAP_IS_ANY(K) == 1
+				select type (value => it%current)
+#if MAP_IS_OBJECT(V) == 1
+				class is (object)
+#elif MAP_IS_EQUATABLE(V) == 1
+				class is (equatable)
+#elif MAP_IS_ANY(V) == 1
+				class default
+#else
+				type is (MAP_DUMMY(V))
+#endif
+					call this%add(key, value)
+				end select
+#else
+					error stop "map: key element is not compatible"
+#endif
+			end select
+		end do
+	end function
 
 	function MAP_TYPE_NAME(K,V)_hash(key) result(hash)
 		MAP_DUMMY(K), intent(in) :: key

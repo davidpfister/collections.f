@@ -247,7 +247,45 @@ module collections_list_int8
 		module procedure :: list_int8_get_iterator
 	end interface
 
+	interface list_int8
+		module procedure :: list_int8_from_array
+		module procedure :: list_int8_from_iterable
+	end interface
+
 contains
+
+	function list_int8_from_array(values) result(this)
+
+		integer(i1), intent(in) :: values(:)
+
+		type(list_int8) :: this
+		integer :: i
+
+		do i = 1,size(values)
+			call this%add(values(i))
+		end do
+	end function
+
+
+	function list_int8_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(list_int8) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (integer(i1))
+				call this%add(value)
+			class default
+				error stop "LIST_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine list_int8_add(this,value)
 		class(list_int8), intent(inout) :: this
@@ -877,7 +915,45 @@ module collections_list_int16
 		module procedure :: list_int16_get_iterator
 	end interface
 
+	interface list_int16
+		module procedure :: list_int16_from_array
+		module procedure :: list_int16_from_iterable
+	end interface
+
 contains
+
+	function list_int16_from_array(values) result(this)
+
+		integer(i2), intent(in) :: values(:)
+
+		type(list_int16) :: this
+		integer :: i
+
+		do i = 1,size(values)
+			call this%add(values(i))
+		end do
+	end function
+
+
+	function list_int16_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(list_int16) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (integer(i2))
+				call this%add(value)
+			class default
+				error stop "LIST_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine list_int16_add(this,value)
 		class(list_int16), intent(inout) :: this
@@ -1507,7 +1583,45 @@ module collections_list_int32
 		module procedure :: list_int32_get_iterator
 	end interface
 
+	interface list_int32
+		module procedure :: list_int32_from_array
+		module procedure :: list_int32_from_iterable
+	end interface
+
 contains
+
+	function list_int32_from_array(values) result(this)
+
+		integer(i4), intent(in) :: values(:)
+
+		type(list_int32) :: this
+		integer :: i
+
+		do i = 1,size(values)
+			call this%add(values(i))
+		end do
+	end function
+
+
+	function list_int32_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(list_int32) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (integer(i4))
+				call this%add(value)
+			class default
+				error stop "LIST_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine list_int32_add(this,value)
 		class(list_int32), intent(inout) :: this
@@ -2137,7 +2251,45 @@ module collections_list_int64
 		module procedure :: list_int64_get_iterator
 	end interface
 
+	interface list_int64
+		module procedure :: list_int64_from_array
+		module procedure :: list_int64_from_iterable
+	end interface
+
 contains
+
+	function list_int64_from_array(values) result(this)
+
+		integer(i8), intent(in) :: values(:)
+
+		type(list_int64) :: this
+		integer :: i
+
+		do i = 1,size(values)
+			call this%add(values(i))
+		end do
+	end function
+
+
+	function list_int64_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(list_int64) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (integer(i8))
+				call this%add(value)
+			class default
+				error stop "LIST_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine list_int64_add(this,value)
 		class(list_int64), intent(inout) :: this
@@ -2767,7 +2919,45 @@ module collections_list_real32
 		module procedure :: list_real32_get_iterator
 	end interface
 
+	interface list_real32
+		module procedure :: list_real32_from_array
+		module procedure :: list_real32_from_iterable
+	end interface
+
 contains
+
+	function list_real32_from_array(values) result(this)
+
+		real(r4), intent(in) :: values(:)
+
+		type(list_real32) :: this
+		integer :: i
+
+		do i = 1,size(values)
+			call this%add(values(i))
+		end do
+	end function
+
+
+	function list_real32_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(list_real32) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (real(r4))
+				call this%add(value)
+			class default
+				error stop "LIST_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine list_real32_add(this,value)
 		class(list_real32), intent(inout) :: this
@@ -3397,7 +3587,45 @@ module collections_list_real64
 		module procedure :: list_real64_get_iterator
 	end interface
 
+	interface list_real64
+		module procedure :: list_real64_from_array
+		module procedure :: list_real64_from_iterable
+	end interface
+
 contains
+
+	function list_real64_from_array(values) result(this)
+
+		real(r8), intent(in) :: values(:)
+
+		type(list_real64) :: this
+		integer :: i
+
+		do i = 1,size(values)
+			call this%add(values(i))
+		end do
+	end function
+
+
+	function list_real64_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(list_real64) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (real(r8))
+				call this%add(value)
+			class default
+				error stop "LIST_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine list_real64_add(this,value)
 		class(list_real64), intent(inout) :: this
@@ -4029,7 +4257,45 @@ module collections_list_complex32
 		module procedure :: list_complex32_get_iterator
 	end interface
 
+	interface list_complex32
+		module procedure :: list_complex32_from_array
+		module procedure :: list_complex32_from_iterable
+	end interface
+
 contains
+
+	function list_complex32_from_array(values) result(this)
+
+		complex(r4), intent(in) :: values(:)
+
+		type(list_complex32) :: this
+		integer :: i
+
+		do i = 1,size(values)
+			call this%add(values(i))
+		end do
+	end function
+
+
+	function list_complex32_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(list_complex32) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (complex(r4))
+				call this%add(value)
+			class default
+				error stop "LIST_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine list_complex32_add(this,value)
 		class(list_complex32), intent(inout) :: this
@@ -4659,7 +4925,45 @@ module collections_list_complex64
 		module procedure :: list_complex64_get_iterator
 	end interface
 
+	interface list_complex64
+		module procedure :: list_complex64_from_array
+		module procedure :: list_complex64_from_iterable
+	end interface
+
 contains
+
+	function list_complex64_from_array(values) result(this)
+
+		complex(r8), intent(in) :: values(:)
+
+		type(list_complex64) :: this
+		integer :: i
+
+		do i = 1,size(values)
+			call this%add(values(i))
+		end do
+	end function
+
+
+	function list_complex64_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(list_complex64) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (complex(r8))
+				call this%add(value)
+			class default
+				error stop "LIST_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine list_complex64_add(this,value)
 		class(list_complex64), intent(inout) :: this
@@ -5291,7 +5595,45 @@ module collections_list_logical
 		module procedure :: list_logical_get_iterator
 	end interface
 
+	interface list_logical
+		module procedure :: list_logical_from_array
+		module procedure :: list_logical_from_iterable
+	end interface
+
 contains
+
+	function list_logical_from_array(values) result(this)
+
+		logical, intent(in) :: values(:)
+
+		type(list_logical) :: this
+		integer :: i
+
+		do i = 1,size(values)
+			call this%add(values(i))
+		end do
+	end function
+
+
+	function list_logical_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(list_logical) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (logical)
+				call this%add(value)
+			class default
+				error stop "LIST_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine list_logical_add(this,value)
 		class(list_logical), intent(inout) :: this
@@ -5925,7 +6267,45 @@ module collections_list_string
 		module procedure :: list_string_get_iterator
 	end interface
 
+	interface list_string
+		module procedure :: list_string_from_array
+		module procedure :: list_string_from_iterable
+	end interface
+
 contains
+
+	function list_string_from_array(values) result(this)
+
+		character(*), intent(in) :: values(:)
+
+		type(list_string) :: this
+		integer :: i
+
+		do i = 1,size(values)
+			call this%add(values(i))
+		end do
+	end function
+
+
+	function list_string_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(list_string) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (character(*))
+				call this%add(value)
+			class default
+				error stop "LIST_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine list_string_add(this,value)
 		class(list_string), intent(inout) :: this
@@ -6576,7 +6956,45 @@ module collections_list_equatable
 		module procedure :: list_equatable_get_iterator
 	end interface
 
+	interface list_equatable
+		module procedure :: list_equatable_from_array
+		module procedure :: list_equatable_from_iterable
+	end interface
+
 contains
+
+	function list_equatable_from_array(values) result(this)
+
+		class(equatable), intent(in) :: values(:)
+
+		type(list_equatable) :: this
+		integer :: i
+
+		do i = 1,size(values)
+			call this%add(values(i))
+		end do
+	end function
+
+
+	function list_equatable_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(list_equatable) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			class is (equatable)
+				call this%add(value)
+			class default
+				error stop "LIST_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine list_equatable_add(this,value)
 		class(list_equatable), intent(inout) :: this
@@ -7227,7 +7645,45 @@ module collections_list_object
 		module procedure :: list_object_get_iterator
 	end interface
 
+	interface list_object
+		module procedure :: list_object_from_array
+		module procedure :: list_object_from_iterable
+	end interface
+
 contains
+
+	function list_object_from_array(values) result(this)
+
+		class(object), intent(in) :: values(:)
+
+		type(list_object) :: this
+		integer :: i
+
+		do i = 1,size(values)
+			call this%add(values(i))
+		end do
+	end function
+
+
+	function list_object_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(list_object) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			class is (object)
+				call this%add(value)
+			class default
+				error stop "LIST_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine list_object_add(this,value)
 		class(list_object), intent(inout) :: this
@@ -7878,7 +8334,39 @@ module collections_list_any
 		module procedure :: list_any_get_iterator
 	end interface
 
+	interface list_any
+		module procedure :: list_any_from_array
+		module procedure :: list_any_from_iterable
+	end interface
+
 contains
+
+	function list_any_from_array(values) result(this)
+
+		class(*), intent(in) :: values(:)
+
+		type(list_any) :: this
+		integer :: i
+
+		do i = 1,size(values)
+			call this%add(values(i))
+		end do
+	end function
+
+
+	function list_any_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(list_any) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			call this%add(it%current)
+
+		end do
+	end function
 
 	subroutine list_any_add(this,value)
 		class(list_any), intent(inout) :: this

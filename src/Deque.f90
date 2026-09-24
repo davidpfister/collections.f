@@ -218,8 +218,44 @@ module collections_deque_int8
 		module procedure :: deque_int8_get_iterator
 	end interface
 
+	interface deque_int8
+        module procedure :: deque_int8_from_array
+        module procedure :: deque_int8_from_iterable
+    end interface
 contains
 
+	function deque_int8_from_array(values) result(this)
+
+        integer(i1), intent(in) :: values(:)
+
+        type(deque_int8) :: this
+        integer :: i
+
+        do i = 1, size(values)
+            call this%push_back(values(i))
+        end do
+    end function
+	
+	function deque_int8_from_iterable(source) result(this)
+        class(iterable), intent(in) :: source
+        type(deque_int8) :: this
+        class(iterator), allocatable :: it
+
+        it = source%get_iterator()
+
+        do while (it%move_next())
+
+            select type (value => it%current)
+            type is (integer(i1))
+                call this%push_back(value)
+            class default
+                error stop "DEQUE_TYPE_NAME(T)" // &
+                    ": incompatible element type"
+            end select
+
+        end do
+    end function
+	
 	subroutine deque_int8_push_front(this,value)
 		class(deque_int8), intent(inout) :: this
 
@@ -796,8 +832,44 @@ module collections_deque_int16
 		module procedure :: deque_int16_get_iterator
 	end interface
 
+	interface deque_int16
+        module procedure :: deque_int16_from_array
+        module procedure :: deque_int16_from_iterable
+    end interface
 contains
 
+	function deque_int16_from_array(values) result(this)
+
+        integer(i2), intent(in) :: values(:)
+
+        type(deque_int16) :: this
+        integer :: i
+
+        do i = 1, size(values)
+            call this%push_back(values(i))
+        end do
+    end function
+	
+	function deque_int16_from_iterable(source) result(this)
+        class(iterable), intent(in) :: source
+        type(deque_int16) :: this
+        class(iterator), allocatable :: it
+
+        it = source%get_iterator()
+
+        do while (it%move_next())
+
+            select type (value => it%current)
+            type is (integer(i2))
+                call this%push_back(value)
+            class default
+                error stop "DEQUE_TYPE_NAME(T)" // &
+                    ": incompatible element type"
+            end select
+
+        end do
+    end function
+	
 	subroutine deque_int16_push_front(this,value)
 		class(deque_int16), intent(inout) :: this
 
@@ -1374,8 +1446,44 @@ module collections_deque_int32
 		module procedure :: deque_int32_get_iterator
 	end interface
 
+	interface deque_int32
+        module procedure :: deque_int32_from_array
+        module procedure :: deque_int32_from_iterable
+    end interface
 contains
 
+	function deque_int32_from_array(values) result(this)
+
+        integer(i4), intent(in) :: values(:)
+
+        type(deque_int32) :: this
+        integer :: i
+
+        do i = 1, size(values)
+            call this%push_back(values(i))
+        end do
+    end function
+	
+	function deque_int32_from_iterable(source) result(this)
+        class(iterable), intent(in) :: source
+        type(deque_int32) :: this
+        class(iterator), allocatable :: it
+
+        it = source%get_iterator()
+
+        do while (it%move_next())
+
+            select type (value => it%current)
+            type is (integer(i4))
+                call this%push_back(value)
+            class default
+                error stop "DEQUE_TYPE_NAME(T)" // &
+                    ": incompatible element type"
+            end select
+
+        end do
+    end function
+	
 	subroutine deque_int32_push_front(this,value)
 		class(deque_int32), intent(inout) :: this
 
@@ -1952,8 +2060,44 @@ module collections_deque_int64
 		module procedure :: deque_int64_get_iterator
 	end interface
 
+	interface deque_int64
+        module procedure :: deque_int64_from_array
+        module procedure :: deque_int64_from_iterable
+    end interface
 contains
 
+	function deque_int64_from_array(values) result(this)
+
+        integer(i8), intent(in) :: values(:)
+
+        type(deque_int64) :: this
+        integer :: i
+
+        do i = 1, size(values)
+            call this%push_back(values(i))
+        end do
+    end function
+	
+	function deque_int64_from_iterable(source) result(this)
+        class(iterable), intent(in) :: source
+        type(deque_int64) :: this
+        class(iterator), allocatable :: it
+
+        it = source%get_iterator()
+
+        do while (it%move_next())
+
+            select type (value => it%current)
+            type is (integer(i8))
+                call this%push_back(value)
+            class default
+                error stop "DEQUE_TYPE_NAME(T)" // &
+                    ": incompatible element type"
+            end select
+
+        end do
+    end function
+	
 	subroutine deque_int64_push_front(this,value)
 		class(deque_int64), intent(inout) :: this
 
@@ -2530,8 +2674,44 @@ module collections_deque_real32
 		module procedure :: deque_real32_get_iterator
 	end interface
 
+	interface deque_real32
+        module procedure :: deque_real32_from_array
+        module procedure :: deque_real32_from_iterable
+    end interface
 contains
 
+	function deque_real32_from_array(values) result(this)
+
+        real(r4), intent(in) :: values(:)
+
+        type(deque_real32) :: this
+        integer :: i
+
+        do i = 1, size(values)
+            call this%push_back(values(i))
+        end do
+    end function
+	
+	function deque_real32_from_iterable(source) result(this)
+        class(iterable), intent(in) :: source
+        type(deque_real32) :: this
+        class(iterator), allocatable :: it
+
+        it = source%get_iterator()
+
+        do while (it%move_next())
+
+            select type (value => it%current)
+            type is (real(r4))
+                call this%push_back(value)
+            class default
+                error stop "DEQUE_TYPE_NAME(T)" // &
+                    ": incompatible element type"
+            end select
+
+        end do
+    end function
+	
 	subroutine deque_real32_push_front(this,value)
 		class(deque_real32), intent(inout) :: this
 
@@ -3108,8 +3288,44 @@ module collections_deque_real64
 		module procedure :: deque_real64_get_iterator
 	end interface
 
+	interface deque_real64
+        module procedure :: deque_real64_from_array
+        module procedure :: deque_real64_from_iterable
+    end interface
 contains
 
+	function deque_real64_from_array(values) result(this)
+
+        real(r8), intent(in) :: values(:)
+
+        type(deque_real64) :: this
+        integer :: i
+
+        do i = 1, size(values)
+            call this%push_back(values(i))
+        end do
+    end function
+	
+	function deque_real64_from_iterable(source) result(this)
+        class(iterable), intent(in) :: source
+        type(deque_real64) :: this
+        class(iterator), allocatable :: it
+
+        it = source%get_iterator()
+
+        do while (it%move_next())
+
+            select type (value => it%current)
+            type is (real(r8))
+                call this%push_back(value)
+            class default
+                error stop "DEQUE_TYPE_NAME(T)" // &
+                    ": incompatible element type"
+            end select
+
+        end do
+    end function
+	
 	subroutine deque_real64_push_front(this,value)
 		class(deque_real64), intent(inout) :: this
 
@@ -3688,8 +3904,44 @@ module collections_deque_complex32
 		module procedure :: deque_complex32_get_iterator
 	end interface
 
+	interface deque_complex32
+        module procedure :: deque_complex32_from_array
+        module procedure :: deque_complex32_from_iterable
+    end interface
 contains
 
+	function deque_complex32_from_array(values) result(this)
+
+        complex(r4), intent(in) :: values(:)
+
+        type(deque_complex32) :: this
+        integer :: i
+
+        do i = 1, size(values)
+            call this%push_back(values(i))
+        end do
+    end function
+	
+	function deque_complex32_from_iterable(source) result(this)
+        class(iterable), intent(in) :: source
+        type(deque_complex32) :: this
+        class(iterator), allocatable :: it
+
+        it = source%get_iterator()
+
+        do while (it%move_next())
+
+            select type (value => it%current)
+            type is (complex(r4))
+                call this%push_back(value)
+            class default
+                error stop "DEQUE_TYPE_NAME(T)" // &
+                    ": incompatible element type"
+            end select
+
+        end do
+    end function
+	
 	subroutine deque_complex32_push_front(this,value)
 		class(deque_complex32), intent(inout) :: this
 
@@ -4266,8 +4518,44 @@ module collections_deque_complex64
 		module procedure :: deque_complex64_get_iterator
 	end interface
 
+	interface deque_complex64
+        module procedure :: deque_complex64_from_array
+        module procedure :: deque_complex64_from_iterable
+    end interface
 contains
 
+	function deque_complex64_from_array(values) result(this)
+
+        complex(r8), intent(in) :: values(:)
+
+        type(deque_complex64) :: this
+        integer :: i
+
+        do i = 1, size(values)
+            call this%push_back(values(i))
+        end do
+    end function
+	
+	function deque_complex64_from_iterable(source) result(this)
+        class(iterable), intent(in) :: source
+        type(deque_complex64) :: this
+        class(iterator), allocatable :: it
+
+        it = source%get_iterator()
+
+        do while (it%move_next())
+
+            select type (value => it%current)
+            type is (complex(r8))
+                call this%push_back(value)
+            class default
+                error stop "DEQUE_TYPE_NAME(T)" // &
+                    ": incompatible element type"
+            end select
+
+        end do
+    end function
+	
 	subroutine deque_complex64_push_front(this,value)
 		class(deque_complex64), intent(inout) :: this
 
@@ -4846,8 +5134,44 @@ module collections_deque_logical
 		module procedure :: deque_logical_get_iterator
 	end interface
 
+	interface deque_logical
+        module procedure :: deque_logical_from_array
+        module procedure :: deque_logical_from_iterable
+    end interface
 contains
 
+	function deque_logical_from_array(values) result(this)
+
+        logical, intent(in) :: values(:)
+
+        type(deque_logical) :: this
+        integer :: i
+
+        do i = 1, size(values)
+            call this%push_back(values(i))
+        end do
+    end function
+	
+	function deque_logical_from_iterable(source) result(this)
+        class(iterable), intent(in) :: source
+        type(deque_logical) :: this
+        class(iterator), allocatable :: it
+
+        it = source%get_iterator()
+
+        do while (it%move_next())
+
+            select type (value => it%current)
+            type is (logical)
+                call this%push_back(value)
+            class default
+                error stop "DEQUE_TYPE_NAME(T)" // &
+                    ": incompatible element type"
+            end select
+
+        end do
+    end function
+	
 	subroutine deque_logical_push_front(this,value)
 		class(deque_logical), intent(inout) :: this
 
@@ -5428,8 +5752,44 @@ module collections_deque_string
 		module procedure :: deque_string_get_iterator
 	end interface
 
+	interface deque_string
+        module procedure :: deque_string_from_array
+        module procedure :: deque_string_from_iterable
+    end interface
 contains
 
+	function deque_string_from_array(values) result(this)
+
+        character(*), intent(in) :: values(:)
+
+        type(deque_string) :: this
+        integer :: i
+
+        do i = 1, size(values)
+            call this%push_back(values(i))
+        end do
+    end function
+	
+	function deque_string_from_iterable(source) result(this)
+        class(iterable), intent(in) :: source
+        type(deque_string) :: this
+        class(iterator), allocatable :: it
+
+        it = source%get_iterator()
+
+        do while (it%move_next())
+
+            select type (value => it%current)
+            type is (character(*))
+                call this%push_back(value)
+            class default
+                error stop "DEQUE_TYPE_NAME(T)" // &
+                    ": incompatible element type"
+            end select
+
+        end do
+    end function
+	
 	subroutine deque_string_push_front(this,value)
 		class(deque_string), intent(inout) :: this
 
@@ -6025,8 +6385,44 @@ module collections_deque_equatable
 		module procedure :: deque_equatable_get_iterator
 	end interface
 
+	interface deque_equatable
+        module procedure :: deque_equatable_from_array
+        module procedure :: deque_equatable_from_iterable
+    end interface
 contains
 
+	function deque_equatable_from_array(values) result(this)
+
+        class(equatable), intent(in) :: values(:)
+
+        type(deque_equatable) :: this
+        integer :: i
+
+        do i = 1, size(values)
+            call this%push_back(values(i))
+        end do
+    end function
+	
+	function deque_equatable_from_iterable(source) result(this)
+        class(iterable), intent(in) :: source
+        type(deque_equatable) :: this
+        class(iterator), allocatable :: it
+
+        it = source%get_iterator()
+
+        do while (it%move_next())
+
+            select type (value => it%current)
+            class is (equatable)
+                call this%push_back(value)
+            class default
+                error stop "DEQUE_TYPE_NAME(T)" // &
+                    ": incompatible element type"
+            end select
+
+        end do
+    end function
+	
 	subroutine deque_equatable_push_front(this,value)
 		class(deque_equatable), intent(inout) :: this
 
@@ -6622,8 +7018,44 @@ module collections_deque_object
 		module procedure :: deque_object_get_iterator
 	end interface
 
+	interface deque_object
+        module procedure :: deque_object_from_array
+        module procedure :: deque_object_from_iterable
+    end interface
 contains
 
+	function deque_object_from_array(values) result(this)
+
+        class(object), intent(in) :: values(:)
+
+        type(deque_object) :: this
+        integer :: i
+
+        do i = 1, size(values)
+            call this%push_back(values(i))
+        end do
+    end function
+	
+	function deque_object_from_iterable(source) result(this)
+        class(iterable), intent(in) :: source
+        type(deque_object) :: this
+        class(iterator), allocatable :: it
+
+        it = source%get_iterator()
+
+        do while (it%move_next())
+
+            select type (value => it%current)
+            class is (object)
+                call this%push_back(value)
+            class default
+                error stop "DEQUE_TYPE_NAME(T)" // &
+                    ": incompatible element type"
+            end select
+
+        end do
+    end function
+	
 	subroutine deque_object_push_front(this,value)
 		class(deque_object), intent(inout) :: this
 
@@ -7219,8 +7651,38 @@ module collections_deque_any
 		module procedure :: deque_any_get_iterator
 	end interface
 
+	interface deque_any
+        module procedure :: deque_any_from_array
+        module procedure :: deque_any_from_iterable
+    end interface
 contains
 
+	function deque_any_from_array(values) result(this)
+
+        class(*), intent(in) :: values(:)
+
+        type(deque_any) :: this
+        integer :: i
+
+        do i = 1, size(values)
+            call this%push_back(values(i))
+        end do
+    end function
+	
+	function deque_any_from_iterable(source) result(this)
+        class(iterable), intent(in) :: source
+        type(deque_any) :: this
+        class(iterator), allocatable :: it
+
+        it = source%get_iterator()
+
+        do while (it%move_next())
+
+            call this%push_back(it%current)
+
+        end do
+    end function
+	
 	subroutine deque_any_push_front(this,value)
 		class(deque_any), intent(inout) :: this
 

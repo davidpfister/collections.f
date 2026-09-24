@@ -261,8 +261,72 @@ module DEQUE_MODULE_NAME(T)
 		module procedure :: DEQUE_TYPE_NAME(T)_get_iterator
 	end interface
 
+	interface DEQUE_TYPE_NAME(T)
+        module procedure :: DEQUE_TYPE_NAME(T)_from_array
+        module procedure :: DEQUE_TYPE_NAME(T)_from_iterable
+    end interface
 contains
 
+	function DEQUE_TYPE_NAME(T)_from_array(values) result(this)
+#if DEQUE_IS_STRING(T) == 1
+        character(*), intent(in) :: values(:)
+#else
+        DEQUE_TYPE(T), intent(in) :: values(:)
+#endif
+        type(DEQUE_TYPE_NAME(T)) :: this
+        integer :: i
+
+        do i = 1, size(values)
+            call this%push_back(values(i))
+        end do
+    end function
+	
+	function DEQUE_TYPE_NAME(T)_from_iterable(source) result(this)
+        class(iterable), intent(in) :: source
+        type(DEQUE_TYPE_NAME(T)) :: this
+        class(iterator), allocatable :: it
+
+        it = source%get_iterator()
+
+        do while (it%move_next())
+#if DEQUE_IS_STRING(T) == 1
+            select type (value => it%current)
+            type is (character(*))
+                call this%push_back(value)
+            class default
+                error stop macro_stringify(DEQUE_TYPE_NAME(T)) // &
+                    ": incompatible element type"
+            end select
+#elif DEQUE_IS_OBJECT(T) == 1
+            select type (value => it%current)
+            class is (object)
+                call this%push_back(value)
+            class default
+                error stop macro_stringify(DEQUE_TYPE_NAME(T)) // &
+                    ": incompatible element type"
+            end select
+#elif DEQUE_IS_EQUATABLE(T) == 1
+            select type (value => it%current)
+            class is (equatable)
+                call this%push_back(value)
+            class default
+                error stop macro_stringify(DEQUE_TYPE_NAME(T)) // &
+                    ": incompatible element type"
+            end select
+#elif DEQUE_IS_ANY(T) == 1
+            call this%push_back(it%current)
+#else
+            select type (value => it%current)
+            type is (DEQUE_TYPE(T))
+                call this%push_back(value)
+            class default
+                error stop macro_stringify(DEQUE_TYPE_NAME(T)) // &
+                    ": incompatible element type"
+            end select
+#endif
+        end do
+    end function
+	
 	subroutine DEQUE_TYPE_NAME(T)_push_front(this,value)
 		class(DEQUE_TYPE_NAME(T)), intent(inout) :: this
 #if DEQUE_IS_STRING(T) == 1

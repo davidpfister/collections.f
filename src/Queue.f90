@@ -199,7 +199,45 @@ module collections_queue_int8
 		module procedure :: queue_int8_get_iterator
 	end interface
 
+	interface queue_int8
+		module procedure :: queue_int8_from_array
+		module procedure :: queue_int8_from_iterable
+	end interface
+
 contains
+
+	function queue_int8_from_array(values) result(this)
+
+		integer(i1), intent(in) :: values(:)
+
+		type(queue_int8) :: this
+		integer :: i
+
+		do i = 1,size(values)
+			call this%enqueue(values(i))
+		end do
+	end function
+
+
+	function queue_int8_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(queue_int8) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (integer(i1))
+				call this%enqueue(value)
+			class default
+				error stop "QUEUE_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine queue_int8_enqueue(this,value)
 		class(queue_int8), intent(inout) :: this
@@ -709,7 +747,45 @@ module collections_queue_int16
 		module procedure :: queue_int16_get_iterator
 	end interface
 
+	interface queue_int16
+		module procedure :: queue_int16_from_array
+		module procedure :: queue_int16_from_iterable
+	end interface
+
 contains
+
+	function queue_int16_from_array(values) result(this)
+
+		integer(i2), intent(in) :: values(:)
+
+		type(queue_int16) :: this
+		integer :: i
+
+		do i = 1,size(values)
+			call this%enqueue(values(i))
+		end do
+	end function
+
+
+	function queue_int16_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(queue_int16) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (integer(i2))
+				call this%enqueue(value)
+			class default
+				error stop "QUEUE_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine queue_int16_enqueue(this,value)
 		class(queue_int16), intent(inout) :: this
@@ -1219,7 +1295,45 @@ module collections_queue_int32
 		module procedure :: queue_int32_get_iterator
 	end interface
 
+	interface queue_int32
+		module procedure :: queue_int32_from_array
+		module procedure :: queue_int32_from_iterable
+	end interface
+
 contains
+
+	function queue_int32_from_array(values) result(this)
+
+		integer(i4), intent(in) :: values(:)
+
+		type(queue_int32) :: this
+		integer :: i
+
+		do i = 1,size(values)
+			call this%enqueue(values(i))
+		end do
+	end function
+
+
+	function queue_int32_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(queue_int32) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (integer(i4))
+				call this%enqueue(value)
+			class default
+				error stop "QUEUE_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine queue_int32_enqueue(this,value)
 		class(queue_int32), intent(inout) :: this
@@ -1729,7 +1843,45 @@ module collections_queue_int64
 		module procedure :: queue_int64_get_iterator
 	end interface
 
+	interface queue_int64
+		module procedure :: queue_int64_from_array
+		module procedure :: queue_int64_from_iterable
+	end interface
+
 contains
+
+	function queue_int64_from_array(values) result(this)
+
+		integer(i8), intent(in) :: values(:)
+
+		type(queue_int64) :: this
+		integer :: i
+
+		do i = 1,size(values)
+			call this%enqueue(values(i))
+		end do
+	end function
+
+
+	function queue_int64_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(queue_int64) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (integer(i8))
+				call this%enqueue(value)
+			class default
+				error stop "QUEUE_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine queue_int64_enqueue(this,value)
 		class(queue_int64), intent(inout) :: this
@@ -2239,7 +2391,45 @@ module collections_queue_real32
 		module procedure :: queue_real32_get_iterator
 	end interface
 
+	interface queue_real32
+		module procedure :: queue_real32_from_array
+		module procedure :: queue_real32_from_iterable
+	end interface
+
 contains
+
+	function queue_real32_from_array(values) result(this)
+
+		real(r4), intent(in) :: values(:)
+
+		type(queue_real32) :: this
+		integer :: i
+
+		do i = 1,size(values)
+			call this%enqueue(values(i))
+		end do
+	end function
+
+
+	function queue_real32_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(queue_real32) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (real(r4))
+				call this%enqueue(value)
+			class default
+				error stop "QUEUE_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine queue_real32_enqueue(this,value)
 		class(queue_real32), intent(inout) :: this
@@ -2749,7 +2939,45 @@ module collections_queue_real64
 		module procedure :: queue_real64_get_iterator
 	end interface
 
+	interface queue_real64
+		module procedure :: queue_real64_from_array
+		module procedure :: queue_real64_from_iterable
+	end interface
+
 contains
+
+	function queue_real64_from_array(values) result(this)
+
+		real(r8), intent(in) :: values(:)
+
+		type(queue_real64) :: this
+		integer :: i
+
+		do i = 1,size(values)
+			call this%enqueue(values(i))
+		end do
+	end function
+
+
+	function queue_real64_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(queue_real64) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (real(r8))
+				call this%enqueue(value)
+			class default
+				error stop "QUEUE_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine queue_real64_enqueue(this,value)
 		class(queue_real64), intent(inout) :: this
@@ -3261,7 +3489,45 @@ module collections_queue_complex32
 		module procedure :: queue_complex32_get_iterator
 	end interface
 
+	interface queue_complex32
+		module procedure :: queue_complex32_from_array
+		module procedure :: queue_complex32_from_iterable
+	end interface
+
 contains
+
+	function queue_complex32_from_array(values) result(this)
+
+		complex(r4), intent(in) :: values(:)
+
+		type(queue_complex32) :: this
+		integer :: i
+
+		do i = 1,size(values)
+			call this%enqueue(values(i))
+		end do
+	end function
+
+
+	function queue_complex32_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(queue_complex32) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (complex(r4))
+				call this%enqueue(value)
+			class default
+				error stop "QUEUE_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine queue_complex32_enqueue(this,value)
 		class(queue_complex32), intent(inout) :: this
@@ -3771,7 +4037,45 @@ module collections_queue_complex64
 		module procedure :: queue_complex64_get_iterator
 	end interface
 
+	interface queue_complex64
+		module procedure :: queue_complex64_from_array
+		module procedure :: queue_complex64_from_iterable
+	end interface
+
 contains
+
+	function queue_complex64_from_array(values) result(this)
+
+		complex(r8), intent(in) :: values(:)
+
+		type(queue_complex64) :: this
+		integer :: i
+
+		do i = 1,size(values)
+			call this%enqueue(values(i))
+		end do
+	end function
+
+
+	function queue_complex64_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(queue_complex64) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (complex(r8))
+				call this%enqueue(value)
+			class default
+				error stop "QUEUE_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine queue_complex64_enqueue(this,value)
 		class(queue_complex64), intent(inout) :: this
@@ -4283,7 +4587,45 @@ module collections_queue_logical
 		module procedure :: queue_logical_get_iterator
 	end interface
 
+	interface queue_logical
+		module procedure :: queue_logical_from_array
+		module procedure :: queue_logical_from_iterable
+	end interface
+
 contains
+
+	function queue_logical_from_array(values) result(this)
+
+		logical, intent(in) :: values(:)
+
+		type(queue_logical) :: this
+		integer :: i
+
+		do i = 1,size(values)
+			call this%enqueue(values(i))
+		end do
+	end function
+
+
+	function queue_logical_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(queue_logical) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (logical)
+				call this%enqueue(value)
+			class default
+				error stop "QUEUE_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine queue_logical_enqueue(this,value)
 		class(queue_logical), intent(inout) :: this
@@ -4797,7 +5139,45 @@ module collections_queue_string
 		module procedure :: queue_string_get_iterator
 	end interface
 
+	interface queue_string
+		module procedure :: queue_string_from_array
+		module procedure :: queue_string_from_iterable
+	end interface
+
 contains
+
+	function queue_string_from_array(values) result(this)
+
+		character(*), intent(in) :: values(:)
+
+		type(queue_string) :: this
+		integer :: i
+
+		do i = 1,size(values)
+			call this%enqueue(values(i))
+		end do
+	end function
+
+
+	function queue_string_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(queue_string) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (character(*))
+				call this%enqueue(value)
+			class default
+				error stop "QUEUE_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine queue_string_enqueue(this,value)
 		class(queue_string), intent(inout) :: this
@@ -5326,7 +5706,45 @@ module collections_queue_equatable
 		module procedure :: queue_equatable_get_iterator
 	end interface
 
+	interface queue_equatable
+		module procedure :: queue_equatable_from_array
+		module procedure :: queue_equatable_from_iterable
+	end interface
+
 contains
+
+	function queue_equatable_from_array(values) result(this)
+
+		class(equatable), intent(in) :: values(:)
+
+		type(queue_equatable) :: this
+		integer :: i
+
+		do i = 1,size(values)
+			call this%enqueue(values(i))
+		end do
+	end function
+
+
+	function queue_equatable_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(queue_equatable) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			class is (equatable)
+				call this%enqueue(value)
+			class default
+				error stop "QUEUE_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine queue_equatable_enqueue(this,value)
 		class(queue_equatable), intent(inout) :: this
@@ -5855,7 +6273,45 @@ module collections_queue_object
 		module procedure :: queue_object_get_iterator
 	end interface
 
+	interface queue_object
+		module procedure :: queue_object_from_array
+		module procedure :: queue_object_from_iterable
+	end interface
+
 contains
+
+	function queue_object_from_array(values) result(this)
+
+		class(object), intent(in) :: values(:)
+
+		type(queue_object) :: this
+		integer :: i
+
+		do i = 1,size(values)
+			call this%enqueue(values(i))
+		end do
+	end function
+
+
+	function queue_object_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(queue_object) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			class is (object)
+				call this%enqueue(value)
+			class default
+				error stop "QUEUE_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	subroutine queue_object_enqueue(this,value)
 		class(queue_object), intent(inout) :: this
@@ -6384,7 +6840,39 @@ module collections_queue_any
 		module procedure :: queue_any_get_iterator
 	end interface
 
+	interface queue_any
+		module procedure :: queue_any_from_array
+		module procedure :: queue_any_from_iterable
+	end interface
+
 contains
+
+	function queue_any_from_array(values) result(this)
+
+		class(*), intent(in) :: values(:)
+
+		type(queue_any) :: this
+		integer :: i
+
+		do i = 1,size(values)
+			call this%enqueue(values(i))
+		end do
+	end function
+
+
+	function queue_any_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(queue_any) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			call this%enqueue(it%current)
+
+		end do
+	end function
 
 	subroutine queue_any_enqueue(this,value)
 		class(queue_any), intent(inout) :: this

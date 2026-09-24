@@ -277,8 +277,74 @@ module SET_MODULE_NAME(T)
 	interface get_iterator
 		module procedure :: SET_TYPE_NAME(T)_get_iterator
 	end interface
+
+	interface SET_TYPE_NAME(T)
+		module procedure :: SET_TYPE_NAME(T)_from_array
+		module procedure :: SET_TYPE_NAME(T)_from_iterable
+	end interface
 	
 contains
+
+	function SET_TYPE_NAME(T)_from_array(values) result(this)
+#if SET_IS_STRING(T) == 1
+		character(*), intent(in) :: values(:)
+#else
+		SET_TYPE(T), intent(in) :: values(:)
+#endif
+		type(SET_TYPE_NAME(T)) :: this
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i))
+		end do
+	end function
+
+
+	function SET_TYPE_NAME(T)_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(SET_TYPE_NAME(T)) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+#if SET_IS_OBJECT(T) == 1
+			select type (value => it%current)
+			class is (object)
+				call this%add(value)
+			class default
+				error stop macro_stringify(SET_TYPE_NAME(T)) // &
+					": incompatible iterable element type"
+			end select
+#elif SET_IS_EQUATABLE(T) == 1
+			select type (value => it%current)
+			class is (equatable)
+				call this%add(value)
+			class default
+				error stop macro_stringify(SET_TYPE_NAME(T)) // &
+					": incompatible iterable element type"
+			end select
+#elif SET_IS_ANY(T) == 1
+			call this%add(it%current)
+#elif SET_IS_STRING(T) == 1
+			select type (value => it%current)
+			type is (character(*))
+				call this%add(value)
+			class default
+				error stop macro_stringify(SET_TYPE_NAME(T)) // &
+					": incompatible iterable element type"
+			end select
+#else
+			select type (value => it%current)
+			type is (SET_TYPE(T))
+				call this%add(value)
+			class default
+				error stop macro_stringify(SET_TYPE_NAME(T)) // &
+					": incompatible iterable element type"
+			end select
+#endif
+		end do
+	end function
 
 	function SET_TYPE_NAME(T)_hash(key) result(hash)
 		SET_DUMMY(T), intent(in) :: key

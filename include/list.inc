@@ -329,7 +329,73 @@ module LIST_MODULE_NAME(T)
 		module procedure :: LIST_TYPE_NAME(T)_get_iterator
 	end interface
 
+	interface LIST_TYPE_NAME(T)
+		module procedure :: LIST_TYPE_NAME(T)_from_array
+		module procedure :: LIST_TYPE_NAME(T)_from_iterable
+	end interface
+
 contains
+
+	function LIST_TYPE_NAME(T)_from_array(values) result(this)
+#if LIST_IS_STRING(T) == 1
+		character(*), intent(in) :: values(:)
+#else
+		LIST_TYPE(T), intent(in) :: values(:)
+#endif
+		type(LIST_TYPE_NAME(T)) :: this
+		integer :: i
+
+		do i = 1,size(values)
+			call this%add(values(i))
+		end do
+	end function
+
+
+	function LIST_TYPE_NAME(T)_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(LIST_TYPE_NAME(T)) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+#if LIST_IS_OBJECT(T) == 1
+			select type (value => it%current)
+			class is (object)
+				call this%add(value)
+			class default
+				error stop macro_stringify(LIST_TYPE_NAME(T)) // &
+					": incompatible iterable element type"
+			end select
+#elif LIST_IS_EQUATABLE(T) == 1
+			select type (value => it%current)
+			class is (equatable)
+				call this%add(value)
+			class default
+				error stop macro_stringify(LIST_TYPE_NAME(T)) // &
+					": incompatible iterable element type"
+			end select
+#elif LIST_IS_ANY(T) == 1
+			call this%add(it%current)
+#elif LIST_IS_STRING(T) == 1
+			select type (value => it%current)
+			type is (character(*))
+				call this%add(value)
+			class default
+				error stop macro_stringify(LIST_TYPE_NAME(T)) // &
+					": incompatible iterable element type"
+			end select
+#else
+			select type (value => it%current)
+			type is (LIST_TYPE(T))
+				call this%add(value)
+			class default
+				error stop macro_stringify(LIST_TYPE_NAME(T)) // &
+					": incompatible iterable element type"
+			end select
+#endif
+		end do
+	end function
 
 	subroutine LIST_TYPE_NAME(T)_add(this,value)
 		class(LIST_TYPE_NAME(T)), intent(inout) :: this

@@ -242,7 +242,73 @@ module QUEUE_MODULE_NAME(T)
 		module procedure :: QUEUE_TYPE_NAME(T)_get_iterator
 	end interface
 
+	interface QUEUE_TYPE_NAME(T)
+		module procedure :: QUEUE_TYPE_NAME(T)_from_array
+		module procedure :: QUEUE_TYPE_NAME(T)_from_iterable
+	end interface
+
 contains
+
+	function QUEUE_TYPE_NAME(T)_from_array(values) result(this)
+#if QUEUE_IS_STRING(T) == 1
+		character(*), intent(in) :: values(:)
+#else
+		QUEUE_TYPE(T), intent(in) :: values(:)
+#endif
+		type(QUEUE_TYPE_NAME(T)) :: this
+		integer :: i
+
+		do i = 1,size(values)
+			call this%enqueue(values(i))
+		end do
+	end function
+
+
+	function QUEUE_TYPE_NAME(T)_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(QUEUE_TYPE_NAME(T)) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+#if QUEUE_IS_OBJECT(T) == 1
+			select type (value => it%current)
+			class is (object)
+				call this%enqueue(value)
+			class default
+				error stop macro_stringify(QUEUE_TYPE_NAME(T)) // &
+					": incompatible iterable element type"
+			end select
+#elif QUEUE_IS_EQUATABLE(T) == 1
+			select type (value => it%current)
+			class is (equatable)
+				call this%enqueue(value)
+			class default
+				error stop macro_stringify(QUEUE_TYPE_NAME(T)) // &
+					": incompatible iterable element type"
+			end select
+#elif QUEUE_IS_ANY(T) == 1
+			call this%enqueue(it%current)
+#elif QUEUE_IS_STRING(T) == 1
+			select type (value => it%current)
+			type is (character(*))
+				call this%enqueue(value)
+			class default
+				error stop macro_stringify(QUEUE_TYPE_NAME(T)) // &
+					": incompatible iterable element type"
+			end select
+#else
+			select type (value => it%current)
+			type is (QUEUE_TYPE(T))
+				call this%enqueue(value)
+			class default
+				error stop macro_stringify(QUEUE_TYPE_NAME(T)) // &
+					": incompatible iterable element type"
+			end select
+#endif
+		end do
+	end function
 
 	subroutine QUEUE_TYPE_NAME(T)_enqueue(this,value)
 		class(QUEUE_TYPE_NAME(T)), intent(inout) :: this

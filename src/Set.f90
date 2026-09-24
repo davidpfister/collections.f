@@ -240,8 +240,46 @@ module collections_set_int8
 	interface get_iterator
 		module procedure :: set_int8_get_iterator
 	end interface
+
+	interface set_int8
+		module procedure :: set_int8_from_array
+		module procedure :: set_int8_from_iterable
+	end interface
 	
 contains
+
+	function set_int8_from_array(values) result(this)
+
+		integer(i1), intent(in) :: values(:)
+
+		type(set_int8) :: this
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i))
+		end do
+	end function
+
+
+	function set_int8_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(set_int8) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (integer(i1))
+				call this%add(value)
+			class default
+				error stop "SET_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	function set_int8_hash(key) result(hash)
 		integer(i1), intent(in) :: key
@@ -979,8 +1017,46 @@ module collections_set_int16
 	interface get_iterator
 		module procedure :: set_int16_get_iterator
 	end interface
+
+	interface set_int16
+		module procedure :: set_int16_from_array
+		module procedure :: set_int16_from_iterable
+	end interface
 	
 contains
+
+	function set_int16_from_array(values) result(this)
+
+		integer(i2), intent(in) :: values(:)
+
+		type(set_int16) :: this
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i))
+		end do
+	end function
+
+
+	function set_int16_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(set_int16) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (integer(i2))
+				call this%add(value)
+			class default
+				error stop "SET_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	function set_int16_hash(key) result(hash)
 		integer(i2), intent(in) :: key
@@ -1718,8 +1794,46 @@ module collections_set_int32
 	interface get_iterator
 		module procedure :: set_int32_get_iterator
 	end interface
+
+	interface set_int32
+		module procedure :: set_int32_from_array
+		module procedure :: set_int32_from_iterable
+	end interface
 	
 contains
+
+	function set_int32_from_array(values) result(this)
+
+		integer(i4), intent(in) :: values(:)
+
+		type(set_int32) :: this
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i))
+		end do
+	end function
+
+
+	function set_int32_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(set_int32) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (integer(i4))
+				call this%add(value)
+			class default
+				error stop "SET_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	function set_int32_hash(key) result(hash)
 		integer(i4), intent(in) :: key
@@ -2457,8 +2571,46 @@ module collections_set_int64
 	interface get_iterator
 		module procedure :: set_int64_get_iterator
 	end interface
+
+	interface set_int64
+		module procedure :: set_int64_from_array
+		module procedure :: set_int64_from_iterable
+	end interface
 	
 contains
+
+	function set_int64_from_array(values) result(this)
+
+		integer(i8), intent(in) :: values(:)
+
+		type(set_int64) :: this
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i))
+		end do
+	end function
+
+
+	function set_int64_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(set_int64) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (integer(i8))
+				call this%add(value)
+			class default
+				error stop "SET_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	function set_int64_hash(key) result(hash)
 		integer(i8), intent(in) :: key
@@ -3196,8 +3348,46 @@ module collections_set_real32
 	interface get_iterator
 		module procedure :: set_real32_get_iterator
 	end interface
+
+	interface set_real32
+		module procedure :: set_real32_from_array
+		module procedure :: set_real32_from_iterable
+	end interface
 	
 contains
+
+	function set_real32_from_array(values) result(this)
+
+		real(r4), intent(in) :: values(:)
+
+		type(set_real32) :: this
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i))
+		end do
+	end function
+
+
+	function set_real32_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(set_real32) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (real(r4))
+				call this%add(value)
+			class default
+				error stop "SET_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	function set_real32_hash(key) result(hash)
 		real(r4), intent(in) :: key
@@ -3935,8 +4125,46 @@ module collections_set_real64
 	interface get_iterator
 		module procedure :: set_real64_get_iterator
 	end interface
+
+	interface set_real64
+		module procedure :: set_real64_from_array
+		module procedure :: set_real64_from_iterable
+	end interface
 	
 contains
+
+	function set_real64_from_array(values) result(this)
+
+		real(r8), intent(in) :: values(:)
+
+		type(set_real64) :: this
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i))
+		end do
+	end function
+
+
+	function set_real64_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(set_real64) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (real(r8))
+				call this%add(value)
+			class default
+				error stop "SET_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	function set_real64_hash(key) result(hash)
 		real(r8), intent(in) :: key
@@ -4676,8 +4904,46 @@ module collections_set_complex32
 	interface get_iterator
 		module procedure :: set_complex32_get_iterator
 	end interface
+
+	interface set_complex32
+		module procedure :: set_complex32_from_array
+		module procedure :: set_complex32_from_iterable
+	end interface
 	
 contains
+
+	function set_complex32_from_array(values) result(this)
+
+		complex(r4), intent(in) :: values(:)
+
+		type(set_complex32) :: this
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i))
+		end do
+	end function
+
+
+	function set_complex32_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(set_complex32) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (complex(r4))
+				call this%add(value)
+			class default
+				error stop "SET_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	function set_complex32_hash(key) result(hash)
 		complex(r4), intent(in) :: key
@@ -5415,8 +5681,46 @@ module collections_set_complex64
 	interface get_iterator
 		module procedure :: set_complex64_get_iterator
 	end interface
+
+	interface set_complex64
+		module procedure :: set_complex64_from_array
+		module procedure :: set_complex64_from_iterable
+	end interface
 	
 contains
+
+	function set_complex64_from_array(values) result(this)
+
+		complex(r8), intent(in) :: values(:)
+
+		type(set_complex64) :: this
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i))
+		end do
+	end function
+
+
+	function set_complex64_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(set_complex64) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (complex(r8))
+				call this%add(value)
+			class default
+				error stop "SET_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	function set_complex64_hash(key) result(hash)
 		complex(r8), intent(in) :: key
@@ -6156,8 +6460,46 @@ module collections_set_logical
 	interface get_iterator
 		module procedure :: set_logical_get_iterator
 	end interface
+
+	interface set_logical
+		module procedure :: set_logical_from_array
+		module procedure :: set_logical_from_iterable
+	end interface
 	
 contains
+
+	function set_logical_from_array(values) result(this)
+
+		logical, intent(in) :: values(:)
+
+		type(set_logical) :: this
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i))
+		end do
+	end function
+
+
+	function set_logical_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(set_logical) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (logical)
+				call this%add(value)
+			class default
+				error stop "SET_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	function set_logical_hash(key) result(hash)
 		logical, intent(in) :: key
@@ -6895,8 +7237,46 @@ module collections_set_string
 	interface get_iterator
 		module procedure :: set_string_get_iterator
 	end interface
+
+	interface set_string
+		module procedure :: set_string_from_array
+		module procedure :: set_string_from_iterable
+	end interface
 	
 contains
+
+	function set_string_from_array(values) result(this)
+
+		character(*), intent(in) :: values(:)
+
+		type(set_string) :: this
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i))
+		end do
+	end function
+
+
+	function set_string_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(set_string) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			type is (character(*))
+				call this%add(value)
+			class default
+				error stop "SET_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	function set_string_hash(key) result(hash)
 		character(*), intent(in) :: key
@@ -7639,8 +8019,46 @@ module collections_set_equatable
 	interface get_iterator
 		module procedure :: set_equatable_get_iterator
 	end interface
+
+	interface set_equatable
+		module procedure :: set_equatable_from_array
+		module procedure :: set_equatable_from_iterable
+	end interface
 	
 contains
+
+	function set_equatable_from_array(values) result(this)
+
+		class(equatable), intent(in) :: values(:)
+
+		type(set_equatable) :: this
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i))
+		end do
+	end function
+
+
+	function set_equatable_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(set_equatable) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			class is (equatable)
+				call this%add(value)
+			class default
+				error stop "SET_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	function set_equatable_hash(key) result(hash)
 		class(equatable), intent(in) :: key
@@ -8383,8 +8801,46 @@ module collections_set_object
 	interface get_iterator
 		module procedure :: set_object_get_iterator
 	end interface
+
+	interface set_object
+		module procedure :: set_object_from_array
+		module procedure :: set_object_from_iterable
+	end interface
 	
 contains
+
+	function set_object_from_array(values) result(this)
+
+		class(object), intent(in) :: values(:)
+
+		type(set_object) :: this
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i))
+		end do
+	end function
+
+
+	function set_object_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(set_object) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			select type (value => it%current)
+			class is (object)
+				call this%add(value)
+			class default
+				error stop "SET_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
+
+		end do
+	end function
 
 	function set_object_hash(key) result(hash)
 		class(object), intent(in) :: key
@@ -9126,8 +9582,40 @@ module collections_set_any
 	interface get_iterator
 		module procedure :: set_any_get_iterator
 	end interface
+
+	interface set_any
+		module procedure :: set_any_from_array
+		module procedure :: set_any_from_iterable
+	end interface
 	
 contains
+
+	function set_any_from_array(values) result(this)
+
+		class(*), intent(in) :: values(:)
+
+		type(set_any) :: this
+		integer :: i
+
+		do i = 1, size(values)
+			call this%add(values(i))
+		end do
+	end function
+
+
+	function set_any_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(set_any) :: this
+		class(iterator), allocatable :: it
+
+		it = source%get_iterator()
+
+		do while (it%move_next())
+
+			call this%add(it%current)
+
+		end do
+	end function
 
 	function set_any_hash(key) result(hash)
 		class(*), intent(in) :: key
