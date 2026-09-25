@@ -1,11 +1,11 @@
 <!--! @mainpage -->
 <h1 class="title">
-    <span class="name">Collection</span>
+    <span class="name">Collections</span>
     <br>
-    <span class="text">Fortran Standard Collections</span>
+    <span class="text">Collections and LINQ-style queries for Fortran</span>
     <br>
     <span class="tagline">
-    Standard, extendable collections for Modern Fortran.
+    A modern, type-safe collection and query library written in modern Fortran.
     </span>
 </h1>
 <br>
@@ -18,85 +18,430 @@
         <a class="button medium alt" href="topics.html">API</a>
     </div>
     <div class="action">
-        <a class="button medium alt" href="https://github.com/davidpfister/collections.f" target="_blank" rel="noreferrer">View on GitHub</a>
+        <a class="button medium alt" href="https://github.com/">View on GitHub</a>
     </div>
 </div>
 
 # Introduction
+
 <!-- ABOUT THE PROJECT -->
 ## About the Project
-<center>
-<p align="center">
-  <img src="https://github.com/davidpfister/collections.f/blob/master/.dox/images/logo.png?raw=true" width="300" height="300">
-</p>
-</center>
 
-* [![fpm][fpm]][fpm-url]
-* [![ifort][ifort]][ifort-url]
-* [![gfortran][gfortran]][gfortran-url]
+Fortran has always provided excellent support for numerical arrays, but application code often needs richer data structures: lists, queues, stacks, sets, maps, and composable operations over collections.
 
-<!-- GETTING STARTED -->
-## Installation
+The standard language provides the building blocks required to implement these structures, but it does not provide a common collection abstraction or a query framework comparable to those found in other languages.
 
-### Requirements
+This project provides a collection library for modern Fortran built around a common `iterable` abstraction.
 
-To build that library you need
+The library provides strongly typed collections together with composable, LINQ-style queries. Collections can be used directly as query sources, while query results are themselves iterable and can therefore participate in further operations.
 
-- a Fortran 2008 compliant compiler, or better, a Fortran 2018 compliant compiler (Intel Fortran and gfortran compilers are known to work well for _collections.f_).
+The goal is to provide a natural collection-oriented programming model while remaining within standard Fortran and avoiding compiler-specific extensions.
 
-The following compilers are tested on the default branch of _collections.f_:
+The library is designed around a few fundamental concepts:
 
-<center>
+- `iterable` provides the common abstraction for objects that can be enumerated.
+- `iterator` provides traversal over an iterable.
+- Collections provide concrete storage and container semantics.
+- Queries transform and combine iterables without requiring the source to be a particular concrete collection.
+- Terminal operations consume an iterable and produce a final result.
+- Polymorphic values allow the same query infrastructure to operate across different concrete types.
 
-| Name |	Version	| Platform	| Architecture |
-|:--:|:--:|:--:|:--:|
-| GCC Fortran (MinGW) | 14 | Windows 10 | x86_64 |
-| Intel oneAPI classic	| 2021.5	| Windows 10 |	x86_64 |
+The library currently provides the following collections:
 
-</center>
+- `list`
+- `deque`
+- `queue`
+- `stack`
+- `set`
+- `map`
 
-- a preprocessor. _collections.f_ uses some preprocessor macros. It is known to work both with intel `fpp` and `cpp`. The goal is for `collections` to preproces itself at some point. 
-Unit test rely on the the header file [`assertion.inc`](https://github.com/davidpfister/fortiche/tree/master/src/assertion). Since the whole framework fits in a single file, it has been added directly to the repo. 
+It also provides a tuple type for grouping multiple values into a single object.
 
-### Building
+The query framework currently includes:
 
-#### Get the code
+- `where`
+- `select`
+- `concat`
+- `distinct`
+- `reverse`
+- `skip`
+- `take`
+- `skipwhile`
+- `takewhile`
+- `zip`
+
+Queries can be chained freely. For example:
+
+```fortran
+query = ([1, 2, 3, 4, 5, 6]) &
+      .where.   (predicate(is_even)) &
+      .select.  (selector(square_integer)) &
+      .take.    2
+```
+
+The result remains an `iterable` and can be passed to another query or materialized into a concrete collection.
+
+Terminal operations are available directly on `iterable` and include:
+
+- `count`
+- `is_empty`
+- `contains`
+- `any`
+- `all`
+- `none`
+- `first`
+- `last`
+- `single`
+- `first_or_default`
+- `last_or_default`
+- `single_or_default`
+- `sum`
+- `product`
+- `min`
+- `max`
+- `average`
+- `reduce`
+
+This makes it possible to express collection processing as a sequence of composable operations rather than manually managing intermediate containers and loops.
+
+## Design principles
+
+The library is built around a small number of principles.
+
+### Standard Fortran
+
+The implementation aims to remain within the Fortran standard and does not depend on compiler-specific extensions.
+
+### Common iterable abstraction
+
+Algorithms operate on `iterable` rather than on individual container types. A query therefore does not need to know whether its source is a list, queue, set, another query, or another iterable implementation.
+
+### Composable queries
+
+Query operations return iterables. The result of one operation can immediately become the input of another operation.
+
+For example:
+
+```fortran
+query = source &
+      .where.  (predicate(is_even)) &
+      .select. (selector(square_integer)) &
+      .skip.   2 &
+      .take.   5
+```
+
+### Strongly typed collections
+
+Concrete collections are generated for the supported Fortran intrinsic and library types. The collection API remains strongly typed while the common iterable/query infrastructure provides polymorphic traversal.
+
+### Explicit ownership
+
+The query infrastructure distinguishes between owned sources and explicitly borrowed sources. This allows temporary expressions to safely become query sources without requiring the caller to manage their lifetime manually.
+
+### Familiar semantics
+
+Where the library provides operations corresponding to established LINQ-style collection operations, their behavior follows the established .NET semantics as closely as practical for Fortran.
+
+# Installation
+
+## Requirements
+
+The library requires a modern Fortran compiler supporting the language features used by the implementation.
+
+The project uses Fortran preprocessing for the generation of the strongly typed collection implementations.
+
+The test suite also uses the project's assertion framework and test utilities.
+
+## Building
+
+### Get the code
+
 ```bash
-   git clone https://github.com/davidpfister/collections.f
-   cd collections.f
+git clone "https://github.com/davidpfister/collections.f"
+cd collections.f
 ```
 
-#### Build with fpm
+### Build with fpm
 
-The repo can be build using _fpm_
+The project can be built using `fpm`:
+
 ```bash
-   fpm build
+fpm build
 ```
 
-Building with ifort requires to specify the compiler name (gfortran by default)
+Tests can be executed with:
+
 ```bash
-   fpm build --compiler ifort
-```
-Alternatively, the compiler can be set using fpm environment variables.
-```bash
-   set FPM_FC=ifort
+fpm test
 ```
 
-The settings to the cpp preprocessor are specified in the file. 
+The exact compiler configuration depends on the selected Fortran compiler and project configuration.
 
-```toml
-[preprocess]
-cpp.suffixes = ["F90", "f90"]
-cpp.macros = ["_FPM"]
+# Quick Start
+
+## Creating a collection
+
+Collections can be constructed directly from arrays.
+
+```fortran
+use collections_list
+
+type(list_int32) :: values
+
+values = list_int32([1, 2, 3, 4, 5])
 ```
-The `_FPM` macro is used to differentiate the build when compiling with _fpm_ or _Visual Studio_. This is mostly present to adapt the hard coded paths that differs in both cases.
 
-#### Build with Visual Studio 2019
+Collections can also be used through the common `iterable` abstraction:
 
-The project was originally developed on Windows with Visual Studio 2019. The repo contains the solution file (_Collections.f.sln_) to get you started with Visual Studio 2019. 
+```fortran
+class(iterable), allocatable :: source
 
+source = list_int32([1, 2, 3, 4, 5])
+```
 
-<!-- USAGE EXAMPLES -->
+## Iterating over a collection
+
+An iterable provides an iterator:
+
+```fortran
+class(iterator), allocatable :: it
+
+it = source%get_iterator()
+
+do while (it%move_next())
+    select type (value => it%current)
+    type is (integer(int32))
+        print *, value
+    end select
+end do
+```
+
+The iterator can be reset and traversed again:
+
+```fortran
+call it%reset()
+```
+
+## Filtering
+
+The `where` query selects elements satisfying a predicate:
+
+```fortran
+query = (source) .where. (predicate(is_even))
+```
+
+## Transforming
+
+The `select` query transforms every element:
+
+```fortran
+query = (source) .select. (selector(square_integer))
+```
+
+Queries can be chained:
+
+```fortran
+query = (source) &
+      .where.  (predicate(is_even)) &
+      .select. (selector(square_integer))
+```
+
+## Taking and skipping elements
+
+The `skip` and `take` operations control the number of elements processed:
+
+```fortran
+query = (source) .skip. 2
+query = (query) .take. 5
+```
+
+The corresponding conditional operations are `skipwhile` and `takewhile`:
+
+```fortran
+query = (source) .skipwhile. (predicate(is_negative))
+query = (query) .takewhile. (predicate(is_less_than_100))
+```
+
+## Removing duplicates
+
+`distinct` removes duplicate values:
+
+```fortran
+query = .distinct. (source)
+```
+
+The result contains the first occurrence of each distinct value according to the collection's equality semantics.
+
+## Reversing
+
+`reverse` enumerates the source in reverse order:
+
+```fortran
+query = .reverse. (source)
+```
+
+## Concatenating collections
+
+Two iterables can be concatenated:
+
+```fortran
+query = (first) .concat. (second)
+```
+
+The resulting iterable enumerates all elements of the first source followed by all elements of the second source.
+
+## Combining two sequences
+
+`zip` combines two sequences element by element. The result is a sequence of tuples containing the corresponding elements from each source. The operation stops when either source is exhausted.
+
+```fortran
+query = .zip. tuple(first, second)
+```
+
+For example, if `first` contains `[1, 2, 3]` and `second` contains `[10, 20, 30]`, the resulting sequence contains:
+
+```text
+(1, 10)
+(2, 20)
+(3, 30)
+```
+
+The result can also be transformed by supplying a `zip_selector`. The selector receives each pair and produces the corresponding result value:
+
+```fortran
+query = (tuple(first, second)) .zip. (zip_selector(add_values))
+```
+
+For example, with `add_values`, the preceding query produces:
+
+```text
+11
+22
+33
+```
+
+The two sources can be arrays, iterables, or a combination of the two:
+
+```fortran
+query = .zip. tuple(first_array, second_iterable)
+```
+
+An empty source produces an empty result, and when the sources have different lengths, only the pairs for which both sources contain an element are produced.
+
+`zip` preserves the order of both input sequences. The resulting iterable can be enumerated multiple times, and its iterators can be reset independently.
+
+## Terminal operations
+
+Terminal operations consume the iterable and return a final result.
+
+For example:
+
+```fortran
+n = query%count()
+```
+
+```fortran
+total = query%sum()
+```
+
+```fortran
+minimum = query%min()
+maximum = query%max()
+```
+
+Predicates can also be applied directly:
+
+```fortran
+has_even = query%any(predicate(is_even))
+all_even = query%all(predicate(is_even))
+none_odd = query%none(predicate(is_odd))
+```
+
+For a single-element query:
+
+```fortran
+value = query%single()
+```
+
+The `_or_default` variants are useful when an empty sequence is a valid result:
+
+```fortran
+value = query%first_or_default()
+```
+
+## Materializing a query
+
+A query is an `iterable`, so it can be used to construct a concrete collection.
+
+For example:
+
+```fortran
+class(iterable), allocatable :: query
+type(list_int32) :: result
+
+query = ([1, 2, 3, 4, 5]) .where. (predicate(is_even))
+
+result = list_int32(query)
+```
+
+The same approach can be used with the other concrete collections:
+
+```fortran
+result = deque_int32(query)
+result = queue_int32(query)
+result = stack_int32(query)
+result = set_int32(query)
+```
+
+This provides a natural boundary between query processing and materialized storage.
+
+# Collections
+
+## List
+
+`list` provides ordered, dynamically sized storage.
+
+Elements retain their insertion order and can be enumerated through the common `iterable` interface.
+
+## Deque
+
+`deque` provides double-ended collection semantics and supports insertion and removal at both ends.
+
+It is also an iterable and can therefore be used directly as a query source.
+
+## Queue
+
+`queue` provides FIFO semantics.
+
+Its enumeration order follows the logical queue order, allowing queues to participate directly in query pipelines.
+
+## Stack
+
+`stack` provides LIFO semantics.
+
+Enumeration follows the stack's observable order, so a stack can be passed to a query without first materializing it into another collection.
+
+## Set
+
+`set` stores unique values according to the collection's equality semantics.
+
+It is also an iterable and can therefore be filtered, transformed, combined, or reduced using the query infrastructure.
+
+## Map
+
+`map` associates keys with values.
+
+Maps can be accessed through key-based operations such as insertion, lookup, removal, and membership testing. A map is also iterable, with its elements represented by key/value pairs.
+
+Maps can therefore participate in query pipelines in the same way as the other collections.
+
+# Tuples
+
+The library provides tuples for grouping multiple values into a single object.
+
+Tuples support multiple arities and can be used to represent compound values such as the pairs produced when working with maps or zip operations.
+
+Values can be accessed by index, either as a copy or through the tuple's reference-oriented access API.
 
 <!-- CONTRIBUTING -->
 ## Contributing

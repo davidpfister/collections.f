@@ -1,14 +1,11 @@
 #include <assertion.inc>
-#include <macro.inc>
-#define list(x) MACRO_CAT2(list_,x)
 
 TESTPROGRAM(test_integration)
     block
         use, intrinsic :: iso_fortran_env, only : &
             i4 => int32, i8 => int64, r4 => real32, r8 => real64
 
-        use collections
-        use collections_query
+#include "collections.inc"
         use test_utils
 
         TEST('test_chain_list')
