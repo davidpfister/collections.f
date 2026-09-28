@@ -1,3 +1,71 @@
+!> @file
+!! @defgroup group_array Array
+!! Provides iterable views over Fortran arrays and scalar values.
+!!
+!! The `collections_array` module adapts ordinary Fortran values and arrays
+!! to the `iterable` abstraction used by the collections and query APIs.
+!!
+!! The module provides:
+!! - construction of an iterable from a single scalar value;
+!! - construction of an iterable from an array of arbitrary type;
+!! - sequential iteration over the resulting values;
+!! - independent iterators that can be reset and traversed repeatedly.
+!!
+!! The resulting iterable owns a copy of the supplied values. Changes made
+!! to the original scalar or array after construction therefore do not affect
+!! the iterable.
+!!
+!! The module is primarily used as the bridge between native Fortran arrays
+!! and the query infrastructure. An `array` can consequently be used wherever
+!! an `iterable` is accepted.
+!!
+!! @section module_examples Examples
+!!
+!! A scalar can be converted into a one-element iterable:
+!!
+!! @code{.f90}
+!! class(iterable), allocatable :: values
+!!
+!! values = array(42)
+!! @endcode
+!!
+!! An array can be converted directly:
+!!
+!! @code{.f90}
+!! integer :: values(3) = [10, 20, 30]
+!! class(iterable), allocatable :: source
+!!
+!! source = array(values)
+!! @endcode
+!!
+!! The resulting iterable can be consumed by the query API:
+!!
+!! @code{.f90}
+!! class(iterable), allocatable :: source
+!!
+!! source = array([1, 2, 3, 4, 5])
+!! query = source .where. predicate(is_even)
+!! @endcode
+!!
+!! An iterable can also be traversed directly through its iterator:
+!!
+!! @code{.f90}
+!! class(iterable), allocatable :: source
+!! class(iterator), allocatable :: it
+!!
+!! source = array([10, 20, 30])
+!! it = source%get_iterator()
+!!
+!! do while (it%move_next())
+!!     select type (value => it%current)
+!!     type is (integer)
+!!         ! Process value.
+!!     end select
+!! end do
+!! ...
+!! @endcode
+!!
+!! @ingroup group_array
 module collections_array
     use collections_iterable, only : iterable
     use collections_iterator, only : iterator
@@ -12,6 +80,25 @@ module collections_array
         character(:), allocatable :: chars
     end type
 #endif
+
+    !> Iterable representation of a Fortran array.
+    !!
+    !! `array_iterable` provides the `iterable` abstraction for a sequence of
+    !! values stored in array order. It owns its values and creates independent
+    !! iterators for traversing them.
+    !!
+    !! The type is normally created through the `array` constructor rather than
+    !! instantiated directly.
+    !!
+    !! @section array_iterable_examples Examples
+    !!
+    !! @code{.f90}
+    !! class(iterable), allocatable :: source
+    !!
+    !! source = array([1, 2, 3])
+    !! @endcode
+    !!
+    !! @ingroup group_array
     type, extends(iterable) :: array_iterable
     private
         class(*), allocatable :: values(:)
@@ -28,6 +115,22 @@ module collections_array
         procedure, pass(this), public :: reset => array_iterator_reset
     end type
 
+    !> Constructs an iterable from a scalar value or an array.
+    !!
+    !! The constructor accepts either a single polymorphic scalar or an array.
+    !! In both cases, the supplied values are copied into an independent iterable
+    !! sequence.
+    !!
+    !! The scalar form creates a sequence containing exactly one element.
+    !! The array form preserves the array element order.
+    !!
+    !! @b Supported forms
+    !! @code{.f90}
+    !! source = array(value)
+    !! source = array(values)
+    !! @endcode
+    !!
+    !! @ingroup group_array
     interface array
         module procedure :: array_create_from_scalar
         module procedure :: array_create_from_array
@@ -35,24 +138,51 @@ module collections_array
 
 contains
 
+    !> Creates an iterable containing a single value.
+    !!
+    !! The supplied value is copied into a one-element sequence. The returned
+    !! iterable owns that copy independently of the original value.
+    !!
+    !! @param[in] value
+    !! Value to place in the resulting sequence.
+    !!
+    !! @return An iterable containing exactly one element.
+    !!
+    !! @ingroup group_array
     function array_create_from_scalar(value) result(res)
         class(*), intent(in) :: value
         class(iterable), allocatable :: res
         !private
         class(*), allocatable :: tmp(:)
-        
+
         allocate(tmp(1), source = value)
         allocate(res, source = array_create_from_array(tmp))
     end function
-    
+
+    !> Creates an iterable from an array of values.
+    !!
+    !! The resulting iterable contains a copy of the supplied array and
+    !! enumerates its elements in array order. The input array may contain values
+    !! of any supported Fortran type.
+    !!
+    !! Character arrays are represented internally in a form that allows them to
+    !! participate in the polymorphic iterable interface.
+    !!
+    !! @param[in] values
+    !! Array whose elements are copied into the resulting iterable.
+    !!
+    !! @return An iterable containing the values in the same order as `values`.
+    !!
+    !! @ingroup group_array
     function array_create_from_array(values) result(res)
         class(*), intent(in) :: values(:)
+
 #ifdef __GFORTRAN__
         class(iterable), allocatable :: res
         !private
         integer :: i
         type(string), allocatable :: str(:)
-        
+
         allocate(array_iterable :: res)
         select type(res)
         type is (array_iterable)
@@ -69,11 +199,23 @@ contains
         end select
 #else
         type(array_iterable) :: res
-        
+
         allocate(res%values(size(values)), source=values(:))
 #endif
     end function
 
+    !> Creates an iterator for an array iterable.
+    !!
+    !! Each call creates a new iterator positioned before the first element.
+    !! Multiple iterators created from the same iterable can therefore be
+    !! traversed independently.
+    !!
+    !! @param[in] this
+    !! Array iterable to traverse.
+    !!
+    !! @return A new iterator positioned before the first element.
+    !!
+    !! @ingroup group_array
     function array_get_iterator(this) result(it)
         class(array_iterable), target, intent(in) :: this
         class(iterator), allocatable :: it

@@ -1,8 +1,8 @@
-# Quickstart Guide
+# Quickstart Guide {#quickstart}
 
 This guide introduces the Fortran Collections library through a small set of examples. It assumes that the library has already been built and is available to your Fortran compiler.
 
-## 1. Your first collection
+## Your first collection
 
 The library provides strongly typed collections such as lists, sets, queues, stacks, deques, and maps.
 
@@ -24,7 +24,7 @@ end program
 
 The concrete collection type determines the type of its elements. The same pattern is available for the supported intrinsic types and the other collection types.
 
-## 2. Iterating over a collection
+## Iterating over a collection
 
 Collections implement the common `iterable` abstraction. An iterator can therefore be obtained from any collection:
 
@@ -47,7 +47,7 @@ The iterator exposes its current element through the polymorphic `current` compo
 
 An iterable can be traversed more than once. Calling `reset()` on an iterator returns it to its initial position.
 
-## 3. Filtering with `where`
+## Filtering with `where`
 
 Queries operate on iterables. A `where` query keeps only the elements satisfying a predicate.
 
@@ -78,7 +78,7 @@ end function
 
 The result is itself an `iterable`, so it can be passed to another query.
 
-## 4. Transforming elements with `select`
+## Transforming elements with `select`
 
 `select` transforms every element of a sequence using a selector.
 
@@ -108,7 +108,7 @@ end function
 
 The selector can also change the element type. Queries are therefore not restricted to transforming a collection into another collection of the same type.
 
-## 5. Chaining queries
+## Chaining queries
 
 The main strength of the query API is that operations can be chained.
 
@@ -132,7 +132,7 @@ This represents the sequence:
 
 Each query produces another iterable, which can be used directly as the source of the next query.
 
-## 6. Limiting a sequence
+## Limiting a sequence
 
 `skip` and `take` operate on the position of elements in a sequence.
 
@@ -166,7 +166,7 @@ and:
 query = numbers .takewhile. (predicate(is_small))
 ```
 
-## 7. Removing duplicates
+## Removing duplicates
 
 `distinct` removes duplicate values while preserving the first occurrence:
 
@@ -180,7 +180,7 @@ It is a unary operator, so it can also participate directly in a query chain:
 query = numbers .where. (predicate(is_positive)) .distinct.
 ```
 
-## 8. Reversing a sequence
+## Reversing a sequence
 
 `reverse` produces the elements in reverse order:
 
@@ -194,7 +194,7 @@ It can also be combined with other operations:
 query = numbers .where. (predicate(is_even)) .reverse.
 ```
 
-## 9. Concatenating sequences
+## Concatenating sequences
 
 `concat` combines two sequences:
 
@@ -206,7 +206,7 @@ The resulting sequence contains all elements from `first`, followed by all eleme
 
 The sources may be different iterable objects as long as their element types are compatible.
 
-## 10. Combining two sequences with `zip`
+## Combining two sequences with `zip`
 
 `zip` combines two sequences element by element. Its result is a sequence of tuples.
 
@@ -249,7 +249,7 @@ For example, `add_values` produces:
 
 Arrays and iterables can be combined as sources.
 
-## 11. Terminal operations
+## Terminal operations
 
 Queries produce iterables, but eventually an application normally needs an actual result.
 
@@ -298,7 +298,7 @@ while `all` and `none` test whether all or no elements satisfy a predicate.
 
 Operations such as `first`, `last`, and `single` are useful when a query is expected to produce a particular cardinality.
 
-## 12. Materializing a query
+## Materializing a query
 
 A query is an iterable. It can therefore be used directly to construct a concrete collection.
 
@@ -336,7 +336,7 @@ result = list_int32([1_i4, 2_i4, 3_i4])
 
 This gives a convenient boundary between query processing and ordinary collection manipulation.
 
-## 13. Working with tuples
+## Working with tuples
 
 Tuples are used when a query needs to carry several values together.
 
@@ -359,7 +359,7 @@ end select
 
 Tuples are particularly useful with `zip`, but can also be used as ordinary values in other collection and query operations.
 
-## 14. Putting it together
+## Putting it together
 
 A typical query pipeline can therefore look like this:
 

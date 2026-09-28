@@ -1,4 +1,4 @@
-# Known Compiler Issues
+# Known Compiler Issues {#issues}
 
 During the development and testing of the library, several compiler-specific issues were encountered. These are not limitations of the library's API, but compiler bugs or parsing limitations that can affect otherwise valid standard Fortran code.
 

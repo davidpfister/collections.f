@@ -2,7 +2,7 @@
 <h1 class="title">
     <span class="name">Collections</span>
     <br>
-    <span class="text">Collections and LINQ-style queries for Fortran</span>
+    <span class="text">Collections and fluent queries for Fortran</span>
     <br>
     <span class="tagline">
     A modern, type-safe collection and query library written in modern Fortran.
@@ -142,9 +142,9 @@ The query infrastructure distinguishes between owned sources and explicitly borr
 
 Where the library provides operations corresponding to established LINQ-style collection operations, their behavior follows the established .NET semantics as closely as practical for Fortran.
 
-# Installation
+## Installation
 
-## Requirements
+### Requirements
 
 The library requires a modern Fortran compiler supporting the language features used by the implementation.
 
@@ -152,16 +152,16 @@ The project uses Fortran preprocessing for the generation of the strongly typed 
 
 The test suite also uses the project's assertion framework and test utilities.
 
-## Building
+### Building
 
-### Get the code
+#### Get the code
 
 ```bash
 git clone "https://github.com/davidpfister/collections.f"
 cd collections.f
 ```
 
-### Build with fpm
+#### Build with fpm
 
 The project can be built using `fpm`:
 
@@ -177,9 +177,9 @@ fpm test
 
 The exact compiler configuration depends on the selected Fortran compiler and project configuration.
 
-# Quick Start
+## Quick Start
 
-## Creating a collection
+### Creating a collection
 
 Collections can be constructed directly from arrays.
 
@@ -199,7 +199,7 @@ class(iterable), allocatable :: source
 source = list_int32([1, 2, 3, 4, 5])
 ```
 
-## Iterating over a collection
+### Iterating over a collection
 
 An iterable provides an iterator:
 
@@ -222,7 +222,7 @@ The iterator can be reset and traversed again:
 call it%reset()
 ```
 
-## Filtering
+### Filtering
 
 The `where` query selects elements satisfying a predicate:
 
@@ -230,7 +230,7 @@ The `where` query selects elements satisfying a predicate:
 query = (source) .where. (predicate(is_even))
 ```
 
-## Transforming
+### Transforming
 
 The `select` query transforms every element:
 
@@ -246,7 +246,7 @@ query = (source) &
       .select. (selector(square_integer))
 ```
 
-## Taking and skipping elements
+### Taking and skipping elements
 
 The `skip` and `take` operations control the number of elements processed:
 
@@ -262,7 +262,7 @@ query = (source) .skipwhile. (predicate(is_negative))
 query = (query) .takewhile. (predicate(is_less_than_100))
 ```
 
-## Removing duplicates
+### Removing duplicates
 
 `distinct` removes duplicate values:
 
@@ -272,7 +272,7 @@ query = .distinct. (source)
 
 The result contains the first occurrence of each distinct value according to the collection's equality semantics.
 
-## Reversing
+### Reversing
 
 `reverse` enumerates the source in reverse order:
 
@@ -280,7 +280,7 @@ The result contains the first occurrence of each distinct value according to the
 query = .reverse. (source)
 ```
 
-## Concatenating collections
+### Concatenating collections
 
 Two iterables can be concatenated:
 
@@ -290,7 +290,7 @@ query = (first) .concat. (second)
 
 The resulting iterable enumerates all elements of the first source followed by all elements of the second source.
 
-## Combining two sequences
+### Combining two sequences
 
 `zip` combines two sequences element by element. The result is a sequence of tuples containing the corresponding elements from each source. The operation stops when either source is exhausted.
 
@@ -330,7 +330,7 @@ An empty source produces an empty result, and when the sources have different le
 
 `zip` preserves the order of both input sequences. The resulting iterable can be enumerated multiple times, and its iterators can be reset independently.
 
-## Terminal operations
+### Terminal operations
 
 Terminal operations consume the iterable and return a final result.
 
@@ -369,7 +369,7 @@ The `_or_default` variants are useful when an empty sequence is a valid result:
 value = query%first_or_default()
 ```
 
-## Materializing a query
+### Materializing a query
 
 A query is an `iterable`, so it can be used to construct a concrete collection.
 
@@ -395,39 +395,39 @@ result = set_int32(query)
 
 This provides a natural boundary between query processing and materialized storage.
 
-# Collections
+## Collections
 
-## List
+### List
 
 `list` provides ordered, dynamically sized storage.
 
 Elements retain their insertion order and can be enumerated through the common `iterable` interface.
 
-## Deque
+### Deque
 
 `deque` provides double-ended collection semantics and supports insertion and removal at both ends.
 
 It is also an iterable and can therefore be used directly as a query source.
 
-## Queue
+### Queue
 
 `queue` provides FIFO semantics.
 
 Its enumeration order follows the logical queue order, allowing queues to participate directly in query pipelines.
 
-## Stack
+### Stack
 
 `stack` provides LIFO semantics.
 
 Enumeration follows the stack's observable order, so a stack can be passed to a query without first materializing it into another collection.
 
-## Set
+### Set
 
 `set` stores unique values according to the collection's equality semantics.
 
 It is also an iterable and can therefore be filtered, transformed, combined, or reduced using the query infrastructure.
 
-## Map
+### Map
 
 `map` associates keys with values.
 
@@ -435,7 +435,7 @@ Maps can be accessed through key-based operations such as insertion, lookup, rem
 
 Maps can therefore participate in query pipelines in the same way as the other collections.
 
-# Tuples
+### Tuples
 
 The library provides tuples for grouping multiple values into a single object.
 
