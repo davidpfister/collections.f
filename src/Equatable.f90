@@ -1,3 +1,81 @@
+!> @file
+!! @defgroup group_equatable Equatable
+!! Provides a common equality abstraction for intrinsic and user-defined values.
+!!
+!! The `collections_equatable` module defines the `equatable` abstract type
+!! and the `.equals.` operator used throughout the collections library to
+!! compare values through a common polymorphic interface.
+!!
+!! The module supports equality comparison between:
+!! - objects derived from `equatable`;
+!! - character values;
+!! - logical values;
+!! - integer values of the supported kinds;
+!! - real values of the supported kinds;
+!! - complex values of the supported kinds;
+!! - other values through their storage representation.
+!!
+!! Values of different dynamic types are never considered equal. For values
+!! derived from `equatable`, comparison is delegated to the type's deferred
+!! `equals` procedure, allowing each type to define its own equality semantics.
+!!
+!! The `.equals.` operator is also available for intrinsic values. The module
+!! additionally provides the standard `==` and `/=` operators for objects
+!! implementing `equatable`.
+!!
+!! @section module_examples Examples
+!!
+!! Intrinsic values can be compared using `.equals.`:
+!!
+!! @code{.f90}
+!! if (42 .equals. 42) then
+!!     ! Values are equal.
+!! end if
+!!
+!! if (.true. .equals. .false.) then
+!!     ! Not reached.
+!! end if
+!! @endcode
+!!
+!! The operator can compare character values as well:
+!!
+!! @code{.f90}
+!! if ('hello' .equals. 'hello') then
+!!     ! Values are equal.
+!! end if
+!! @endcode
+!!
+!! A user-defined type can implement `equatable` and define its own equality
+!! semantics:
+!!
+!! @code{.f90}
+!! type, extends(equatable) :: point
+!!     integer :: x
+!!     integer :: y
+!! contains
+!!     procedure :: equals => point_equals
+!! end type
+!! @endcode
+!!
+!! Instances of such a type can then use the common equality operators:
+!!
+!! @code{.f90}
+!! type(point) :: first, second
+!!
+!! if (first .equals. second) then
+!!     ! Points are equal according to point_equals.
+!! end if
+!!
+!! if (first == second) then
+!!     ! Equivalent equality test.
+!! end if
+!!
+!! if (first /= second) then
+!!     ! Logical negation of equality.
+!! end if
+!! @endcode
+!!
+!! @ingroup group_equatable
 module collections_equatable
     use, intrinsic :: iso_fortran_env, only: i1 => int8, i2 => int16, i4 => int32, i8 => int64, r4 => real32, r8 => real64, r16 => real128
 
@@ -5,15 +83,74 @@ module collections_equatable
 
     public :: operator(.equals.)
 
+    !> Abstract base type for values that define equality semantics.
+    !!
+    !! Types extending `equatable` must implement the deferred `equals`
+    !! procedure. This procedure determines when two instances of the
+    !! derived type represent equal values.
+    !!
+    !! The type also provides standard Fortran `==` and `/=` operators.
+    !! The `==` operator delegates to `equals`, while `/=` represents the
+    !! logical negation of equality.
+    !!
+    !! The type is intended as the common equality contract for objects used
+    !! by collections that need to compare polymorphic values, such as sets
+    !! and distinct-value queries.
+    !!
+    !! @section equatable_examples Examples
+    !!
+    !! A derived type implements the equality contract by overriding
+    !! `equals`:
+    !!
+    !! @code{.f90}
+    !! type, extends(equatable) :: point
+    !!     integer :: x
+    !!     integer :: y
+    !! contains
+    !!     procedure :: equals => point_equals
+    !! end type
+    !! @endcode
+    !!
+    !! The resulting objects support all three equality forms:
+    !!
+    !! @code{.f90}
+    !! if (first .equals. second) then
+    !!     ...
+    !! end if
+    !!
+    !! if (first == second) then
+    !!     ...
+    !! end if
+    !!
+    !! if (first /= second) then
+    !!     ...
+    !! end if
+    !! @endcode
+    !!
+    !! @ingroup group_equatable
     type, abstract, public :: equatable
     contains
-        procedure(equatable_equal_x), deferred, public      :: equals
-        procedure, pass(lhs), private                       :: equatable_neq_equatable
-        generic :: operator(.equals.)   => equals
-        generic :: operator(==)         => equals
-        generic :: operator(/=)         => equatable_neq_equatable
+        procedure(equatable_equal_x), deferred, public :: equals
+        procedure, pass(lhs), private :: equatable_neq_equatable
+        generic :: operator(.equals.) => equals
+        generic :: operator(==)       => equals
+        generic :: operator(/=)       => equatable_neq_equatable
     end type
 
+    !> This interface defines the equality contract required by the
+    !! `equatable` base type. Implementations receive two polymorphic
+    !! instances of the same `equatable` hierarchy and determine whether
+    !! they represent the same value.
+    !!
+    !! @param[in] lhs
+    !! Left-hand value.
+    !!
+    !! @param[in] rhs
+    !! Right-hand value.
+    !!
+    !! @return `.true.` when the values are equal; `.false.` otherwise.
+    !!
+    !! @ingroup group_equatable
     abstract interface
         logical function equatable_equal_x(lhs, rhs)
             import
@@ -23,19 +160,65 @@ module collections_equatable
         end function
     end interface
 
+    !> Equality operator for polymorphic and intrinsic values.
+    !!
+    !! Compares two values using their dynamic types and, when applicable,
+    !! the equality semantics supplied by an `equatable` implementation.
+    !!
+    !! Values with different dynamic types are not equal.
+    !!
+    !! @ingroup group_equatable
     interface operator(.equals.)
         module procedure :: valequal
     end interface
 
 contains
 
+    !> Compares two equatable values for inequality.
+    !!
+    !! The inequality relation is defined as the logical negation of
+    !! `equals`. It therefore remains consistent with the equality semantics
+    !! supplied by the derived type.
+    !!
+    !! @param[in] lhs
+    !! Left-hand value.
+    !!
+    !! @param[in] rhs
+    !! Right-hand value.
+    !!
+    !! @return `.true.` when the values are not equal; `.false.` when they
+    !! are equal.
+    !!
+    !! @ingroup group_equatable
     logical function equatable_neq_equatable(lhs, rhs) result(nequal)
         class(equatable), intent(in) :: lhs
         class(equatable), intent(in) :: rhs
 
         nequal = .not. lhs%equals(rhs)
     end function
-    
+
+    !> Compares two polymorphic values for equality.
+    !!
+    !! The comparison first requires both operands to have the same dynamic
+    !! type. For values implementing `equatable`, their `equals` procedure
+    !! determines the result. Intrinsic character, logical, integer, real,
+    !! and complex values use their corresponding intrinsic equality
+    !! semantics.
+    !!
+    !! Values of other types are compared through their storage
+    !! representation. This provides equality support for values that do not
+    !! implement `equatable`.
+    !!
+    !! @param[in] this
+    !! First value to compare.
+    !!
+    !! @param[in] that
+    !! Second value to compare.
+    !!
+    !! @return `.true.` when the operands represent equal values according to
+    !! the applicable equality semantics; `.false.` otherwise.
+    !!
+    !! @ingroup group_equatable
     logical recursive function valequal(this, that) result(equal)
         class(*), intent(in) :: this
         class(*), intent(in) :: that
