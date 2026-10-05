@@ -1,3 +1,37 @@
+!> @file
+!! @defgroup group_iterable Iterable sequences
+!! Provides the abstract iterable sequence abstraction and its terminal operations.
+!!
+!! The module defines the common contract implemented by concrete collections and query sequences.
+!! Iterables expose iterator-based traversal together with sequence-wide terminal operations for
+!! cardinality, membership, quantification, element selection, aggregation, equality, formatting,
+!! hashing, and reduction. Terminal operations obtain their own iterator and do not consume or
+!! modify the iterable's stored sequence state.
+!!
+!! Features:
+!! - abstract iterator-based traversal;
+!! - sequence equality, string conversion, and hashing;
+!! - cardinality and membership tests;
+!! - predicate-based quantifiers and element selection;
+!! - numeric aggregation and ordered minimum/maximum;
+!! - reducer-based left-to-right folding.
+!!
+!! @section module_examples Examples
+!! @code{.f90}
+!! type(list_int32) :: values
+!! integer(i4) :: total
+!! real(r8) :: mean
+!! values = list_int32([1_i4, 2_i4, 3_i4])
+!! total = 0_i4
+!! call values%sum(total)
+!! call values%average(mean)
+!! if (values%any(is_even)) then
+!!     ! At least one element is even.
+!! end if
+!! @endcode
+!!
+!! Element-selection operations return allocated polymorphic values, while the `_or_default`
+!! variants return an unallocated value when no element satisfies the requested cardinality.
 module collections_iterable
     use, intrinsic :: iso_fortran_env, only: i1 => int8, i2 => int16, i4 => int32, i8 => int64, r4 => real32, r8 => real64, r16 => real128
     use collections_iterator, only : iterator
@@ -12,6 +46,9 @@ module collections_iterable
     
     public :: predicate, reducer
 
+    !> Abstract sequence contract implemented by concrete collections and queries.
+    !! Concrete types implement `get_iterator`; all terminal operations build on that contract.
+    !! @ingroup group_iterable
     type, abstract, extends(object), public :: iterable
     contains
         procedure(get_iterator_x), deferred, public :: get_iterator
