@@ -89,9 +89,9 @@ module collections_common
     implicit none; private
 
     public :: ssize, function_predicate, predicate, &
-        function_reducer, reducer, &
-        function_selector, selector
-    
+            function_reducer, reducer, &
+            function_selector, selector
+
     !> Abstract interface for a predicate callback.
     !!
     !! A predicate examines one value and returns a logical result. Callers
@@ -110,7 +110,7 @@ module collections_common
             class(*), intent(in) :: value
         end function
     end interface
-    
+
     !> Wrapper for a predicate callback.
     !!
     !! A `predicate` stores a procedure pointer conforming to
@@ -150,10 +150,10 @@ module collections_common
     type :: predicate
         procedure(function_predicate), pointer, nopass :: apply => null()
     contains
-		procedure, pass(this), public :: associated => predicate_associated
+        procedure, pass(this), public :: associated => predicate_associated
         final :: predicate_finalize
     end type
-    
+
     !> Creates a predicate wrapper for a procedure.
     !!
     !! Associates the returned wrapper with the supplied predicate callback.
@@ -235,7 +235,7 @@ module collections_common
     type :: reducer
         procedure(function_reducer), pointer, nopass :: apply => null()
     contains
-		procedure, pass(this), public :: associated => reducer_associated
+        procedure, pass(this), public :: associated => reducer_associated
         final :: reducer_finalize
     end type
 
@@ -268,7 +268,7 @@ module collections_common
     !! @return An allocated polymorphic result containing the selected value.
     !!
     !! @ingroup group_common
-     abstract interface
+    abstract interface
         function function_selector(value) result(res)
             implicit none
             class(*), intent(in) :: value
@@ -374,11 +374,11 @@ contains
     logical function predicate_associated(this) result(res)
         use, intrinsic :: iso_c_binding
         class(predicate), intent(in) :: this
-        
+
         !bug in gfortran with `associated`
         res = c_associated(c_funloc(this%apply))
     end function
-    
+
     !> Clears a predicate wrapper's procedure pointer when it is finalized.
     !!
     !! @param[inout] this
@@ -412,11 +412,11 @@ contains
     logical function reducer_associated(this) result(res)
         use, intrinsic :: iso_c_binding
         class(reducer), intent(in) :: this
-        
+
         !bug in gfortran with `associated`
         res = c_associated(c_funloc(this%apply))
     end function
-        
+
     !> Clears a reducer wrapper's procedure pointer when it is finalized.
     !!
     !! @param[inout] this
@@ -450,7 +450,7 @@ contains
     logical function selector_associated(this) result(res)
         use, intrinsic :: iso_c_binding
         class(selector), intent(in) :: this
-        
+
         !bug in gfortran with `associated`
         res = c_associated(c_funloc(this%apply))
     end function

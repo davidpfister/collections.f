@@ -19,7 +19,7 @@ module collections_query_zip
     end interface
 
     type :: zip_selector
-    private
+        private
         procedure(zip_selector_x), pointer, nopass :: apply => null()
     contains
         procedure, pass(this), public :: associated => zip_selector_associated
@@ -30,7 +30,7 @@ module collections_query_zip
     end interface
 
     type, extends(iterable), public :: zip_query
-    private
+        private
         type(source_handle) :: first_source
         type(source_handle) :: second_source
         logical             :: has_selector = .false.
@@ -40,14 +40,14 @@ module collections_query_zip
     end type
 
     type, extends(iterator), public :: zip_iterator
-    private
+        private
         class(zip_query), pointer       :: query => null()
         class(iterator), allocatable    :: first_iterator
         class(iterator), allocatable    :: second_iterator
         class(*), allocatable           :: value
     contains
         procedure, pass(this), public :: move_next => zip_move_next
-        procedure, pass(this), public :: reset     => zip_reset
+        procedure, pass(this), public :: reset => zip_reset
         final :: zip_finalize
     end type
 
@@ -55,7 +55,7 @@ module collections_query_zip
         module procedure :: zip_unary
         module procedure :: zip_binary_from_tuple
     end interface
-    
+
     interface zip
         module procedure :: zip_unary
         module procedure :: zip_binary
@@ -74,7 +74,7 @@ contains
     logical function zip_selector_associated(this) result(res)
         use, intrinsic :: iso_c_binding
         class(zip_selector), intent(in) :: this
-        
+
         !bug in gfortran with `associated`
         res = c_associated(c_funloc(this%apply))
     end function
@@ -86,14 +86,14 @@ contains
         if (sources%size() /= 2) then
             error stop 'zip: exactly two sources are required'
         end if
-        
+
         select type (v => sources%at(1))
         class is (iterable)
             call query%first_source%own(v)
         class default
             error stop 'zip: unsupported type'
         end select
-        
+
         select type (v => sources%at(2))
         class is (iterable)
             call query%second_source%own(v)
@@ -101,7 +101,7 @@ contains
             error stop 'zip: unsupported type'
         end select
     end function
-    
+
     function zip_binary(source1, source2, f) result(query)
         class(iterable), intent(in) :: source1
         class(iterable), intent(in) :: source2
@@ -134,7 +134,7 @@ contains
         class default
             error stop 'zip: unsupported type'
         end select
-        
+
         select type (v => sources%at(2))
         class is (iterable)
             call query%second_source%own(v)
@@ -151,23 +151,23 @@ contains
         class(iterator), allocatable :: it
         !private
         class(iterable), pointer :: source
-        
+
         allocate(zip_iterator :: it)
 
         select type (it)
         type is (zip_iterator)
             it%query => this
             source => this%first_source%get()
-            
+
             if (associated(source)) then
                 it%first_iterator = source%get_iterator()
             end if
-            
+
             source => this%second_source%get()
-            
+
             if (associated(source)) then
                 it%second_iterator = source%get_iterator()
-            end if  
+            end if
             nullify(it%current)
         end select
     end function
@@ -190,7 +190,7 @@ contains
             return
         end if
 
-        first  => this%first_iterator%current
+        first => this%first_iterator%current
         second => this%second_iterator%current
 
         if (this%query%has_selector) then

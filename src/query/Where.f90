@@ -6,11 +6,11 @@ module collections_query_where
     use collections_common, only: function_predicate, predicate
 
     implicit none; private
-    
+
     public :: operator(.where.), where, predicate
 
     type, extends(iterable) :: where_query
-    private
+        private
         type(source_handle) :: handle
         type(predicate) :: p
     contains
@@ -19,7 +19,7 @@ module collections_query_where
     end type
 
     type, extends(iterator) :: where_iterator
-    private
+        private
         class(where_query), pointer :: query => null()
         class(iterator), allocatable :: source_iterator
     contains
@@ -27,19 +27,19 @@ module collections_query_where
         procedure, pass(this), public :: reset => where_reset
         final :: where_iterator_finalize
     end type
-    
+
     interface operator(.where.)
         module procedure :: where_iterable
         module procedure :: where_array
         module procedure :: where_borrowed_iterable
     end interface
-    
+
     interface where
         module procedure :: where_iterable
         module procedure :: where_array
         module procedure :: where_borrowed_iterable
     end interface
-    
+
 contains
 
     function where_iterable(source, p) result(res)
@@ -50,7 +50,7 @@ contains
         call res%handle%own(source)
         res%p = p
     end function
-    
+
     function where_borrowed_iterable(source, p) result(res)
         class(borrowed_iterable), intent(in)    :: source
         type(predicate), intent(in)             :: p
@@ -76,7 +76,7 @@ contains
         class(iterable), pointer :: source
 
         allocate(where_iterator :: it)
-        select type(it)
+        select type (it)
         type is (where_iterator)
             it%query => this
             source => this%handle%get()
@@ -95,9 +95,9 @@ contains
         if (.not. associated(this%query)) return
         if (.not. allocated(this%source_iterator)) return
         if (.not. associated(this%query%p%apply)) return
-        
+
         do while (this%source_iterator%move_next())
-            if (this%query%p%apply(this%source_iterator%current)) then  
+            if (this%query%p%apply(this%source_iterator%current)) then
                 this%current => this%source_iterator%current
                 where_move_next = .true.
                 return

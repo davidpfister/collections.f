@@ -9,7 +9,7 @@ module collections_query_concat
     public :: operator(.concat.), concat
 
     type, extends(iterable) :: concat_query
-    private
+        private
         type(source_handle) :: first_handle
         type(source_handle) :: second_handle
     contains
@@ -18,7 +18,7 @@ module collections_query_concat
     end type
 
     type, extends(iterator) :: concat_iterator
-    private
+        private
         class(concat_query), pointer :: query => null()
         class(iterator), allocatable :: first_iterator
         class(iterator), allocatable :: second_iterator
@@ -54,7 +54,7 @@ module collections_query_concat
     end interface
 
 contains
-    
+
     function concat_borrow_iterable_borrow_iterable(first, second) result(res)
         class(borrowed_iterable), intent(in) :: first
         class(borrowed_iterable), intent(in) :: second
@@ -63,7 +63,7 @@ contains
         call res%first_handle%borrow(first%get())
         call res%second_handle%borrow(second%get())
     end function
-    
+
     function concat_borrow_iterable_iterable(first, second) result(res)
         class(borrowed_iterable), intent(in)  :: first
         class(iterable), intent(in)         :: second
@@ -72,7 +72,7 @@ contains
         call res%first_handle%borrow(first%get())
         call res%second_handle%own(second)
     end function
-    
+
     function concat_iterable_borrow_iterable(first, second) result(res)
         class(iterable), intent(in)         :: first
         class(borrowed_iterable), intent(in)  :: second
@@ -145,7 +145,7 @@ contains
 
         allocate(concat_iterator :: it)
 
-        select type(it)
+        select type (it)
         type is (concat_iterator)
             it%query => this
             it%source = 1
@@ -236,7 +236,7 @@ contains
         logical :: first_has_value
         logical :: second_has_value
 
-        first_has_value  = first%move_next()
+        first_has_value = first%move_next()
         second_has_value = second%move_next()
 
         res = .true.

@@ -68,7 +68,8 @@
 !! @endcode
 
 module collections_object
-    use, intrinsic :: iso_fortran_env, only : i1 => int8, i2 => int16, i4 => int32, i8 => int64, r4 => real32, r8 => real64, r16 => real128
+    use, intrinsic :: iso_fortran_env, only : i1 => int8, i2 => int16, i4 => int32, i8 => int64, r4 => real32, r8 => real64, r16 &
+            => real128
     use collections_equatable, only: equatable, operator(.equals.)
 
     implicit none; private
@@ -96,7 +97,7 @@ module collections_object
         procedure(object_to_string_x), deferred, public :: to_string
         procedure(object_hash_x), deferred, public      :: get_hash
         procedure, pass(this), private                  :: object_write_formatted
-        generic :: write(formatted)     => object_write_formatted
+        generic :: write(formatted) => object_write_formatted
     end type
 
     !> Returns the textual representation of the object.
@@ -133,7 +134,7 @@ module collections_object
             class(object), intent(in) :: this
         end function
     end interface
-    
+
     !> @brief Converts a value to its textual representation.
     !!
     !! The operator applies the same conversion rules as @ref tostring.
@@ -145,7 +146,7 @@ module collections_object
     interface operator(.tostring.)
         module procedure :: object_to_string
     end interface
-    
+
     !> @brief Computes the hash value of a value.
     !!
     !! The operator applies the same hashing rules as @ref hash. Objects that
@@ -164,7 +165,7 @@ module collections_object
     !!
     !! @ingroup group_object
     interface tostring
-            module procedure :: object_to_string
+        module procedure :: object_to_string
     end interface
 
     !> @brief Generic function for obtaining a hash value.
@@ -173,7 +174,7 @@ module collections_object
     !!
     !! @ingroup group_object
     interface hash
-            module procedure :: object_get_hash
+        module procedure :: object_get_hash
     end interface
 
 contains
@@ -200,14 +201,14 @@ contains
         integer :: i
         integer(i8) :: byte
 
-        integer(i8), parameter :: FNV_OFFSET = int(z'CBF29CE484222325',i8)
-        integer(i8), parameter :: FNV_PRIME  = int(z'100000001B3',i8)
+        integer(i8), parameter :: FNV_OFFSET = int(z'CBF29CE484222325', i8)
+        integer(i8), parameter :: FNV_PRIME = int(z'100000001B3', i8)
 
         res = FNV_OFFSET
         do i = 1, size(bytes)
-            byte = iand(int(bytes(i),i8),int(z'FF',i8))
+            byte = iand(int(bytes(i), i8), int(z'FF', i8))
             res = ieor(res, byte)
-            res = res*FNV_PRIME
+            res = res * FNV_PRIME
         end do
     end function
 
@@ -231,9 +232,9 @@ contains
         !private
         integer :: n
 
-        n = storage_size(value)/8
+        n = storage_size(value) / 8
         allocate(bytes(n))
-        bytes = transfer(value,bytes)
+        bytes = transfer(value, bytes)
     end subroutine
 
     !> @brief Writes an object using its textual representation.
@@ -265,9 +266,9 @@ contains
         iostat = 0; iomsg = ''
 
         str = this%to_string()
-        write(unit,'(A)', iostat = iostat, iomsg = iomsg) str
+        write(unit, '(A)', iostat=iostat, iomsg=iomsg) str
     end subroutine
-    
+
     !> @brief Converts an arbitrary value to a string.
     !!
     !! Intrinsic numeric and logical values are formatted using the formats
@@ -310,7 +311,7 @@ contains
         end select
         res = trim(adjustl(res))
     end function
-    
+
     !> @brief Returns the hash value associated with a value.
     !!
     !! Values extending @ref object use their type-bound @ref object::get_hash

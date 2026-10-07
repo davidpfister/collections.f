@@ -9,7 +9,7 @@ module collections_query_take
     public :: operator(.take.), take
 
     type, extends(iterable) :: take_query
-    private
+        private
         type(source_handle) :: handle
         integer :: n = 0
     contains
@@ -18,7 +18,7 @@ module collections_query_take
     end type
 
     type, extends(iterator) :: take_iterator
-    private
+        private
         class(take_query), pointer :: query => null()
         class(iterator), allocatable :: source_iterator
         integer :: remaining = 0
@@ -75,7 +75,7 @@ contains
         class(iterable), pointer :: source
 
         allocate(take_iterator :: it)
-        select type(it)
+        select type (it)
         type is (take_iterator)
             it%query => this
             it%remaining = max(0, this%n)

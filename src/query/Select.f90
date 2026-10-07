@@ -10,7 +10,7 @@ module collections_query_select
     public :: operator(.select.), select, selector
 
     type, extends(iterable) :: select_query
-    private
+        private
         type(source_handle) :: handle
         type(selector) :: s
     contains
@@ -19,7 +19,7 @@ module collections_query_select
     end type
 
     type, extends(iterator) :: select_iterator
-    private
+        private
         class(select_query), pointer :: query => null()
         class(iterator), allocatable :: source_iterator
         class(*), allocatable :: value
@@ -51,7 +51,7 @@ contains
         call res%handle%own(source)
         res%s = s
     end function
-    
+
     function select_borrow_iterable(source, s) result(res)
         class(borrowed_iterable), intent(in)  :: source
         type(selector), intent(in)          :: s
@@ -78,7 +78,7 @@ contains
 
         allocate(select_iterator :: it)
 
-        select type(it)
+        select type (it)
         type is (select_iterator)
             it%query => this
             source => this%handle%get()
@@ -142,5 +142,5 @@ contains
 
         nullify(this%s%apply)
     end subroutine
-    
+
 end module

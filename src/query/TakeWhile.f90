@@ -4,13 +4,13 @@ module collections_query_take_while
     use collections_array, only : array
     use collections_query_source, only : source_handle, borrowed_iterable
     use collections_common, only: function_predicate, predicate
-    
+
     implicit none; private
 
     public :: operator(.takewhile.), takewhile, predicate
 
     type, extends(iterable) :: take_while_query
-    private
+        private
         type(source_handle) :: handle
         type(predicate) :: p
     contains
@@ -19,7 +19,7 @@ module collections_query_take_while
     end type
 
     type, extends(iterator) :: take_while_iterator
-    private
+        private
         class(take_while_query), pointer :: query => null()
         class(iterator), allocatable :: source_iterator
         logical :: taking = .true.
@@ -52,7 +52,6 @@ contains
         res%p = p
     end function
 
-
     function take_while_borrowed_iterable(source, p) result(res)
         class(borrowed_iterable), intent(in) :: source
         type(predicate), intent(in) :: p
@@ -61,7 +60,6 @@ contains
         call res%handle%borrow(source%get())
         res%p = p
     end function
-
 
     function take_while_array(values, p) result(res)
         class(*), intent(in) :: values(:)
@@ -72,7 +70,6 @@ contains
         res%p = p
     end function
 
-
     function take_while_get_iterator(this) result(it)
         class(take_while_query), target, intent(in) :: this
         class(iterator), allocatable :: it
@@ -80,7 +77,7 @@ contains
 
         allocate(take_while_iterator :: it)
 
-        select type(it)
+        select type (it)
         type is (take_while_iterator)
             it%query => this
             it%taking = .true.
@@ -92,7 +89,6 @@ contains
             end if
         end select
     end function
-
 
     logical function take_while_move_next(this)
         class(take_while_iterator), target, intent(inout) :: this
@@ -118,7 +114,6 @@ contains
         end if
     end function
 
-
     subroutine take_while_reset(this)
         class(take_while_iterator), intent(inout) :: this
 
@@ -130,7 +125,6 @@ contains
         end if
     end subroutine
 
-
     subroutine take_while_iterator_finalize(this)
         type(take_while_iterator), intent(inout) :: this
 
@@ -141,7 +135,6 @@ contains
             deallocate(this%source_iterator)
         end if
     end subroutine
-
 
     subroutine take_while_finalize(this)
         type(take_while_query), intent(inout) :: this

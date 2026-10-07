@@ -93,7 +93,8 @@
 !! @endcode
 
 module collections_tuple
-    use, intrinsic :: iso_fortran_env, only : i1 => int8, i2 => int16, i4 => int32, i8 => int64, r4 => real32, r8 => real64, r16 => real128
+    use, intrinsic :: iso_fortran_env, only : i1 => int8, i2 => int16, i4 => int32, i8 => int64, r4 => real32, r8 => real64, r16 &
+            => real128
     use collections_object, only : object, fnv1a, to_bytes, operator(.tostring.), operator(.hash.)
     use collections_equatable, only: equatable, operator(.equals.)
     use collections_array, only: array
@@ -103,7 +104,7 @@ module collections_tuple
     public :: tuple, size
 
     integer(i8), parameter :: FNV_OFFSET = int(z'CBF29CE484222325', i8)
-    integer(i8), parameter :: FNV_PRIME  = int(z'100000001B3', i8)
+    integer(i8), parameter :: FNV_PRIME = int(z'100000001B3', i8)
 
     !> A fixed-size heterogeneous tuple containing between two and eight elements.
     !!
@@ -149,7 +150,7 @@ module collections_tuple
     !!
     !! @ingroup group_tuple
     type, extends(object) :: tuple
-    private
+        private
         class(*), allocatable   :: item1
         class(*), allocatable   :: item2
         class(*), allocatable   :: item3
@@ -159,7 +160,7 @@ module collections_tuple
         class(*), allocatable   :: item7
         class(*), allocatable   :: item8
         integer                 :: count = 0
-    contains      
+    contains
         procedure, pass(this), public :: get => tuple_get
         procedure, pass(this), public :: at => tuple_at
         procedure, pass(this), public :: size => tuple_size
@@ -218,12 +219,12 @@ contains
         class(*), intent(in) :: a(..), b(..)
         type(tuple) :: this
 
-        select rank(a)
+        select rank (a)
         rank(0); allocate(this%item1, source=a)
         rank(1); allocate(this%item1, source=array(a))
         end select
 
-        select rank(b)
+        select rank (b)
         rank(0); allocate(this%item2, source=b)
         rank(1); allocate(this%item2, source=array(b))
         end select
@@ -236,17 +237,17 @@ contains
         class(*), intent(in) :: a(..), b(..), c(..)
         type(tuple) :: this
 
-        select rank(a)
+        select rank (a)
         rank(0); allocate(this%item1, source=a)
         rank(1); allocate(this%item1, source=array(a))
         end select
 
-        select rank(b)
+        select rank (b)
         rank(0); allocate(this%item2, source=b)
         rank(1); allocate(this%item2, source=array(b))
         end select
 
-        select rank(c)
+        select rank (c)
         rank(0); allocate(this%item3, source=c)
         rank(1); allocate(this%item3, source=array(c))
         end select
@@ -259,22 +260,22 @@ contains
         class(*), intent(in) :: a(..), b(..), c(..), d(..)
         type(tuple) :: this
 
-        select rank(a)
+        select rank (a)
         rank(0); allocate(this%item1, source=a)
         rank(1); allocate(this%item1, source=array(a))
         end select
 
-        select rank(b)
+        select rank (b)
         rank(0); allocate(this%item2, source=b)
         rank(1); allocate(this%item2, source=array(b))
         end select
 
-        select rank(c)
+        select rank (c)
         rank(0); allocate(this%item3, source=c)
         rank(1); allocate(this%item3, source=array(c))
         end select
 
-        select rank(d)
+        select rank (d)
         rank(0); allocate(this%item4, source=d)
         rank(1); allocate(this%item4, source=array(d))
         end select
@@ -287,27 +288,27 @@ contains
         class(*), intent(in) :: a(..), b(..), c(..), d(..), e(..)
         type(tuple) :: this
 
-        select rank(a)
+        select rank (a)
         rank(0); allocate(this%item1, source=a)
         rank(1); allocate(this%item1, source=array(a))
         end select
 
-        select rank(b)
+        select rank (b)
         rank(0); allocate(this%item2, source=b)
         rank(1); allocate(this%item2, source=array(b))
         end select
 
-        select rank(c)
+        select rank (c)
         rank(0); allocate(this%item3, source=c)
         rank(1); allocate(this%item3, source=array(c))
         end select
 
-        select rank(d)
+        select rank (d)
         rank(0); allocate(this%item4, source=d)
         rank(1); allocate(this%item4, source=array(d))
         end select
 
-        select rank(e)
+        select rank (e)
         rank(0); allocate(this%item5, source=e)
         rank(1); allocate(this%item5, source=array(e))
         end select
@@ -320,32 +321,32 @@ contains
         class(*), intent(in) :: a(..), b(..), c(..), d(..), e(..), f(..)
         type(tuple) :: this
 
-        select rank(a)
+        select rank (a)
         rank(0); allocate(this%item1, source=a)
         rank(1); allocate(this%item1, source=array(a))
         end select
 
-        select rank(b)
+        select rank (b)
         rank(0); allocate(this%item2, source=b)
         rank(1); allocate(this%item2, source=array(b))
         end select
 
-        select rank(c)
+        select rank (c)
         rank(0); allocate(this%item3, source=c)
         rank(1); allocate(this%item3, source=array(c))
         end select
 
-        select rank(d)
+        select rank (d)
         rank(0); allocate(this%item4, source=d)
         rank(1); allocate(this%item4, source=array(d))
         end select
 
-        select rank(e)
+        select rank (e)
         rank(0); allocate(this%item5, source=e)
         rank(1); allocate(this%item5, source=array(e))
         end select
 
-        select rank(f)
+        select rank (f)
         rank(0); allocate(this%item6, source=f)
         rank(1); allocate(this%item6, source=array(f))
         end select
@@ -358,37 +359,37 @@ contains
         class(*), intent(in) :: a(..), b(..), c(..), d(..), e(..), f(..), g(..)
         type(tuple) :: this
 
-        select rank(a)
+        select rank (a)
         rank(0); allocate(this%item1, source=a)
         rank(1); allocate(this%item1, source=array(a))
         end select
 
-        select rank(b)
+        select rank (b)
         rank(0); allocate(this%item2, source=b)
         rank(1); allocate(this%item2, source=array(b))
         end select
 
-        select rank(c)
+        select rank (c)
         rank(0); allocate(this%item3, source=c)
         rank(1); allocate(this%item3, source=array(c))
         end select
 
-        select rank(d)
+        select rank (d)
         rank(0); allocate(this%item4, source=d)
         rank(1); allocate(this%item4, source=array(d))
         end select
 
-        select rank(e)
+        select rank (e)
         rank(0); allocate(this%item5, source=e)
         rank(1); allocate(this%item5, source=array(e))
         end select
 
-        select rank(f)
+        select rank (f)
         rank(0); allocate(this%item6, source=f)
         rank(1); allocate(this%item6, source=array(f))
         end select
 
-        select rank(g)
+        select rank (g)
         rank(0); allocate(this%item7, source=g)
         rank(1); allocate(this%item7, source=array(g))
         end select
@@ -401,42 +402,42 @@ contains
         class(*), intent(in) :: a(..), b(..), c(..), d(..), e(..), f(..), g(..), h(..)
         type(tuple) :: this
 
-        select rank(a)
+        select rank (a)
         rank(0); allocate(this%item1, source=a)
         rank(1); allocate(this%item1, source=array(a))
         end select
 
-        select rank(b)
+        select rank (b)
         rank(0); allocate(this%item2, source=b)
         rank(1); allocate(this%item2, source=array(b))
         end select
 
-        select rank(c)
+        select rank (c)
         rank(0); allocate(this%item3, source=c)
         rank(1); allocate(this%item3, source=array(c))
         end select
 
-        select rank(d)
+        select rank (d)
         rank(0); allocate(this%item4, source=d)
         rank(1); allocate(this%item4, source=array(d))
         end select
 
-        select rank(e)
+        select rank (e)
         rank(0); allocate(this%item5, source=e)
         rank(1); allocate(this%item5, source=array(e))
         end select
 
-        select rank(f)
+        select rank (f)
         rank(0); allocate(this%item6, source=f)
         rank(1); allocate(this%item6, source=array(f))
         end select
 
-        select rank(g)
+        select rank (g)
         rank(0); allocate(this%item7, source=g)
         rank(1); allocate(this%item7, source=array(g))
         end select
 
-        select rank(h)
+        select rank (h)
         rank(0); allocate(this%item8, source=h)
         rank(1); allocate(this%item8, source=array(h))
         end select

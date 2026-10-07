@@ -10,14 +10,13 @@ module collections_query_distinct
     public :: operator(.distinct.), distinct
 
     type :: seen_node
-    private
+        private
         class(*), pointer :: value => null()
         type(seen_node), pointer :: next => null()
     end type
 
-
     type, extends(iterable) :: distinct_query
-    private
+        private
         type(source_handle) :: handle
     contains
         procedure, pass(this), public :: get_iterator => distinct_get_iterator
@@ -25,7 +24,7 @@ module collections_query_distinct
     end type
 
     type, extends(iterator) :: distinct_iterator
-    private
+        private
         class(distinct_query), pointer :: query => null()
         class(iterator), allocatable :: source_iterator
         type(seen_node), pointer :: seen => null()
@@ -78,7 +77,7 @@ contains
 
         allocate(distinct_iterator :: it)
 
-        select type(it)
+        select type (it)
         type is (distinct_iterator)
             it%query => this
 
@@ -89,7 +88,6 @@ contains
             end if
         end select
     end function
-
 
     logical function distinct_move_next(this)
         class(distinct_iterator), target, intent(inout) :: this

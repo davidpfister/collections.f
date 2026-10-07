@@ -9,7 +9,7 @@ module collections_query_skip
     public :: operator(.skip.), skip
 
     type, extends(iterable) :: skip_query
-    private
+        private
         type(source_handle) :: handle
         integer :: n = 0
     contains
@@ -18,7 +18,7 @@ module collections_query_skip
     end type
 
     type, extends(iterator) :: skip_iterator
-    private
+        private
         class(skip_query), pointer :: query => null()
         class(iterator), allocatable :: source_iterator
         integer :: remaining = 0
@@ -75,7 +75,7 @@ contains
         class(iterable), pointer :: source
 
         allocate(skip_iterator :: it)
-        select type(it)
+        select type (it)
         type is (skip_iterator)
             it%query => this
             it%remaining = this%n

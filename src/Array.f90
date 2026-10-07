@@ -100,14 +100,14 @@ module collections_array
     !!
     !! @ingroup group_array
     type, extends(iterable) :: array_iterable
-    private
+        private
         class(*), allocatable :: values(:)
     contains
         procedure, pass(this), public :: get_iterator => array_get_iterator
     end type
 
     type, extends(iterator) :: array_iterator
-    private
+        private
         class(array_iterable), pointer :: source => null()
         integer :: index = 0
     contains
@@ -155,8 +155,8 @@ contains
         !private
         class(*), allocatable :: tmp(:)
 
-        allocate(tmp(1), source = value)
-        allocate(res, source = array_create_from_array(tmp))
+        allocate(tmp(1), source=value)
+        allocate(res, source=array_create_from_array(tmp))
     end function
 
     !> Creates an iterable from an array of values.
@@ -184,7 +184,7 @@ contains
         type(string), allocatable :: str(:)
 
         allocate(array_iterable :: res)
-        select type(res)
+        select type (res)
         type is (array_iterable)
             select type (values)
             type is (character(*))
@@ -192,7 +192,7 @@ contains
                 do i = 1, size(values)
                     str(i) = string(values(i))
                 end do
-                allocate(res%values, source = str)
+                allocate(res%values, source=str)
             class default
                 allocate(res%values(size(values)), source=values(:))
             end select
@@ -239,7 +239,7 @@ contains
         if (.not. associated(this%source)) return
         if (this%index >= ssize(this%source%values)) return
         this%index = this%index + 1
-        select type(v => this%source%values(this%index))
+        select type (v => this%source%values(this%index))
 #ifdef __GFORTRAN__
         type is (string)
             this%current => v%chars

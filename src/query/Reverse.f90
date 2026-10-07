@@ -9,13 +9,13 @@ module collections_query_reverse
     public :: operator(.reverse.), reverse
 
     type :: reverse_node
-    private
+        private
         class(*), pointer           :: value => null()
         type(reverse_node), pointer :: next => null()
     end type
 
     type, extends(iterable) :: reverse_query
-    private
+        private
         type(source_handle) :: handle
     contains
         procedure, pass(this), public :: get_iterator => reverse_get_iterator
@@ -23,7 +23,7 @@ module collections_query_reverse
     end type
 
     type, extends(iterator) :: reverse_iterator
-    private
+        private
         class(reverse_query), pointer   :: query => null()
         class(iterator), allocatable    :: source_iterator
         type(reverse_node), pointer     :: values => null()

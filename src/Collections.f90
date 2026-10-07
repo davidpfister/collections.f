@@ -12,6 +12,6 @@ module collections
     !objects
     use collections_object, only: object
     use collections_equatable, only: equatable, operator(.equals.)
-    
+
     implicit none; public
 end module

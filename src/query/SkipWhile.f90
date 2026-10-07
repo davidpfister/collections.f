@@ -10,7 +10,7 @@ module collections_query_skip_while
     public :: operator(.skipwhile.), skipwhile, predicate
 
     type, extends(iterable) :: skip_while_query
-    private
+        private
         type(source_handle) :: handle
         type(predicate) :: p
     contains
@@ -19,7 +19,7 @@ module collections_query_skip_while
     end type
 
     type, extends(iterator) :: skip_while_iterator
-    private
+        private
         class(skip_while_query), pointer :: query => null()
         class(iterator), allocatable :: source_iterator
         logical :: skipping = .true.
@@ -76,7 +76,7 @@ contains
         class(iterable), pointer :: source
 
         allocate(skip_while_iterator :: it)
-        select type(it)
+        select type (it)
         type is (skip_while_iterator)
             it%query => this
             it%skipping = .true.
