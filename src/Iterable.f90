@@ -36,7 +36,7 @@ module collections_iterable
     use, intrinsic :: iso_fortran_env, only: i1 => int8, i2 => int16, i4 => int32, i8 => int64, r4 => real32, r8 => real64, r16 => real128
     use collections_iterator, only : iterator
     use collections_equatable, only: equatable, operator(.equals.)
-    use collections_object, only : object, fnv1a, to_bytes, operator(.tostring.), operator(.hash.)
+    use collections_object, only : object, fnv1a, to_bytes, tostring, hash
     use collections_common, only: predicate, function_predicate, reducer, function_reducer
     
     implicit none; private
@@ -143,23 +143,23 @@ contains
         do while (it%move_next())
             i = i +1
             if (i > 1) str = str // ', '
-            str = str // .tostring. it%current
+            str = str // tostring(it%current)
         end do
         
         str = str // ')'
     end function
     
-    function iterable_get_hash(this) result(hash)
+    function iterable_get_hash(this) result(res)
         class(iterable), intent(in) :: this
-        integer(i8) :: hash
+        integer(i8) :: res
         !private
         class(iterator), allocatable :: it
 
-        hash = FNV_OFFSET
+        res = FNV_OFFSET
         it = this%get_iterator()
         do while (it%move_next())
-            hash = ieor(hash, .hash. it%current)
-            hash = hash * FNV_PRIME
+            res = ieor(res, hash(it%current))
+            res = res * FNV_PRIME
         end do
     end function
     
@@ -622,6 +622,7 @@ contains
                 class default
                     error stop 'iterable%sum: inconsistent element type'
                 end select
+#ifdef _R16
             type is (complex(r16))
                 select type (v => it%current)
                 type is (complex(r16))
@@ -633,6 +634,7 @@ contains
                 class default
                     error stop 'iterable%sum: inconsistent element type'
                 end select
+#endif
             class default
                 error stop 'iterable%sum: unsupported element type'
             end select
@@ -752,6 +754,7 @@ contains
                 class default
                     error stop 'iterable%product: inconsistent element type'
                 end select
+#ifdef _R16
             type is (complex(r16))
                 select type (v => it%current)
                 type is (complex(r16))
@@ -763,6 +766,7 @@ contains
                 class default
                     error stop 'iterable%product: inconsistent element type'
                 end select
+#endif
             class default
                 error stop 'iterable%sum: unsupported element type'
             end select
