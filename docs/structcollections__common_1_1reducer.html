@@ -136,15 +136,112 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structcollecti
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">reducer</div></div>
+  <div class="headertitle"><div class="title">reducer<div class="ingroups"><a class="el" href="group__group__common.html">Common Utilities</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="_common_8f90_source.html#l00036">36</a> of file <a class="el" href="_common_8f90_source.html">Common.f90</a>.</p>
+<div class="textblock"><p>Wrapper for a reducer callback. </p>
+<p>Creates a reducer wrapper for a procedure.</p>
+<p>A <span class="tt">reducer</span> stores a procedure pointer conforming to <span class="tt">function_reducer</span>. It allows APIs to accept a combining operation as a derived-type argument and provides an <span class="tt">associated</span> method to check whether a callback has been assigned.</p>
+<p>Construct instances with the <span class="tt">reducer</span> constructor. A default-initialized instance has no associated callback.</p>
+<h1 class="doxsection"><a class="anchor" id="reducer_examples"></a>
+Examples</h1>
+<div class="fragment"><div class="line"><span class="keywordtype">type</span>(reducer) :: combine</div>
+<div class="line"> </div>
+<div class="line">combine = reducer(add_values)</div>
+<div class="line"><span class="keywordflow">if</span> (combine%associated()) <span class="keywordflow">then</span></div>
+<div class="line">    <span class="comment">! The callback is available.</span></div>
+<div class="line"><span class="keyword">end </span>if</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="reducer_constructors"></a>
+Constructors</h1>
+<p><b>Constructor</b> </p><div class="fragment"><div class="line"><span class="keywordtype">type</span>(reducer) function reducer(proc)</div>
+</div><!-- fragment --><p>Associates the wrapper with the supplied procedure.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">proc</td><td>Procedure conforming to <span class="tt">function_reducer</span>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A reducer wrapper associated with <span class="tt">proc</span>.</dd></dl>
+<p>Associates the returned wrapper with the supplied reducer callback.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>Procedure conforming to <span class="tt">function_reducer</span>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A reducer wrapper associated with <span class="tt">p</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_common_8f90_source.html#l00233">233</a> of file <a class="el" href="_common_8f90_source.html">Common.f90</a>.</p>
 </div><hr/>The documentation for this interface was generated from the following file:<ul>
 <li><a class="el" href="_common_8f90_source.html">Common.f90</a></li>
 </ul>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Methods</h2>
+<a id="a0f015bd61320690c5f7fc3632a71de17" name="a0f015bd61320690c5f7fc3632a71de17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f015bd61320690c5f7fc3632a71de17">&#9670;&#160;</a></span>associated()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">procedure, pass, public associated </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__common_1_1reducer.html">reducer</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reports whether a reducer callback is associated. </p>
+<p>Returns <span class="tt">.true.</span> when the wrapper has an associated callback and <span class="tt">.false.</span> otherwise.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Reducer wrapper to inspect.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">.true.</span> if the callback is associated; <span class="tt">.false.</span> otherwise. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_common_8f90_source.html#l00236">236</a> of file <a class="el" href="_common_8f90_source.html">Common.f90</a>.</p>
+
+</div>
+</div>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="aa4ecc5a6cbe35ba07ee1d9c016eb368c" name="aa4ecc5a6cbe35ba07ee1d9c016eb368c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4ecc5a6cbe35ba07ee1d9c016eb368c">&#9670;&#160;</a></span>reducer_finalize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">final reducer_finalize </td>
+          <td>(</td>
+          <td class="paramtype">type(<a class="el" href="structcollections__common_1_1reducer.html">reducer</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>this</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel final">final</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Clears a reducer wrapper's procedure pointer when it is finalized. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">this</td><td>Reducer wrapper being finalized. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="_common_8f90_source.html#l00237">237</a> of file <a class="el" href="_common_8f90_source.html">Common.f90</a>.</p>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

@@ -132,27 +132,29 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_collections_8
   <div class="headertitle"><div class="title">Collections.f90</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="keyword">module</span> collections</div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span>    <span class="comment">!collections</span></div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span>    <span class="keywordtype">use </span>collections_deque</div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span>    <span class="keywordtype">use </span>collections_list</div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span>    <span class="keywordtype">use </span>collections_map</div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span>    <span class="keywordtype">use </span>collections_queue</div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span>    <span class="keywordtype">use </span>collections_set</div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span>    <span class="keywordtype">use </span>collections_stack</div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span>    <span class="comment">!iterator</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>    <span class="keywordtype">use </span>collections_iterator, <span class="keywordtype">only</span> : <a class="code hl_struct" href="structcollections__iterator_1_1iterator.html">iterator</a></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>    <span class="keywordtype">use </span>collections_iterable, <span class="keywordtype">only</span>: <a class="code hl_struct" href="structcollections__iterable_1_1iterable.html">iterable</a></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>    <span class="comment">!objects</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>    <span class="keywordtype">use </span>collections_object, <span class="keywordtype">only</span>: <a class="code hl_struct" href="structcollections__object_1_1object.html">object</a></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    <span class="keywordtype">use </span>collections_equatable, <span class="keywordtype">only</span>: <a class="code hl_struct" href="structcollections__equatable_1_1equatable.html">equatable</a>, <span class="keyword">operator</span>(.equals.)</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    </div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    <span class="keywordtype">implicit none</span>; <span class="keywordtype">public</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">end module</span></div>
-<div class="ttc" id="astructcollections__equatable_1_1equatable_html"><div class="ttname"><a href="structcollections__equatable_1_1equatable.html">collections_equatable::equatable</a></div><div class="ttdef"><b>Definition</b> <a href="_equatable_8f90_source.html#l00008">Equatable.f90:8</a></div></div>
-<div class="ttc" id="astructcollections__iterable_1_1iterable_html"><div class="ttname"><a href="structcollections__iterable_1_1iterable.html">collections_iterable::iterable</a></div><div class="ttdef"><b>Definition</b> <a href="_iterable_8f90_source.html#l00015">Iterable.f90:15</a></div></div>
-<div class="ttc" id="astructcollections__iterator_1_1iterator_html"><div class="ttname"><a href="structcollections__iterator_1_1iterator.html">collections_iterator::iterator</a></div><div class="ttdef"><b>Definition</b> <a href="_iterator_8f90_source.html#l00004">Iterator.f90:4</a></div></div>
-<div class="ttc" id="astructcollections__object_1_1object_html"><div class="ttname"><a href="structcollections__object_1_1object.html">collections_object::object</a></div><div class="ttdef"><b>Definition</b> <a href="_object_8f90_source.html#l00012">Object.f90:12</a></div></div>
+<a href="_collections_8f90.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">!&gt; @file</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">!! @defgroup group_collections Collections</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="keyword">module</span> collections</div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span>    <span class="comment">!collections</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span>    <span class="keywordtype">use </span>collections_deque</div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span>    <span class="keywordtype">use </span>collections_list</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span>    <span class="keywordtype">use </span>collections_map</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span>    <span class="keywordtype">use </span>collections_queue</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span>    <span class="keywordtype">use </span>collections_set</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>    <span class="keywordtype">use </span>collections_stack</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>    <span class="comment">!iterator</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>    <span class="keywordtype">use </span>collections_iterator, <span class="keywordtype">only</span> : <a class="code hl_struct" href="structcollections__iterator_1_1iterator.html">iterator</a></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>    <span class="keywordtype">use </span>collections_iterable, <span class="keywordtype">only</span>: <a class="code hl_struct" href="structcollections__iterable_1_1iterable.html">iterable</a></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    <span class="comment">!objects</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    <span class="keywordtype">use </span>collections_object, <span class="keywordtype">only</span>: <a class="code hl_struct" href="structcollections__object_1_1object.html">object</a></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    <span class="keywordtype">use </span>collections_equatable, <span class="keywordtype">only</span>: <a class="code hl_struct" href="structcollections__equatable_1_1equatable.html">equatable</a>, <span class="keyword">operator</span>(.equals.)</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    <span class="keywordtype">implicit none</span>; <span class="keywordtype">public</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keyword">end module</span></div>
+<div class="ttc" id="astructcollections__equatable_1_1equatable_html"><div class="ttname"><a href="structcollections__equatable_1_1equatable.html">collections_equatable::equatable</a></div><div class="ttdoc">Abstract base type for values that define equality semantics.</div><div class="ttdef"><b>Definition</b> <a href="_equatable_8f90_source.html#l00130">Equatable.f90:130</a></div></div>
+<div class="ttc" id="astructcollections__iterable_1_1iterable_html"><div class="ttname"><a href="structcollections__iterable_1_1iterable.html">collections_iterable::iterable</a></div><div class="ttdoc">Abstract sequence contract implemented by concrete collections and queries. Concrete types implement ...</div><div class="ttdef"><b>Definition</b> <a href="_iterable_8f90_source.html#l00053">Iterable.f90:53</a></div></div>
+<div class="ttc" id="astructcollections__iterator_1_1iterator_html"><div class="ttname"><a href="structcollections__iterator_1_1iterator.html">collections_iterator::iterator</a></div><div class="ttdoc">Common interface for iterators over collection elements.</div><div class="ttdef"><b>Definition</b> <a href="_iterator_8f90_source.html#l00055">Iterator.f90:55</a></div></div>
+<div class="ttc" id="astructcollections__object_1_1object_html"><div class="ttname"><a href="structcollections__object_1_1object.html">collections_object::object</a></div><div class="ttdoc">Abstract base type for objects with textual and hash representations.</div><div class="ttdef"><b>Definition</b> <a href="_object_8f90_source.html#l00094">Object.f90:94</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

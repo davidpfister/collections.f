@@ -1,0 +1,308 @@
+# Deque
+
+A deque (double-ended queue) is a sequence container that supports efficient insertion and removal at both ends of the sequence.
+
+The `collections_deque` family provides strongly typed deques for intrinsic Fortran types as well as polymorphic deques for objects, equatable values, strings, and arbitrary values. A deque can be constructed from an array or from any `iterable`.
+
+The deque maintains the order in which elements are inserted. Elements can be added or removed from either the front or the back without requiring the remaining elements to be shifted individually.
+
+## Supported types
+
+The deque implementation is generated for the following element types:
+
+* `int8`
+* `int16`
+* `int32`
+* `int64`
+* `real32`
+* `real64`
+* `real128`
+* `complex32`
+* `complex64`
+* `complex128`
+* `logical`
+* `string`
+* `object`
+* `equatable`
+* `any`
+
+The concrete module and type names are generated from the selected element type. For example:
+
+```fortran
+use collections_deque_int32, only : deque_int32
+
+type(deque_int32) :: values
+...
+```
+
+For strings, objects, equatable values, and arbitrary polymorphic values, elements are stored through allocatable polymorphic components. This allows the container to manage values whose dynamic type is not known statically.
+
+## Creating a deque
+
+A deque can be constructed from a rank-one array:
+
+```fortran
+use collections_deque_int32, only : deque_int32
+
+integer(i4) :: values(3) = [10, 20, 30]
+type(deque_int32) :: numbers
+
+numbers = deque_int32(values)
+...
+```
+
+The resulting deque contains the elements in the same order as the source array.
+
+A deque can also be constructed from an `iterable`:
+
+```fortran
+type(deque_int32) :: numbers
+
+numbers = deque_int32(source)
+...
+```
+
+The source is traversed with its iterator, and each element is appended to the back of the new deque. If an element is incompatible with the deque's element type, construction terminates with an error.
+
+For the polymorphic `any` deque, elements are accepted regardless of their dynamic type.
+
+## Adding elements
+
+`push_front` inserts an element at the beginning of the deque.
+
+```fortran
+call numbers%push_front(10)
+...
+```
+
+`push_back` inserts an element at the end of the deque.
+
+```fortran
+call numbers%push_back(20)
+...
+```
+
+For example:
+
+```fortran
+type(deque_int32) :: numbers
+
+call numbers%push_back(2)
+call numbers%push_back(3)
+call numbers%push_front(1)
+...
+```
+
+The resulting sequence is:
+
+```text
+1, 2, 3
+```
+
+Both operations automatically increase the deque's capacity when necessary.
+
+## Removing elements
+
+`pop_front` removes and returns the first element.
+
+```fortran
+integer(i4) :: value
+
+value = numbers%pop_front()
+...
+```
+
+`pop_back` removes and returns the last element.
+
+```fortran
+value = numbers%pop_back()
+...
+```
+
+Both operations preserve the relative order of all elements that remain in the deque.
+
+Calling either operation on an empty deque terminates with an error.
+
+For polymorphic element types such as `string`, `object`, `equatable`, and `any`, the returned value is allocatable. For ordinary intrinsic types, the returned value has the concrete element type.
+
+## Inspecting the ends
+
+`peek_front` returns the first element without removing it:
+
+```fortran
+value = numbers%peek_front()
+...
+```
+
+`peek_back` returns the last element without removing it:
+
+```fortran
+value = numbers%peek_back()
+...
+```
+
+Neither operation modifies the deque.
+
+Calling either operation on an empty deque terminates with an error.
+
+This makes the two operations useful when the next element needs to be inspected before deciding whether to remove it.
+
+## Size and capacity
+
+`size` returns the number of elements currently stored in the deque:
+
+```fortran
+integer :: n
+
+n = numbers%size()
+...
+```
+
+`is_empty` reports whether the deque contains no elements:
+
+```fortran
+if (numbers%is_empty()) then
+    print *, "No elements"
+end if
+...
+```
+
+`capacity` returns the number of elements that can currently be stored without allocating a larger backing array:
+
+```fortran
+integer :: capacity
+
+capacity = numbers%capacity()
+...
+```
+
+A newly created deque has no allocated storage and therefore has a capacity of zero. The first insertion allocates storage for eight elements. When the current storage becomes full, the capacity is increased, normally by doubling it.
+
+The capacity is an implementation property rather than the number of elements in the deque. `size()` and `capacity()` therefore answer different questions.
+
+## Removing all elements
+
+`clear` removes all elements from the deque:
+
+```fortran
+call numbers%clear()
+...
+```
+
+After `clear`:
+
+```fortran
+numbers%size()     ! 0
+numbers%is_empty() ! .true.
+...
+```
+
+For polymorphic element types, allocated element storage is released when the elements are cleared.
+
+The deque retains its allocated backing storage after `clear`; clearing a deque therefore does not reset its capacity to zero.
+
+## Iteration
+
+A deque is an `iterable` and provides an iterator through `get_iterator`.
+
+Iteration proceeds from the front of the deque toward the back:
+
+```fortran
+class(iterator), allocatable :: it
+
+it = numbers%get_iterator()
+
+do while (it%move_next())
+    print *, it%current
+end do
+...
+```
+
+The iterator's `current` component refers to the element currently being visited.
+
+The iterator can be reset to the beginning of the deque:
+
+```fortran
+call it%reset()
+...
+```
+
+Iteration follows the logical order of the deque, regardless of how the elements are physically arranged in the underlying storage.
+
+## Element lifetime and returned values
+
+Operations that return an element do not expose the deque's internal storage.
+
+`peek_front` and `peek_back` return values representing the selected elements without removing them.
+
+`pop_front` and `pop_back` remove the selected element from the deque and return its value.
+
+For polymorphic element types, the implementation transfers or creates the appropriate allocatable value as part of the operation. The caller therefore owns the returned allocatable value.
+
+## Internal organization
+
+The deque uses a circular backing array. The logical first element is identified by an internal head position, while `used` records the number of elements currently stored.
+
+This organization allows the deque to wrap from the end of its backing storage to the beginning without moving the existing elements merely because the logical sequence crosses the physical boundary.
+
+When the backing storage becomes full, the deque allocates a larger array and copies the elements back into logical order before continuing.
+
+The implementation starts with a capacity of eight and grows the capacity by a factor of two when more storage is required.
+
+These details explain the behavior of `capacity()` but are not part of the public interface.
+
+## Complexity
+
+The deque is designed for efficient operations at both ends.
+
+| Operation    | Expected complexity |
+| ------------ | ------------------- |
+| `push_front` | O(1) amortized      |
+| `push_back`  | O(1) amortized      |
+| `pop_front`  | O(1)                |
+| `pop_back`   | O(1)                |
+| `peek_front` | O(1)                |
+| `peek_back`  | O(1)                |
+| `size`       | O(1)                |
+| `is_empty`   | O(1)                |
+| `capacity`   | O(1)                |
+| `clear`      | O(n)                |
+| iteration    | O(n)                |
+
+The occasional growth operation requires moving the existing elements into the new backing array. Because capacity grows geometrically, insertion at either end remains constant-time on an amortized basis.
+
+## Typical use
+
+A deque is appropriate when a sequence must support insertion and removal from both ends.
+
+For example, it can be used as a work list where new work may be added at the back while urgent work is inserted at the front:
+
+```fortran
+type(deque_int32) :: work
+integer(i4) :: item
+
+call work%push_back(10)
+call work%push_back(20)
+call work%push_front(5)
+
+do while (.not. work%is_empty())
+    item = work%pop_front()
+    call process(item)
+end do
+...
+```
+
+It can also be used as a double-ended buffer where either end may be consumed:
+
+```fortran
+call buffer%push_back(value)
+...
+value = buffer%pop_back()
+...
+```
+
+## Related types
+
+A deque implements the common `iterable` abstraction and uses the common `iterator` interface for traversal.
+
+For applications that only require insertion and removal at one end, `stack` or `queue` provide a more specialized interface. A deque is the appropriate choice when both ends are part of the algorithm's semantics.

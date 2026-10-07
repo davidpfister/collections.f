@@ -83,8 +83,6 @@
 !! n = ssize(values) ! Returns 3.
 !! n = ssize()       ! Returns 0.
 !! @endcode
-!!
-!! @ingroup group_common
 module collections_common
     implicit none; private
 

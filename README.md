@@ -197,6 +197,7 @@ Collections can also be used through the common `iterable` abstraction:
 class(iterable), allocatable :: source
 
 source = list_int32([1, 2, 3, 4, 5])
+...
 ```
 
 ### Iterating over a collection
@@ -214,12 +215,14 @@ do while (it%move_next())
         print *, value
     end select
 end do
+...
 ```
 
 The iterator can be reset and traversed again:
 
 ```fortran
 call it%reset()
+...
 ```
 
 ### Filtering
@@ -228,6 +231,7 @@ The `where` query selects elements satisfying a predicate:
 
 ```fortran
 query = (source) .where. (predicate(is_even))
+...
 ```
 
 ### Transforming
@@ -236,6 +240,7 @@ The `select` query transforms every element:
 
 ```fortran
 query = (source) .select. (selector(square_integer))
+...
 ```
 
 Queries can be chained:
@@ -244,6 +249,7 @@ Queries can be chained:
 query = (source) &
       .where.  (predicate(is_even)) &
       .select. (selector(square_integer))
+...
 ```
 
 ### Taking and skipping elements
@@ -253,6 +259,7 @@ The `skip` and `take` operations control the number of elements processed:
 ```fortran
 query = (source) .skip. 2
 query = (query) .take. 5
+...
 ```
 
 The corresponding conditional operations are `skipwhile` and `takewhile`:
@@ -260,6 +267,7 @@ The corresponding conditional operations are `skipwhile` and `takewhile`:
 ```fortran
 query = (source) .skipwhile. (predicate(is_negative))
 query = (query) .takewhile. (predicate(is_less_than_100))
+...
 ```
 
 ### Removing duplicates
@@ -268,6 +276,7 @@ query = (query) .takewhile. (predicate(is_less_than_100))
 
 ```fortran
 query = .distinct. (source)
+...
 ```
 
 The result contains the first occurrence of each distinct value according to the collection's equality semantics.
@@ -278,6 +287,7 @@ The result contains the first occurrence of each distinct value according to the
 
 ```fortran
 query = .reverse. (source)
+...
 ```
 
 ### Concatenating collections
@@ -286,6 +296,7 @@ Two iterables can be concatenated:
 
 ```fortran
 query = (first) .concat. (second)
+...
 ```
 
 The resulting iterable enumerates all elements of the first source followed by all elements of the second source.
@@ -296,6 +307,7 @@ The resulting iterable enumerates all elements of the first source followed by a
 
 ```fortran
 query = .zip. tuple(first, second)
+...
 ```
 
 For example, if `first` contains `[1, 2, 3]` and `second` contains `[10, 20, 30]`, the resulting sequence contains:
@@ -310,6 +322,7 @@ The result can also be transformed by supplying a `zip_selector`. The selector r
 
 ```fortran
 query = (tuple(first, second)) .zip. (zip_selector(add_values))
+...
 ```
 
 For example, with `add_values`, the preceding query produces:
@@ -324,6 +337,7 @@ The two sources can be arrays, iterables, or a combination of the two:
 
 ```fortran
 query = .zip. tuple(first_array, second_iterable)
+...
 ```
 
 An empty source produces an empty result, and when the sources have different lengths, only the pairs for which both sources contain an element are produced.
@@ -338,15 +352,18 @@ For example:
 
 ```fortran
 n = query%count()
+...
 ```
 
 ```fortran
 total = query%sum()
+...
 ```
 
 ```fortran
 minimum = query%min()
 maximum = query%max()
+...
 ```
 
 Predicates can also be applied directly:
@@ -355,18 +372,21 @@ Predicates can also be applied directly:
 has_even = query%any(predicate(is_even))
 all_even = query%all(predicate(is_even))
 none_odd = query%none(predicate(is_odd))
+...
 ```
 
 For a single-element query:
 
 ```fortran
 value = query%single()
+...
 ```
 
 The `_or_default` variants are useful when an empty sequence is a valid result:
 
 ```fortran
 value = query%first_or_default()
+...
 ```
 
 ### Materializing a query
@@ -382,6 +402,7 @@ type(list_int32) :: result
 query = ([1, 2, 3, 4, 5]) .where. (predicate(is_even))
 
 result = list_int32(query)
+...
 ```
 
 The same approach can be used with the other concrete collections:
@@ -391,6 +412,7 @@ result = deque_int32(query)
 result = queue_int32(query)
 result = stack_int32(query)
 result = set_int32(query)
+...
 ```
 
 This provides a natural boundary between query processing and materialized storage.

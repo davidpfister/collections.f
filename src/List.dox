@@ -1,0 +1,313 @@
+# List
+
+`list_<T>` is a dynamically sized, indexed collection of elements of a single concrete type. It provides the usual operations expected from a mutable list: append, indexed insertion and removal, indexed access and replacement, membership testing, clearing, and iteration.
+
+A list preserves the logical order of its elements. Elements can be added at the end with `add`, inserted at any valid position with `insert`, removed either by value or by index, and replaced with `set`.
+
+The implementation uses a contiguous dynamically allocated array. Its capacity grows automatically when the current storage is full.
+
+## Supported types
+
+The generator produces the following concrete list types:
+
+* `list_int8`
+* `list_int16`
+* `list_int32`
+* `list_int64`
+* `list_real32`
+* `list_real64`
+* `list_real128`
+* `list_complex32`
+* `list_complex64`
+* `list_complex128`
+* `list_logical`
+* `list_string`
+* `list_object`
+* `list_equatable`
+* `list_any`
+
+Intrinsic lists store their elements directly. `list_string`, `list_object`, `list_equatable`, and `list_any` use allocatable element storage internally so that character and polymorphic values can be represented.
+
+## Creating a list
+
+A list can be constructed from a rank-one array:
+
+```fortran
+use collections_list_int32
+
+type(list_int32) :: values
+
+values = list_int32([10, 20, 30])
+...
+```
+
+The elements are added in array order, so the first array element becomes the first list element.
+
+A list can also be constructed from any `iterable`:
+
+```fortran
+type(list_int32) :: values
+
+values = list_int32(source)
+...
+```
+
+The source is traversed with its iterator and each element is appended to the new list. The element type must be compatible with the concrete list type. Otherwise, construction terminates with an error. The `list_any` variant accepts elements of arbitrary dynamic type.
+
+## Adding elements
+
+`add` appends one element to the end of the list.
+
+```fortran
+call values%add(40)
+...
+```
+
+Appending preserves the existing order and increases the list size by one.
+
+The first insertion allocates storage for eight elements. When the list reaches its capacity, the implementation grows the backing storage before adding the new element.
+
+## Inserting elements
+
+`insert` places an element at a specified one-based index.
+
+```fortran
+call values%insert(2, 15)
+...
+```
+
+The valid insertion range is `1` through `size + 1`. Inserting at `size + 1` is equivalent to appending.
+
+Elements at and after the insertion position are shifted toward the end of the list. An index outside the valid range causes an error.
+
+## Removing elements
+
+There are two removal operations.
+
+`remove` searches for the first element equal to the supplied value and removes it:
+
+```fortran
+call values%remove(20)
+...
+```
+
+If the value occurs more than once, only its first occurrence is removed. If the value is not present, the list is left unchanged.
+
+`remove_at` removes the element at a specified one-based index:
+
+```fortran
+call values%remove_at(3)
+...
+```
+
+The index must refer to an existing element. Otherwise, the operation terminates with an error. Elements following the removed element are shifted toward the beginning of the list.
+
+## Testing for membership
+
+`contains` tests whether the list contains an element equal to a supplied value:
+
+```fortran
+if (values%contains(30)) then
+    ! The value is present.
+end if
+...
+```
+
+The operation scans the list from the first element and stops at the first match.
+
+Equality depends on the generated element type. Intrinsic values use the corresponding intrinsic equality operation; logical values use `.eqv.`; polymorphic `object`, `equatable`, and `any` values use `.equals.`.
+
+## Accessing elements
+
+`at` returns a pointer to the element at a specified index:
+
+```fortran
+integer, pointer :: value
+
+value => values%at(2)
+...
+```
+
+The index is one-based and must be within the current list size. For polymorphic and allocatable element types, the returned pointer refers to the stored element itself rather than to a copy.
+
+This makes `at` suitable when direct access to the stored element is required.
+
+`get` instead returns a value:
+
+```fortran
+integer :: value
+
+value = values%get(2)
+...
+```
+
+For intrinsic types, this is an ordinary value copy. For allocatable or polymorphic element types, the returned value is allocated from the corresponding stored element, producing an independent value.
+
+Both operations use one-based indexing.
+
+## Replacing elements
+
+`set` replaces the element at a specified index:
+
+```fortran
+call values%set(2, 25)
+...
+```
+
+The index must refer to an existing element. The operation does not change the list size.
+
+For allocatable and polymorphic element types, the previous stored value is deallocated before the replacement value is allocated.
+
+## Size, capacity, and state
+
+`size` returns the number of elements currently stored:
+
+```fortran
+n = values%size()
+...
+```
+
+`is_empty` reports whether the list contains no elements:
+
+```fortran
+if (values%is_empty()) then
+    ! The list is empty.
+end if
+...
+```
+
+`capacity` reports the amount of allocated element storage:
+
+```fortran
+n = values%capacity()
+...
+```
+
+An unallocated list has capacity zero. The first insertion creates a capacity of eight. Subsequent growth doubles the existing capacity.
+The capacity is storage capacity, not logical size. Removing elements or calling `clear` reduces the size but does not release the backing array.
+
+## Clearing a list
+
+`clear` removes all elements:
+
+```fortran
+call values%clear()
+...
+```
+
+After the operation, `size()` returns zero and `is_empty()` returns `.true.`.
+
+The allocated backing storage is retained. This means a list can be cleared and reused without immediately reallocating its storage. For polymorphic and allocatable element types, the stored element values are explicitly deallocated during the operation.
+
+## Iteration
+
+A list is an `iterable` and provides an iterator through `get_iterator`.
+
+```fortran
+class(iterator), allocatable :: it
+
+it = values%get_iterator()
+
+do while (it%move_next())
+    ! it%current refers to the current element.
+end do
+...
+```
+
+Iteration starts before the first element. Each successful call to `move_next` advances to the next element and makes it available through `current`. Elements are visited in increasing list-index order.
+
+Calling `reset` returns the iterator to the initial position so that iteration can start again.
+
+The iterator keeps a pointer to the list rather than a copy of its contents. Consequently, the iterator observes the list itself while it is being traversed; callers should avoid modifying the list during iteration unless that interaction is explicitly intended.
+
+## Element lifetime and returned values
+
+The list owns the storage of its elements.
+
+For `list_string`, `list_object`, `list_equatable`, and `list_any`, individual values are stored in allocatable components. Insertion and replacement allocate storage for the new value, while removal and clearing deallocate stored values as necessary.
+There is an important distinction between the two indexed access operations:
+
+* `at` exposes the stored element through a pointer.
+* `get` returns a separate value.
+
+Code using `at` should therefore treat the returned pointer as an alias into the list rather than as an independent copy.
+
+## Internal organization
+
+The implementation stores list elements in a contiguous allocatable array. The first insertion allocates eight slots. When the array is full, the old storage is replaced by an array with twice the previous capacity, with existing elements moved or copied into their original logical positions.
+
+Insertion and removal from the middle therefore require elements to be shifted. Indexed access does not require a search.
+
+Based on the current implementation, the expected operation costs are:
+
+| Operation   | Expected complexity |
+| ----------- | ------------------- |
+| `add`       | O(1) amortized      |
+| `insert`    | O(n)                |
+| `remove`    | O(n)                |
+| `remove_at` | O(n)                |
+| `contains`  | O(n)                |
+| `at`        | O(1)                |
+| `get`       | O(1)                |
+| `set`       | O(1)                |
+| `clear`     | O(n)                |
+| `size`      | O(1)                |
+| `is_empty`  | O(1)                |
+| `capacity`  | O(1)                |
+| iteration   | O(n)                |
+
+The implementation therefore favors indexed access and appending, while operations that modify or search the middle of the sequence are linear.
+
+## Typical usage
+
+A list is appropriate when the application needs an ordered, mutable collection with indexed access:
+
+```fortran
+use collections_list_int32
+
+type(list_int32) :: values
+integer :: i
+
+values = list_int32([10, 20, 30])
+
+call values%add(40)
+call values%insert(2, 15)
+call values%remove(30)
+
+do i = 1, values%size()
+    print *, values%get(i)
+end do
+...
+```
+
+For direct modification or inspection of an existing element, `at` can be used:
+
+```fortran
+integer, pointer :: value
+
+value => values%at(2)
+value = 100
+...
+```
+
+This modifies the element stored in the list because the returned pointer aliases that element.
+
+For polymorphic collections, the corresponding generated type can be used in the same way:
+
+```fortran
+use collections_list_object
+
+type(list_object) :: values
+
+call values%add(first)
+call values%add(second)
+...
+```
+
+The concrete list type determines the allowed element type and the equality semantics used by operations such as `contains` and `remove`.
+
+## Related types
+
+`list_<T>` extends `iterable` and exposes a corresponding `list_<T>_iterator`, which extends the common `iterator` abstraction.
+
+It is therefore the appropriate general-purpose sequence container when indexed access is important. Containers such as `deque_<T>`, `stack_<T>`, and `queue_<T>` are better suited when the dominant operations are restricted to one or both ends of the sequence.

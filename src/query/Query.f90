@@ -1,3 +1,5 @@
+!> @file
+!! @defgroup group_query Query
 module collections_query
     use collections_common, only: predicate, reducer, selector
     use collections_array, only: array

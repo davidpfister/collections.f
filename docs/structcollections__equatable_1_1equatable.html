@@ -136,17 +136,77 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structcollecti
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">equatable<span class="mlabels"><span class="mlabel abstract">abstract</span></span></div></div>
+  <div class="headertitle"><div class="title">equatable<span class="mlabels"><span class="mlabel abstract">abstract</span></span><div class="ingroups"><a class="el" href="group__group__equatable.html">Equatable</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
 <p>Inherited by <a class="el" href="structcollections__object_1_1object.html">object</a>.</p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="_equatable_8f90_source.html#l00008">8</a> of file <a class="el" href="_equatable_8f90_source.html">Equatable.f90</a>.</p>
+<div class="textblock"><p>Abstract base type for values that define equality semantics. </p>
+<p>Types extending <span class="tt">equatable</span> must implement the deferred <span class="tt">equals</span> procedure. This procedure determines when two instances of the derived type represent equal values.</p>
+<p>The type also provides standard Fortran <span class="tt">==</span> and <span class="tt">/=</span> operators. The <span class="tt">==</span> operator delegates to <span class="tt">equals</span>, while <span class="tt">/=</span> represents the logical negation of equality.</p>
+<p>The type is intended as the common equality contract for objects used by collections that need to compare polymorphic values, such as sets and distinct-value queries.</p>
+<h1 class="doxsection"><a class="anchor" id="equatable_examples"></a>
+Examples</h1>
+<p>A derived type implements the equality contract by overriding <span class="tt">equals</span>:</p>
+<div class="fragment"><div class="line"><span class="keyword">type</span>, <span class="keyword">extends</span>(equatable) :: point</div>
+<div class="line">    <span class="keywordtype">integer</span> :: x</div>
+<div class="line">    <span class="keywordtype">integer</span> :: y</div>
+<div class="line"><span class="keyword">contains</span></div>
+<div class="line">    <span class="keywordtype">procedure</span> :: equals =&gt; point_equals</div>
+<div class="line"><span class="keyword">end type</span></div>
+</div><!-- fragment --><p>The resulting objects support all three equality forms:</p>
+<div class="fragment"><div class="line"><span class="keywordflow">if</span> (first .equals. second) <span class="keywordflow">then</span></div>
+<div class="line">    ...</div>
+<div class="line"><span class="keywordflow">end if</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordflow">if</span> (first == second) <span class="keywordflow">then</span></div>
+<div class="line">    ...</div>
+<div class="line"><span class="keywordflow">end if</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordflow">if</span> (first /= second) <span class="keywordflow">then</span></div>
+<div class="line">    ...</div>
+<div class="line"><span class="keyword">end </span>if</div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="_equatable_8f90_source.html#l00130">130</a> of file <a class="el" href="_equatable_8f90_source.html">Equatable.f90</a>.</p>
 </div><hr/>The documentation for this type was generated from the following file:<ul>
 <li><a class="el" href="_equatable_8f90_source.html">Equatable.f90</a></li>
 </ul>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Methods</h2>
+<a id="a1db423e2395766b082c0139f025b3cda" name="a1db423e2395766b082c0139f025b3cda"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1db423e2395766b082c0139f025b3cda">&#9670;&#160;</a></span>operator()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">generic operator </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__equatable_1_1equatable.html">equatable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">class(<a class="el" href="structcollections__equatable_1_1equatable.html">equatable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compares two equatable values for inequality. </p>
+<p>The inequality relation is defined as the logical negation of <span class="tt">equals</span>. It therefore remains consistent with the equality semantics supplied by the derived type.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">lhs</td><td>Left-hand value.</td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">rhs</td><td>Right-hand value.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">.true.</span> when the values are not equal; <span class="tt">.false.</span> when they are equal. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_equatable_8f90_source.html#l00136">136</a> of file <a class="el" href="_equatable_8f90_source.html">Equatable.f90</a>.</p>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

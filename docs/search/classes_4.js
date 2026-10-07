@@ -1,6 +1,5 @@
 var searchData=
 [
-  ['enqueue_0',['enqueue',['../interfacecollections__queue__any_1_1enqueue.html',1,'enqueue'],['../interfacecollections__queue__complex32_1_1enqueue.html',1,'enqueue'],['../interfacecollections__queue__complex64_1_1enqueue.html',1,'enqueue'],['../interfacecollections__queue__equatable_1_1enqueue.html',1,'enqueue'],['../interfacecollections__queue__int16_1_1enqueue.html',1,'enqueue'],['../interfacecollections__queue__int32_1_1enqueue.html',1,'enqueue'],['../interfacecollections__queue__int64_1_1enqueue.html',1,'enqueue'],['../interfacecollections__queue__int8_1_1enqueue.html',1,'enqueue'],['../interfacecollections__queue__logical_1_1enqueue.html',1,'enqueue'],['../interfacecollections__queue__object_1_1enqueue.html',1,'enqueue'],['../interfacecollections__queue__real32_1_1enqueue.html',1,'enqueue'],['../interfacecollections__queue__real64_1_1enqueue.html',1,'enqueue'],['../interfacecollections__queue__string_1_1enqueue.html',1,'enqueue']]],
-  ['equatable_1',['equatable',['../structcollections__equatable_1_1equatable.html',1,'collections_equatable']]],
-  ['equatable_5fequal_5fx_2',['equatable_equal_x',['../interfacecollections__equatable_1_1equatable__equal__x.html',1,'collections_equatable']]]
+  ['equatable_0',['equatable',['../structcollections__equatable_1_1equatable.html',1,'collections_equatable']]],
+  ['equatable_5fequal_5fx_1',['equatable_equal_x',['../interfacecollections__equatable_1_1equatable__equal__x.html',1,'collections_equatable']]]
 ];

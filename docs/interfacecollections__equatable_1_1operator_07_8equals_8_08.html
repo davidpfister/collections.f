@@ -136,15 +136,54 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interfacecolle
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">operator(.equals.)</div></div>
+  <div class="headertitle"><div class="title">operator(.equals.)<div class="ingroups"><a class="el" href="group__group__equatable.html">Equatable</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="_equatable_8f90_source.html#l00026">26</a> of file <a class="el" href="_equatable_8f90_source.html">Equatable.f90</a>.</p>
+<div class="textblock"><p>Equality operator for polymorphic and intrinsic values. </p>
+<p>Compares two values using their dynamic types and, when applicable, the equality semantics supplied by an <span class="tt">equatable</span> implementation.</p>
+<p>Values with different dynamic types are not equal. </p>
+
+<p class="definition">Definition at line <a class="el" href="_equatable_8f90_source.html#l00170">170</a> of file <a class="el" href="_equatable_8f90_source.html">Equatable.f90</a>.</p>
 </div><hr/>The documentation for this interface was generated from the following file:<ul>
 <li><a class="el" href="_equatable_8f90_source.html">Equatable.f90</a></li>
 </ul>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Methods</h2>
+<a id="a42d3099682b385ec3be7074eab8bf0f7" name="a42d3099682b385ec3be7074eab8bf0f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42d3099682b385ec3be7074eab8bf0f7">&#9670;&#160;</a></span>valequal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">logical recursive function valequal </td>
+          <td>(</td>
+          <td class="paramtype">class(*), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">class(*), intent(in)</td>          <td class="paramname"><span class="paramname"><em>that</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compares two polymorphic values for equality. </p>
+<p>The comparison first requires both operands to have the same dynamic type. For values implementing <span class="tt">equatable</span>, their <span class="tt">equals</span> procedure determines the result. Intrinsic character, logical, integer, real, and complex values use their corresponding intrinsic equality semantics.</p>
+<p>Values of other types are compared through their storage representation. This provides equality support for values that do not implement <span class="tt">equatable</span>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>First value to compare.</td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">that</td><td>Second value to compare.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">.true.</span> when the operands represent equal values according to the applicable equality semantics; <span class="tt">.false.</span> otherwise. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_equatable_8f90_source.html#l00221">221</a> of file <a class="el" href="_equatable_8f90_source.html">Equatable.f90</a>.</p>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

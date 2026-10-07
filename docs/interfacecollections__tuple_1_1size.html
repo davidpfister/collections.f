@@ -136,15 +136,53 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interfacecolle
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">size</div></div>
+  <div class="headertitle"><div class="title">size<div class="ingroups"><a class="el" href="group__group__tuple.html">Tuple</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="_tuple_8f90_source.html#l00045">45</a> of file <a class="el" href="_tuple_8f90_source.html">Tuple.f90</a>.</p>
+<div class="textblock"><p>Returns the number of elements in a tuple. </p>
+<p>This generic interface exposes tuple size both as a type-bound procedure and as a module-level function.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Tuple whose size is queried. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The number of elements stored in the tuple. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_tuple_8f90_source.html#l00210">210</a> of file <a class="el" href="_tuple_8f90_source.html">Tuple.f90</a>.</p>
 </div><hr/>The documentation for this interface was generated from the following file:<ul>
 <li><a class="el" href="_tuple_8f90_source.html">Tuple.f90</a></li>
 </ul>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Methods</h2>
+<a id="af4fcd185ea08f05bb85fbd4d3819f24b" name="af4fcd185ea08f05bb85fbd4d3819f24b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4fcd185ea08f05bb85fbd4d3819f24b">&#9670;&#160;</a></span>tuple_size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">pure integer function tuple_size </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__tuple_1_1tuple.html">tuple</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the number of elements in the tuple. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Tuple whose size is queried. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The number of elements stored in the tuple. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_tuple_8f90_source.html#l00522">522</a> of file <a class="el" href="_tuple_8f90_source.html">Tuple.f90</a>.</p>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

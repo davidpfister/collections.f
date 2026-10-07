@@ -140,7 +140,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><h1 class="title"><span class="name">Collections</span> <br  />
- <span class="text">Collections and LINQ-style queries for Fortran</span> <br  />
+ <span class="text">Collections and fluent queries for Fortran</span> <br  />
  <span class="tagline"> A modern, type-safe collection and query library written in modern Fortran. </span> </h1>
 <p><br  />
 </p>
@@ -274,6 +274,7 @@ Creating a collection</h3>
 <div class="fragment"><div class="line"><span class="comment">class(iterable), allocatable :: source</span></div>
 <div class="line"> </div>
 <div class="line">source = list_int32([1, 2, 3, 4, 5])</div>
+
 </div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
 Iterating over a collection</h3>
 <p>An iterable provides an iterator:</p>
@@ -286,77 +287,96 @@ Iterating over a collection</h3>
 <div class="line"><span class="keywordflow">    type is</span> (<span class="keywordtype">integer</span>(int32))</div>
 <div class="line">        print *, <span class="keywordtype">value</span></div>
 <div class="line"><span class="keywordflow">    end select</span></div>
-<div class="line"><span class="keyword">end </span>do</div>
+<div class="line"><span class="keywordflow">end do</span></div>
+
 </div><!-- fragment --><p>The iterator can be reset and traversed again:</p>
 <div class="fragment"><div class="line"><span class="comment">call it%reset()</span></div>
+
 </div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
 Filtering</h3>
 <p>The <span class="tt">where</span> query selects elements satisfying a predicate:</p>
 <div class="fragment"><div class="line">query = (source) .where. (predicate(is_even))</div>
+
 </div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
 Transforming</h3>
 <p>The <span class="tt">select</span> query transforms every element:</p>
-<div class="fragment"><div class="line">query <span class="comment">= (source) .select. (selector(square_integer))</span></div>
+<div class="fragment"><div class="line">query = (source) .select. (selector(square_integer))</div>
+
 </div><!-- fragment --><p>Queries can be chained:</p>
-<div class="fragment"><div class="line">query<span class="comment"> = (source) &amp;</span></div>
-<div class="line"><span class="comment"></span>      .where.  (predicate(is_even)) &amp;</div>
+<div class="fragment"><div class="line">query = (source) &amp;</div>
+<div class="line">      .where.  (predicate(is_even)) &amp;</div>
 <div class="line">      .select. (selector(square_integer))</div>
+
 </div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
 Taking and skipping elements</h3>
 <p>The <span class="tt">skip</span> and <span class="tt">take</span> operations control the number of elements processed:</p>
 <div class="fragment"><div class="line">query = (source) .skip. 2</div>
 <div class="line">query = (query) .take. 5</div>
+
 </div><!-- fragment --><p>The corresponding conditional operations are <span class="tt">skipwhile</span> and <span class="tt">takewhile</span>:</p>
-<div class="fragment"><div class="line">query = (source) .skipwhile. (predicate(is_negative<span class="comment">))</span></div>
-<div class="line"><span class="comment"></span>query = (query) .takewhile. (predicate(is_less_than_100))</div>
+<div class="fragment"><div class="line">query = (source) .skipwhile. (predicate(is_negative))</div>
+<div class="line">query = (query) .takewhile. (predicate(is_less_than_100))</div>
+
 </div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
 Removing duplicates</h3>
 <p><span class="tt">distinct</span> removes duplicate values:</p>
-<div class="fragment"><div class="line">query = .distinct<span class="comment">. (source)</span></div>
+<div class="fragment"><div class="line">query = .distinct. (source)</div>
+
 </div><!-- fragment --><p>The result contains the first occurrence of each distinct value according to the collection's equality semantics.</p>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
 Reversing</h3>
 <p><span class="tt">reverse</span> enumerates the source in reverse order:</p>
-<div class="fragment"><div class="line">query<span class="comment"> = .reverse. (source)</span></div>
+<div class="fragment"><div class="line">query = .reverse. (source)</div>
+
 </div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
 Concatenating collections</h3>
 <p>Two iterables can be concatenated:</p>
-<div class="fragment"><div class="line">query<span class="comment"> = (first) .concat. (second)</span></div>
+<div class="fragment"><div class="line">query = (first) .concat. (second)</div>
+
 </div><!-- fragment --><p>The resulting iterable enumerates all elements of the first source followed by all elements of the second source.</p>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
 Combining two sequences</h3>
 <p><span class="tt">zip</span> combines two sequences element by element. The result is a sequence of tuples containing the corresponding elements from each source. The operation stops when either source is exhausted.</p>
-<div class="fragment"><div class="line">query<span class="comment"> = .zip. tuple(first, second)</span></div>
+<div class="fragment"><div class="line">query = .zip. tuple(first, second)</div>
+
 </div><!-- fragment --><p>For example, if <span class="tt">first</span> contains <span class="tt">[1, 2, 3]</span> and <span class="tt">second</span> contains <span class="tt">[10, 20, 30]</span>, the resulting sequence contains:</p>
 <div class="fragment"><div class="line">(1, 10)</div>
 <div class="line">(2, 20)</div>
 <div class="line">(3, 30)</div>
 </div><!-- fragment --><p>The result can also be transformed by supplying a <span class="tt">zip_selector</span>. The selector receives each pair and produces the corresponding result value:</p>
-<div class="fragment"><div class="line">query<span class="comment"> = (tuple(first, second)) .zip. (zip_selector(add_values))</span></div>
+<div class="fragment"><div class="line">query = (tuple(first, second)) .zip. (zip_selector(add_values))</div>
+
 </div><!-- fragment --><p>For example, with <span class="tt">add_values</span>, the preceding query produces:</p>
 <div class="fragment"><div class="line">11</div>
 <div class="line">22</div>
 <div class="line">33</div>
 </div><!-- fragment --><p>The two sources can be arrays, iterables, or a combination of the two:</p>
-<div class="fragment"><div class="line">query<span class="comment"> = .zip. tuple(first_array, second_iterable)</span></div>
+<div class="fragment"><div class="line">query = .zip. tuple(first_array, second_iterable)</div>
+
 </div><!-- fragment --><p>An empty source produces an empty result, and when the sources have different lengths, only the pairs for which both sources contain an element are produced.</p>
 <p><span class="tt">zip</span> preserves the order of both input sequences. The resulting iterable can be enumerated multiple times, and its iterators can be reset independently.</p>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md24"></a>
 Terminal operations</h3>
 <p>Terminal operations consume the iterable and return a final result.</p>
 <p>For example:</p>
-<div class="fragment"><div class="line">n<span class="comment"> = query%count()</span></div>
-</div><!-- fragment --><div class="fragment"><div class="line">total<span class="comment"> = query%sum()</span></div>
-</div><!-- fragment --><div class="fragment"><div class="line">minimum<span class="comment"> = query%min()</span></div>
-<div class="line"><span class="comment"></span>maximum = query%max()</div>
+<div class="fragment"><div class="line">n = query%count()</div>
+
+</div><!-- fragment --><div class="fragment"><div class="line">total = query%sum()</div>
+
+</div><!-- fragment --><div class="fragment"><div class="line">minimum = query%min()</div>
+<div class="line">maximum = query%max()</div>
+
 </div><!-- fragment --><p>Predicates can also be applied directly:</p>
 <div class="fragment"><div class="line">has_even = query%any(predicate(is_even))</div>
 <div class="line">all_even = query%all(predicate(is_even))</div>
 <div class="line">none_odd = query%none(predicate(is_odd))</div>
+
 </div><!-- fragment --><p>For a single-element query:</p>
 <div class="fragment"><div class="line"><span class="keywordtype">value</span> = query%single()</div>
+
 </div><!-- fragment --><p>The <span class="tt">_or_default</span> variants are useful when an empty sequence is a valid result:</p>
-<div class="fragment"><div class="line"><span class="keywordtype">value</span> = query%first_or_default<span class="comment">()</span></div>
+<div class="fragment"><div class="line"><span class="keywordtype">value</span> = query%first_or_default()</div>
+
 </div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md25"></a>
 Materializing a query</h3>
 <p>A query is an <span class="tt">iterable</span>, so it can be used to construct a concrete collection.</p>
@@ -367,11 +387,13 @@ Materializing a query</h3>
 <div class="line">query = ([1, 2, 3, 4, 5]) .where. (predicate(is_even))</div>
 <div class="line"> </div>
 <div class="line">result = list_int32(query)</div>
+
 </div><!-- fragment --><p>The same approach can be used with the other concrete collections:</p>
 <div class="fragment"><div class="line">result = deque_int32(query)</div>
 <div class="line">result = queue_int32(query)</div>
 <div class="line">result = stack_int32(query)</div>
 <div class="line">result = set_int32(query)</div>
+
 </div><!-- fragment --><p>This provides a natural boundary between query processing and materialized storage.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md26"></a>
 Collections</h2>

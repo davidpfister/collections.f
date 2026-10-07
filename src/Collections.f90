@@ -1,3 +1,5 @@
+!> @file
+!! @defgroup group_collections Collections
 module collections
     !collections
     use collections_deque

@@ -136,12 +136,21 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interfacecolle
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">equatable_equal_x</div></div>
+  <div class="headertitle"><div class="title">equatable_equal_x<div class="ingroups"><a class="el" href="group__group__equatable.html">Equatable</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="_equatable_8f90_source.html#l00018">18</a> of file <a class="el" href="_equatable_8f90_source.html">Equatable.f90</a>.</p>
+<div class="textblock"><p>This interface defines the equality contract required by the <span class="tt">equatable</span> base type. Implementations receive two polymorphic instances of the same <span class="tt">equatable</span> hierarchy and determine whether they represent the same value. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">lhs</td><td>Left-hand value.</td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">rhs</td><td>Right-hand value.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">.true.</span> when the values are equal; <span class="tt">.false.</span> otherwise. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_equatable_8f90_source.html#l00154">154</a> of file <a class="el" href="_equatable_8f90_source.html">Equatable.f90</a>.</p>
 </div><hr/>The documentation for this interface was generated from the following file:<ul>
 <li><a class="el" href="_equatable_8f90_source.html">Equatable.f90</a></li>
 </ul>

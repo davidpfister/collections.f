@@ -136,12 +136,22 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interfacecolle
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">function_selector</div></div>
+  <div class="headertitle"><div class="title">function_selector<div class="ingroups"><a class="el" href="group__group__common.html">Common Utilities</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="_common_8f90_source.html#l00048">48</a> of file <a class="el" href="_common_8f90_source.html">Common.f90</a>.</p>
+<div class="textblock"><p>Abstract interface for a selector callback. </p>
+<p>A selector transforms one input value into a result. The result is allocatable and polymorphic, allowing the selected value to have a different dynamic type from the input.</p>
+<p>Callers provide procedures matching this interface and wrap them in a <span class="tt">selector</span> value.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">value</td><td>Value to transform.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>An allocated polymorphic result containing the selected value. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_common_8f90_source.html#l00270">270</a> of file <a class="el" href="_common_8f90_source.html">Common.f90</a>.</p>
 </div><hr/>The documentation for this interface was generated from the following file:<ul>
 <li><a class="el" href="_common_8f90_source.html">Common.f90</a></li>
 </ul>

@@ -1,0 +1,300 @@
+# Queue
+
+The queue is a first-in, first-out (FIFO) collection. Elements are added at the back with `enqueue` and removed from the front with `dequeue`. The `peek` operation inspects the front element without removing it.
+
+Each generated queue is strongly typed and stores one specific element type. Queues support intrinsic Fortran types as well as the library's polymorphic `object`, `equatable`, and `any` types.
+
+The queue is implemented as a dynamically sized circular buffer. Removing elements advances the logical front without immediately moving the remaining elements. When the backing storage becomes full, the queue grows and reorganizes its elements into their logical order.
+
+## Supported types
+
+A queue is generated for one of the following element types:
+
+* `int8`
+* `int16`
+* `int32`
+* `int64`
+* `real32`
+* `real64`
+* `real128`
+* `complex32`
+* `complex64`
+* `complex128`
+* `logical`
+* `string`
+* `object`
+* `equatable`
+* `any`
+
+The generated module is named `collections_queue_<T>` and the queue type is named `queue_<T>`.
+
+For example:
+
+```fortran
+use collections_queue_int32, only: queue_int32
+
+type(queue_int32) :: q
+...
+```
+
+For `object`, `equatable`, and `any`, the queue stores polymorphic allocatable values. Strings are also stored through allocatable values so that their lengths can vary independently.
+
+## Construction
+
+A queue can be constructed from an array:
+
+```fortran
+use collections_queue_int32, only: queue_int32
+
+type(queue_int32) :: q
+
+q = queue_int32([10, 20, 30])
+...
+```
+
+The elements are enqueued in array order, so the first array element becomes the front of the queue.
+
+A queue can also be constructed from an `iterable`:
+
+```fortran
+type(queue_int32) :: q
+
+q = queue_int32(source)
+...
+```
+
+The source is traversed with its iterator and each element is enqueued in iteration order.
+
+For a typed queue, iterable elements must have the corresponding dynamic type. The `any` queue accepts elements of any type. An incompatible element causes an `error stop`.
+
+## Adding elements
+
+`enqueue` adds an element to the back of the queue.
+
+```fortran
+call q%enqueue(10)
+call q%enqueue(20)
+call q%enqueue(30)
+...
+```
+
+The logical contents are now:
+
+```text
+10 -> 20 -> 30
+```
+
+The first element enqueued is therefore the first element returned by `dequeue`.
+
+If the queue has no allocated storage, its initial capacity is 8. When the backing storage is full, its capacity is doubled.
+
+## Removing elements
+
+`dequeue` removes and returns the element at the front of the queue.
+
+```fortran
+integer :: value
+
+value = q%dequeue()
+...
+```
+
+For the queue containing `10, 20, 30`, this returns `10` and leaves `20, 30` in the queue.
+
+Calling `dequeue` on an empty queue terminates execution with an `error stop`.
+
+For polymorphic and allocatable element types, the implementation transfers or constructs the returned allocation rather than leaving the removed element stored in the queue.
+
+## Inspecting the front element
+
+`peek` returns the front element without removing it.
+
+```fortran
+integer :: value
+
+value = q%peek()
+...
+```
+
+Calling `peek` on an empty queue terminates execution with an `error stop`.
+
+Unlike `dequeue`, `peek` leaves the queue unchanged.
+
+For polymorphic and allocatable element types, `peek` returns an allocated copy of the stored value.
+
+## Size, capacity, and empty state
+
+`size` returns the number of elements currently stored:
+
+```fortran
+print *, q%size()
+...
+```
+
+`is_empty` reports whether the queue contains no elements:
+
+```fortran
+if (q%is_empty()) then
+    print *, "queue is empty"
+end if
+...
+```
+
+`capacity` returns the size of the currently allocated backing storage:
+
+```fortran
+print *, q%capacity()
+...
+```
+
+An unallocated queue has a capacity of zero. The first `enqueue` allocates a backing array with capacity 8.
+
+The capacity represents allocated storage, not the number of elements. Dequeuing elements does not reduce the capacity.
+
+## Clearing a queue
+
+`clear` removes all elements from the queue:
+
+```fortran
+call q%clear()
+...
+```
+
+After clearing, `size()` is zero and the logical front is reset.
+
+The allocated backing storage is retained. Consequently, `capacity()` remains unchanged after `clear` when the queue had already allocated storage.
+
+This makes `clear` suitable when a queue is going to be reused without immediately requiring another allocation.
+
+## Iteration
+
+A queue provides an iterator through `get_iterator`.
+
+```fortran
+class(iterator), allocatable :: it
+
+it = q%get_iterator()
+
+do while (it%move_next())
+    print *, it%current
+end do
+...
+```
+
+Iteration follows FIFO order: the iterator starts at the current front and visits each queued element in logical queue order.
+
+The iterator accounts for the circular layout of the backing array, so the physical positions of the elements do not affect their iteration order.
+
+The iterator keeps a reference to the queue and tracks how many elements it has visited. Once it has visited the number of elements present when the iteration advances, `move_next` returns `.false.`.
+
+`reset` returns the iterator to the queue's current front.
+
+The iterator's `current` component refers to the stored element rather than to a copy.
+
+## Element lifetime
+
+For intrinsic element types, queue elements are stored directly in the backing array.
+
+For `string`, `object`, `equatable`, and `any`, elements are stored through allocatable components. `enqueue` allocates storage for the value.
+
+`dequeue` removes the element from the queue and returns it. Where possible, the implementation uses `move_alloc` so that the allocation is transferred rather than copied.
+
+`peek` does not remove the stored value. For these element types it creates an allocated result initialized from the stored element.
+
+The `any` implementation has special handling for character values so that they are copied correctly when dequeued.
+
+## Internal organization
+
+The queue maintains three pieces of state:
+
+* `items`, the circular backing array;
+* `head`, the physical position corresponding to the logical front;
+* `used`, the number of elements currently stored.
+
+The logical position of an element is mapped to a physical array position using modular arithmetic.
+
+For example, after enough enqueue/dequeue operations, the logical queue may wrap around the end of the backing array:
+
+```text
+physical storage:
+[ 40 ][ 50 ][ 60 ][    ][ 10 ][ 20 ][ 30 ]
+
+logical queue:
+10 -> 20 -> 30 -> 40 -> 50 -> 60
+ ^
+ head
+```
+
+No shifting is required when an element is dequeued. The head simply advances to the next physical position.
+
+When the buffer becomes full, the queue allocates a new backing array with twice the previous capacity and moves the elements into positions beginning at index 1. The head is then reset to 1.
+
+This preserves the logical FIFO order while eliminating the circular wraparound in the new storage.
+
+## Complexity
+
+Based on the implementation:
+
+* `enqueue`: amortized O(1); O(n) when the backing storage must grow.
+* `dequeue`: O(1).
+* `peek`: O(1).
+* `size`: O(1).
+* `is_empty`: O(1).
+* `capacity`: O(1).
+* `clear`: O(n) for queues whose elements require explicit deallocation; effectively O(1) for intrinsic element storage.
+* Iteration: O(n).
+* Growth: O(n), because all currently stored elements are moved into the new backing array.
+
+The queue therefore provides the expected constant-time FIFO operations without shifting the remaining elements after each dequeue.
+
+## Typical usage
+
+A queue is appropriate when elements must be processed in the same order in which they arrive:
+
+```fortran
+use collections_queue_int32, only: queue_int32
+
+type(queue_int32) :: pending
+integer :: value
+
+call pending%enqueue(10)
+call pending%enqueue(20)
+call pending%enqueue(30)
+
+do while (.not. pending%is_empty())
+    value = pending%dequeue()
+    print *, "processing", value
+end do
+...
+```
+
+The values are processed as `10`, then `20`, then `30`.
+
+A queue can also be used as a reusable work buffer:
+
+```fortran
+type(queue_int32) :: work
+
+call work%enqueue(1)
+call work%enqueue(2)
+call work%enqueue(3)
+
+! Process the current batch.
+do while (.not. work%is_empty())
+    call process(work%dequeue())
+end do
+
+! The allocated storage remains available.
+call work%enqueue(4)
+...
+```
+
+## Related types
+
+`queue_<T>` implements `iterable`, so queues participate in the common iteration abstraction used by the collections library.
+
+The queue iterator extends the common `iterator` type.
+
+Unlike a `stack`, which provides last-in, first-out behavior, a queue always removes the oldest element first.
+
+A `deque` provides both front and back insertion and removal operations and can therefore be used when FIFO behavior alone is not sufficient.

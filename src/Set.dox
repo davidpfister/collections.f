@@ -1,0 +1,320 @@
+# Set
+
+The set is a hash-based collection of unique elements. It stores each element at most once and provides constant-time expected membership, insertion, and removal operations.
+
+A set is generated for a specific element type. It uses a hash value to select a bucket and an equality comparison to distinguish elements that have the same hash value.
+
+The implementation uses separate bucket chains over a dynamically sized array of item slots. The backing storage starts with capacity 8 and doubles when all slots are occupied.
+
+A set implements the common `iterable` abstraction and therefore supports traversal through `get_iterator`.
+
+## Supported types
+
+A set can be generated for the following element types:
+
+* `int8`
+* `int16`
+* `int32`
+* `int64`
+* `real32`
+* `real64`
+* `real128`
+* `complex32`
+* `complex64`
+* `complex128`
+* `logical`
+* `string`
+* `object`
+* `equatable`
+* `any`
+
+The generated module is named `collections_set_<T>` and the concrete set type is named `set_<T>`.
+
+For example:
+
+```fortran
+use collections_set_int32, only: set_int32
+
+type(set_int32) :: values
+...
+```
+
+## Set semantics
+
+A set contains unique elements. Calling `add` with an element that is already present leaves the set unchanged.
+
+```fortran
+call values%add(10)
+call values%add(20)
+call values%add(10)
+
+print *, values%size()
+...
+```
+
+The resulting size is 2.
+
+Uniqueness is determined by the set's hash and equality operations. A hash collision does not by itself make two elements equal: elements with the same hash are subsequently compared for equality.
+
+## Construction
+
+A set can be constructed directly from an array:
+
+```fortran
+type(set_int32) :: values
+
+values = set_int32([10, 20, 10, 30])
+...
+```
+
+The resulting set contains the distinct values from the array.
+
+A set can also be constructed from an `iterable`:
+
+```fortran
+type(set_int32) :: values
+
+values = set_int32(source)
+...
+```
+
+The source is traversed with its iterator and each element is passed to `add`. Consequently, duplicate elements in the source are automatically eliminated.
+
+For a typed set, iterable elements must have a compatible dynamic type. The `any` set accepts elements of any type. An incompatible iterable element causes an `error stop`.
+
+## Adding elements
+
+`add` inserts an element if it is not already present.
+
+```fortran
+call values%add(42)
+...
+```
+
+If `42` is already a member, the operation has no effect.
+
+The first insertion allocates storage with capacity 8. Further insertions use unused item slots until the backing storage is full. The set then grows to twice its previous capacity.
+
+The operation does not expose the internal slot or bucket used to store the element.
+
+## Testing membership
+
+`contains` tests whether a value is present:
+
+```fortran
+if (values%contains(42)) then
+    print *, "42 is present"
+end if
+...
+```
+
+The operation computes the value's hash, locates the corresponding bucket, and compares candidate elements in that bucket.
+
+For intrinsic types, the set uses the corresponding intrinsic equality operation. Logical values use `.eqv.`.
+
+For `any`, equality uses the library's `.equals.` operator.
+
+`object` and `equatable` elements use the equality behavior supplied through the `equatable` abstraction.
+
+## Removing elements
+
+`remove` removes an element if it is present:
+
+```fortran
+call values%remove(42)
+...
+```
+
+If the element is not present, `remove` simply returns without changing the set.
+
+When an element is removed, its bucket-chain entry is unlinked and the associated storage is released when necessary.
+
+Removing an element does not shrink the backing arrays or reduce the reported capacity.
+
+## Size, capacity, and empty state
+
+`size` returns the number of elements currently stored:
+
+```fortran
+print *, values%size()
+...
+```
+
+`is_empty` reports whether the set contains no elements:
+
+```fortran
+if (values%is_empty()) then
+    print *, "set is empty"
+end if
+...
+```
+
+`capacity` returns the number of item slots currently allocated:
+
+```fortran
+print *, values%capacity()
+...
+```
+
+An unallocated set has capacity zero. The first insertion allocates capacity 8.
+
+Capacity is storage capacity rather than the number of members. Removing elements therefore does not decrease it.
+
+## Clearing a set
+
+`clear` removes every element from the set:
+
+```fortran
+call values%clear()
+...
+```
+
+After `clear`, `size()` is zero and all bucket entries are reset.
+
+The allocated item and bucket arrays are retained, so the capacity remains available for subsequent insertions.
+
+This allows a set to be reused without immediately allocating new storage.
+
+## Hashing and equality
+
+Hashing is type-dependent.
+
+For `object`, the set obtains the hash directly from `get_hash()`.
+
+For other supported types, the value is converted to bytes and hashed with the library's `fnv1a` function.
+
+The resulting hash is stored with each occupied item. A lookup first compares hashes and then performs the element equality comparison when the hashes match.
+
+This two-stage comparison is important because equality, rather than the hash value alone, defines set membership.
+
+## Iteration
+
+A set provides an iterator through `get_iterator`:
+
+```fortran
+class(iterator), allocatable :: it
+
+it = values%get_iterator()
+
+do while (it%move_next())
+    print *, it%current
+end do
+...
+```
+
+The iterator visits each occupied item slot in increasing physical slot order.
+
+The set does not define an insertion order or sorted order. The iteration order is therefore an implementation-dependent storage order and should not be used as an ordering guarantee.
+
+The iterator's `current` component points to the stored set element rather than returning a copy.
+
+`reset` returns the iterator to the beginning of the set.
+
+## Element lifetime
+
+Intrinsic elements are stored directly in the set's item records.
+
+`string`, `object`, `equatable`, and `any` elements are stored in allocatable components. Adding one of these values allocates storage for the stored key.
+
+When such an element is removed, its allocated key is explicitly deallocated.
+
+The set finalizer releases all occupied elements and deallocates both the item and bucket arrays.
+
+## Internal organization
+
+The set maintains two dynamically allocated arrays.
+
+The item array contains:
+
+* the stored key;
+* its hash;
+* the index of the next item in the bucket chain;
+* an occupancy flag.
+
+The bucket array contains the index of the first item in each hash bucket.
+
+A lookup therefore follows this general sequence:
+
+```text
+value
+  |
+  v
+hash(value)
+  |
+  v
+bucket
+  |
+  v
+item -> item -> item
+          |
+          +-- equality comparison
+...
+```
+
+Each item belongs to one bucket chain. Adding an element links its item into the corresponding chain. Removing an element updates the chain so that the removed item is no longer reachable from the bucket.
+
+The implementation can reuse freed item slots for later insertions.
+
+When the item array is full, the set grows to twice the previous capacity. Existing elements are moved into the new item array and the bucket chains are rebuilt using the new bucket count.
+
+The logical set contents are preserved during growth.
+
+## Complexity
+
+Based on the hash-table implementation:
+
+* `add`: expected O(1); O(n) when growth occurs.
+* `contains`: expected O(1).
+* `remove`: expected O(1).
+* `size`: O(1).
+* `is_empty`: O(1).
+* `capacity`: O(1).
+* `clear`: O(n).
+* Iteration: O(n).
+* Growth: O(n).
+
+The expected constant-time operations depend on the hash distribution. A large number of elements mapping to the same bucket can increase lookup, insertion, and removal cost.
+
+## Typical usage
+
+A set is useful when membership and uniqueness are the primary requirements:
+
+```fortran
+use collections_set_string, only: set_string
+
+type(set_string) :: names
+
+call names%add("Alice")
+call names%add("Bob")
+call names%add("Alice")
+
+if (names%contains("Bob")) then
+    print *, "Bob has been seen"
+end if
+...
+```
+
+The second insertion of `"Alice"` does not create another element.
+
+A set is also useful for eliminating duplicates from another iterable:
+
+```fortran
+type(set_int32) :: unique_values
+
+unique_values = set_int32(source)
+
+print *, "unique values:", unique_values%size()
+...
+```
+
+The constructor traverses the source and relies on `add` to enforce uniqueness.
+
+## Related types
+
+`set_<T>` extends `iterable`, so it participates in the common iteration abstraction used by the collections library.
+
+The set iterator extends the common `iterator` type.
+
+A `map` uses the same general hash-table approach but associates each unique key with a value. A `list` preserves positional order and permits duplicate elements, whereas a set is intended for uniqueness and membership testing.
+
+A `deque`, `queue`, or `stack` is preferable when the primary requirement is ordered insertion and removal rather than membership.

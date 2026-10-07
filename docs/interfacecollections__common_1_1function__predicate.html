@@ -136,12 +136,21 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interfacecolle
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">function_predicate</div></div>
+  <div class="headertitle"><div class="title">function_predicate<div class="ingroups"><a class="el" href="group__group__common.html">Common Utilities</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="_common_8f90_source.html#l00009">9</a> of file <a class="el" href="_common_8f90_source.html">Common.f90</a>.</p>
+<div class="textblock"><p>Abstract interface for a predicate callback. </p>
+<p>A predicate examines one value and returns a logical result. Callers provide procedures matching this interface and wrap them in a <span class="tt">predicate</span> value before passing them to APIs that accept predicates.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">value</td><td>Value to examine. The callback determines its concrete type when needed.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">.true.</span> when the value satisfies the predicate; <span class="tt">.false.</span> otherwise. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_common_8f90_source.html#l00106">106</a> of file <a class="el" href="_common_8f90_source.html">Common.f90</a>.</p>
 </div><hr/>The documentation for this interface was generated from the following file:<ul>
 <li><a class="el" href="_common_8f90_source.html">Common.f90</a></li>
 </ul>

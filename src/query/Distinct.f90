@@ -1,3 +1,6 @@
+!> @file
+!! @defgroup group_query_distinct Distinct
+!! @ingroup group_query
 module collections_query_distinct
     use collections_iterable, only : iterable
     use collections_iterator, only : iterator

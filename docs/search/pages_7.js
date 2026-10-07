@@ -7,7 +7,7 @@ var searchData=
   ['internal_20compiler_20error_20for_20procedure_20components_4',['gfortran: &lt;span class=&quot;tt&quot;&gt;associated&lt;/span&gt; can cause an internal compiler error for procedure components',['../issues.html#autotoc_md38',1,'']]],
   ['introduction_5',['Introduction',['../index.html#autotoc_md0',1,'']]],
   ['issues_6',['Known Compiler Issues',['../issues.html',1,'pages']]],
-  ['it_20together_7',['Putting it together',['../md__c_1_2_users_2_david_pfister_2_git_hub_2sandbox_2collections_8f_2_8dox_2articles_2quickstart.html#autotoc_md55',1,'']]],
+  ['it_20together_7',['Putting it together',['../quickstart.html#autotoc_md54',1,'']]],
   ['iterable_20abstraction_8',['Common iterable abstraction',['../index.html#autotoc_md4',1,'']]],
-  ['iterating_20over_20a_20collection_9',['Iterating over a collection',['../index.html#autotoc_md16',1,'Iterating over a collection'],['../md__c_1_2_users_2_david_pfister_2_git_hub_2sandbox_2collections_8f_2_8dox_2articles_2quickstart.html#autotoc_md43',1,'Iterating over a collection']]]
+  ['iterating_20over_20a_20collection_9',['Iterating over a collection',['../index.html#autotoc_md16',1,'Iterating over a collection'],['../quickstart.html#autotoc_md42',1,'Iterating over a collection']]]
 ];

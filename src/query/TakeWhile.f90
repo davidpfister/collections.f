@@ -1,3 +1,6 @@
+!> @file
+!! @defgroup group_query_takewhile TakeWhile
+!! @ingroup group_query
 module collections_query_take_while
     use collections_iterable, only : iterable
     use collections_iterator, only : iterator

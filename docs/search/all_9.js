@@ -1,32 +1,4 @@
 var searchData=
 [
-  ['license_0',['License',['../index.html#autotoc_md35',1,'']]],
-  ['limiting_20a_20sequence_1',['Limiting a sequence',['../md__c_1_2_users_2_david_pfister_2_git_hub_2sandbox_2collections_8f_2_8dox_2articles_2quickstart.html#autotoc_md47',1,'']]],
-  ['list_2',['List',['../index.html#autotoc_md27',1,'']]],
-  ['list_5fany_3',['list_any',['../structcollections__list__any_1_1list__any.html',1,'collections_list_any']]],
-  ['list_5fany_5fiterator_4',['list_any_iterator',['../structcollections__list__any_1_1list__any__iterator.html',1,'collections_list_any']]],
-  ['list_5fcomplex32_5',['list_complex32',['../structcollections__list__complex32_1_1list__complex32.html',1,'collections_list_complex32']]],
-  ['list_5fcomplex32_5fiterator_6',['list_complex32_iterator',['../structcollections__list__complex32_1_1list__complex32__iterator.html',1,'collections_list_complex32']]],
-  ['list_5fcomplex64_7',['list_complex64',['../structcollections__list__complex64_1_1list__complex64.html',1,'collections_list_complex64']]],
-  ['list_5fcomplex64_5fiterator_8',['list_complex64_iterator',['../structcollections__list__complex64_1_1list__complex64__iterator.html',1,'collections_list_complex64']]],
-  ['list_5fequatable_9',['list_equatable',['../structcollections__list__equatable_1_1list__equatable.html',1,'collections_list_equatable']]],
-  ['list_5fequatable_5fiterator_10',['list_equatable_iterator',['../structcollections__list__equatable_1_1list__equatable__iterator.html',1,'collections_list_equatable']]],
-  ['list_5fint16_11',['list_int16',['../structcollections__list__int16_1_1list__int16.html',1,'collections_list_int16']]],
-  ['list_5fint16_5fiterator_12',['list_int16_iterator',['../structcollections__list__int16_1_1list__int16__iterator.html',1,'collections_list_int16']]],
-  ['list_5fint32_13',['list_int32',['../structcollections__list__int32_1_1list__int32.html',1,'collections_list_int32']]],
-  ['list_5fint32_5fiterator_14',['list_int32_iterator',['../structcollections__list__int32_1_1list__int32__iterator.html',1,'collections_list_int32']]],
-  ['list_5fint64_15',['list_int64',['../structcollections__list__int64_1_1list__int64.html',1,'collections_list_int64']]],
-  ['list_5fint64_5fiterator_16',['list_int64_iterator',['../structcollections__list__int64_1_1list__int64__iterator.html',1,'collections_list_int64']]],
-  ['list_5fint8_17',['list_int8',['../structcollections__list__int8_1_1list__int8.html',1,'collections_list_int8']]],
-  ['list_5fint8_5fiterator_18',['list_int8_iterator',['../structcollections__list__int8_1_1list__int8__iterator.html',1,'collections_list_int8']]],
-  ['list_5flogical_19',['list_logical',['../structcollections__list__logical_1_1list__logical.html',1,'collections_list_logical']]],
-  ['list_5flogical_5fiterator_20',['list_logical_iterator',['../structcollections__list__logical_1_1list__logical__iterator.html',1,'collections_list_logical']]],
-  ['list_5fobject_21',['list_object',['../structcollections__list__object_1_1list__object.html',1,'collections_list_object']]],
-  ['list_5fobject_5fiterator_22',['list_object_iterator',['../structcollections__list__object_1_1list__object__iterator.html',1,'collections_list_object']]],
-  ['list_5freal32_23',['list_real32',['../structcollections__list__real32_1_1list__real32.html',1,'collections_list_real32']]],
-  ['list_5freal32_5fiterator_24',['list_real32_iterator',['../structcollections__list__real32_1_1list__real32__iterator.html',1,'collections_list_real32']]],
-  ['list_5freal64_25',['list_real64',['../structcollections__list__real64_1_1list__real64.html',1,'collections_list_real64']]],
-  ['list_5freal64_5fiterator_26',['list_real64_iterator',['../structcollections__list__real64_1_1list__real64__iterator.html',1,'collections_list_real64']]],
-  ['list_5fstring_27',['list_string',['../structcollections__list__string_1_1list__string.html',1,'collections_list_string']]],
-  ['list_5fstring_5fiterator_28',['list_string_iterator',['../structcollections__list__string_1_1list__string__iterator.html',1,'collections_list_string']]]
+  ['known_20compiler_20issues_0',['Known Compiler Issues',['../issues.html',1,'pages']]]
 ];

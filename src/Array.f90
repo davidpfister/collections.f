@@ -64,8 +64,6 @@
 !! end do
 !! ...
 !! @endcode
-!!
-!! @ingroup group_array
 module collections_array
     use collections_iterable, only : iterable
     use collections_iterator, only : iterator

@@ -1,3 +1,6 @@
+!> @file
+!! @defgroup group_query_reverse Reverse
+!! @ingroup group_query
 module collections_query_reverse
     use collections_iterable, only : iterable
     use collections_iterator, only : iterator

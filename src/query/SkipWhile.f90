@@ -1,3 +1,6 @@
+!> @file
+!! @defgroup group_query_skipwhile SkipWhile
+!! @ingroup group_query
 module collections_query_skip_while
     use collections_iterable, only : iterable
     use collections_iterator, only : iterator

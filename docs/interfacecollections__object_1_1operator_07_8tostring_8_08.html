@@ -136,15 +136,48 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interfacecolle
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">operator(.tostring.)</div></div>
+  <div class="headertitle"><div class="title">operator(.tostring.)<div class="ingroups"><a class="el" href="group__group__object.html">Object</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="_object_8f90_source.html#l00035">35</a> of file <a class="el" href="_object_8f90_source.html">Object.f90</a>.</p>
+<div class="textblock"><p>Converts a value to its textual representation. </p>
+<p>The operator applies the same conversion rules as <a class="el" href="interfacecollections__object_1_1tostring.html" title="tostring">tostring</a>. Intrinsic values are formatted according to their intrinsic type. Values extending <a class="el" href="structcollections__object_1_1object.html" title="object">object</a> delegate to their <span class="tt">to_string</span> procedure. Values of unsupported types are represented by <span class="tt">?</span>. </p>
+
+<p class="definition">Definition at line <a class="el" href="_object_8f90_source.html#l00145">145</a> of file <a class="el" href="_object_8f90_source.html">Object.f90</a>.</p>
 </div><hr/>The documentation for this interface was generated from the following file:<ul>
 <li><a class="el" href="_object_8f90_source.html">Object.f90</a></li>
 </ul>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Methods</h2>
+<a id="a52eebc4b9e9db42515ff189d347d15e3" name="a52eebc4b9e9db42515ff189d347d15e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a52eebc4b9e9db42515ff189d347d15e3">&#9670;&#160;</a></span>object_to_string()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">character(:) function, allocatable object_to_string </td>
+          <td>(</td>
+          <td class="paramtype">class(*), intent(in)</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Converts an arbitrary value to a string. </p>
+<p>Intrinsic numeric and logical values are formatted using the formats defined by the implementation. Character values are returned directly. Values extending <a class="el" href="structcollections__object_1_1object.html" title="object">object</a> delegate to their <span class="tt">to_string</span> procedure. Values that do not match one of the supported intrinsic cases or <span class="tt">object</span> are represented by <span class="tt">?</span>.</p>
+<p>The returned string is trimmed and left-adjusted.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">value</td><td>Value to convert. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Allocatable character string containing the textual representation. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_object_8f90_source.html#l00286">286</a> of file <a class="el" href="_object_8f90_source.html">Object.f90</a>.</p>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

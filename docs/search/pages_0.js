@@ -1,8 +1,8 @@
 var searchData=
 [
-  ['a_20collection_0',['a collection',['../index.html#autotoc_md15',1,'Creating a collection'],['../index.html#autotoc_md16',1,'Iterating over a collection'],['../md__c_1_2_users_2_david_pfister_2_git_hub_2sandbox_2collections_8f_2_8dox_2articles_2quickstart.html#autotoc_md43',1,'Iterating over a collection']]],
-  ['a_20query_1',['a query',['../index.html#autotoc_md25',1,'Materializing a query'],['../md__c_1_2_users_2_david_pfister_2_git_hub_2sandbox_2collections_8f_2_8dox_2articles_2quickstart.html#autotoc_md53',1,'Materializing a query']]],
-  ['a_20sequence_2',['a sequence',['../md__c_1_2_users_2_david_pfister_2_git_hub_2sandbox_2collections_8f_2_8dox_2articles_2quickstart.html#autotoc_md47',1,'Limiting a sequence'],['../md__c_1_2_users_2_david_pfister_2_git_hub_2sandbox_2collections_8f_2_8dox_2articles_2quickstart.html#autotoc_md49',1,'Reversing a sequence']]],
+  ['a_20collection_0',['a collection',['../index.html#autotoc_md15',1,'Creating a collection'],['../index.html#autotoc_md16',1,'Iterating over a collection'],['../quickstart.html#autotoc_md42',1,'Iterating over a collection']]],
+  ['a_20query_1',['a query',['../index.html#autotoc_md25',1,'Materializing a query'],['../quickstart.html#autotoc_md52',1,'Materializing a query']]],
+  ['a_20sequence_2',['a sequence',['../quickstart.html#autotoc_md46',1,'Limiting a sequence'],['../quickstart.html#autotoc_md48',1,'Reversing a sequence']]],
   ['about_20the_20project_3',['About the Project',['../index.html#autotoc_md1',1,'']]],
   ['abstraction_4',['Common iterable abstraction',['../index.html#autotoc_md4',1,'']]],
   ['allocation_5',['gfortran: segmentation fault with arrays of strings and polymorphic allocation',['../issues.html#autotoc_md37',1,'']]],

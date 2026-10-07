@@ -1,0 +1,367 @@
+# Map
+
+`map_<K>_<V>` is a dynamically sized hash map that associates keys of type `K` with values of type `V`.
+
+A map stores at most one value for each key. Adding a key that is already present replaces its associated value. Lookup, membership testing, insertion, and removal are based on the key's hash and equality semantics.
+
+The implementation uses a hash table with separate bucket chains. Storage grows automatically as the map becomes full.
+
+## Supported types
+
+The map generator supports the following key and value types:
+
+* `int8`
+* `int16`
+* `int32`
+* `int64`
+* `real32`
+* `real64`
+* `real128`
+* `complex32`
+* `complex64`
+* `complex128`
+* `logical`
+* `string`
+* `object`
+* `equatable`
+* `any`
+
+A concrete map type combines one key type and one value type. For example:
+
+```fortran
+use collections_map_int32_real64
+
+type(map_int32_real64) :: values
+...
+```
+
+The generated module name is `collections_map_<K>_<V>` and the corresponding map type is `map_<K>_<V>`.
+
+String and polymorphic keys and values use allocatable storage internally.
+
+## Key equality and hashing
+
+A map uses both a hash and an equality comparison to identify keys.
+
+Intrinsic keys use their intrinsic equality operation. Logical keys use `.eqv.`. `any` keys use the `.equals.` operator. Object keys use the object's `get_hash()` implementation for hashing and its equality semantics for comparison. Other key types are converted to bytes and hashed with FNV-1a.
+
+The equality operation is therefore part of the key type's map semantics. Two keys can refer to the same map entry only when they have matching hashes and compare equal.
+
+## Creating a map
+
+A map can be constructed from an array of key/value pairs.
+
+The public pair type is `map_<K>_<V>_pair`:
+
+```fortran
+use collections_map_int32_real64
+
+type(map_int32_real64_pair) :: pairs(2)
+type(map_int32_real64) :: values
+
+pairs(1)%key   = 1
+pairs(1)%value = 10.0_real64
+
+pairs(2)%key   = 2
+pairs(2)%value = 20.0_real64
+
+values = map_int32_real64(pairs)
+...
+```
+
+The constructor adds each pair to the map in array order. If the input contains duplicate keys, the later pair replaces the value associated with the earlier pair because construction uses `add`.
+
+A map can also be constructed from an `iterable` whose elements are instances of the corresponding pair type:
+
+```fortran
+type(map_int32_real64) :: values
+
+values = map_int32_real64(source)
+...
+```
+
+Each iterable element must have the exact generated pair type. Otherwise construction terminates with an error.
+
+There are also selector-based constructors that derive each key from a value. These accept either an array of values or an `iterable` and a `function_selector` procedure:
+
+```fortran
+values = map_int32_real64(data, get_key)
+...
+```
+
+The selector is applied to each value to obtain its key, after which the resulting key/value pair is added to the map. The generated implementation checks that the selected key and source value have types compatible with the map's key and value types.
+
+## Adding and replacing values
+
+`add` associates a value with a key:
+
+```fortran
+call values%add(10, 3.5_real64)
+...
+```
+
+If the key is not already present, a new entry is created.
+
+If the key already exists, `add` replaces the existing value rather than creating another entry:
+
+```fortran
+call values%add(10, 3.5_real64)
+call values%add(10, 7.5_real64)
+...
+```
+
+After these calls, key `10` has the value `7.5_real64` and the map still contains one entry for that key.
+
+For polymorphic or allocatable value types, the existing stored value is deallocated before the replacement value is allocated.
+
+## Testing for a key
+
+`contains` tests whether a key is present:
+
+```fortran
+if (values%contains(10)) then
+    ! Key 10 exists.
+end if
+...
+```
+
+The operation hashes the supplied key and searches the corresponding bucket chain. It does not retrieve the associated value.
+
+## Finding a value
+
+`find` returns a pointer to the value associated with a key:
+
+```fortran
+real(real64), pointer :: value
+
+value => values%find(10)
+
+if (associated(value)) then
+    print *, value
+end if
+...
+```
+
+If the key is present, the pointer aliases the value stored in the map. If the key is absent, the returned pointer is null.
+
+This makes `find` useful when the caller needs direct access to the stored value rather than a copy.
+
+For polymorphic values, the returned pointer retains the polymorphic nature of the stored value.
+
+## Getting a value
+
+`get` returns the value associated with a key:
+
+```fortran
+real(real64), allocatable :: value
+
+value = values%get(10)
+...
+```
+
+If the key is present, the returned value is copied from the map. For polymorphic and allocatable value types, the returned value is allocated from the stored value.
+
+If the key is absent, the result remains unallocated. This allows absence to be detected with `allocated` for allocatable result types.
+
+For intrinsic value types, the result is an ordinary value and therefore does not provide an explicit presence indicator. In such cases, use `contains` or `find` when absence must be distinguished from a legitimate value.
+
+## Removing entries
+
+`remove` removes the entry associated with a key:
+
+```fortran
+call values%remove(10)
+...
+```
+
+If the key exists, the corresponding bucket chain is updated and the entry is released.
+
+If the key does not exist, the map is left unchanged. No error is raised for an absent key.
+
+Removing an entry also releases any allocatable key or value storage associated with it.
+
+## Size, capacity, and state
+
+`size` returns the number of entries currently stored:
+
+```fortran
+n = values%size()
+...
+```
+
+`is_empty` reports whether the map contains no entries:
+
+```fortran
+if (values%is_empty()) then
+    ! No entries are stored.
+end if
+...
+```
+
+`capacity` reports the number of item slots allocated by the hash table:
+
+```fortran
+n = values%capacity()
+...
+```
+
+An unallocated map has capacity zero. The first insertion allocates eight item slots and eight buckets. When the item storage becomes full, capacity is doubled.
+
+Capacity is therefore an implementation-level storage measure rather than the number of entries. A map can have a nonzero capacity while containing zero entries.
+
+## Clearing a map
+
+`clear` removes all entries:
+
+```fortran
+call values%clear()
+...
+```
+
+Afterward, `size()` returns zero and `is_empty()` returns `.true.`.
+
+The allocated item and bucket arrays are retained. The bucket array is reset, while occupied entries are released. This allows the map to be reused without immediately reallocating its storage.
+
+## Iteration
+
+A map is an `iterable` and provides an iterator through `get_iterator`.
+
+```fortran
+class(iterator), allocatable :: it
+
+it = values%get_iterator()
+
+do while (it%move_next())
+    select type (pair => it%current)
+    type is (map_int32_real64_pair)
+        print *, pair%key, pair%value
+    end select
+end do
+...
+```
+
+The iterator's `current` refers to a stored `map_<K>_<V>_pair`.
+
+Iteration scans the map's item storage and skips unused slots. The traversal order is therefore the current internal slot order, not insertion order and not sorted key order. Because growth reorganizes the bucket chains, callers should not depend on iteration order.
+
+Calling `reset` returns the iterator to the beginning of the map's current item storage.
+
+## Working with stored values
+
+The map provides two different lookup semantics.
+
+`find` returns a pointer into the map:
+
+```fortran
+real(real64), pointer :: value
+
+value => values%find(10)
+
+if (associated(value)) then
+    value = 42.0_real64
+end if
+...
+```
+
+Assigning through this pointer modifies the value stored in the map.
+
+`get` instead returns a copy:
+
+```fortran
+real(real64), allocatable :: value
+
+value = values%get(10)
+...
+```
+
+Modifying `value` after this operation does not provide access to the map entry.
+
+This distinction is particularly important for polymorphic and allocatable values.
+
+## Internal organization
+
+The map uses two related arrays.
+
+The item array stores key/value pairs together with:
+
+* the key's hash,
+* a link to the next entry in the same bucket chain,
+* an occupancy flag.
+
+The bucket array stores the first item index for each hash bucket.
+
+A lookup computes the key's hash, maps it to a bucket, and follows the linked chain until it finds a matching hash and equal key.
+
+When the map grows, both the item array and bucket array are replaced by arrays with twice the previous capacity. Existing entries are moved and their bucket links are rebuilt for the new bucket count.
+
+## Complexity
+
+The implementation is a hash table, so the expected complexity of the principal operations is:
+
+| Operation  | Expected complexity             |
+| ---------- | ------------------------------- |
+| `add`      | O(1) average, O(n) when growing |
+| `remove`   | O(1) average                    |
+| `contains` | O(1) average                    |
+| `find`     | O(1) average                    |
+| `get`      | O(1) average                    |
+| `clear`    | O(n)                            |
+| `size`     | O(1)                            |
+| `is_empty` | O(1)                            |
+| `capacity` | O(1)                            |
+| iteration  | O(n)                            |
+
+These are expected hash-table costs based on the current implementation, not formal worst-case guarantees. Hash collisions can cause individual lookups to traverse a bucket chain.
+
+## Typical usage
+
+A map is useful when values are naturally identified by keys:
+
+```fortran
+use, intrinsic :: iso_fortran_env, only: real64
+use collections_map_int32_real64
+
+type(map_int32_real64) :: temperatures
+
+call temperatures%add(101, 20.5_real64)
+call temperatures%add(102, 21.2_real64)
+call temperatures%add(103, 19.8_real64)
+
+if (temperatures%contains(102)) then
+    print *, temperatures%get(102)
+end if
+...
+```
+
+A map can also be updated through a pointer returned by `find`:
+
+```fortran
+real(real64), pointer :: temperature
+
+temperature => temperatures%find(102)
+
+if (associated(temperature)) then
+    temperature = temperature + 1.0_real64
+end if
+...
+```
+
+For string keys, the corresponding generated map provides the same API:
+
+```fortran
+use collections_map_string_real64
+
+type(map_string_real64) :: scores
+
+call scores%add("alice", 10.0_real64)
+call scores%add("bob",   12.5_real64)
+...
+```
+
+## Related types
+
+`map_<K>_<V>` extends `iterable` and exposes a corresponding `map_<K>_<V>_iterator`, which extends the common `iterator` abstraction.
+
+The public `map_<K>_<V>_pair` type represents the key/value elements produced by map iteration and accepted by the array constructor.
+
+A map is the appropriate container when lookup is driven by a key. `list_<T>` is more appropriate when positional access and sequence order are primary, while `set_<T>` is appropriate when only unique values rather than key/value associations are required.

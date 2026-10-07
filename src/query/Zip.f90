@@ -1,3 +1,6 @@
+!> @file
+!! @defgroup group_query_zip Zip
+!! @ingroup group_query
 module collections_query_zip
     use collections_iterator, only : iterator
     use collections_iterable, only : iterable

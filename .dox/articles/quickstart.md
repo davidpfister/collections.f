@@ -20,6 +20,7 @@ program quickstart
     numbers = list_int32([1_i4, 2_i4, 3_i4, 4_i4, 5_i4])
 
 end program
+...
 ```
 
 The concrete collection type determines the type of its elements. The same pattern is available for the supported intrinsic types and the other collection types.
@@ -41,6 +42,7 @@ do while (it%move_next())
         print *, value
     end select
 end do
+...
 ```
 
 The iterator exposes its current element through the polymorphic `current` component.
@@ -59,6 +61,7 @@ use collections_query_where
 class(iterable), allocatable :: query
 
 query = numbers .where. (predicate(is_even))
+...
 ```
 
 The predicate is an ordinary Fortran procedure:
@@ -74,6 +77,7 @@ logical function is_even(value)
         is_even = .false.
     end select
 end function
+...
 ```
 
 The result is itself an `iterable`, so it can be passed to another query.
@@ -88,6 +92,7 @@ For example, the following query doubles every value:
 use collections_query_select
 
 query = numbers .select. (selector(double_value))
+...
 ```
 
 with:
@@ -104,6 +109,7 @@ function double_value(value) result(result)
         error stop "Unexpected value type"
     end select
 end function
+...
 ```
 
 The selector can also change the element type. Queries are therefore not restricted to transforming a collection into another collection of the same type.
@@ -115,18 +121,21 @@ The main strength of the query API is that operations can be chained.
 For example:
 
 ```fortran
-query = numbers &
+query = (numbers) &
     .where. (predicate(is_even)) &
     .select. (selector(double_value))
+...
 ```
 
 This represents the sequence:
 
 ```text
 1  2  3  4  5
-   ↓
+   |
+   v
 2     4
-   ↓
+   |
+   v
 4     8
 ```
 
@@ -138,12 +147,14 @@ Each query produces another iterable, which can be used directly as the source o
 
 ```fortran
 query = numbers .skip. 2
+...
 ```
 
 skips the first two elements.
 
 ```fortran
 query = numbers .take. 3
+...
 ```
 
 takes the first three elements.
@@ -151,19 +162,22 @@ takes the first three elements.
 They can be combined:
 
 ```fortran
-query = numbers .skip. 1 .take. 3
+query = (numbers) .skip. 1 .take. 3
+...
 ```
 
 The corresponding `skip_while` and `take_while` operations use a predicate instead of a fixed number of elements:
 
 ```fortran
-query = numbers .skipwhile. (predicate(is_small))
+query = (numbers) .skipwhile. (predicate(is_small))
+...
 ```
 
 and:
 
 ```fortran
-query = numbers .takewhile. (predicate(is_small))
+query = (numbers) .takewhile. (predicate(is_small))
+...
 ```
 
 ## Removing duplicates
@@ -171,13 +185,14 @@ query = numbers .takewhile. (predicate(is_small))
 `distinct` removes duplicate values while preserving the first occurrence:
 
 ```fortran
-query = numbers .distinct.
+query = .distinct. numbers
+...
 ```
 
 It is a unary operator, so it can also participate directly in a query chain:
 
 ```fortran
-query = numbers .where. (predicate(is_positive)) .distinct.
+query = .distinct. ((numbers) .where. (predicate(is_positive)))
 ```
 
 ## Reversing a sequence
@@ -185,13 +200,13 @@ query = numbers .where. (predicate(is_positive)) .distinct.
 `reverse` produces the elements in reverse order:
 
 ```fortran
-query = numbers .reverse.
+query = .reverse. (numbers)
 ```
 
 It can also be combined with other operations:
 
 ```fortran
-query = numbers .where. (predicate(is_even)) .reverse.
+query = .reverse. ((numbers) .where. (predicate(is_even)))
 ```
 
 ## Concatenating sequences
@@ -199,7 +214,8 @@ query = numbers .where. (predicate(is_even)) .reverse.
 `concat` combines two sequences:
 
 ```fortran
-query = first .concat. second
+query = (first) .concat. (second)
+...
 ```
 
 The resulting sequence contains all elements from `first`, followed by all elements from `second`.
@@ -215,12 +231,14 @@ Given:
 ```fortran
 integer(i4) :: first(3)  = [1_i4, 2_i4, 3_i4]
 integer(i4) :: second(3) = [10_i4, 20_i4, 30_i4]
+...
 ```
 
 use:
 
 ```fortran
 query = .zip. tuple(first, second)
+...
 ```
 
 The resulting sequence contains:
@@ -237,6 +255,7 @@ A `zip_selector` can instead produce a value from each pair:
 
 ```fortran
 query = (tuple(first, second)) .zip. (zip_selector(add_values))
+...
 ```
 
 For example, `add_values` produces:
@@ -258,7 +277,7 @@ The iterable abstraction provides terminal operations such as:
 ```fortran
 count()
 is_empty()
-contains(value)
+include(value)
 any()
 all(predicate)
 none(predicate)
@@ -274,24 +293,28 @@ min()
 max()
 average()
 reduce(reducer)
+...
 ```
 
 For example:
 
 ```fortran
 n = query%count()
+...
 ```
 
 or:
 
 ```fortran
 total = query%sum()
+...
 ```
 
 Predicates can be used for tests such as:
 
 ```fortran
 has_even = query%any(predicate(is_even))
+...
 ```
 
 while `all` and `none` test whether all or no elements satisfy a predicate.
@@ -308,6 +331,7 @@ For example:
 type(list_int32) :: result
 
 result = list_int32(query)
+...
 ```
 
 This materializes the query into a `list_int32`.
@@ -318,6 +342,7 @@ The same construction mechanism can be used with the other concrete collections:
 type(set_int32) :: result
 
 result = set_int32(query)
+...
 ```
 
 and:
@@ -326,12 +351,14 @@ and:
 type(stack_int32) :: result
 
 result = stack_int32(query)
+...
 ```
 
 Collections can also be constructed directly from arrays:
 
 ```fortran
 result = list_int32([1_i4, 2_i4, 3_i4])
+...
 ```
 
 This gives a convenient boundary between query processing and ordinary collection manipulation.
@@ -344,6 +371,7 @@ A tuple can contain between two and eight elements:
 
 ```fortran
 query = .zip. tuple(first, second)
+...
 ```
 
 The elements can be retrieved by position:
@@ -353,6 +381,7 @@ select type (value => tuple_value%get(1))
 type is (integer(i4))
     print *, value
 end select
+...
 ```
 
 `at(index)` can be used when a pointer to the tuple element is required.
@@ -368,12 +397,13 @@ class(iterable), allocatable :: query
 type(list_int32) :: result
 
 result = list_int32( &
-    numbers &
+    (numbers) &
         .where.  (predicate(is_even)) &
         .select. (selector(double_value)) &
         .skip.   1 &
         .take.   2 &
 )
+...
 ```
 
 The important idea is that every intermediate query is an `iterable`. Queries can consequently be composed without having to materialize each intermediate result into a concrete collection.

@@ -136,12 +136,23 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interfacecolle
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">function_reducer</div></div>
+  <div class="headertitle"><div class="title">function_reducer<div class="ingroups"><a class="el" href="group__group__common.html">Common Utilities</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="_common_8f90_source.html#l00027">27</a> of file <a class="el" href="_common_8f90_source.html">Common.f90</a>.</p>
+<div class="textblock"><p>Abstract interface for a reducer callback. </p>
+<p>A reducer combines two values into a single result. The result is allocatable and polymorphic, allowing the callback to return a value whose dynamic type is selected by the implementation.</p>
+<p>Callers provide procedures matching this interface and wrap them in a <span class="tt">reducer</span> value.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">first</td><td>First value supplied to the reducer.</td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">second</td><td>Second value supplied to the reducer.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>An allocated polymorphic result containing the combined value. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_common_8f90_source.html#l00188">188</a> of file <a class="el" href="_common_8f90_source.html">Common.f90</a>.</p>
 </div><hr/>The documentation for this interface was generated from the following file:<ul>
 <li><a class="el" href="_common_8f90_source.html">Common.f90</a></li>
 </ul>

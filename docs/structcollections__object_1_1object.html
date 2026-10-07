@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structcollecti
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">object<span class="mlabels"><span class="mlabel abstract">abstract</span></span></div></div>
+  <div class="headertitle"><div class="title">object<span class="mlabels"><span class="mlabel abstract">abstract</span></span><div class="ingroups"><a class="el" href="group__group__object.html">Object</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -144,11 +144,73 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structcollecti
 
 <p>Inherited by <a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>, and <a class="el" href="structcollections__tuple_1_1tuple.html">tuple</a>.</p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="_object_8f90_source.html#l00012">12</a> of file <a class="el" href="_object_8f90_source.html">Object.f90</a>.</p>
+<div class="textblock"><p>Abstract base type for objects with textual and hash representations. </p>
+<p>The <span class="tt">object</span> type defines the common protocol used by library objects. A concrete object must provide a textual representation through object::to_string and a hash value through object::get_hash.</p>
+<p>The type also provides formatted I/O through the Fortran <span class="tt">DT</span>-style formatted output mechanism. Formatted output delegates to object::to_string.</p>
+<p>The type extends <a class="el" href="structcollections__equatable_1_1equatable.html" title="equatable">equatable</a>, so concrete objects also participate in the library's equality abstraction. </p>
+
+<p class="definition">Definition at line <a class="el" href="_object_8f90_source.html#l00094">94</a> of file <a class="el" href="_object_8f90_source.html">Object.f90</a>.</p>
 </div><hr/>The documentation for this type was generated from the following file:<ul>
 <li><a class="el" href="_object_8f90_source.html">Object.f90</a></li>
 </ul>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Methods</h2>
+<a id="a7b60f03a35aaa9b1e315eaccb3cd333c" name="a7b60f03a35aaa9b1e315eaccb3cd333c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b60f03a35aaa9b1e315eaccb3cd333c">&#9670;&#160;</a></span>formatted()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">formatted </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__object_1_1object.html">object</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>unit</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">character(*), intent(in)</td>          <td class="paramname"><span class="paramname"><em>iotype</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, dimension(:), intent(in)</td>          <td class="paramname"><span class="paramname"><em>v_list</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(out)</td>          <td class="paramname"><span class="paramname"><em>iostat</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">character(*), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>iomsg</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Writes an object using its textual representation. </p>
+<p>This is the implementation behind the <span class="tt">write(formatted)</span> binding of <a class="el" href="structcollections__object_1_1object.html" title="object">object</a>. It obtains the string returned by object::to_string and writes it to the supplied unit.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Object to write. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">unit</td><td>Fortran I/O unit receiving the representation. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">iotype</td><td>I/O edit descriptor supplied by the formatted I/O framework. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">v_list</td><td>I/O control values supplied by the formatted I/O framework. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">iostat</td><td>I/O status returned by the write operation. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">iomsg</td><td>I/O message associated with the write operation. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="_object_8f90_source.html#l00099">99</a> of file <a class="el" href="_object_8f90_source.html">Object.f90</a>.</p>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

@@ -1,3 +1,6 @@
+!> @file
+!! @defgroup group_query_where Where
+!! @ingroup group_query
 module collections_query_where
     use collections_iterable, only : iterable
     use collections_iterator, only : iterator

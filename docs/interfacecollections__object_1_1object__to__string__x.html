@@ -136,12 +136,21 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interfacecolle
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">object_to_string_x</div></div>
+  <div class="headertitle"><div class="title">object_to_string_x<div class="ingroups"><a class="el" href="group__group__object.html">Object</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="_object_8f90_source.html#l00021">21</a> of file <a class="el" href="_object_8f90_source.html">Object.f90</a>.</p>
+<div class="textblock"><p>Returns the textual representation of the object. </p>
+<p>Concrete object types implement this deferred procedure to provide their canonical textual representation.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Object whose textual representation is requested. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Allocatable character string containing the representation. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_object_8f90_source.html#l00112">112</a> of file <a class="el" href="_object_8f90_source.html">Object.f90</a>.</p>
 </div><hr/>The documentation for this interface was generated from the following file:<ul>
 <li><a class="el" href="_object_8f90_source.html">Object.f90</a></li>
 </ul>

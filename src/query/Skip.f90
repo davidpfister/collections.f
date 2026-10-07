@@ -1,3 +1,6 @@
+!> @file
+!! @defgroup group_query_skip Skip
+!! @ingroup group_query
 module collections_query_skip
     use collections_iterable, only : iterable
     use collections_iterator, only : iterator

@@ -1,3 +1,6 @@
+!> @file
+!! @defgroup group_query_source Source
+!! @ingroup group_query
 module collections_query_source
     use collections_iterable, only : iterable
     use collections_array

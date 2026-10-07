@@ -136,15 +136,47 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interfacecolle
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">operator(.hash.)</div></div>
+  <div class="headertitle"><div class="title">operator(.hash.)<div class="ingroups"><a class="el" href="group__group__object.html">Object</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="_object_8f90_source.html#l00039">39</a> of file <a class="el" href="_object_8f90_source.html">Object.f90</a>.</p>
+<div class="textblock"><p>Computes the hash value of a value. </p>
+<p>The operator applies the same hashing rules as <a class="el" href="interfacecollections__object_1_1hash.html" title="hash">hash</a>. Objects that extend <a class="el" href="structcollections__object_1_1object.html" title="object">object</a> delegate hashing to their <span class="tt">get_hash</span> procedure. Other values are converted to bytes and hashed with <a class="el" href="group__group__object.html#ga567e19082c9dd8e79992e7c0ec8f2809" title="fnv1a">fnv1a</a>. </p>
+
+<p class="definition">Definition at line <a class="el" href="_object_8f90_source.html#l00156">156</a> of file <a class="el" href="_object_8f90_source.html">Object.f90</a>.</p>
 </div><hr/>The documentation for this interface was generated from the following file:<ul>
 <li><a class="el" href="_object_8f90_source.html">Object.f90</a></li>
 </ul>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Methods</h2>
+<a id="a91ba88c3ff14d2b9206120584e0b08a8" name="a91ba88c3ff14d2b9206120584e0b08a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91ba88c3ff14d2b9206120584e0b08a8">&#9670;&#160;</a></span>object_get_hash()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer(i8) function object_get_hash </td>
+          <td>(</td>
+          <td class="paramtype">class(*), intent(in)</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the hash value associated with a value. </p>
+<p>Values extending <a class="el" href="structcollections__object_1_1object.html" title="object">object</a> use their type-bound object::get_hash procedure. Other values are converted to their storage representation with <a class="el" href="group__group__object.html#ga3b78d5f78790d4704e2c957758654f5c" title="to_bytes">to_bytes</a> and that representation is hashed with <a class="el" href="group__group__object.html#ga567e19082c9dd8e79992e7c0ec8f2809" title="fnv1a">fnv1a</a>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">value</td><td>Value to hash. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>64-bit hash value. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_object_8f90_source.html#l00324">324</a> of file <a class="el" href="_object_8f90_source.html">Object.f90</a>.</p>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

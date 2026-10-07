@@ -33,7 +33,6 @@
 !!     call process(it%current)
 !! end do
 !! @endcode
-
 module collections_iterator
     implicit none; private
 

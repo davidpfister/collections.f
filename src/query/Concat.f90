@@ -1,3 +1,6 @@
+!> @file
+!! @defgroup group_query_concat Concat
+!! @ingroup group_query
 module collections_query_concat
     use collections_iterable, only : iterable
     use collections_iterator, only : iterator

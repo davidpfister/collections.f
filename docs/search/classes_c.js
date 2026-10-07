@@ -1,29 +1,5 @@
 var searchData=
 [
-  ['queue_5fany_0',['queue_any',['../structcollections__queue__any_1_1queue__any.html',1,'collections_queue_any']]],
-  ['queue_5fany_5fiterator_1',['queue_any_iterator',['../structcollections__queue__any_1_1queue__any__iterator.html',1,'collections_queue_any']]],
-  ['queue_5fcomplex32_2',['queue_complex32',['../structcollections__queue__complex32_1_1queue__complex32.html',1,'collections_queue_complex32']]],
-  ['queue_5fcomplex32_5fiterator_3',['queue_complex32_iterator',['../structcollections__queue__complex32_1_1queue__complex32__iterator.html',1,'collections_queue_complex32']]],
-  ['queue_5fcomplex64_4',['queue_complex64',['../structcollections__queue__complex64_1_1queue__complex64.html',1,'collections_queue_complex64']]],
-  ['queue_5fcomplex64_5fiterator_5',['queue_complex64_iterator',['../structcollections__queue__complex64_1_1queue__complex64__iterator.html',1,'collections_queue_complex64']]],
-  ['queue_5fequatable_6',['queue_equatable',['../structcollections__queue__equatable_1_1queue__equatable.html',1,'collections_queue_equatable']]],
-  ['queue_5fequatable_5fiterator_7',['queue_equatable_iterator',['../structcollections__queue__equatable_1_1queue__equatable__iterator.html',1,'collections_queue_equatable']]],
-  ['queue_5fint16_8',['queue_int16',['../structcollections__queue__int16_1_1queue__int16.html',1,'collections_queue_int16']]],
-  ['queue_5fint16_5fiterator_9',['queue_int16_iterator',['../structcollections__queue__int16_1_1queue__int16__iterator.html',1,'collections_queue_int16']]],
-  ['queue_5fint32_10',['queue_int32',['../structcollections__queue__int32_1_1queue__int32.html',1,'collections_queue_int32']]],
-  ['queue_5fint32_5fiterator_11',['queue_int32_iterator',['../structcollections__queue__int32_1_1queue__int32__iterator.html',1,'collections_queue_int32']]],
-  ['queue_5fint64_12',['queue_int64',['../structcollections__queue__int64_1_1queue__int64.html',1,'collections_queue_int64']]],
-  ['queue_5fint64_5fiterator_13',['queue_int64_iterator',['../structcollections__queue__int64_1_1queue__int64__iterator.html',1,'collections_queue_int64']]],
-  ['queue_5fint8_14',['queue_int8',['../structcollections__queue__int8_1_1queue__int8.html',1,'collections_queue_int8']]],
-  ['queue_5fint8_5fiterator_15',['queue_int8_iterator',['../structcollections__queue__int8_1_1queue__int8__iterator.html',1,'collections_queue_int8']]],
-  ['queue_5flogical_16',['queue_logical',['../structcollections__queue__logical_1_1queue__logical.html',1,'collections_queue_logical']]],
-  ['queue_5flogical_5fiterator_17',['queue_logical_iterator',['../structcollections__queue__logical_1_1queue__logical__iterator.html',1,'collections_queue_logical']]],
-  ['queue_5fobject_18',['queue_object',['../structcollections__queue__object_1_1queue__object.html',1,'collections_queue_object']]],
-  ['queue_5fobject_5fiterator_19',['queue_object_iterator',['../structcollections__queue__object_1_1queue__object__iterator.html',1,'collections_queue_object']]],
-  ['queue_5freal32_20',['queue_real32',['../structcollections__queue__real32_1_1queue__real32.html',1,'collections_queue_real32']]],
-  ['queue_5freal32_5fiterator_21',['queue_real32_iterator',['../structcollections__queue__real32_1_1queue__real32__iterator.html',1,'collections_queue_real32']]],
-  ['queue_5freal64_22',['queue_real64',['../structcollections__queue__real64_1_1queue__real64.html',1,'collections_queue_real64']]],
-  ['queue_5freal64_5fiterator_23',['queue_real64_iterator',['../structcollections__queue__real64_1_1queue__real64__iterator.html',1,'collections_queue_real64']]],
-  ['queue_5fstring_24',['queue_string',['../structcollections__queue__string_1_1queue__string.html',1,'collections_queue_string']]],
-  ['queue_5fstring_5fiterator_25',['queue_string_iterator',['../structcollections__queue__string_1_1queue__string__iterator.html',1,'collections_queue_string']]]
+  ['reducer_0',['reducer',['../structcollections__common_1_1reducer.html',1,'collections_common']]],
+  ['reverse_1',['reverse',['../interfacecollections__query__reverse_1_1reverse.html',1,'collections_query_reverse']]]
 ];

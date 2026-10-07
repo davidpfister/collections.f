@@ -68,22 +68,6 @@ var NAVTREE =
       [ "License", "index.html#autotoc_md35", null ]
     ] ],
     [ "Documentation", "pages.html", "pages" ],
-    [ "Quickstart Guide", "md__c_1_2_users_2_david_pfister_2_git_hub_2sandbox_2collections_8f_2_8dox_2articles_2quickstart.html", [
-      [ "Your first collection", "md__c_1_2_users_2_david_pfister_2_git_hub_2sandbox_2collections_8f_2_8dox_2articles_2quickstart.html#autotoc_md42", null ],
-      [ "Iterating over a collection", "md__c_1_2_users_2_david_pfister_2_git_hub_2sandbox_2collections_8f_2_8dox_2articles_2quickstart.html#autotoc_md43", null ],
-      [ "Filtering with <span class=\"tt\">where</span>", "md__c_1_2_users_2_david_pfister_2_git_hub_2sandbox_2collections_8f_2_8dox_2articles_2quickstart.html#autotoc_md44", null ],
-      [ "Transforming elements with <span class=\"tt\">select</span>", "md__c_1_2_users_2_david_pfister_2_git_hub_2sandbox_2collections_8f_2_8dox_2articles_2quickstart.html#autotoc_md45", null ],
-      [ "Chaining queries", "md__c_1_2_users_2_david_pfister_2_git_hub_2sandbox_2collections_8f_2_8dox_2articles_2quickstart.html#autotoc_md46", null ],
-      [ "Limiting a sequence", "md__c_1_2_users_2_david_pfister_2_git_hub_2sandbox_2collections_8f_2_8dox_2articles_2quickstart.html#autotoc_md47", null ],
-      [ "Removing duplicates", "md__c_1_2_users_2_david_pfister_2_git_hub_2sandbox_2collections_8f_2_8dox_2articles_2quickstart.html#autotoc_md48", null ],
-      [ "Reversing a sequence", "md__c_1_2_users_2_david_pfister_2_git_hub_2sandbox_2collections_8f_2_8dox_2articles_2quickstart.html#autotoc_md49", null ],
-      [ "Concatenating sequences", "md__c_1_2_users_2_david_pfister_2_git_hub_2sandbox_2collections_8f_2_8dox_2articles_2quickstart.html#autotoc_md50", null ],
-      [ "Combining two sequences with <span class=\"tt\">zip</span>", "md__c_1_2_users_2_david_pfister_2_git_hub_2sandbox_2collections_8f_2_8dox_2articles_2quickstart.html#autotoc_md51", null ],
-      [ "Terminal operations", "md__c_1_2_users_2_david_pfister_2_git_hub_2sandbox_2collections_8f_2_8dox_2articles_2quickstart.html#autotoc_md52", null ],
-      [ "Materializing a query", "md__c_1_2_users_2_david_pfister_2_git_hub_2sandbox_2collections_8f_2_8dox_2articles_2quickstart.html#autotoc_md53", null ],
-      [ "Working with tuples", "md__c_1_2_users_2_david_pfister_2_git_hub_2sandbox_2collections_8f_2_8dox_2articles_2quickstart.html#autotoc_md54", null ],
-      [ "Putting it together", "md__c_1_2_users_2_david_pfister_2_git_hub_2sandbox_2collections_8f_2_8dox_2articles_2quickstart.html#autotoc_md55", null ]
-    ] ],
     [ "API", "topics.html", "topics" ],
     [ "Files", "files.html", "files" ]
   ] ]
