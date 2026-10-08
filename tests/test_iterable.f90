@@ -283,7 +283,7 @@ TESTPROGRAM(test_iterable_terminal_operations)
             class(*), allocatable :: value
 
             query = array(values)
-            value = query%first_or_default()
+            call query%first_or_default(value)
 
             EXPECT_TRUE(allocated(value))
 
@@ -302,7 +302,7 @@ TESTPROGRAM(test_iterable_terminal_operations)
             class(*), allocatable :: value
 
             query = array(values)
-            value = query%first_or_default()
+            call query%first_or_default(value)
 
             EXPECT_FALSE(allocated(value))
         END_TEST
@@ -314,7 +314,7 @@ TESTPROGRAM(test_iterable_terminal_operations)
             class(*), allocatable :: value
 
             query = array(values)
-            value = query%last_or_default()
+            call query%last_or_default(value)
 
             EXPECT_TRUE(allocated(value))
 
@@ -333,7 +333,7 @@ TESTPROGRAM(test_iterable_terminal_operations)
             class(*), allocatable :: value
 
             query = array(values)
-            value = query%last_or_default()
+            call query%last_or_default(value)
 
             EXPECT_FALSE(allocated(value))
         END_TEST
@@ -345,7 +345,7 @@ TESTPROGRAM(test_iterable_terminal_operations)
             class(*), allocatable :: value
 
             query = array(values)
-            value = query%single_or_default()
+            call query%single_or_default(value)
 
             EXPECT_TRUE(allocated(value))
 
@@ -364,7 +364,7 @@ TESTPROGRAM(test_iterable_terminal_operations)
             class(*), allocatable :: value
 
             query = array(values)
-            value = query%single_or_default()
+            call query%single_or_default(value)
 
             EXPECT_FALSE(allocated(value))
         END_TEST

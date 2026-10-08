@@ -8,7 +8,7 @@
         "name": "(gdb) Fortran",
         "type": "cppdbg",
         "request": "launch",
-        "program": "${workspaceFolder}/build/gfortran_8E71B93CC8EA85D0/test/test_stack.exe",
+        "program": "${workspaceFolder}/build/gfortran_8E71B93CC8EA85D0/test/test_iterable.exe",
         "args": [""], // Possible input args for a.out
         "stopAtEntry": false,
         "cwd": "${workspaceFolder}",

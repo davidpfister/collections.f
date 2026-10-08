@@ -423,22 +423,22 @@ contains
         end do
     end function
 
-    function iterable_first_or_default(this) result(value)
-        class(iterable), intent(in) :: this
-        class(*), allocatable :: value
+    subroutine iterable_first_or_default(this, value)
+        class(iterable), intent(in)             :: this
+        class(*), allocatable, intent(inout)    :: value
         !private
         class(iterator), allocatable :: it
 
         it = this%get_iterator()
-
         if (it%move_next()) then
+            if (allocated(value)) deallocate(value)
             allocate(value, source=it%current)
         end if
-    end function
+    end subroutine
 
-    function iterable_last_or_default(this) result(value)
-        class(iterable), intent(in) :: this
-        class(*), allocatable :: value
+    subroutine iterable_last_or_default(this, value)
+        class(iterable), intent(in)             :: this
+        class(*), allocatable, intent(inout)    :: value
         !private
         class(iterator), allocatable :: it
         integer :: count, i
@@ -453,12 +453,13 @@ contains
             next = it%move_next()
             i = i + 1
         end do
+        if (allocated(value)) deallocate(value)
         allocate(value, source=it%current)
-    end function
+    end subroutine
 
-    function iterable_single_or_default(this) result(value)
-        class(iterable), intent(in) :: this
-        class(*), allocatable :: value
+    subroutine iterable_single_or_default(this, value)
+        class(iterable), intent(in)             :: this
+        class(*), allocatable, intent(inout)    :: value
         !private
         class(iterator), allocatable :: it
 
@@ -466,36 +467,37 @@ contains
 
         if (.not. it%move_next()) return
 
+        if (allocated(value)) deallocate(value)
         allocate(value, source=it%current)
         if (it%move_next()) then
             error stop 'iterable%single_or_default: sequence contains more than one element'
         end if
-    end function
+    end subroutine
 
-    function iterable_single_or_default_predicate(this, p) result(value)
-        class(iterable), intent(in) :: this
-        type(predicate), intent(in) :: p
-        class(*), allocatable :: value
+    subroutine iterable_single_or_default_predicate(this, p, value)
+        class(iterable), intent(in)             :: this
+        type(predicate), intent(in)             :: p
+        class(*), allocatable, intent(inout)    :: value
         !private
         class(iterator), allocatable :: it
 
         it = this%get_iterator()
 
-        it = this%get_iterator()
         do while (it%move_next())
             if (p%apply(it%current)) then
                 if (allocated(value)) then
                     error stop 'iterable%single_or_default: sequence contains more than one element'
                 end if
+                if (allocated(value)) deallocate(value)
                 allocate(value, source=it%current)
             end if
         end do
-    end function
+    end subroutine
 
-    function iterable_single_or_default_function_predicate(this, f) result(value)
-        class(iterable), intent(in)     :: this
-        procedure(function_predicate)   :: f
-        class(*), allocatable :: value
+    subroutine iterable_single_or_default_function_predicate(this, f, value)
+        class(iterable), intent(in)             :: this
+        procedure(function_predicate)           :: f
+        class(*), allocatable, intent(inout)    :: value
         !private
         class(iterator), allocatable :: it
 
@@ -506,10 +508,11 @@ contains
                 if (allocated(value)) then
                     error stop 'iterable%single_or_default: sequence contains more than one element'
                 end if
+                if (allocated(value)) deallocate(value)
                 allocate(value, source=it%current)
             end if
         end do
-    end function
+    end subroutine
 
     subroutine iterable_sum(this, res)
         class(iterable), intent(in) :: this
