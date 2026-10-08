@@ -107,9 +107,19 @@ source-dir = "tests"
 main = "test_tuple.f90"
 
 [[test]]
+name = "test_zip"
+source-dir = "tests"
+main = "test_zip.f90"
+
+[[test]]
 name = "test_integration"
 source-dir = "tests"
 main = "test_integration.f90"
+
+[[test]]
+name = "test_iterable"
+source-dir = "tests"
+main = "test_iterable.f90"
 
 [extra.fortitude.check]
 select = ["C", "E", "S"]
