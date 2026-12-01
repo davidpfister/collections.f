@@ -140,7 +140,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interfacecolle
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
-<div class="textblock"><p>This interface defines the equality contract required by the <span class="tt">equatable</span> base type. Implementations receive two polymorphic instances of the same <span class="tt">equatable</span> hierarchy and determine whether they represent the same value. </p>
+<div class="textblock"><p>Determines whether two equatable values are equal. </p>
+<p>Every type extending <span class="tt">equatable</span> implements this deferred procedure. It is the single place where a type defines its notion of equality; the <span class="tt">==</span>, <span class="tt">/=</span> and <span class="tt">.equals.</span> operators, as well as collections such as sets, maps and <span class="tt">.distinct.</span> queries, all rely on it.</p>
+<p>The right-hand operand is declared as <span class="tt">class(equatable)</span>, so an implementation typically uses <span class="tt">select type</span> and returns <span class="tt">.false.</span> when <span class="tt">rhs</span> is not of a compatible type. Implementations should define an equivalence relation (reflexive, symmetric and transitive).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">lhs</td><td>Left-hand value.</td></tr>
@@ -150,7 +152,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interfacecolle
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">.true.</span> when the values are equal; <span class="tt">.false.</span> otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_equatable_8f90_source.html#l00154">154</a> of file <a class="el" href="_equatable_8f90_source.html">Equatable.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_equatable_8f90_source.html#l00165">165</a> of file <a class="el" href="_equatable_8f90_source.html">Equatable.f90</a>.</p>
 </div><hr/>The documentation for this interface was generated from the following file:<ul>
 <li><a class="el" href="_equatable_8f90_source.html">Equatable.f90</a></li>
 </ul>

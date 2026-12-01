@@ -139,7 +139,28 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group__group__
   <div class="headertitle"><div class="title">SkipWhile <div class="ingroups"><a class="el" href="group__group__query.html">Query</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"></div></div><!-- contents -->
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
+<div class="textblock"><p>Bypasses the leading elements of a sequence that satisfy a predicate. </p>
+<p><span class="tt">.skipwhile.</span> discards elements from the start of its source as long as a <span class="tt">predicate</span> returns <span class="tt">.true.</span>. The first element for which the predicate returns <span class="tt">.false.</span> is produced, followed by every remaining element.</p>
+<p>Unlike <span class="tt">.where.</span>, the predicate is only consulted for the leading elements: once it has returned <span class="tt">.false.</span>, later elements are produced without being tested, even if they would satisfy it. If the predicate wrapper is not associated with a procedure, the query produces no elements.</p>
+<h1 class="doxsection"><a class="anchor" id="skipwhile_examples"></a>
+Examples</h1>
+<p>Skipping a leading run of small values:</p>
+<div class="fragment"><div class="line">query = ([1, 2, 7, 1, 9]) .skipwhile. predicate(is_small)   <span class="comment">! small: &lt; 5</span></div>
+<div class="line">! 7, 1, 9</div>
+</div><!-- fragment --><p>Ignoring header lines of a text source:</p>
+<div class="fragment"><div class="line">query = (borrow(lines)) &amp;</div>
+<div class="line">      .skipwhile. (predicate(is_comment)) &amp;</div>
+<div class="line">      .select.    (selector(parse_record))</div>
+</div><!-- fragment --> </div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Data Types</h2></td></tr>
+<tr class="memitem:operator_28_2Eskipwhile_2E_29" id="r_operator_28_2Eskipwhile_2E_29"><td class="memItemLeft">interface &#160;</td><td class="memItemRight"><a class="el" href="interfacecollections__query__skip__while_1_1operator_07_8skipwhile_8_08.html">operator(.skipwhile.)</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bypasses the leading elements of a sequence while a predicate holds.  <a href="interfacecollections__query__skip__while_1_1operator_07_8skipwhile_8_08.html#details">More...</a><br /></td></tr>
+<tr class="memitem:skipwhile" id="r_skipwhile"><td class="memItemLeft">interface &#160;</td><td class="memItemRight"><a class="el" href="interfacecollections__query__skip__while_1_1skipwhile.html">skipwhile</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generic function form of <span class="tt">.skipwhile.</span>.  <a href="interfacecollections__query__skip__while_1_1skipwhile.html#details">More...</a><br /></td></tr>
+</table>
+</div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>

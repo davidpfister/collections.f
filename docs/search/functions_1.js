@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['equals_0',['equals',['../structcollections__tuple_1_1tuple.html#a5ca2a4359db2a62fcde899490ce7cd76',1,'collections_tuple::tuple']]]
+  ['borrow_0',['borrow',['../group__group__query__source.html#ga2f6ca0238aa72d20996cd8ca94761e1e',1,'collections_query_source::source_handle']]],
+  ['borrowed_5fiterable_5fnew_1',['borrowed_iterable_new',['../interfacecollections__query__source_1_1borrow.html#a08fc45803709e82cf58cb0b5da4d4b0a',1,'collections_query_source::borrow']]]
 ];

@@ -146,7 +146,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structcollecti
 <p>Types extending <span class="tt">equatable</span> must implement the deferred <span class="tt">equals</span> procedure. This procedure determines when two instances of the derived type represent equal values.</p>
 <p>The type also provides standard Fortran <span class="tt">==</span> and <span class="tt">/=</span> operators. The <span class="tt">==</span> operator delegates to <span class="tt">equals</span>, while <span class="tt">/=</span> represents the logical negation of equality.</p>
 <p>The type is intended as the common equality contract for objects used by collections that need to compare polymorphic values, such as sets and distinct-value queries.</p>
-<h1 class="doxsection"><a class="anchor" id="equatable_examples"></a>
+<h1 class="doxsection"><a class="anchor" id="equatable_type_examples"></a>
 Examples</h1>
 <p>A derived type implements the equality contract by overriding <span class="tt">equals</span>:</p>
 <div class="fragment"><div class="line"><span class="keyword">type</span>, <span class="keyword">extends</span>(equatable) :: point</div>
@@ -168,7 +168,7 @@ Examples</h1>
 <div class="line">    ...</div>
 <div class="line"><span class="keyword">end </span>if</div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="_equatable_8f90_source.html#l00130">130</a> of file <a class="el" href="_equatable_8f90_source.html">Equatable.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_equatable_8f90_source.html#l00134">134</a> of file <a class="el" href="_equatable_8f90_source.html">Equatable.f90</a>.</p>
 </div><hr/>The documentation for this type was generated from the following file:<ul>
 <li><a class="el" href="_equatable_8f90_source.html">Equatable.f90</a></li>
 </ul>
@@ -193,17 +193,9 @@ Examples</h1>
 </div><div class="memdoc">
 
 <p>Compares two equatable values for inequality. </p>
-<p>The inequality relation is defined as the logical negation of <span class="tt">equals</span>. It therefore remains consistent with the equality semantics supplied by the derived type.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">lhs</td><td>Left-hand value.</td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">rhs</td><td>Right-hand value.</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd><span class="tt">.true.</span> when the values are not equal; <span class="tt">.false.</span> when they are equal. </dd></dl>
+<p>Implements the <span class="tt">/=</span> operator of <span class="tt">equatable</span> as the logical negation of <span class="tt">equals</span>, so that it stays consistent with the equality semantics supplied by the derived type. </p>
 
-<p class="definition">Definition at line <a class="el" href="_equatable_8f90_source.html#l00136">136</a> of file <a class="el" href="_equatable_8f90_source.html">Equatable.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_equatable_8f90_source.html#l00140">140</a> of file <a class="el" href="_equatable_8f90_source.html">Equatable.f90</a>.</p>
 
 </div>
 </div>

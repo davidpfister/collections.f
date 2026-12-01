@@ -139,7 +139,31 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group__group__
   <div class="headertitle"><div class="title">TakeWhile <div class="ingroups"><a class="el" href="group__group__query.html">Query</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"></div></div><!-- contents -->
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
+<div class="textblock"><p>Produces the leading elements of a sequence that satisfy a predicate. </p>
+<p><span class="tt">.takewhile.</span> produces elements from the start of its source as long as a <span class="tt">predicate</span> returns <span class="tt">.true.</span>. The sequence ends at the first element for which the predicate returns <span class="tt">.false.</span>; that element and all following ones are not produced, even if some of them would satisfy the predicate.</p>
+<p>The source is read only up to the first rejected element. If the predicate wrapper is not associated with a procedure, the query produces no elements.</p>
+<h1 class="doxsection"><a class="anchor" id="takewhile_examples"></a>
+Examples</h1>
+<p>Taking a leading run of small values:</p>
+<div class="fragment"><div class="line">query = ([1, 2, 7, 1, 9]) .takewhile. predicate(is_small)   <span class="comment">! small: &lt; 5</span></div>
+<div class="line">! 1, 2</div>
+</div><!-- fragment --><p>Reading records until a terminator:</p>
+<div class="fragment"><div class="line">query = (borrow(tokens)) .takewhile. predicate(is_not_end_marker)</div>
+</div><!-- fragment --><p>Combining with <span class="tt">.skipwhile.</span> to extract a delimited block:</p>
+<div class="fragment"><div class="line">query = (lines) &amp;</div>
+<div class="line">      .skipwhile. (predicate(is_not_begin)) &amp;</div>
+<div class="line">      .skip.      1 &amp;</div>
+<div class="line">      .takewhile. (predicate(is_not_end))</div>
+</div><!-- fragment --> </div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Data Types</h2></td></tr>
+<tr class="memitem:operator_28_2Etakewhile_2E_29" id="r_operator_28_2Etakewhile_2E_29"><td class="memItemLeft">interface &#160;</td><td class="memItemRight"><a class="el" href="interfacecollections__query__take__while_1_1operator_07_8takewhile_8_08.html">operator(.takewhile.)</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Produces the leading elements of a sequence while a predicate holds.  <a href="interfacecollections__query__take__while_1_1operator_07_8takewhile_8_08.html#details">More...</a><br /></td></tr>
+<tr class="memitem:takewhile" id="r_takewhile"><td class="memItemLeft">interface &#160;</td><td class="memItemRight"><a class="el" href="interfacecollections__query__take__while_1_1takewhile.html">takewhile</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generic function form of <span class="tt">.takewhile.</span>.  <a href="interfacecollections__query__take__while_1_1takewhile.html#details">More...</a><br /></td></tr>
+</table>
+</div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>

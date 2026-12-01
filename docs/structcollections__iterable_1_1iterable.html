@@ -1,4 +1,4 @@
-<!-- HTML header for doxygen 1.9.1-->
+﻿<!-- HTML header for doxygen 1.9.1-->
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" class="dark-mode">
   <head>
@@ -144,12 +144,1035 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structcollecti
 
 <p>Inherited by <a class="el" href="structcollections__array_1_1array__iterable.html">array_iterable</a>, and <a class="el" href="structcollections__query__zip_1_1zip__query.html">zip_query</a>.</p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
-<div class="textblock"><p>Abstract sequence contract implemented by concrete collections and queries. Concrete types implement <span class="tt">get_iterator</span>; all terminal operations build on that contract. </p>
+<div class="textblock"><p>Abstract sequence implemented by concrete collections and queries. </p>
+<p>An <span class="tt">iterable</span> represents a sequence of elements that can be traversed any number of times. Concrete types implement the single deferred procedure <span class="tt">get_iterator</span>; all other operations are inherited and expressed in terms of it.</p>
+<p><span class="tt">iterable</span> extends <span class="tt">object</span>, so every sequence also provides:</p><ul>
+<li><span class="tt">equals</span>: element-wise comparison with another iterable;</li>
+<li><span class="tt">to_string</span>: a representation such as <span class="tt">(1, 2, 3)</span>;</li>
+<li><span class="tt">get_hash</span>: a hash computed from the element hashes, in order.</li>
+</ul>
+<p>Two iterables are equal when they produce the same number of elements and the corresponding elements are equal according to <span class="tt">.equals.</span>. The concrete types do not matter, so a list and a query producing the same elements are equal.</p>
+<h1 class="doxsection"><a class="anchor" id="iterable_type_examples"></a>
+Examples</h1>
+<p>Any collection or query can be passed where an iterable is expected:</p>
+<div class="fragment"><div class="line"><span class="keyword">subroutine </span>report(source)</div>
+<div class="line">    <span class="keywordtype">class</span>(iterable), <span class="keywordtype">intent(in)</span> :: source</div>
+<div class="line"> </div>
+<div class="line">    print *, source%to_string(), source%count()</div>
+<div class="line"><span class="keyword">end subroutine</span></div>
 
-<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00053">53</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
+<div class="line"><span class="keyword">call </span>report(list_int32([1, 2, 3]))</div>
+<div class="line"><span class="keyword">call </span>report(([1, 2, 3, 4]) .where. predicate(is_even))</div>
+</div><!-- fragment --><p>A new sequence type only needs an iterator:</p>
+<div class="fragment"><div class="line"><span class="keyword">type</span>, <span class="keyword">extends</span>(iterable) :: countdown</div>
+<div class="line">    <span class="keywordtype">integer</span> :: start = 0</div>
+<div class="line"><span class="keyword">contains</span></div>
+<div class="line">    <span class="keywordtype">procedure</span> :: get_iterator =&gt; countdown_get_iterator</div>
+<div class="line"><span class="keyword">end type</span></div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00147">147</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
 </div><hr/>The documentation for this type was generated from the following file:<ul>
 <li><a class="el" href="_iterable_8f90_source.html">Iterable.f90</a></li>
 </ul>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Methods</h2>
+<a id="ad5687734cc33617d1360f0dae3467868" name="ad5687734cc33617d1360f0dae3467868"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5687734cc33617d1360f0dae3467868">&#9670;&#160;</a></span>all() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">generic, public all </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">procedure(<a class="el" href="interfacecollections__common_1_1function__predicate.html">function_predicate</a>)</td>          <td class="paramname"><span class="paramname"><em>f</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Determines whether every element satisfies a predicate function. </p>
+<p>Same as the <span class="tt">predicate</span> form, with the function passed directly.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Sequence to test. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">f</td><td>Function conforming to <span class="tt">function_predicate</span>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">.true.</span> if no element fails <span class="tt">f</span>; <span class="tt">.false.</span> otherwise. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00162">162</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
+
+</div>
+</div>
+<a id="aa8dec21e336f0851c9bcded8d2e52056" name="aa8dec21e336f0851c9bcded8d2e52056"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8dec21e336f0851c9bcded8d2e52056">&#9670;&#160;</a></span>all() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">generic, public all </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="structcollections__common_1_1predicate.html">predicate</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>p</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Determines whether every element satisfies a predicate. </p>
+<p>The traversal stops at the first element that does not satisfy the predicate. An empty sequence returns <span class="tt">.true.</span>. Execution stops with an error if the predicate is not associated with a procedure.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Sequence to test. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>Predicate applied to the elements.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">.true.</span> if no element fails <span class="tt">p</span>; <span class="tt">.false.</span> otherwise. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00162">162</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
+
+</div>
+</div>
+<a id="a593c37be94c4345196efd2353685193f" name="a593c37be94c4345196efd2353685193f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a593c37be94c4345196efd2353685193f">&#9670;&#160;</a></span>any() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">generic, public any </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Determines whether the sequence contains at least one element. </p>
+<p>This is the <span class="tt">any()</span> form without a predicate; it is equivalent to <span class="tt">.not. is_empty()</span>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Sequence to inspect.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">.true.</span> if the sequence has at least one element. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00159">159</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
+
+</div>
+</div>
+<a id="aed47b4e16dab4388380db5bf7cce878d" name="aed47b4e16dab4388380db5bf7cce878d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed47b4e16dab4388380db5bf7cce878d">&#9670;&#160;</a></span>any() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">generic, public any </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">procedure(<a class="el" href="interfacecollections__common_1_1function__predicate.html">function_predicate</a>)</td>          <td class="paramname"><span class="paramname"><em>f</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Determines whether at least one element satisfies a predicate function. </p>
+<p>Same as the <span class="tt">predicate</span> form, with the function passed directly.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Sequence to test. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">f</td><td>Function conforming to <span class="tt">function_predicate</span>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">.true.</span> if an element satisfies <span class="tt">f</span>; <span class="tt">.false.</span> otherwise. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00159">159</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
+
+</div>
+</div>
+<a id="a77968d53cbdb0a6db43de7583e48422d" name="a77968d53cbdb0a6db43de7583e48422d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a77968d53cbdb0a6db43de7583e48422d">&#9670;&#160;</a></span>any() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">generic, public any </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="structcollections__common_1_1predicate.html">predicate</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>p</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Determines whether at least one element satisfies a predicate. </p>
+<p>The traversal stops at the first element that satisfies the predicate. An empty sequence returns <span class="tt">.false.</span>. Execution stops with an error if the predicate is not associated with a procedure.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Sequence to test. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>Predicate applied to the elements.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">.true.</span> if an element satisfies <span class="tt">p</span>; <span class="tt">.false.</span> otherwise. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00159">159</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
+
+</div>
+</div>
+<a id="af8dd937a712262693e507204aad60f09" name="af8dd937a712262693e507204aad60f09"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af8dd937a712262693e507204aad60f09">&#9670;&#160;</a></span>average()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">procedure, pass, public average </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(r8), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Computes the arithmetic mean of the elements. </p>
+<p>Supported element types are the integer and real kinds; all elements must have the same type as the first one. The sum is accumulated in <span class="tt">real64</span>, so <span class="tt">real128</span> elements lose precision.</p>
+<p>Execution stops with an error if the sequence is empty, if the elements do not all have the same type, or if that type is not supported.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Sequence of numbers. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">value</td><td>On exit, the mean of the elements. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00183">183</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
+
+</div>
+</div>
+<a id="abde7ed05fc4a307d72a654496c763f38" name="abde7ed05fc4a307d72a654496c763f38"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abde7ed05fc4a307d72a654496c763f38">&#9670;&#160;</a></span>count()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">procedure, pass, public count </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the number of elements in the sequence. </p>
+<p>The whole sequence is traversed. For a query, every element is evaluated.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Sequence to count.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The number of elements. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00153">153</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
+
+</div>
+</div>
+<a id="a5ca2a4359db2a62fcde899490ce7cd76" name="a5ca2a4359db2a62fcde899490ce7cd76"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5ca2a4359db2a62fcde899490ce7cd76">&#9670;&#160;</a></span>equals()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">procedure, pass, public equals </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">class(<a class="el" href="structcollections__equatable_1_1equatable.html">equatable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compares the sequence with another iterable, element by element. </p>
+<p>The sequences are equal when they have the same length and every pair of corresponding elements is equal according to <span class="tt">.equals.</span>. The concrete types of the two iterables are not compared. A right-hand operand that is not an iterable is never equal.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">lhs</td><td>Sequence on the left-hand side. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">rhs</td><td>Value on the right-hand side.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">.true.</span> when both sequences contain equal elements in the same order; <span class="tt">.false.</span> otherwise. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00150">150</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
+
+</div>
+</div>
+<a id="a1a930da91bdf1487b73dc73cc50463f9" name="a1a930da91bdf1487b73dc73cc50463f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a930da91bdf1487b73dc73cc50463f9">&#9670;&#160;</a></span>first()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">procedure, pass, public first </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the first element of the sequence. </p>
+<p>Execution stops with an error if the sequence is empty. Use <span class="tt">first_or_default</span> when an empty sequence is an expected case.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Sequence to read.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>An allocated copy of the first element. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00166">166</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
+
+</div>
+</div>
+<a id="ad337d262b5db1dc5c050effa6fe3701d" name="ad337d262b5db1dc5c050effa6fe3701d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad337d262b5db1dc5c050effa6fe3701d">&#9670;&#160;</a></span>first_or_default()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">procedure, pass, public first_or_default </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">class(*), intent(inout), allocatable</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retrieves the first element, keeping a default for an empty sequence. </p>
+<p>If the sequence has at least one element, <span class="tt">value</span> is replaced by a copy of the first one. Otherwise <span class="tt">value</span> is left unchanged, so it keeps the default stored in it by the caller (or stays unallocated).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Sequence to read. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">value</td><td>On entry, the default; on exit, the first element if one exists. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00172">172</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
+
+</div>
+</div>
+<a id="ab94ce1de4382b15590704c3a25dffb2d" name="ab94ce1de4382b15590704c3a25dffb2d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab94ce1de4382b15590704c3a25dffb2d">&#9670;&#160;</a></span>get_hash()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">procedure, pass, public get_hash </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Computes a hash value from the elements of the sequence. </p>
+<p>The element hashes, obtained with <span class="tt">hash</span>, are combined in sequence order with the FNV-1a scheme. Equal sequences therefore produce equal hashes, and the order of the elements is significant.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Sequence to hash.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The 64-bit hash of the sequence. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00152">152</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
+
+</div>
+</div>
+<a id="a2265dc2bac3547cbd68ba4eb057b3091" name="a2265dc2bac3547cbd68ba4eb057b3091"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2265dc2bac3547cbd68ba4eb057b3091">&#9670;&#160;</a></span>includes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">procedure, pass, public includes </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">class(*), intent(in)</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Determines whether the sequence contains a value. </p>
+<p>Elements are compared with <span class="tt">value</span> using <span class="tt">.equals.</span>, so the element and the value must have the same dynamic type to be equal. The traversal stops at the first match.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Sequence to search. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">value</td><td>Value to look for.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">.true.</span> if an element equal to <span class="tt">value</span> exists; <span class="tt">.false.</span> otherwise. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00155">155</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
+
+</div>
+</div>
+<a id="a4cbd111ddf1ced66b1c72294ea1f2f83" name="a4cbd111ddf1ced66b1c72294ea1f2f83"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4cbd111ddf1ced66b1c72294ea1f2f83">&#9670;&#160;</a></span>is_empty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">procedure, pass, public is_empty </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Determines whether the sequence contains no elements. </p>
+<p>Only the first element is requested, so the operation is inexpensive even for long sequences and queries.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Sequence to inspect.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">.true.</span> if the sequence has no elements; <span class="tt">.false.</span> otherwise. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00154">154</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
+
+</div>
+</div>
+<a id="acd8bbcc1e275330cb093b96c28dcdc4e" name="acd8bbcc1e275330cb093b96c28dcdc4e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd8bbcc1e275330cb093b96c28dcdc4e">&#9670;&#160;</a></span>last()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">procedure, pass, public last </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the last element of the sequence. </p>
+<p>The sequence is traversed twice: once to count the elements and once to reach the last one. Execution stops with an error if the sequence is empty.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Sequence to read.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>An allocated copy of the last element. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00167">167</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
+
+</div>
+</div>
+<a id="adf35f57289a1fe748a9e3fddc3f2df30" name="adf35f57289a1fe748a9e3fddc3f2df30"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf35f57289a1fe748a9e3fddc3f2df30">&#9670;&#160;</a></span>last_or_default()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">procedure, pass, public last_or_default </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">class(*), intent(inout), allocatable</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retrieves the last element, keeping a default for an empty sequence. </p>
+<p>If the sequence has at least one element, <span class="tt">value</span> is replaced by a copy of the last one. Otherwise <span class="tt">value</span> is left unchanged. The sequence is traversed twice.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Sequence to read. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">value</td><td>On entry, the default; on exit, the last element if one exists. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00173">173</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
+
+</div>
+</div>
+<a id="aba72a5cf686af12e4076ef66e40af7df" name="aba72a5cf686af12e4076ef66e40af7df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba72a5cf686af12e4076ef66e40af7df">&#9670;&#160;</a></span>max()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">procedure, pass, public max </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">class(*), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Finds the largest element. </p>
+<p>The dynamic type of <span class="tt">value</span> selects the comparison and must match the element type exactly. Supported types are the integer and real kinds, and character values, which are compared with the intrinsic <span class="tt">&gt;</span>. Complex values are not ordered and are not supported. For character values, the result is stored in <span class="tt">value</span> with its declared length, so longer elements are truncated and shorter ones are padded with blanks.</p>
+<p>On an empty sequence <span class="tt">value</span> is left unchanged. Execution stops with an error if an element does not have the type of <span class="tt">value</span>, or if that type is not supported.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Sequence to search. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">value</td><td>Result variable; on exit, the largest element. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00182">182</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
+
+</div>
+</div>
+<a id="af46fda05bc60800743d46d8e71957a69" name="af46fda05bc60800743d46d8e71957a69"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af46fda05bc60800743d46d8e71957a69">&#9670;&#160;</a></span>min()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">procedure, pass, public min </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">class(*), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Finds the smallest element. </p>
+<p>The dynamic type of <span class="tt">value</span> selects the comparison and must match the element type exactly. Supported types are the integer and real kinds, and character values, which are compared with the intrinsic <span class="tt">&lt;</span>. Complex values are not ordered and are not supported. For character values, the result is stored in <span class="tt">value</span> with its declared length, so longer elements are truncated and shorter ones are padded with blanks.</p>
+<p>On an empty sequence <span class="tt">value</span> is left unchanged. Execution stops with an error if an element does not have the type of <span class="tt">value</span>, or if that type is not supported.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Sequence to search. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">value</td><td>Result variable; on exit, the smallest element. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00181">181</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
+
+</div>
+</div>
+<a id="aeea71d89547c07690d898231151f9695" name="aeea71d89547c07690d898231151f9695"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeea71d89547c07690d898231151f9695">&#9670;&#160;</a></span>none() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">generic, public none </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">procedure(<a class="el" href="interfacecollections__common_1_1function__predicate.html">function_predicate</a>)</td>          <td class="paramname"><span class="paramname"><em>f</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Determines whether no element satisfies a predicate function. </p>
+<p>Same as the <span class="tt">predicate</span> form, with the function passed directly.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Sequence to test. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">f</td><td>Function conforming to <span class="tt">function_predicate</span>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">.true.</span> if no element satisfies <span class="tt">f</span>; <span class="tt">.false.</span> otherwise. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00165">165</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
+
+</div>
+</div>
+<a id="a1901d88a5fa949a72dc97506484feb92" name="a1901d88a5fa949a72dc97506484feb92"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1901d88a5fa949a72dc97506484feb92">&#9670;&#160;</a></span>none() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">generic, public none </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="structcollections__common_1_1predicate.html">predicate</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>p</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Determines whether no element satisfies a predicate. </p>
+<p>The traversal stops at the first element that satisfies the predicate. An empty sequence returns <span class="tt">.true.</span>. Execution stops with an error if the predicate is not associated with a procedure.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Sequence to test. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>Predicate applied to the elements.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">.true.</span> if no element satisfies <span class="tt">p</span>; <span class="tt">.false.</span> otherwise. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00165">165</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
+
+</div>
+</div>
+<a id="adf4133656f70a80f3020a580f2827662" name="adf4133656f70a80f3020a580f2827662"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf4133656f70a80f3020a580f2827662">&#9670;&#160;</a></span>product()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">procedure, pass, public product </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">class(*), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>res</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Computes the product of the elements. </p>
+<p>The dynamic type of <span class="tt">res</span> selects the arithmetic and must match the element type exactly. Supported types are the integer, real and complex kinds.</p>
+<p>On an empty sequence <span class="tt">res</span> is left unchanged, which allows the caller to provide the value returned in that case (typically one). Execution stops with an error if an element does not have the type of <span class="tt">res</span>, or if that type is not supported.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Sequence of numbers. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">res</td><td>Result variable; on exit, the product of the elements. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00180">180</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
+
+</div>
+</div>
+<a id="a14dd0ad4743cd6b9bd8d2d3d5c383e22" name="a14dd0ad4743cd6b9bd8d2d3d5c383e22"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a14dd0ad4743cd6b9bd8d2d3d5c383e22">&#9670;&#160;</a></span>reduce() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">generic, public reduce </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">procedure(<a class="el" href="interfacecollections__common_1_1function__reducer.html">function_reducer</a>)</td>          <td class="paramname"><span class="paramname"><em>f</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">class(*), intent(out), allocatable</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Combines the elements from left to right with a reducer function. </p>
+<p>Same as the <span class="tt">reducer</span> form, with the function passed directly. Execution stops with an error if the sequence is empty.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Sequence to fold. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">f</td><td>Function conforming to <span class="tt">function_reducer</span>. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">value</td><td>The final accumulated value. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00186">186</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
+
+</div>
+</div>
+<a id="aed3fb0fa00222d2099cf71f801501e51" name="aed3fb0fa00222d2099cf71f801501e51"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed3fb0fa00222d2099cf71f801501e51">&#9670;&#160;</a></span>reduce() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">generic, public reduce </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="structcollections__common_1_1reducer.html">reducer</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>r</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">class(*), intent(out), allocatable</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Combines the elements from left to right with a reducer. </p>
+<p>The first element is used as the initial accumulated value. Each following element is then combined with it as <span class="tt">acc = rapply(acc, element)</span>. For a sequence <span class="tt">[a, b, c]</span>, the result is <span class="tt">f(f(a, b), c)</span>; a single-element sequence returns that element unchanged.</p>
+<p>Execution stops with an error if the sequence is empty or if the reducer is not associated with a procedure.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Sequence to fold. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">r</td><td>Reducer combining the accumulated value with the next element. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">value</td><td>The final accumulated value. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00186">186</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
+
+</div>
+</div>
+<a id="a93390b0af4f5f0688b10a6346a12942d" name="a93390b0af4f5f0688b10a6346a12942d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93390b0af4f5f0688b10a6346a12942d">&#9670;&#160;</a></span>single() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">generic, public single </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the only element of the sequence. </p>
+<p>Execution stops with an error if the sequence is empty or contains more than one element. Use it to assert that exactly one element exists.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Sequence to read.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>An allocated copy of the only element. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00171">171</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
+
+</div>
+</div>
+<a id="a618f58f7f294b7b46d246343676f6806" name="a618f58f7f294b7b46d246343676f6806"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a618f58f7f294b7b46d246343676f6806">&#9670;&#160;</a></span>single() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">generic, public single </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">procedure(<a class="el" href="interfacecollections__common_1_1function__predicate.html">function_predicate</a>)</td>          <td class="paramname"><span class="paramname"><em>f</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the only element that satisfies a predicate function. </p>
+<p>Same as the <span class="tt">predicate</span> form, with the function passed directly.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Sequence to search. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">f</td><td>Function conforming to <span class="tt">function_predicate</span>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>An allocated copy of the matching element, or an unallocated value if there is none. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00171">171</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
+
+</div>
+</div>
+<a id="a354637a447a56dfce3b537debdd72112" name="a354637a447a56dfce3b537debdd72112"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a354637a447a56dfce3b537debdd72112">&#9670;&#160;</a></span>single() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">generic, public single </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="structcollections__common_1_1predicate.html">predicate</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>p</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the only element that satisfies a predicate. </p>
+<p>The whole sequence is traversed. Execution stops with an error if more than one element satisfies the predicate, or if the predicate is not associated with a procedure. If no element satisfies it, the result is unallocated.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Sequence to search. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>Predicate selecting the element.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>An allocated copy of the matching element, or an unallocated value if there is none. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00171">171</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
+
+</div>
+</div>
+<a id="a8a9ce1fe56d531d761d44d31cab7022d" name="a8a9ce1fe56d531d761d44d31cab7022d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a9ce1fe56d531d761d44d31cab7022d">&#9670;&#160;</a></span>single_or_default() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">generic, public single_or_default </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">procedure(<a class="el" href="interfacecollections__common_1_1function__predicate.html">function_predicate</a>)</td>          <td class="paramname"><span class="paramname"><em>f</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">class(*), intent(inout), allocatable</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retrieves the only element that satisfies a predicate function. </p>
+<p>Same as the <span class="tt">predicate</span> form, with the function passed directly.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Sequence to search. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">f</td><td>Function conforming to <span class="tt">function_predicate</span>. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">value</td><td>On entry, the default; on exit, the matching element if there is one. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00177">177</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
+
+</div>
+</div>
+<a id="aadf68a8450eada9e5dfe1865c77734e2" name="aadf68a8450eada9e5dfe1865c77734e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aadf68a8450eada9e5dfe1865c77734e2">&#9670;&#160;</a></span>single_or_default() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">generic, public single_or_default </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="structcollections__common_1_1predicate.html">predicate</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">class(*), intent(inout), allocatable</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retrieves the only element that satisfies a predicate. </p>
+<p>If exactly one element satisfies the predicate, <span class="tt">value</span> receives a copy of it. If none does, <span class="tt">value</span> is left unchanged. Execution stops with an error if more than one element satisfies the predicate.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Sequence to search. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>Predicate selecting the element. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">value</td><td>On entry, the default; on exit, the matching element if there is one. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00177">177</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
+
+</div>
+</div>
+<a id="ad112bece8e80de3c4e2828f1b664dc49" name="ad112bece8e80de3c4e2828f1b664dc49"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad112bece8e80de3c4e2828f1b664dc49">&#9670;&#160;</a></span>single_or_default() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">generic, public single_or_default </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">class(*), intent(inout), allocatable</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retrieves the only element, keeping a default for an empty sequence. </p>
+<p>If the sequence has exactly one element, <span class="tt">value</span> is replaced by a copy of it. If the sequence is empty, <span class="tt">value</span> is left unchanged. Execution stops with an error if the sequence contains more than one element.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Sequence to read. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">value</td><td>On entry, the default; on exit, the only element if there is one. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00177">177</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
+
+</div>
+</div>
+<a id="a7acb99a088e69443e4bc9f94a1510da5" name="a7acb99a088e69443e4bc9f94a1510da5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7acb99a088e69443e4bc9f94a1510da5">&#9670;&#160;</a></span>sum()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">procedure, pass, public sum </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">class(*), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>res</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Computes the sum of the elements. </p>
+<p>The dynamic type of <span class="tt">res</span> selects the arithmetic and must match the element type exactly. Supported types are the integer, real and complex kinds. The sum is accumulated in the element type, so integer sums can overflow.</p>
+<p>On an empty sequence <span class="tt">res</span> is left unchanged, which allows the caller to provide the value returned in that case (typically zero). Execution stops with an error if an element does not have the type of <span class="tt">res</span>, or if that type is not supported.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Sequence of numbers. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">res</td><td>Result variable; on exit, the sum of the elements. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00179">179</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
+
+</div>
+</div>
+<a id="a2b38ac3cb3faf7f3f00df880f2441225" name="a2b38ac3cb3faf7f3f00df880f2441225"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b38ac3cb3faf7f3f00df880f2441225">&#9670;&#160;</a></span>to_string()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">procedure, pass, public to_string </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Converts the sequence to a string. </p>
+<p>Each element is converted with <span class="tt">tostring</span>, and the results are separated by <span class="tt">, </span> and enclosed in parentheses, for example <span class="tt">(1, 2, 3)</span>. An empty sequence produces <span class="tt">()</span>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Sequence to convert.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The textual representation of the sequence. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00151">151</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

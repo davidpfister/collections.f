@@ -141,9 +141,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interfacecolle
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
 <div class="textblock"><p>Converts a value to its textual representation. </p>
-<p>The operator applies the same conversion rules as <a class="el" href="interfacecollections__object_1_1tostring.html" title="tostring">tostring</a>. Intrinsic values are formatted according to their intrinsic type. Values extending <a class="el" href="structcollections__object_1_1object.html" title="object">object</a> delegate to their <span class="tt">to_string</span> procedure. Values of unsupported types are represented by <span class="tt">?</span>. </p>
-
-<p class="definition">Definition at line <a class="el" href="_object_8f90_source.html#l00145">145</a> of file <a class="el" href="_object_8f90_source.html">Object.f90</a>.</p>
+<p>The operator applies the same conversion rules as <a class="el" href="interfacecollections__object_1_1tostring.html" title="tostring">tostring</a>. Intrinsic values are formatted according to their intrinsic type. Values extending <a class="el" href="structcollections__object_1_1object.html" title="object">object</a> delegate to their <span class="tt">to_string</span> procedure. Values of unsupported types are represented by <span class="tt">?</span>.</p>
+<p><b>Supported</b> forms </p><div class="fragment"><div class="line">text = .tostring. <span class="keywordtype">value</span></div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="_object_8f90_source.html#l00171">171</a> of file <a class="el" href="_object_8f90_source.html">Object.f90</a>.</p>
 </div><hr/>The documentation for this interface was generated from the following file:<ul>
 <li><a class="el" href="_object_8f90_source.html">Object.f90</a></li>
 </ul>
@@ -164,8 +165,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interfacecolle
 </div><div class="memdoc">
 
 <p>Converts an arbitrary value to a string. </p>
-<p>Intrinsic numeric and logical values are formatted using the formats defined by the implementation. Character values are returned directly. Values extending <a class="el" href="structcollections__object_1_1object.html" title="object">object</a> delegate to their <span class="tt">to_string</span> procedure. Values that do not match one of the supported intrinsic cases or <span class="tt">object</span> are represented by <span class="tt">?</span>.</p>
-<p>The returned string is trimmed and left-adjusted.</p>
+<p>Supported values:</p><ul>
+<li>integers of all kinds, written without leading blanks (<span class="tt">42</span>);</li>
+<li>reals, written in exponential notation with the full precision of their kind (<span class="tt">0.150000E+01</span>);</li>
+<li>complex values, written as their real and imaginary parts in the same notation, enclosed in parentheses (<span class="tt">(0.100000E+01, 0.200000E+01)</span>);</li>
+<li>logical values, written as <span class="tt">T</span> or <span class="tt">F</span>;</li>
+<li>character values, returned as they are;</li>
+<li>values extending <a class="el" href="structcollections__object_1_1object.html" title="object">object</a>, converted with their <span class="tt">to_string</span> procedure.</li>
+</ul>
+<p>Values of any other type are represented by <span class="tt">?</span>. In all cases, leading and trailing blanks are removed from the result.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">value</td><td>Value to convert. </td></tr>
@@ -174,7 +182,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interfacecolle
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Allocatable character string containing the textual representation. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_object_8f90_source.html#l00286">286</a> of file <a class="el" href="_object_8f90_source.html">Object.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_object_8f90_source.html#l00327">327</a> of file <a class="el" href="_object_8f90_source.html">Object.f90</a>.</p>
 
 </div>
 </div>

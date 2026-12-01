@@ -139,7 +139,32 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group__group__
   <div class="headertitle"><div class="title">Concat <div class="ingroups"><a class="el" href="group__group__query.html">Query</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"></div></div><!-- contents -->
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
+<div class="textblock"><p>Appends one sequence to another. </p>
+<p><span class="tt">.concat.</span> produces every element of its first operand, followed by every element of its second operand, preserving the order within each of them. Duplicates are kept; use <span class="tt">.distinct.</span> to remove them.</p>
+<p>Each operand can be an iterable (copied), an iterable wrapped by <span class="tt">borrow</span> (referenced), or a native array (copied), in any combination.</p>
+<p>Both operands must produce elements of the same dynamic type. When an iterator is created, the first element of each operand is compared with <span class="tt">same_type_as</span>, and execution stops with an error if they differ. An empty operand is compatible with anything. Only the first elements are checked.</p>
+<h1 class="doxsection"><a class="anchor" id="concat_examples"></a>
+Examples</h1>
+<p>Concatenating two arrays:</p>
+<div class="fragment"><div class="line">query = ([1, 2]) .concat. ([3, 4])</div>
+<div class="line">! 1, 2, 3, 4</div>
+</div><!-- fragment --><p>Appending padding values to a borrowed collection:</p>
+<div class="fragment"><div class="line"><span class="keywordtype">type</span>(list_real64), <span class="keywordtype">target</span> :: samples</div>
+<div class="line"> </div>
+<div class="line">query = borrow(samples) .concat. ([0.0_r8, 0.0_r8])</div>
+</div><!-- fragment --><p>Merging two filtered sources and removing duplicates:</p>
+<div class="fragment"><div class="line">query = .distinct. (((a) .where. (predicate(is_valid))) &amp;</div>
+<div class="line">                    .concat. ((b) .where. (predicate(is_valid))))</div>
+</div><!-- fragment --> </div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Data Types</h2></td></tr>
+<tr class="memitem:operator_28_2Econcat_2E_29" id="r_operator_28_2Econcat_2E_29"><td class="memItemLeft">interface &#160;</td><td class="memItemRight"><a class="el" href="interfacecollections__query__concat_1_1operator_07_8concat_8_08.html">operator(.concat.)</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends one sequence to another.  <a href="interfacecollections__query__concat_1_1operator_07_8concat_8_08.html#details">More...</a><br /></td></tr>
+<tr class="memitem:concat" id="r_concat"><td class="memItemLeft">interface &#160;</td><td class="memItemRight"><a class="el" href="interfacecollections__query__concat_1_1concat.html">concat</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generic function form of <span class="tt">.concat.</span>.  <a href="interfacecollections__query__concat_1_1concat.html#details">More...</a><br /></td></tr>
+</table>
+</div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>

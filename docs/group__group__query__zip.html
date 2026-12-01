@@ -139,7 +139,91 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group__group__
   <div class="headertitle"><div class="title">Zip <div class="ingroups"><a class="el" href="group__group__query.html">Query</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"></div></div><!-- contents -->
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
+<div class="textblock"><p>Combines two sequences element by element. </p>
+<p><span class="tt">.zip.</span> traverses two sources in lockstep and produces one value for each pair of corresponding elements. The sequence ends as soon as either source is exhausted, so its length is that of the shorter source.</p>
+<p>By default, each produced value is a <span class="tt">tuple</span> holding copies of the two elements. A <span class="tt">zip_selector</span> can be supplied instead to combine each pair into an arbitrary value, for example a sum or a derived type.</p>
+<p>The two sources are passed as a <span class="tt">tuple</span>, whose items can be iterables or native arrays. Both sources are always copied into the query; borrowing is not supported. Execution stops with an error if the tuple does not contain exactly two items, if an item is not iterable, or if the selector is not associated with a procedure.</p>
+<p>Each produced value is owned by the iterator: <span class="tt">current</span> references it until the iterator advances or is reset.</p>
+<p>This module is not re-exported by <a class="el" href="group__group__query.html" title="Query">Query</a> and must be used explicitly.</p>
+<h1 class="doxsection"><a class="anchor" id="zip_examples"></a>
+Examples</h1>
+<p>Pairing two arrays:</p>
+<div class="fragment"><div class="line"><span class="keywordtype">use </span>collections_query_zip</div>
+<div class="line"><span class="keywordtype">use </span>collections_tuple</div>
+<div class="line"> </div>
+<div class="line">query = .<a class="code hl_interface" href="interfacecollections__query__zip_1_1zip.html">zip</a>. <a class="code hl_interface" href="structcollections__tuple_1_1tuple.html">tuple</a>([1, 2, 3], [10, 20, 30])</div>
+<div class="line">! <a class="code hl_interface" href="structcollections__tuple_1_1tuple.html">tuple</a>(1, 10), <a class="code hl_interface" href="structcollections__tuple_1_1tuple.html">tuple</a>(2, 20), <a class="code hl_interface" href="structcollections__tuple_1_1tuple.html">tuple</a>(3, 30)</div>
+<div class="ttc" id="ainterfacecollections__query__zip_1_1zip_html"><div class="ttname"><a href="interfacecollections__query__zip_1_1zip.html">collections_query_zip::zip</a></div><div class="ttdoc">Generic function form of .zip..</div><div class="ttdef"><b>Definition</b> <a href="_zip_8f90_source.html#l00229">Zip.f90:229</a></div></div>
+<div class="ttc" id="astructcollections__tuple_1_1tuple_html"><div class="ttname"><a href="structcollections__tuple_1_1tuple.html">collections_tuple::tuple</a></div><div class="ttdoc">A fixed-size heterogeneous tuple containing between two and eight elements.</div><div class="ttdef"><b>Definition</b> <a href="_tuple_8f90_source.html#l00165">Tuple.f90:165</a></div></div>
+</div><!-- fragment --><p>Reading the pairs:</p>
+<div class="fragment"><div class="line">it = query%get_iterator()</div>
+<div class="line"><span class="keywordflow">do</span> <span class="keywordflow">while</span> (it%move_next())</div>
+<div class="line">    <span class="keywordflow">select type</span> (pair =&gt; it%current)</div>
+<div class="line"><span class="keywordflow">    type is</span> (<a class="code hl_interface" href="structcollections__tuple_1_1tuple.html">tuple</a>)</div>
+<div class="line">        <span class="comment">! pair%get(1), pair%get(2)</span></div>
+<div class="line"><span class="keywordflow">    end select</span></div>
+<div class="line"><span class="keyword">end </span>do</div>
+</div><!-- fragment --><p>Combining the pairs with a selector:</p>
+<div class="fragment"><div class="line">query = (<a class="code hl_interface" href="structcollections__tuple_1_1tuple.html">tuple</a>(prices, quantities)) .<a class="code hl_interface" href="interfacecollections__query__zip_1_1zip.html">zip</a>. (<a class="code hl_interface" href="structcollections__query__zip_1_1zip__selector.html">zip_selector</a>(multiply))</div>
+<div class="line"><span class="keyword">call </span>query%sum(total)</div>
+<div class="ttc" id="astructcollections__query__zip_1_1zip__selector_html"><div class="ttname"><a href="structcollections__query__zip_1_1zip__selector.html">collections_query_zip::zip_selector</a></div><div class="ttdoc">Wrapper around a procedure combining a pair of zipped elements.</div><div class="ttdef"><b>Definition</b> <a href="_zip_8f90_source.html#l00131">Zip.f90:131</a></div></div>
+</div><!-- fragment --><p>with a selector such as:</p>
+<div class="fragment"><div class="line"><span class="keyword">function </span>multiply(first, second) <span class="keyword">result</span>(value)</div>
+<div class="line">    <span class="keywordtype">class</span>(*), <span class="keywordtype">intent(in)</span> :: first, second</div>
+<div class="line">    <span class="keywordtype">class</span>(*), <span class="keywordtype">allocatable</span> :: value</div>
+<div class="line">    <span class="keywordflow">select type</span> (first)</div>
+<div class="line"><span class="keywordflow">    type is</span> (real(r8))</div>
+<div class="line">        <span class="keywordflow">select type</span> (second)</div>
+<div class="line"><span class="keywordflow">        type is</span> (integer)</div>
+<div class="line">            <span class="keywordtype">value</span> = first * second</div>
+<div class="line"><span class="keywordflow">        end select</span></div>
+<div class="line"><span class="keywordflow">    end select</span></div>
+<div class="line"><span class="keyword">end function</span></div>
+</div><!-- fragment --> </div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Data Types</h2></td></tr>
+<tr class="memitem:zip_5Fselector" id="r_zip_5Fselector"><td class="memItemLeft">interface &#160;</td><td class="memItemRight"><a class="el" href="structcollections__query__zip_1_1zip__selector.html">zip_selector</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wrapper around a procedure combining a pair of zipped elements.  <a href="structcollections__query__zip_1_1zip__selector.html#details">More...</a><br /></td></tr>
+<tr class="memitem:zip_5Fquery" id="r_zip_5Fquery"><td class="memItemLeft">type &#160;</td><td class="memItemRight"><a class="el" href="structcollections__query__zip_1_1zip__query.html">zip_query</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lazily evaluated sequence combining two sources element by element.  <a href="structcollections__query__zip_1_1zip__query.html#details">More...</a><br /></td></tr>
+<tr class="memitem:zip_5Fiterator" id="r_zip_5Fiterator"><td class="memItemLeft">type &#160;</td><td class="memItemRight"><a class="el" href="structcollections__query__zip_1_1zip__iterator.html">zip_iterator</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Iterator over a <span class="tt">zip_query</span>.  <a href="structcollections__query__zip_1_1zip__iterator.html#details">More...</a><br /></td></tr>
+<tr class="memitem:operator_28_2Ezip_2E_29" id="r_operator_28_2Ezip_2E_29"><td class="memItemLeft">interface &#160;</td><td class="memItemRight"><a class="el" href="interfacecollections__query__zip_1_1operator_07_8zip_8_08.html">operator(.zip.)</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Combines two sequences element by element.  <a href="interfacecollections__query__zip_1_1operator_07_8zip_8_08.html#details">More...</a><br /></td></tr>
+<tr class="memitem:zip" id="r_zip"><td class="memItemLeft">interface &#160;</td><td class="memItemRight"><a class="el" href="interfacecollections__query__zip_1_1zip.html">zip</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generic function form of <span class="tt">.zip.</span>.  <a href="interfacecollections__query__zip_1_1zip.html#details">More...</a><br /></td></tr>
+</table>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Methods</h2>
+<a id="ga0f015bd61320690c5f7fc3632a71de17" name="ga0f015bd61320690c5f7fc3632a71de17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0f015bd61320690c5f7fc3632a71de17">&#9670;&#160;</a></span>associated()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">procedure, pass, public associated </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__query__zip_1_1zip__selector.html">zip_selector</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Determines whether the wrapper is associated with a procedure. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Selector to inspect.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">.true.</span> if a procedure has been assigned; <span class="tt">.false.</span> otherwise. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_zip_8f90_source.html#l00137">137</a> of file <a class="el" href="_zip_8f90_source.html">Zip.f90</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>

@@ -1,4 +1,6 @@
 var searchData=
 [
-  ['valequal_0',['valequal',['../interfacecollections__equatable_1_1operator_07_8equals_8_08.html#a42d3099682b385ec3be7074eab8bf0f7',1,'collections_equatable::operator(.equals.)']]]
+  ['usage_0',['usage',['../page_list.html#autotoc_md64',1,'Typical usage'],['../page_map.html#autotoc_md80',1,'Typical usage'],['../page_queue.html#autotoc_md93',1,'Typical usage'],['../page_set.html#autotoc_md108',1,'Typical usage'],['../page_stack.html#autotoc_md121',1,'Typical usage']]],
+  ['use_1',['Typical use',['../page_deque.html#autotoc_md49',1,'']]],
+  ['utilities_2',['Common Utilities',['../group__group__common.html',1,'']]]
 ];

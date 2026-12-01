@@ -151,9 +151,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group__group__
 <li>complex values of the supported kinds;</li>
 <li>other values through their storage representation.</li>
 </ul>
-<p>Values of different dynamic types are never considered equal. For values derived from <span class="tt">equatable</span>, comparison is delegated to the type's deferred <span class="tt">equals</span> procedure, allowing each type to define its own equality semantics.</p>
+<p>Values of different dynamic types are never considered equal, so <span class="tt">1</span> and <span class="tt">1.0</span>, or <span class="tt">1_int32</span> and <span class="tt">1_int64</span>, are different values. For values derived from <span class="tt">equatable</span>, comparison is delegated to the type's deferred <span class="tt">equals</span> procedure, allowing each type to define its own equality semantics. Intrinsic values follow the intrinsic Fortran comparison: character values are compared after blank-padding the shorter one, so trailing blanks are not significant, and a real NaN is not equal to itself.</p>
 <p>The <span class="tt">.equals.</span> operator is also available for intrinsic values. The module additionally provides the standard <span class="tt">==</span> and <span class="tt">/=</span> operators for objects implementing <span class="tt">equatable</span>.</p>
-<h1 class="doxsection"><a class="anchor" id="module_examples"></a>
+<h1 class="doxsection"><a class="anchor" id="equatable_examples"></a>
 Examples</h1>
 <p>Intrinsic values can be compared using <span class="tt">.equals.</span>:</p>
 <div class="fragment"><div class="line"><span class="keywordflow">if</span> (42 .equals. 42) <span class="keywordflow">then</span></div>
@@ -194,9 +194,9 @@ Data Types</h2></td></tr>
 <tr class="memitem:equatable" id="r_equatable"><td class="memItemLeft">type &#160;</td><td class="memItemRight"><a class="el" href="structcollections__equatable_1_1equatable.html">equatable</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Abstract base type for values that define equality semantics.  <a href="structcollections__equatable_1_1equatable.html#details">More...</a><br /></td></tr>
 <tr class="memitem:equatable_5Fequal_5Fx" id="r_equatable_5Fequal_5Fx"><td class="memItemLeft">interface &#160;</td><td class="memItemRight"><a class="el" href="interfacecollections__equatable_1_1equatable__equal__x.html">equatable_equal_x</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">This interface defines the equality contract required by the <span class="tt">equatable</span> base type. Implementations receive two polymorphic instances of the same <span class="tt">equatable</span> hierarchy and determine whether they represent the same value.  <a href="interfacecollections__equatable_1_1equatable__equal__x.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Determines whether two equatable values are equal.  <a href="interfacecollections__equatable_1_1equatable__equal__x.html#details">More...</a><br /></td></tr>
 <tr class="memitem:operator_28_2Eequals_2E_29" id="r_operator_28_2Eequals_2E_29"><td class="memItemLeft">interface &#160;</td><td class="memItemRight"><a class="el" href="interfacecollections__equatable_1_1operator_07_8equals_8_08.html">operator(.equals.)</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Equality operator for polymorphic and intrinsic values.  <a href="interfacecollections__equatable_1_1operator_07_8equals_8_08.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compares two values of any type for equality.  <a href="interfacecollections__equatable_1_1operator_07_8equals_8_08.html#details">More...</a><br /></td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

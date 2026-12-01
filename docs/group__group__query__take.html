@@ -139,7 +139,32 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group__group__
   <div class="headertitle"><div class="title">Take <div class="ingroups"><a class="el" href="group__group__query.html">Query</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"></div></div><!-- contents -->
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
+<div class="textblock"><p>Limits a sequence to a fixed number of leading elements. </p>
+<p><span class="tt">.take. n</span> produces at most the first <span class="tt">n</span> elements of its source, in their original order.</p>
+<p>Semantics:</p><ul>
+<li>a count of zero or less produces no element;</li>
+<li>a count greater than the source length produces every element;</li>
+<li>the source is read only as far as needed, which makes <span class="tt">.take.</span> suitable for limiting the work done by an expensive pipeline.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="take_examples"></a>
+Examples</h1>
+<p>Taking the first three values:</p>
+<div class="fragment"><div class="line">query = ([1, 2, 3, 4, 5]) .take. 3</div>
+<div class="line">! 1, 2, 3</div>
+</div><!-- fragment --><p>Finding the first matches only:</p>
+<div class="fragment"><div class="line">query = (borrow(candidates)) .where. (predicate(is_valid)) .take. 10</div>
+</div><!-- fragment --><p>Extracting a range together with <span class="tt">.skip.</span>:</p>
+<div class="fragment"><div class="line">query = (values) .skip. 10 .take. 5   ! elements 11 to 15</div>
+</div><!-- fragment --> </div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Data Types</h2></td></tr>
+<tr class="memitem:operator_28_2Etake_2E_29" id="r_operator_28_2Etake_2E_29"><td class="memItemLeft">interface &#160;</td><td class="memItemRight"><a class="el" href="interfacecollections__query__take_1_1operator_07_8take_8_08.html">operator(.take.)</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Limits a sequence to its first <span class="tt">count</span> elements.  <a href="interfacecollections__query__take_1_1operator_07_8take_8_08.html#details">More...</a><br /></td></tr>
+<tr class="memitem:take" id="r_take"><td class="memItemLeft">interface &#160;</td><td class="memItemRight"><a class="el" href="interfacecollections__query__take_1_1take.html">take</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generic function form of <span class="tt">.take.</span>.  <a href="interfacecollections__query__take_1_1take.html#details">More...</a><br /></td></tr>
+</table>
+</div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>

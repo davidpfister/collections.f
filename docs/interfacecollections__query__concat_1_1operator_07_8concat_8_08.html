@@ -136,15 +136,328 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interfacecolle
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">operator(.concat.)</div></div>
+  <div class="headertitle"><div class="title">operator(.concat.)<div class="ingroups"><a class="el" href="group__group__query.html">Query</a> &raquo; <a class="el" href="group__group__query__concat.html">Concat</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="_concat_8f90_source.html#l00035">35</a> of file <a class="el" href="_concat_8f90_source.html">Concat.f90</a>.</p>
+<div class="textblock"><p>Appends one sequence to another. </p>
+<p>Each operand can be an iterable, which the query copies; an iterable wrapped by <span class="tt">borrow</span>, which the query references; or a native array, which the query copies. All nine combinations are supported.</p>
+<p><b>Supported</b> forms </p><div class="fragment"><div class="line">query = first .concat. second</div>
+<div class="line">query = borrow(first) .concat. second</div>
+<div class="line">query = first .concat. ([4, 5, 6])</div>
+<div class="line">query = ([1, 2, 3]) .concat. borrow(second)</div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="_concat_8f90_source.html#l00087">87</a> of file <a class="el" href="_concat_8f90_source.html">Concat.f90</a>.</p>
 </div><hr/>The documentation for this interface was generated from the following file:<ul>
 <li>query/<a class="el" href="_concat_8f90_source.html">Concat.f90</a></li>
 </ul>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Methods</h2>
+<a id="a2f122604f71f4eda4b3e1c5dc3e9e6d3" name="a2f122604f71f4eda4b3e1c5dc3e9e6d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f122604f71f4eda4b3e1c5dc3e9e6d3">&#9670;&#160;</a></span>concat_array_array()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">type(concat_query) function concat_array_array </td>
+          <td>(</td>
+          <td class="paramtype">class(*), dimension(:), intent(in)</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">class(*), dimension(:), intent(in)</td>          <td class="paramname"><span class="paramname"><em>second</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Concatenates two arrays. </p>
+<p>The first array is copied into the query. The second array is copied into the query.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">first</td><td>Array providing the elements, in array order. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">second</td><td>Array providing the elements, in array order. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A lazily evaluated query producing the elements of <span class="tt">first</span>, then those of <span class="tt">second</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_concat_8f90_source.html#l00298">298</a> of file <a class="el" href="_concat_8f90_source.html">Concat.f90</a>.</p>
+
+</div>
+</div>
+<a id="afb400122d11b3e91e4c20aee690ec771" name="afb400122d11b3e91e4c20aee690ec771"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb400122d11b3e91e4c20aee690ec771">&#9670;&#160;</a></span>concat_array_borrow_iterable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">type(concat_query) function concat_array_borrow_iterable </td>
+          <td>(</td>
+          <td class="paramtype">class(*), dimension(:), intent(in)</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">class(<a class="el" href="structcollections__query__source_1_1borrowed__iterable.html">borrowed_iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>second</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Concatenates an array and a borrowed iterable. </p>
+<p>The first array is copied into the query. The second sequence is borrowed and must outlive the query.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">first</td><td>Array providing the elements, in array order. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">second</td><td>Iterable wrapped by <span class="tt">borrow</span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A lazily evaluated query producing the elements of <span class="tt">first</span>, then those of <span class="tt">second</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_concat_8f90_source.html#l00214">214</a> of file <a class="el" href="_concat_8f90_source.html">Concat.f90</a>.</p>
+
+</div>
+</div>
+<a id="a3bee23b1ba9ff49de24379de23a17647" name="a3bee23b1ba9ff49de24379de23a17647"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3bee23b1ba9ff49de24379de23a17647">&#9670;&#160;</a></span>concat_array_iterable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">type(concat_query) function concat_array_iterable </td>
+          <td>(</td>
+          <td class="paramtype">class(*), dimension(:), intent(in)</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>second</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Concatenates an array and an iterable. </p>
+<p>The first array is copied into the query. The second sequence is copied into the query.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">first</td><td>Array providing the elements, in array order. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">second</td><td>Iterable providing the elements. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A lazily evaluated query producing the elements of <span class="tt">first</span>, then those of <span class="tt">second</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_concat_8f90_source.html#l00277">277</a> of file <a class="el" href="_concat_8f90_source.html">Concat.f90</a>.</p>
+
+</div>
+</div>
+<a id="ad6aa24beb0b17328e2f73ab3361558f1" name="ad6aa24beb0b17328e2f73ab3361558f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad6aa24beb0b17328e2f73ab3361558f1">&#9670;&#160;</a></span>concat_borrow_iterable_array()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">type(concat_query) function concat_borrow_iterable_array </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__query__source_1_1borrowed__iterable.html">borrowed_iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">class(*), dimension(:), intent(in)</td>          <td class="paramname"><span class="paramname"><em>second</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Concatenates a borrowed iterable and an array. </p>
+<p>The first sequence is borrowed and must outlive the query. The second array is copied into the query.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">first</td><td>Iterable wrapped by <span class="tt">borrow</span>. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">second</td><td>Array providing the elements, in array order. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A lazily evaluated query producing the elements of <span class="tt">first</span>, then those of <span class="tt">second</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_concat_8f90_source.html#l00193">193</a> of file <a class="el" href="_concat_8f90_source.html">Concat.f90</a>.</p>
+
+</div>
+</div>
+<a id="aba9eb7e574803c007926ea834e327e06" name="aba9eb7e574803c007926ea834e327e06"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba9eb7e574803c007926ea834e327e06">&#9670;&#160;</a></span>concat_borrow_iterable_borrow_iterable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">type(concat_query) function concat_borrow_iterable_borrow_iterable </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__query__source_1_1borrowed__iterable.html">borrowed_iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">class(<a class="el" href="structcollections__query__source_1_1borrowed__iterable.html">borrowed_iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>second</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Concatenates two borrowed iterables. </p>
+<p>The first sequence is borrowed and must outlive the query. The second sequence is borrowed and must outlive the query.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">first</td><td>Iterable wrapped by <span class="tt">borrow</span>. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">second</td><td>Iterable wrapped by <span class="tt">borrow</span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A lazily evaluated query producing the elements of <span class="tt">first</span>, then those of <span class="tt">second</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_concat_8f90_source.html#l00130">130</a> of file <a class="el" href="_concat_8f90_source.html">Concat.f90</a>.</p>
+
+</div>
+</div>
+<a id="a5303eebca89111f820007ad6bd7038ea" name="a5303eebca89111f820007ad6bd7038ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5303eebca89111f820007ad6bd7038ea">&#9670;&#160;</a></span>concat_borrow_iterable_iterable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">type(concat_query) function concat_borrow_iterable_iterable </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__query__source_1_1borrowed__iterable.html">borrowed_iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>second</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Concatenates a borrowed iterable and an iterable. </p>
+<p>The first sequence is borrowed and must outlive the query. The second sequence is copied into the query.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">first</td><td>Iterable wrapped by <span class="tt">borrow</span>. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">second</td><td>Iterable providing the elements. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A lazily evaluated query producing the elements of <span class="tt">first</span>, then those of <span class="tt">second</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_concat_8f90_source.html#l00151">151</a> of file <a class="el" href="_concat_8f90_source.html">Concat.f90</a>.</p>
+
+</div>
+</div>
+<a id="a7d8239135f287bb1a2f546704d1a5c36" name="a7d8239135f287bb1a2f546704d1a5c36"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d8239135f287bb1a2f546704d1a5c36">&#9670;&#160;</a></span>concat_iterable_array()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">type(concat_query) function concat_iterable_array </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">class(*), dimension(:), intent(in)</td>          <td class="paramname"><span class="paramname"><em>second</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Concatenates an iterable and an array. </p>
+<p>The first sequence is copied into the query. The second array is copied into the query.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">first</td><td>Iterable providing the elements. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">second</td><td>Array providing the elements, in array order. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A lazily evaluated query producing the elements of <span class="tt">first</span>, then those of <span class="tt">second</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_concat_8f90_source.html#l00256">256</a> of file <a class="el" href="_concat_8f90_source.html">Concat.f90</a>.</p>
+
+</div>
+</div>
+<a id="a75261709289cc987cab5b15f971e990b" name="a75261709289cc987cab5b15f971e990b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75261709289cc987cab5b15f971e990b">&#9670;&#160;</a></span>concat_iterable_borrow_iterable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">type(concat_query) function concat_iterable_borrow_iterable </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">class(<a class="el" href="structcollections__query__source_1_1borrowed__iterable.html">borrowed_iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>second</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Concatenates an iterable and a borrowed iterable. </p>
+<p>The first sequence is copied into the query. The second sequence is borrowed and must outlive the query.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">first</td><td>Iterable providing the elements. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">second</td><td>Iterable wrapped by <span class="tt">borrow</span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A lazily evaluated query producing the elements of <span class="tt">first</span>, then those of <span class="tt">second</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_concat_8f90_source.html#l00172">172</a> of file <a class="el" href="_concat_8f90_source.html">Concat.f90</a>.</p>
+
+</div>
+</div>
+<a id="aa552c1214063f5040709f15dc50a3f4e" name="aa552c1214063f5040709f15dc50a3f4e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa552c1214063f5040709f15dc50a3f4e">&#9670;&#160;</a></span>concat_iterable_iterable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">type(concat_query) function concat_iterable_iterable </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>second</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Concatenates two iterables. </p>
+<p>The first sequence is copied into the query. The second sequence is copied into the query.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">first</td><td>Iterable providing the elements. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">second</td><td>Iterable providing the elements. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A lazily evaluated query producing the elements of <span class="tt">first</span>, then those of <span class="tt">second</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_concat_8f90_source.html#l00235">235</a> of file <a class="el" href="_concat_8f90_source.html">Concat.f90</a>.</p>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

@@ -136,15 +136,124 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interfacecolle
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">zip</div></div>
+  <div class="headertitle"><div class="title">zip<div class="ingroups"><a class="el" href="group__group__query.html">Query</a> &raquo; <a class="el" href="group__group__query__zip.html">Zip</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="_zip_8f90_source.html#l00062">62</a> of file <a class="el" href="_zip_8f90_source.html">Zip.f90</a>.</p>
+<div class="textblock"><p>Generic function form of <span class="tt">.zip.</span>. </p>
+<p>In addition to the operator forms, the function accepts the two sources as separate iterables together with a selector procedure.</p>
+<p><b>Supported</b> forms </p><div class="fragment"><div class="line">query = zip(tuple(first, second))</div>
+<div class="line">query = zip(tuple(first, second), zip_selector(f))</div>
+<div class="line">query = zip(first, second, f)</div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="_zip_8f90_source.html#l00229">229</a> of file <a class="el" href="_zip_8f90_source.html">Zip.f90</a>.</p>
 </div><hr/>The documentation for this interface was generated from the following file:<ul>
 <li>query/<a class="el" href="_zip_8f90_source.html">Zip.f90</a></li>
 </ul>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Methods</h2>
+<a id="a08ef1205a6f7b4d62bf136e56c4f5480" name="a08ef1205a6f7b4d62bf136e56c4f5480"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08ef1205a6f7b4d62bf136e56c4f5480">&#9670;&#160;</a></span>zip_binary()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">type(<a class="el" href="structcollections__query__zip_1_1zip__query.html">zip_query</a>) function zip_binary </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>source1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>source2</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">procedure(zip_selector_x)</td>          <td class="paramname"><span class="paramname"><em>f</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Zips two iterables and combines each pair with a procedure. </p>
+<p>Both sources are copied into the query.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">source1</td><td>First source sequence. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">source2</td><td>Second source sequence. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">f</td><td>Procedure conforming to <span class="tt">zip_selector_x</span>, applied to each pair.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A lazily evaluated query producing <span class="tt">f(a, b)</span> for each pair of elements <span class="tt">a</span> and <span class="tt">b</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_zip_8f90_source.html#l00317">317</a> of file <a class="el" href="_zip_8f90_source.html">Zip.f90</a>.</p>
+
+</div>
+</div>
+<a id="a1262d70683f81e0b3aae23082cdfeb35" name="a1262d70683f81e0b3aae23082cdfeb35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1262d70683f81e0b3aae23082cdfeb35">&#9670;&#160;</a></span>zip_binary_from_tuple()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">type(<a class="el" href="structcollections__query__zip_1_1zip__query.html">zip_query</a>) function zip_binary_from_tuple </td>
+          <td>(</td>
+          <td class="paramtype">type(<a class="el" href="structcollections__tuple_1_1tuple.html">tuple</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>sources</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="structcollections__query__zip_1_1zip__selector.html">zip_selector</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>selector</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Zips two sources and combines each pair with a selector. </p>
+<p>Both sources are copied into the query.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">sources</td><td>Two-item tuple whose items are iterables or arrays. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">selector</td><td>Associated selector applied to each pair.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A lazily evaluated query producing one combined value per pair of elements. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_zip_8f90_source.html#l00343">343</a> of file <a class="el" href="_zip_8f90_source.html">Zip.f90</a>.</p>
+
+</div>
+</div>
+<a id="ac3578001a0679f4ed8b8ade3799c291d" name="ac3578001a0679f4ed8b8ade3799c291d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3578001a0679f4ed8b8ade3799c291d">&#9670;&#160;</a></span>zip_unary()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">type(<a class="el" href="structcollections__query__zip_1_1zip__query.html">zip_query</a>) function zip_unary </td>
+          <td>(</td>
+          <td class="paramtype">type(<a class="el" href="structcollections__tuple_1_1tuple.html">tuple</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>sources</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Zips two sources into a sequence of tuples. </p>
+<p>Each produced element is a <span class="tt">tuple</span> holding copies of the corresponding elements of the two sources. Both sources are copied into the query.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">sources</td><td>Two-item tuple whose items are iterables or arrays.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A lazily evaluated query producing one tuple per pair of elements. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_zip_8f90_source.html#l00279">279</a> of file <a class="el" href="_zip_8f90_source.html">Zip.f90</a>.</p>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

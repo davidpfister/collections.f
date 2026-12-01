@@ -139,7 +139,33 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group__group__
   <div class="headertitle"><div class="title">Distinct <div class="ingroups"><a class="el" href="group__group__query.html">Query</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"></div></div><!-- contents -->
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
+<div class="textblock"><p>Removes duplicate elements from a sequence. </p>
+<p><span class="tt">.distinct.</span> produces each distinct element of its source once, keeping the first occurrence and preserving the source order.</p>
+<p>Two elements are considered equal according to <span class="tt">.equals.</span> (see <a class="el" href="group__group__equatable.html" title="Equatable">Equatable</a>): they must have the same dynamic type, and equal values for intrinsic types or <span class="tt">equals</span> returning <span class="tt">.true.</span> for <span class="tt">equatable</span> types. Values of different types are always distinct, for example <span class="tt">1</span> and <span class="tt">1.0</span>.</p>
+<p>Each iterator remembers the elements it has already produced. Membership is determined by comparing each new element with every remembered one, so a traversal takes quadratic time in the number of distinct elements. The remembered elements are references to the source elements, not copies, and are forgotten when the iterator is reset.</p>
+<p><span class="tt">.distinct.</span> is a unary operator and binds tighter than binary operators: <span class="tt">.distinct. a .take. 3</span> is evaluated as <span class="tt">(.distinct. a) .take. 3</span>.</p>
+<h1 class="doxsection"><a class="anchor" id="distinct_examples"></a>
+Examples</h1>
+<p>Removing duplicates from an array:</p>
+<div class="fragment"><div class="line">query = .distinct. [1, 2, 1, 3, 2]</div>
+<div class="line">! 1, 2, 3</div>
+</div><!-- fragment --><p>Counting distinct values of a collection without copying it:</p>
+<div class="fragment"><div class="line"><span class="keywordtype">type</span>(list_string), <span class="keywordtype">target</span> :: tags</div>
+<div class="line"> </div>
+<div class="line">query = .distinct. borrow(tags)</div>
+<div class="line">n = query%count()</div>
+</div><!-- fragment --><p>Deduplicating projected values:</p>
+<div class="fragment"><div class="line">query = .distinct. ((orders) .select. (selector(get_customer)))</div>
+</div><!-- fragment --> </div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Data Types</h2></td></tr>
+<tr class="memitem:operator_28_2Edistinct_2E_29" id="r_operator_28_2Edistinct_2E_29"><td class="memItemLeft">interface &#160;</td><td class="memItemRight"><a class="el" href="interfacecollections__query__distinct_1_1operator_07_8distinct_8_08.html">operator(.distinct.)</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes duplicate elements from a sequence.  <a href="interfacecollections__query__distinct_1_1operator_07_8distinct_8_08.html#details">More...</a><br /></td></tr>
+<tr class="memitem:distinct" id="r_distinct"><td class="memItemLeft">interface &#160;</td><td class="memItemRight"><a class="el" href="interfacecollections__query__distinct_1_1distinct.html">distinct</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generic function form of <span class="tt">.distinct.</span>.  <a href="interfacecollections__query__distinct_1_1distinct.html#details">More...</a><br /></td></tr>
+</table>
+</div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>

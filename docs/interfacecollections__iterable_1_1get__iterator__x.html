@@ -136,12 +136,22 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interfacecolle
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">get_iterator_x</div></div>
+  <div class="headertitle"><div class="title">get_iterator_x<div class="ingroups"><a class="el" href="group__group__iterable.html">Iterable sequences</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00096">96</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
+<div class="textblock"><p>Creates an iterator over the sequence. </p>
+<p>This is the only procedure a concrete iterable implements. Each call returns a new, independent iterator positioned before the first element, so several traversals can proceed at the same time. All terminal operations of <span class="tt">iterable</span> are built on it.</p>
+<p>The <span class="tt">target</span> attribute on <span class="tt">this</span> allows the returned iterator to keep a pointer to the sequence it traverses. The sequence must therefore remain alive and unmodified while the iterator is in use.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Sequence to traverse.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A new iterator positioned before the first element. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_iterable_8f90_source.html#l00207">207</a> of file <a class="el" href="_iterable_8f90_source.html">Iterable.f90</a>.</p>
 </div><hr/>The documentation for this interface was generated from the following file:<ul>
 <li><a class="el" href="_iterable_8f90_source.html">Iterable.f90</a></li>
 </ul>

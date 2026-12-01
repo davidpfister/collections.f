@@ -1,4 +1,36 @@
 var group__group__iterable =
 [
-    [ "iterable", "structcollections__iterable_1_1iterable.html", null ]
+    [ "iterable", "structcollections__iterable_1_1iterable.html", [
+      [ "all", "structcollections__iterable_1_1iterable.html#ad5687734cc33617d1360f0dae3467868", null ],
+      [ "all", "structcollections__iterable_1_1iterable.html#aa8dec21e336f0851c9bcded8d2e52056", null ],
+      [ "any", "structcollections__iterable_1_1iterable.html#a593c37be94c4345196efd2353685193f", null ],
+      [ "any", "structcollections__iterable_1_1iterable.html#aed47b4e16dab4388380db5bf7cce878d", null ],
+      [ "any", "structcollections__iterable_1_1iterable.html#a77968d53cbdb0a6db43de7583e48422d", null ],
+      [ "average", "structcollections__iterable_1_1iterable.html#af8dd937a712262693e507204aad60f09", null ],
+      [ "count", "structcollections__iterable_1_1iterable.html#abde7ed05fc4a307d72a654496c763f38", null ],
+      [ "equals", "structcollections__iterable_1_1iterable.html#a5ca2a4359db2a62fcde899490ce7cd76", null ],
+      [ "first", "structcollections__iterable_1_1iterable.html#a1a930da91bdf1487b73dc73cc50463f9", null ],
+      [ "first_or_default", "structcollections__iterable_1_1iterable.html#ad337d262b5db1dc5c050effa6fe3701d", null ],
+      [ "get_hash", "structcollections__iterable_1_1iterable.html#ab94ce1de4382b15590704c3a25dffb2d", null ],
+      [ "includes", "structcollections__iterable_1_1iterable.html#a2265dc2bac3547cbd68ba4eb057b3091", null ],
+      [ "is_empty", "structcollections__iterable_1_1iterable.html#a4cbd111ddf1ced66b1c72294ea1f2f83", null ],
+      [ "last", "structcollections__iterable_1_1iterable.html#acd8bbcc1e275330cb093b96c28dcdc4e", null ],
+      [ "last_or_default", "structcollections__iterable_1_1iterable.html#adf35f57289a1fe748a9e3fddc3f2df30", null ],
+      [ "max", "structcollections__iterable_1_1iterable.html#aba72a5cf686af12e4076ef66e40af7df", null ],
+      [ "min", "structcollections__iterable_1_1iterable.html#af46fda05bc60800743d46d8e71957a69", null ],
+      [ "none", "structcollections__iterable_1_1iterable.html#aeea71d89547c07690d898231151f9695", null ],
+      [ "none", "structcollections__iterable_1_1iterable.html#a1901d88a5fa949a72dc97506484feb92", null ],
+      [ "product", "structcollections__iterable_1_1iterable.html#adf4133656f70a80f3020a580f2827662", null ],
+      [ "reduce", "structcollections__iterable_1_1iterable.html#a14dd0ad4743cd6b9bd8d2d3d5c383e22", null ],
+      [ "reduce", "structcollections__iterable_1_1iterable.html#aed3fb0fa00222d2099cf71f801501e51", null ],
+      [ "single", "structcollections__iterable_1_1iterable.html#a93390b0af4f5f0688b10a6346a12942d", null ],
+      [ "single", "structcollections__iterable_1_1iterable.html#a618f58f7f294b7b46d246343676f6806", null ],
+      [ "single", "structcollections__iterable_1_1iterable.html#a354637a447a56dfce3b537debdd72112", null ],
+      [ "single_or_default", "structcollections__iterable_1_1iterable.html#a8a9ce1fe56d531d761d44d31cab7022d", null ],
+      [ "single_or_default", "structcollections__iterable_1_1iterable.html#aadf68a8450eada9e5dfe1865c77734e2", null ],
+      [ "single_or_default", "structcollections__iterable_1_1iterable.html#ad112bece8e80de3c4e2828f1b664dc49", null ],
+      [ "sum", "structcollections__iterable_1_1iterable.html#a7acb99a088e69443e4bc9f94a1510da5", null ],
+      [ "to_string", "structcollections__iterable_1_1iterable.html#a2b38ac3cb3faf7f3f00df880f2441225", null ]
+    ] ],
+    [ "get_iterator_x", "interfacecollections__iterable_1_1get__iterator__x.html", null ]
 ];

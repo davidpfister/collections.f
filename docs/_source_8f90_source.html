@@ -135,111 +135,286 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_source_8f90_s
 <a href="_source_8f90.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">!&gt; @file</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">!! @defgroup group_query_source Source</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">!! @ingroup group_query</span></div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="keyword">module</span> collections_query_source</div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span>    <span class="keywordtype">use </span>collections_iterable, <span class="keywordtype">only</span> : <a class="code hl_struct" href="structcollections__iterable_1_1iterable.html">iterable</a></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span>    <span class="keywordtype">use </span>collections_array</div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span>    <span class="keywordtype">implicit none</span>; <span class="keywordtype">private</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>    <span class="keywordtype">public</span> :: <a class="code hl_struct" href="structcollections__query__source_1_1source__handle.html">source_handle</a>, <a class="code hl_struct" href="structcollections__query__source_1_1borrowed__iterable.html">borrowed_iterable</a>, <a class="code hl_interface" href="interfacecollections__query__source_1_1borrow.html">borrow</a></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
-<div class="foldopen" id="foldopen00012" data-start="" data-end="">
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="structcollections__query__source_1_1borrowed__iterable.html">   12</a></span>    <span class="keyword">type</span> :: <a class="code hl_struct" href="structcollections__query__source_1_1borrowed__iterable.html">borrowed_iterable</a></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>        <span class="keywordtype">class</span>(iterable), <span class="keywordtype">pointer</span> :: source =&gt; null()</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    <span class="keyword">contains</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>        <span class="keywordtype">procedure</span>, pass(this), <span class="keywordtype">public</span>   :: get =&gt; borrowed_iterable_get</div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>        final :: borrowed_iterable_finalize</div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    <span class="keyword">end type</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">!! Controls how queries hold on to their source sequences.</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">!!</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment">!! Every query stores its source in a `source_handle`. A handle either owns a</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment">!! private copy of the source or references an iterable that lives elsewhere.</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment">!!</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment">!! Owning is the default. It makes queries safe to build from temporary</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment">!! expressions, such as the result of another query or a function call, without</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment">!! the caller having to keep the source alive. The cost is a copy of the source</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment">!! and the fact that later modifications of the original are not observed.</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment">!!</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment">!! Borrowing is requested explicitly by wrapping an iterable with `borrow`. The</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment">!! query then references the original iterable: no copy is made, and changes to</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment">!! the original are visible the next time the query is traversed. The caller is</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment">!! responsible for keeping the original alive, and preferably declared with the</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment">!! `target` attribute, for as long as the query is used.</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="comment">!!</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment">!! Features:</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment">!! - `borrow` marks an iterable as borrowed when passed to a query operator;</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment">!! - `borrowed_iterable` carries the borrowed reference to the operator;</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment">!! - `source_handle` stores an owned or borrowed source inside a query.</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment">!!</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment">!! `borrow` is re-exported by @ref group_query. `source_handle` is intended for</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment">!! implementers of new query types.</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment">!!</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment">!! @section source_examples Examples</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment">!!</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment">!! Borrowing a collection so that the query observes later changes:</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="comment">!!</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="comment">!! @code{.f90}</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="comment">!! type(list_int32), target :: values</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="comment">!! class(iterable), allocatable :: query</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="comment">!!</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="comment">!! values = list_int32([1, 2, 3])</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="comment">!! query = borrow(values) .where. predicate(is_odd)</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="comment">!! call values%add(5)</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="comment">!! ! query yields 1, 3, 5</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="comment">!! @endcode</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="comment">!!</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="comment">!! Borrowing avoids copying a large source that is queried repeatedly:</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="comment">!!</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="comment">!! @code{.f90}</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="comment">!! type(set_string), target :: words</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="comment">!!</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="comment">!! query = .distinct. (borrow(words))</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="comment">!! ...</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="comment">!! @endcode</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="comment">!!</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="comment">!! Storing a source inside a custom query type:</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="comment">!!</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="comment">!! @code{.f90}</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="comment">!! type, extends(iterable) :: my_query</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="comment">!!     type(source_handle) :: handle</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="comment">!! contains</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="comment">!!     procedure :: get_iterator =&gt; my_get_iterator</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="comment">!! end type</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="comment">!! ...</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="comment">!! call res%handle%own(source)           ! owned copy</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="comment">!! call res%handle%borrow(wrapped%get()) ! borrowed reference</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="comment">!! ...</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="comment">!! src =&gt; this%handle%get()</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="comment">!! it%source_iterator = src%get_iterator()</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="comment">!! @endcode</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="keyword">module</span> collections_query_source</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keywordtype">use </span>collections_iterable, <span class="keywordtype">only</span> : <a class="code hl_struct" href="structcollections__iterable_1_1iterable.html">iterable</a></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="keywordtype">use </span>collections_array</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="keywordtype">implicit none</span>; <span class="keywordtype">private</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="keywordtype">public</span> :: <a class="code hl_struct" href="structcollections__query__source_1_1source__handle.html">source_handle</a>, <a class="code hl_struct" href="structcollections__query__source_1_1borrowed__iterable.html">borrowed_iterable</a>, <a class="code hl_interface" href="interfacecollections__query__source_1_1borrow.html">borrow</a></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span><span class="comment"></span> </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span><span class="comment">    !&gt; Reference to an iterable that a query should borrow rather than copy.</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span><span class="comment">    !!</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span><span class="comment">    !! A `borrowed_iterable` is created by `borrow` and passed directly to a query</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span><span class="comment">    !! operator or function. Its only role is to select the borrowing overload of the</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><span class="comment">    !! operator, which then stores the referenced iterable in its `source_handle`</span></div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span><span class="comment">    !! without copying it.</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span><span class="comment">    !!</span></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span><span class="comment">    !! The wrapper does not own the iterable it references and never deallocates it.</span></div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span><span class="comment">    !!</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span><span class="comment">    !! @section borrowed_iterable_examples Examples</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span><span class="comment">    !!</span></div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span><span class="comment">    !! @code{.f90}</span></div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span><span class="comment">    !! query = borrow(values) .take. 3</span></div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span><span class="comment">    !! @endcode</span></div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span><span class="comment">    !!</span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span><span class="comment">    !! @ingroup group_query_source</span></div>
+<div class="foldopen" id="foldopen00090" data-start="" data-end="">
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="structcollections__query__source_1_1borrowed__iterable.html">   90</a></span>    <span class="keyword">type</span> :: <a class="code hl_struct" href="structcollections__query__source_1_1borrowed__iterable.html">borrowed_iterable</a></div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        <span class="keywordtype">class</span>(iterable), <span class="keywordtype">pointer</span> :: source =&gt; null()</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="keyword">contains</span><span class="comment"></span></div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span><span class="comment">        !&gt; Returns the referenced iterable.</span></div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span><span class="comment">        !! @ingroup group_query_source</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="group__group__query__source.html#gac86d4f78c94e9cf9a3f02531cbc0ca80">   95</a></span>        <span class="keywordtype">procedure</span>, pass(this), <span class="keywordtype">public</span>   :: get =&gt; borrowed_iterable_get</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        final :: borrowed_iterable_finalize</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="keyword">end type</span></div>
 </div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
-<div class="foldopen" id="foldopen00019" data-start="" data-end="">
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="structcollections__query__source_1_1source__handle.html">   19</a></span>    <span class="keyword">type</span> :: <a class="code hl_struct" href="structcollections__query__source_1_1source__handle.html">source_handle</a></div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>        <span class="keywordtype">private</span></div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>        <span class="keywordtype">class</span>(iterable), <span class="keywordtype">pointer</span> :: source =&gt; null()</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>        <span class="keywordtype">class</span>(iterable), <span class="keywordtype">allocatable</span> :: owned_source</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keyword">contains</span></div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>        <span class="keywordtype">procedure</span>, pass(this), <span class="keywordtype">public</span>   :: borrow =&gt; source_borrow</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>        <span class="keywordtype">procedure</span>, pass(this), <span class="keywordtype">public</span>   :: own =&gt; source_own</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>        <span class="keywordtype">procedure</span>, pass(this), <span class="keywordtype">public</span>   :: get =&gt; source_get</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        <span class="keywordtype">procedure</span>, pass(this), <span class="keywordtype">private</span>  :: clear =&gt; source_clear</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>        final :: source_finalize</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keyword">end type</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span><span class="comment"></span> </div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span><span class="comment">    !&gt; Storage for the source sequence of a query.</span></div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span><span class="comment">    !!</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span><span class="comment">    !! A `source_handle` holds either an owned copy of an iterable or a pointer to a</span></div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span><span class="comment">    !! borrowed one. `own` and `borrow` replace any previously stored source, and</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span><span class="comment">    !! `get` returns the current source regardless of how it is stored. An owned</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span><span class="comment">    !! source is released when the handle is finalized; a borrowed source is never</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span><span class="comment">    !! deallocated by the handle.</span></div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span><span class="comment">    !!</span></div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span><span class="comment">    !! Query types embed one handle per source sequence and use `get` when they</span></div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span><span class="comment">    !! create their iterators.</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span><span class="comment">    !!</span></div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span><span class="comment">    !! @section source_handle_examples Examples</span></div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span><span class="comment">    !!</span></div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span><span class="comment">    !! @code{.f90}</span></div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span><span class="comment">    !! type(source_handle) :: handle</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span><span class="comment">    !! class(iterable), pointer :: src</span></div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span><span class="comment">    !!</span></div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span><span class="comment">    !! call handle%own(list_int32([1, 2, 3]))</span></div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span><span class="comment">    !! src =&gt; handle%get()</span></div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span><span class="comment">    !! @endcode</span></div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span><span class="comment">    !!</span></div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span><span class="comment">    !! @ingroup group_query_source</span></div>
+<div class="foldopen" id="foldopen00121" data-start="" data-end="">
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno"><a class="line" href="structcollections__query__source_1_1source__handle.html">  121</a></span>    <span class="keyword">type</span> :: <a class="code hl_struct" href="structcollections__query__source_1_1source__handle.html">source_handle</a></div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        <span class="keywordtype">private</span></div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        <span class="keywordtype">class</span>(iterable), <span class="keywordtype">pointer</span> :: source =&gt; null()</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        <span class="keywordtype">class</span>(iterable), <span class="keywordtype">allocatable</span> :: owned_source</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    <span class="keyword">contains</span><span class="comment"></span></div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span><span class="comment">        !&gt; Stores a reference to an iterable owned elsewhere.</span></div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span><span class="comment">        !! @ingroup group_query_source</span></div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno"><a class="line" href="group__group__query__source.html#ga2f6ca0238aa72d20996cd8ca94761e1e">  128</a></span>        <span class="keywordtype">procedure</span>, pass(this), <span class="keywordtype">public</span>   :: <a class="code hl_interface" href="interfacecollections__query__source_1_1borrow.html">borrow</a> =&gt; source_borrow<span class="comment"></span></div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span><span class="comment">        !&gt; Stores a private copy of an iterable.</span></div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span><span class="comment">        !! @ingroup group_query_source</span></div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno"><a class="line" href="group__group__query__source.html#gaa2f9424143bf46d00a92580fc1455439">  131</a></span>        <span class="keywordtype">procedure</span>, pass(this), <span class="keywordtype">public</span>   :: own =&gt; source_own<span class="comment"></span></div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span><span class="comment">        !&gt; Returns the stored source, whether owned or borrowed.</span></div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span><span class="comment">        !! @ingroup group_query_source</span></div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno"><a class="line" href="group__group__query__source.html#gac86d4f78c94e9cf9a3f02531cbc0ca80">  134</a></span>        <span class="keywordtype">procedure</span>, pass(this), <span class="keywordtype">public</span>   :: get =&gt; source_get</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>        <span class="keywordtype">procedure</span>, pass(this), <span class="keywordtype">private</span>  :: clear =&gt; source_clear</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>        final :: source_finalize</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    <span class="keyword">end type</span></div>
 </div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
-<div class="foldopen" id="foldopen00031" data-start="" data-end="">
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="interfacecollections__query__source_1_1borrow.html">   31</a></span>    <span class="keyword">interface</span> <a class="code hl_interface" href="interfacecollections__query__source_1_1borrow.html">borrow</a></div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        <span class="keyword">module procedure</span> :: borrowed_iterable_new</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span><span class="comment"></span> </div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span><span class="comment">    !&gt; Marks an iterable as borrowed by the query it is passed to.</span></div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span><span class="comment">    !!</span></div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span><span class="comment">    !! By default, query operators copy iterable sources. Passing `borrow(source)`</span></div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span><span class="comment">    !! instead makes the query reference `source` directly, so that no copy is made</span></div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span><span class="comment">    !! and later changes to `source` are visible through the query.</span></div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span><span class="comment">    !!</span></div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span><span class="comment">    !! The referenced iterable must outlive every query built from it, and should be</span></div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span><span class="comment">    !! declared with the `target` attribute.</span></div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span><span class="comment">    !!</span></div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span><span class="comment">    !! @b Supported forms</span></div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span><span class="comment">    !! @code{.f90}</span></div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span><span class="comment">    !! query = borrow(source) .where. p</span></div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span><span class="comment">    !! query = where(borrow(source), p)</span></div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span><span class="comment">    !! @endcode</span></div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span><span class="comment">    !!</span></div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span><span class="comment">    !! @ingroup group_query_source</span></div>
+<div class="foldopen" id="foldopen00155" data-start="" data-end="">
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno"><a class="line" href="interfacecollections__query__source_1_1borrow.html">  155</a></span>    <span class="keyword">interface</span> <a class="code hl_interface" href="interfacecollections__query__source_1_1borrow.html">borrow</a></div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>        <span class="keyword">module procedure</span> :: borrowed_iterable_new</div>
 </div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <span class="keyword">end interface</span></div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="keyword">contains</span></div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="keyword">function </span>borrowed_iterable_new(source) <span class="keyword">result</span>(that)</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        <span class="keywordtype">class</span>(iterable), <span class="keywordtype">target</span>, <span class="keywordtype">intent(in)</span> :: source</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        <span class="keywordtype">type</span>(borrowed_iterable) :: that</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        that%source =&gt; source</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keyword">end function</span></div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="keyword">function </span>borrowed_iterable_get(this) <span class="keyword">result</span>(res)</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        <span class="keywordtype">class</span>(borrowed_iterable), <span class="keywordtype">target</span>, <span class="keywordtype">intent(in)</span> :: this</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        <span class="keywordtype">class</span>(iterable), <span class="keywordtype">pointer</span> :: res</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        res =&gt; this%source</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keyword">end function</span></div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keyword">subroutine </span>source_borrow(this, source)</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        <span class="keywordtype">class</span>(source_handle), <span class="keywordtype">intent(inout)</span> :: this</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        <span class="keywordtype">class</span>(iterable), <span class="keywordtype">target</span>, <span class="keywordtype">intent(in)</span> :: source</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        <span class="keyword">call </span>source_clear(this)</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        this%source =&gt; source</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keyword">end subroutine</span></div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keyword">subroutine </span>source_own(this, source)</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        <span class="keywordtype">class</span>(source_handle), <span class="keywordtype">target</span>, <span class="keywordtype">intent(inout)</span> :: this</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        <span class="keywordtype">class</span>(iterable), <span class="keywordtype">intent(in)</span> :: source</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        <span class="keyword">call </span>source_clear(this)</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        <span class="keyword">allocate</span>(this%owned_source, source=source)</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keyword">end subroutine</span></div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keyword">function </span>source_get(this) <span class="keyword">result</span>(res)</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        <span class="keywordtype">class</span>(source_handle), <span class="keywordtype">target</span>, <span class="keywordtype">intent(in)</span> :: this</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        <span class="keywordtype">class</span>(iterable), <span class="keywordtype">pointer</span> :: res</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        <span class="keywordflow">if</span> (<span class="keyword">allocated</span>(this%owned_source)) <span class="keywordflow">then</span></div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>            res =&gt; this%owned_source</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        <span class="keywordflow">else</span></div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>            res =&gt; this%source</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span><span class="keywordflow">        end if</span></div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keyword">end function</span></div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <span class="keyword">subroutine </span>source_clear(this)</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        <span class="keywordtype">class</span>(source_handle), <span class="keywordtype">intent(inout)</span> :: this</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        <span class="keyword">nullify</span>(this%source)</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        <span class="keywordflow">if</span> (<span class="keyword">allocated</span>(this%owned_source)) <span class="keyword">deallocate</span>(this%owned_source)</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="keyword">end subroutine</span></div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <span class="keyword">subroutine </span>borrowed_iterable_finalize(this)</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        <span class="keywordtype">type</span>(borrowed_iterable), <span class="keywordtype">intent(inout)</span> :: this</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span> </div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        <span class="keyword">nullify</span>(this%source)</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="keyword">end subroutine</span></div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span> </div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <span class="keyword">subroutine </span>source_finalize(this)</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        <span class="keywordtype">type</span>(source_handle), <span class="keywordtype">intent(inout)</span> :: this</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        <span class="keyword">call </span>this%clear()</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="keyword">end subroutine</span></div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span><span class="keyword">end module</span></div>
-<div class="ttc" id="ainterfacecollections__query__source_1_1borrow_html"><div class="ttname"><a href="interfacecollections__query__source_1_1borrow.html">collections_query_source::borrow</a></div><div class="ttdef"><b>Definition</b> <a href="#l00031">Source.f90:31</a></div></div>
-<div class="ttc" id="astructcollections__iterable_1_1iterable_html"><div class="ttname"><a href="structcollections__iterable_1_1iterable.html">collections_iterable::iterable</a></div><div class="ttdoc">Abstract sequence contract implemented by concrete collections and queries. Concrete types implement ...</div><div class="ttdef"><b>Definition</b> <a href="_iterable_8f90_source.html#l00053">Iterable.f90:53</a></div></div>
-<div class="ttc" id="astructcollections__query__source_1_1borrowed__iterable_html"><div class="ttname"><a href="structcollections__query__source_1_1borrowed__iterable.html">collections_query_source::borrowed_iterable</a></div><div class="ttdef"><b>Definition</b> <a href="#l00012">Source.f90:12</a></div></div>
-<div class="ttc" id="astructcollections__query__source_1_1source__handle_html"><div class="ttname"><a href="structcollections__query__source_1_1source__handle.html">collections_query_source::source_handle</a></div><div class="ttdef"><b>Definition</b> <a href="#l00019">Source.f90:19</a></div></div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    <span class="keyword">end interface</span></div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span> </div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span><span class="keyword">contains</span></div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span><span class="comment"></span> </div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span><span class="comment">    !&gt; Creates a borrowed reference to an iterable.</span></div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span><span class="comment">    !!</span></div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span><span class="comment">    !! @param[in] source</span></div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span><span class="comment">    !! Iterable to reference. It is not copied, and it must remain alive for as long</span></div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span><span class="comment">    !! as any query built from the result is used.</span></div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span><span class="comment">    !!</span></div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span><span class="comment">    !! @return A `borrowed_iterable` referencing `source`.</span></div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span><span class="comment">    !!</span></div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span><span class="comment">    !! @ingroup group_query_source</span></div>
+<div class="foldopen" id="foldopen00170" data-start="" data-end="">
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno"><a class="line" href="interfacecollections__query__source_1_1borrow.html#a08fc45803709e82cf58cb0b5da4d4b0a">  170</a></span>    <span class="keyword">function </span>borrowed_iterable_new(source) <span class="keyword">result</span>(that)</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>        <span class="keywordtype">class</span>(<a class="code hl_struct" href="structcollections__iterable_1_1iterable.html">iterable</a>), <span class="keywordtype">target</span>, <span class="keywordtype">intent(in)</span> :: source</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>        <span class="keywordtype">type</span>(<a class="code hl_struct" href="structcollections__query__source_1_1borrowed__iterable.html">borrowed_iterable</a>) :: that</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span> </div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>        that%source =&gt; source</div>
+</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    <span class="keyword">end function</span></div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span><span class="comment"></span> </div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span><span class="comment">    !&gt; Returns the iterable referenced by a borrowed wrapper.</span></div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span><span class="comment">    !!</span></div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span><span class="comment">    !! @param[in] this</span></div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span><span class="comment">    !! Borrowed wrapper.</span></div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span><span class="comment">    !!</span></div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span><span class="comment">    !! @return Pointer to the referenced iterable, or a disassociated pointer if no</span></div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span><span class="comment">    !! iterable has been assigned.</span></div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span><span class="comment">    !!</span></div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span><span class="comment">    !! @ingroup group_query_source</span></div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    <span class="keyword">function </span>borrowed_iterable_get(this) <span class="keyword">result</span>(res)</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>        <span class="keywordtype">class</span>(<a class="code hl_struct" href="structcollections__query__source_1_1borrowed__iterable.html">borrowed_iterable</a>), <span class="keywordtype">target</span>, <span class="keywordtype">intent(in)</span> :: this</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>        <span class="keywordtype">class</span>(<a class="code hl_struct" href="structcollections__iterable_1_1iterable.html">iterable</a>), <span class="keywordtype">pointer</span> :: res</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span> </div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>        res =&gt; this%source</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>    <span class="keyword">end function</span></div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span><span class="comment"></span> </div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span><span class="comment">    !&gt; Stores a reference to an iterable owned elsewhere.</span></div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span><span class="comment">    !!</span></div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span><span class="comment">    !! Any previously stored source is released first. The handle keeps a pointer to</span></div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span><span class="comment">    !! `source`, which must outlive the handle.</span></div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span><span class="comment">    !!</span></div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span><span class="comment">    !! @param[inout] this</span></div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span><span class="comment">    !! Handle receiving the source.</span></div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span><span class="comment">    !! @param[in] source</span></div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span><span class="comment">    !! Iterable to reference.</span></div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span><span class="comment">    !!</span></div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span><span class="comment">    !! @ingroup group_query_source</span></div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    <span class="keyword">subroutine </span>source_borrow(this, source)</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>        <span class="keywordtype">class</span>(<a class="code hl_struct" href="structcollections__query__source_1_1source__handle.html">source_handle</a>), <span class="keywordtype">intent(inout)</span> :: this</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>        <span class="keywordtype">class</span>(<a class="code hl_struct" href="structcollections__iterable_1_1iterable.html">iterable</a>), <span class="keywordtype">target</span>, <span class="keywordtype">intent(in)</span> :: source</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span> </div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>        <span class="keyword">call </span>source_clear(this)</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span> </div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>        this%source =&gt; source</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>    <span class="keyword">end subroutine</span></div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span><span class="comment"></span> </div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span><span class="comment">    !&gt; Stores a private copy of an iterable.</span></div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span><span class="comment">    !!</span></div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span><span class="comment">    !! Any previously stored source is released first. The handle allocates its own</span></div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span><span class="comment">    !! copy of `source`; later changes to `source` do not affect the handle.</span></div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span><span class="comment">    !!</span></div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span><span class="comment">    !! @param[inout] this</span></div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span><span class="comment">    !! Handle receiving the source.</span></div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span><span class="comment">    !! @param[in] source</span></div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span><span class="comment">    !! Iterable to copy.</span></div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span><span class="comment">    !!</span></div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span><span class="comment">    !! @ingroup group_query_source</span></div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>    <span class="keyword">subroutine </span>source_own(this, source)</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>        <span class="keywordtype">class</span>(<a class="code hl_struct" href="structcollections__query__source_1_1source__handle.html">source_handle</a>), <span class="keywordtype">target</span>, <span class="keywordtype">intent(inout)</span> :: this</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>        <span class="keywordtype">class</span>(<a class="code hl_struct" href="structcollections__iterable_1_1iterable.html">iterable</a>), <span class="keywordtype">intent(in)</span> :: source</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span> </div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>        <span class="keyword">call </span>source_clear(this)</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span> </div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>        <span class="keyword">allocate</span>(this%owned_source, source=source)</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>    <span class="keyword">end subroutine</span></div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span><span class="comment"></span> </div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span><span class="comment">    !&gt; Returns the source stored in a handle.</span></div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span><span class="comment">    !!</span></div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span><span class="comment">    !! @param[in] this</span></div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span><span class="comment">    !! Handle to query.</span></div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span><span class="comment">    !!</span></div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span><span class="comment">    !! @return Pointer to the owned copy if the handle owns its source, otherwise to</span></div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span><span class="comment">    !! the borrowed iterable. The pointer is disassociated when no source is stored.</span></div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span><span class="comment">    !!</span></div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span><span class="comment">    !! @ingroup group_query_source</span></div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>    <span class="keyword">function </span>source_get(this) <span class="keyword">result</span>(res)</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>        <span class="keywordtype">class</span>(<a class="code hl_struct" href="structcollections__query__source_1_1source__handle.html">source_handle</a>), <span class="keywordtype">target</span>, <span class="keywordtype">intent(in)</span> :: this</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>        <span class="keywordtype">class</span>(<a class="code hl_struct" href="structcollections__iterable_1_1iterable.html">iterable</a>), <span class="keywordtype">pointer</span> :: res</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span> </div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>        <span class="keywordflow">if</span> (<span class="keyword">allocated</span>(this%owned_source)) <span class="keywordflow">then</span></div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>            res =&gt; this%owned_source</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>        <span class="keywordflow">else</span></div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>            res =&gt; this%source</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span><span class="keywordflow">        end if</span></div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>    <span class="keyword">end function</span></div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span> </div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>    <span class="keyword">subroutine </span>source_clear(this)</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>        <span class="keywordtype">class</span>(<a class="code hl_struct" href="structcollections__query__source_1_1source__handle.html">source_handle</a>), <span class="keywordtype">intent(inout)</span> :: this</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span> </div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>        <span class="keyword">nullify</span>(this%source)</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>        <span class="keywordflow">if</span> (<span class="keyword">allocated</span>(this%owned_source)) <span class="keyword">deallocate</span>(this%owned_source)</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>    <span class="keyword">end subroutine</span></div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span> </div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>    <span class="keyword">subroutine </span>borrowed_iterable_finalize(this)</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>        <span class="keywordtype">type</span>(<a class="code hl_struct" href="structcollections__query__source_1_1borrowed__iterable.html">borrowed_iterable</a>), <span class="keywordtype">intent(inout)</span> :: this</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span> </div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>        <span class="keyword">nullify</span>(this%source)</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>    <span class="keyword">end subroutine</span></div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span> </div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>    <span class="keyword">subroutine </span>source_finalize(this)</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>        <span class="keywordtype">type</span>(<a class="code hl_struct" href="structcollections__query__source_1_1source__handle.html">source_handle</a>), <span class="keywordtype">intent(inout)</span> :: this</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span> </div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>        <span class="keyword">call </span>this%clear()</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>    <span class="keyword">end subroutine</span></div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span><span class="keyword">end module</span></div>
+<div class="ttc" id="ainterfacecollections__query__source_1_1borrow_html"><div class="ttname"><a href="interfacecollections__query__source_1_1borrow.html">collections_query_source::borrow</a></div><div class="ttdoc">Marks an iterable as borrowed by the query it is passed to.</div><div class="ttdef"><b>Definition</b> <a href="#l00155">Source.f90:155</a></div></div>
+<div class="ttc" id="astructcollections__iterable_1_1iterable_html"><div class="ttname"><a href="structcollections__iterable_1_1iterable.html">collections_iterable::iterable</a></div><div class="ttdoc">Abstract sequence implemented by concrete collections and queries.</div><div class="ttdef"><b>Definition</b> <a href="_iterable_8f90_source.html#l00147">Iterable.f90:147</a></div></div>
+<div class="ttc" id="astructcollections__query__source_1_1borrowed__iterable_html"><div class="ttname"><a href="structcollections__query__source_1_1borrowed__iterable.html">collections_query_source::borrowed_iterable</a></div><div class="ttdoc">Reference to an iterable that a query should borrow rather than copy.</div><div class="ttdef"><b>Definition</b> <a href="#l00090">Source.f90:90</a></div></div>
+<div class="ttc" id="astructcollections__query__source_1_1source__handle_html"><div class="ttname"><a href="structcollections__query__source_1_1source__handle.html">collections_query_source::source_handle</a></div><div class="ttdoc">Storage for the source sequence of a query.</div><div class="ttdef"><b>Definition</b> <a href="#l00121">Source.f90:121</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

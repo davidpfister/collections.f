@@ -136,12 +136,18 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structcollecti
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">borrowed_iterable</div></div>
+  <div class="headertitle"><div class="title">borrowed_iterable<div class="ingroups"><a class="el" href="group__group__query.html">Query</a> &raquo; <a class="el" href="group__group__query__source.html">Source</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="_source_8f90_source.html#l00012">12</a> of file <a class="el" href="_source_8f90_source.html">Source.f90</a>.</p>
+<div class="textblock"><p>Reference to an iterable that a query should borrow rather than copy. </p>
+<p>A <span class="tt">borrowed_iterable</span> is created by <span class="tt">borrow</span> and passed directly to a query operator or function. Its only role is to select the borrowing overload of the operator, which then stores the referenced iterable in its <span class="tt">source_handle</span> without copying it.</p>
+<p>The wrapper does not own the iterable it references and never deallocates it.</p>
+<h1 class="doxsection"><a class="anchor" id="borrowed_iterable_examples"></a>
+Examples</h1>
+<div class="fragment"><div class="line">query = borrow(values) .take. 3</div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="_source_8f90_source.html#l00090">90</a> of file <a class="el" href="_source_8f90_source.html">Source.f90</a>.</p>
 </div><hr/>The documentation for this type was generated from the following file:<ul>
 <li>query/<a class="el" href="_source_8f90_source.html">Source.f90</a></li>
 </ul>

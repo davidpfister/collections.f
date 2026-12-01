@@ -140,11 +140,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interfacecolle
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
-<div class="textblock"><p>Equality operator for polymorphic and intrinsic values. </p>
-<p>Compares two values using their dynamic types and, when applicable, the equality semantics supplied by an <span class="tt">equatable</span> implementation.</p>
-<p>Values with different dynamic types are not equal. </p>
-
-<p class="definition">Definition at line <a class="el" href="_equatable_8f90_source.html#l00170">170</a> of file <a class="el" href="_equatable_8f90_source.html">Equatable.f90</a>.</p>
+<div class="textblock"><p>Compares two values of any type for equality. </p>
+<p>The operator accepts intrinsic values, <span class="tt">equatable</span> values, and values of any other type. It first requires both operands to have the same dynamic type, then applies the <span class="tt">equals</span> procedure of <span class="tt">equatable</span> values, the intrinsic comparison for intrinsic values, or a byte-wise comparison of the storage representation for other types.</p>
+<p>It is the comparison used by the library wherever elements of unknown type must be compared, for example by <span class="tt">iterableincludes</span> and <span class="tt">.distinct.</span>.</p>
+<p><b>Supported</b> forms </p><div class="fragment"><div class="line"><span class="keywordflow">if</span> (a .equals. b) ...</div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="_equatable_8f90_source.html#l00191">191</a> of file <a class="el" href="_equatable_8f90_source.html">Equatable.f90</a>.</p>
 </div><hr/>The documentation for this interface was generated from the following file:<ul>
 <li><a class="el" href="_equatable_8f90_source.html">Equatable.f90</a></li>
 </ul>
@@ -170,7 +171,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interfacecolle
 
 <p>Compares two polymorphic values for equality. </p>
 <p>The comparison first requires both operands to have the same dynamic type. For values implementing <span class="tt">equatable</span>, their <span class="tt">equals</span> procedure determines the result. Intrinsic character, logical, integer, real, and complex values use their corresponding intrinsic equality semantics.</p>
-<p>Values of other types are compared through their storage representation. This provides equality support for values that do not implement <span class="tt">equatable</span>.</p>
+<p>Values of other types are compared through their storage representation. This provides equality support for values that do not implement <span class="tt">equatable</span>, but it is only meaningful for types without padding, allocatable or pointer components.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>First value to compare.</td></tr>
@@ -180,7 +181,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interfacecolle
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">.true.</span> when the operands represent equal values according to the applicable equality semantics; <span class="tt">.false.</span> otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_equatable_8f90_source.html#l00221">221</a> of file <a class="el" href="_equatable_8f90_source.html">Equatable.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_equatable_8f90_source.html#l00234">234</a> of file <a class="el" href="_equatable_8f90_source.html">Equatable.f90</a>.</p>
 
 </div>
 </div>

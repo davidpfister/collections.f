@@ -1,9 +1,9 @@
 var searchData=
 [
-  ['parsing_20and_20defined_20operators_0',['Intel Fortran: dotted-string parsing and defined operators',['../issues.html#autotoc_md36',1,'']]],
-  ['polymorphic_20allocation_1',['gfortran: segmentation fault with arrays of strings and polymorphic allocation',['../issues.html#autotoc_md37',1,'']]],
-  ['principles_2',['Design principles',['../index.html#autotoc_md2',1,'']]],
-  ['procedure_20components_3',['gfortran: &lt;span class=&quot;tt&quot;&gt;associated&lt;/span&gt; can cause an internal compiler error for procedure components',['../issues.html#autotoc_md38',1,'']]],
-  ['project_4',['About the Project',['../index.html#autotoc_md1',1,'']]],
-  ['putting_20it_20together_5',['Putting it together',['../quickstart.html#autotoc_md54',1,'']]]
+  ['of_20strings_20and_20polymorphic_20allocation_0',['gfortran: segmentation fault with arrays of strings and polymorphic allocation',['../issues.html#autotoc_md124',1,'']]],
+  ['operations_1',['operations',['../index.html#autotoc_md25',1,'Terminal operations'],['../quickstart.html#autotoc_md138',1,'Terminal operations']]],
+  ['operators_2',['Intel Fortran: dotted-string parsing and defined operators',['../issues.html#autotoc_md123',1,'']]],
+  ['organization_3',['organization',['../page_deque.html#autotoc_md47',1,'Internal organization'],['../page_list.html#autotoc_md63',1,'Internal organization'],['../page_map.html#autotoc_md78',1,'Internal organization'],['../page_queue.html#autotoc_md91',1,'Internal organization'],['../page_set.html#autotoc_md106',1,'Internal organization'],['../page_stack.html#autotoc_md119',1,'Internal organization']]],
+  ['over_20a_20collection_4',['over a collection',['../index.html#autotoc_md17',1,'Iterating over a collection'],['../quickstart.html#autotoc_md129',1,'Iterating over a collection']]],
+  ['ownership_5',['Explicit ownership',['../index.html#autotoc_md7',1,'']]]
 ];

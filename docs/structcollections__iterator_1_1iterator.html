@@ -144,10 +144,31 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structcollecti
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
 <div class="textblock"><p>Common interface for iterators over collection elements. </p>
 <p>An iterator represents the state of a traversal over a sequence of elements. Concrete iterator types extend this abstract type and provide implementations of the traversal operations.</p>
-<p>The iterator exposes its current element through <a class="el" href="#ab842d90ff4ed2b7e79c9f9d55dd3395e" title="current">current</a>. A call to iterator::move_next advances the iterator and reports whether an element is available. iterator::reset restarts the traversal according to the concrete iterator's semantics.</p>
-<p>Iterators are normally obtained from an object implementing the <span class="tt">iterable</span> abstraction rather than constructed directly by application code. </p>
-
-<p class="definition">Definition at line <a class="el" href="_iterator_8f90_source.html#l00055">55</a> of file <a class="el" href="_iterator_8f90_source.html">Iterator.f90</a>.</p>
+<p>The iterator exposes its current element through <span class="tt">current</span>. A call to <span class="tt">move_next</span> advances the iterator and reports whether an element is available. <span class="tt">reset</span> restarts the traversal according to the concrete iterator's semantics.</p>
+<p>Iterators are normally obtained from an object implementing the <span class="tt">iterable</span> abstraction rather than constructed directly by application code.</p>
+<h1 class="doxsection"><a class="anchor" id="iterator_type_examples"></a>
+Examples</h1>
+<p>A concrete iterator stores its traversal state and implements the two deferred procedures:</p>
+<div class="fragment"><div class="line"><span class="keyword">type</span>, <span class="keyword">extends</span>(iterator) :: countdown_iterator</div>
+<div class="line">    <span class="keywordtype">integer</span> :: remaining = 0</div>
+<div class="line">    <span class="keywordtype">integer</span>, <span class="keywordtype">allocatable</span> :: value</div>
+<div class="line"><span class="keyword">contains</span></div>
+<div class="line">    <span class="keywordtype">procedure</span> :: move_next =&gt; countdown_move_next</div>
+<div class="line">    <span class="keywordtype">procedure</span> :: reset =&gt; countdown_reset</div>
+<div class="line"><span class="keyword">end type</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">logical </span><span class="keyword">function </span>countdown_move_next(this) <span class="keyword">result</span>(res)</div>
+<div class="line">    <span class="keywordtype">class</span>(countdown_iterator), <span class="keywordtype">target</span>, <span class="keywordtype">intent(inout)</span> :: this</div>
+<div class="line"> </div>
+<div class="line">    res = this%remaining &gt; 0</div>
+<div class="line">    <span class="keyword">nullify</span>(this%current)</div>
+<div class="line">    <span class="keywordflow">if</span> (.not. res) <span class="keywordflow">return</span></div>
+<div class="line">    this%value = this%remaining</div>
+<div class="line">    this%current =&gt; this%value</div>
+<div class="line">    this%remaining = this%remaining - 1</div>
+<div class="line"><span class="keyword">end function</span></div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="_iterator_8f90_source.html#l00081">81</a> of file <a class="el" href="_iterator_8f90_source.html">Iterator.f90</a>.</p>
 </div><hr/>The documentation for this type was generated from the following file:<ul>
 <li><a class="el" href="_iterator_8f90_source.html">Iterator.f90</a></li>
 </ul>

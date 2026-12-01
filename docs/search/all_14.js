@@ -1,13 +1,6 @@
 var searchData=
 [
-  ['where_0',['Where',['../group__group__query__where.html',1,'']]],
-  ['where_1',['where',['../quickstart.html#autotoc_md43',1,'Filtering with &lt;span class=&quot;tt&quot;&gt;where&lt;/span&gt;'],['../interfacecollections__query__where_1_1where.html',1,'where']]],
-  ['where_2ef90_2',['Where.f90',['../_where_8f90.html',1,'']]],
-  ['with_20arrays_20of_20strings_20and_20polymorphic_20allocation_3',['gfortran: segmentation fault with arrays of strings and polymorphic allocation',['../issues.html#autotoc_md37',1,'']]],
-  ['with_20fpm_4',['Build with fpm',['../index.html#autotoc_md13',1,'']]],
-  ['with_20select_5',['Transforming elements with &lt;span class=&quot;tt&quot;&gt;select&lt;/span&gt;',['../quickstart.html#autotoc_md44',1,'']]],
-  ['with_20tuples_6',['Working with tuples',['../quickstart.html#autotoc_md53',1,'']]],
-  ['with_20where_7',['Filtering with &lt;span class=&quot;tt&quot;&gt;where&lt;/span&gt;',['../quickstart.html#autotoc_md43',1,'']]],
-  ['with_20zip_8',['Combining two sequences with &lt;span class=&quot;tt&quot;&gt;zip&lt;/span&gt;',['../quickstart.html#autotoc_md50',1,'']]],
-  ['working_20with_20tuples_9',['Working with tuples',['../quickstart.html#autotoc_md53',1,'']]]
+  ['valequal_0',['valequal',['../interfacecollections__equatable_1_1operator_07_8equals_8_08.html#a42d3099682b385ec3be7074eab8bf0f7',1,'collections_equatable::operator(.equals.)']]],
+  ['value_1',['value',['../page_map.html#autotoc_md71',1,'Finding a value'],['../page_map.html#autotoc_md72',1,'Getting a value']]],
+  ['values_2',['values',['../page_map.html#autotoc_md69',1,'Adding and replacing values'],['../page_deque.html#autotoc_md46',1,'Element lifetime and returned values'],['../page_list.html#autotoc_md62',1,'Element lifetime and returned values'],['../page_map.html#autotoc_md77',1,'Working with stored values']]]
 ];

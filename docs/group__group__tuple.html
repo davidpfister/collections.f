@@ -142,7 +142,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group__group__
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
 <div class="textblock"><p>Fixed-size heterogeneous tuples with two to eight elements. </p>
 <p>The <span class="tt">collections_tuple</span> module provides a heterogeneous tuple type whose elements may have different intrinsic or derived types. Each element is stored independently and can be retrieved either as an allocated value or as a pointer to the tuple's stored value.</p>
-<p>A tuple contains between two and eight elements. The generic <span class="tt">tuple</span> constructor provides overloads for each supported tuple size. Constructor arguments may be scalar values or rank-one arrays; rank-one arrays are stored as <span class="tt">collections_array</span> values.</p>
+<p>A tuple contains between two and eight elements. The generic <span class="tt">tuple</span> constructor provides overloads for each supported tuple size. Constructor arguments may be scalar values or rank-one arrays; rank-one arrays are stored as iterables created with <span class="tt">array</span> (see <a class="el" href="group__group__array.html" title="Array">Array</a>), which is what allows tuples to carry the sources of a zip query.</p>
 <p>Tuples extend <span class="tt">object</span>, so they provide string conversion, hashing, and equality through the common object and equatable abstractions.</p>
 <p>Features:</p><ul>
 <li>Heterogeneous tuples containing two to eight elements.</li>
@@ -153,7 +153,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group__group__
 <li>String representation using element-wise <span class="tt">.tostring.</span> conversion.</li>
 <li>Hashing based on the ordered sequence of element hashes.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="module_examples"></a>
+<h1 class="doxsection"><a class="anchor" id="tuple_examples"></a>
 Examples</h1>
 <p>Constructing a tuple and retrieving an element:</p>
 <div class="fragment"><div class="line"><span class="keywordtype">use </span>collections_tuple, <span class="keywordtype">only</span> : <a class="code hl_interface" href="structcollections__tuple_1_1tuple.html">tuple</a></div>
@@ -163,7 +163,7 @@ Examples</h1>
 <div class="line"> </div>
 <div class="line">t = <a class="code hl_interface" href="structcollections__tuple_1_1tuple.html">tuple</a>(42, , 3.14)</div>
 <div class="line"><span class="keywordtype">value</span> = t%get(2)</div>
-<div class="ttc" id="astructcollections__tuple_1_1tuple_html"><div class="ttname"><a href="structcollections__tuple_1_1tuple.html">collections_tuple::tuple</a></div><div class="ttdoc">A fixed-size heterogeneous tuple containing between two and eight elements.</div><div class="ttdef"><b>Definition</b> <a href="_tuple_8f90_source.html#l00151">Tuple.f90:151</a></div></div>
+<div class="ttc" id="astructcollections__tuple_1_1tuple_html"><div class="ttname"><a href="structcollections__tuple_1_1tuple.html">collections_tuple::tuple</a></div><div class="ttdoc">A fixed-size heterogeneous tuple containing between two and eight elements.</div><div class="ttdef"><b>Definition</b> <a href="_tuple_8f90_source.html#l00165">Tuple.f90:165</a></div></div>
 </div><!-- fragment --><p>The element returned by <span class="tt">get</span> is an independent allocated value. The <span class="tt">at</span> method instead provides pointer access to the value stored in the tuple:</p>
 <div class="fragment"><div class="line"><span class="keywordtype">use </span>collections_tuple, <span class="keywordtype">only</span> : <a class="code hl_interface" href="structcollections__tuple_1_1tuple.html">tuple</a></div>
 <div class="line"> </div>
@@ -191,13 +191,16 @@ Examples</h1>
 <div class="line">    print *, </div>
 <div class="line"><span class="keyword">end </span>if</div>
 </div><!-- fragment --><p>The tuple also provides string and hash operations through the object abstraction:</p>
-<div class="fragment"><div class="line"><span class="keywordtype">use </span>collections_tuple, <span class="keywordtype">only</span> : <a class="code hl_interface" href="structcollections__tuple_1_1tuple.html">tuple</a>, tostring, hash</div>
+<div class="fragment"><div class="line"><span class="keywordtype">use </span>collections_tuple, <span class="keywordtype">only</span> : <a class="code hl_interface" href="structcollections__tuple_1_1tuple.html">tuple</a></div>
+<div class="line"><span class="keywordtype">use </span>collections_object, <span class="keywordtype">only</span> : <a class="code hl_interface" href="interfacecollections__object_1_1tostring.html">tostring</a>, <a class="code hl_interface" href="interfacecollections__object_1_1hash.html">hash</a></div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">type</span>(tuple) :: t</div>
 <div class="line"> </div>
 <div class="line">t = <a class="code hl_interface" href="structcollections__tuple_1_1tuple.html">tuple</a>(1, , 3.0)</div>
-<div class="line">print *, tostring(t)</div>
-<div class="line">print *, hash(t)</div>
+<div class="line">print *, <a class="code hl_interface" href="interfacecollections__object_1_1tostring.html">tostring</a>(t)</div>
+<div class="line">print *, <a class="code hl_interface" href="interfacecollections__object_1_1hash.html">hash</a>(t)</div>
+<div class="ttc" id="ainterfacecollections__object_1_1hash_html"><div class="ttname"><a href="interfacecollections__object_1_1hash.html">collections_object::hash</a></div><div class="ttdoc">Computes the hash value of a value.</div><div class="ttdef"><b>Definition</b> <a href="_object_8f90_source.html#l00207">Object.f90:207</a></div></div>
+<div class="ttc" id="ainterfacecollections__object_1_1tostring_html"><div class="ttname"><a href="interfacecollections__object_1_1tostring.html">collections_object::tostring</a></div><div class="ttdoc">Converts a value to its textual representation.</div><div class="ttdef"><b>Definition</b> <a href="_object_8f90_source.html#l00197">Object.f90:197</a></div></div>
 </div><!-- fragment --> </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Data Types</h2></td></tr>

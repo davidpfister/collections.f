@@ -140,10 +140,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interfacecolle
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
-<div class="textblock"><p>Generic function for obtaining a hash value. </p>
-<p>This generic provides the named-function form of the <span class="tt">.hash.</span> operation. </p>
+<div class="textblock"><p>Computes the hash value of a value. </p>
+<p>Named-function form of the <span class="tt">.hash.</span> operator. It accepts a value of any type and applies the same hashing rules. </p>
 
-<p class="definition">Definition at line <a class="el" href="_object_8f90_source.html#l00175">175</a> of file <a class="el" href="_object_8f90_source.html">Object.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_object_8f90_source.html#l00207">207</a> of file <a class="el" href="_object_8f90_source.html">Object.f90</a>.</p>
 </div><hr/>The documentation for this interface was generated from the following file:<ul>
 <li><a class="el" href="_object_8f90_source.html">Object.f90</a></li>
 </ul>
@@ -164,7 +164,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interfacecolle
 </div><div class="memdoc">
 
 <p>Returns the hash value associated with a value. </p>
-<p>Values extending <a class="el" href="structcollections__object_1_1object.html" title="object">object</a> use their type-bound object::get_hash procedure. Other values are converted to their storage representation with <a class="el" href="group__group__object.html#ga3b78d5f78790d4704e2c957758654f5c" title="to_bytes">to_bytes</a> and that representation is hashed with <a class="el" href="group__group__object.html#ga567e19082c9dd8e79992e7c0ec8f2809" title="fnv1a">fnv1a</a>.</p>
+<p>Values extending <a class="el" href="structcollections__object_1_1object.html" title="object">object</a> use their type-bound <span class="tt">get_hash</span> procedure. Other values are converted to their storage representation with <a class="el" href="group__group__object.html#ga3b78d5f78790d4704e2c957758654f5c" title="to_bytes">to_bytes</a> and that representation is hashed with <a class="el" href="group__group__object.html#ga567e19082c9dd8e79992e7c0ec8f2809" title="fnv1a">fnv1a</a>.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">value</td><td>Value to hash. </td></tr>
@@ -173,7 +173,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interfacecolle
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>64-bit hash value. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_object_8f90_source.html#l00324">324</a> of file <a class="el" href="_object_8f90_source.html">Object.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_object_8f90_source.html#l00376">376</a> of file <a class="el" href="_object_8f90_source.html">Object.f90</a>.</p>
 
 </div>
 </div>

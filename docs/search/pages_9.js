@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['license_0',['License',['../index.html#autotoc_md35',1,'']]],
-  ['limiting_20a_20sequence_1',['Limiting a sequence',['../quickstart.html#autotoc_md46',1,'']]],
-  ['list_2',['List',['../index.html#autotoc_md27',1,'']]]
+  ['key_0',['Testing for a key',['../page_map.html#autotoc_md70',1,'']]],
+  ['key_20equality_20and_20hashing_1',['Key equality and hashing',['../page_map.html#autotoc_md67',1,'']]],
+  ['known_20compiler_20issues_2',['Known Compiler Issues',['../issues.html',1,'pages']]]
 ];

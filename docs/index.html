@@ -148,6 +148,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 Introduction</h1>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
 About the Project</h2>
+<p><a href="https://fortran-lang.org"><img src="https://img.shields.io/badge/_powered_by_Fortran-734f96?logo=fortran&amp;logoColor=fff" alt="Fortran" class="inline"/></a></p>
 <p>Fortran has always provided excellent support for numerical arrays, but application code often needs richer data structures: lists, queues, stacks, sets, maps, and composable operations over collections.</p>
 <p>The standard language provides the building blocks required to implement these structures, but it does not provide a common collection abstraction or a query framework comparable to those found in other languages.</p>
 <p>This project provides a collection library for modern Fortran built around a common <span class="tt">iterable</span> abstraction.</p>
@@ -195,7 +196,7 @@ About the Project</h2>
 <ul>
 <li><span class="tt">count</span></li>
 <li><span class="tt">is_empty</span></li>
-<li><span class="tt">contains</span></li>
+<li><span class="tt">includes</span></li>
 <li><span class="tt">any</span></li>
 <li><span class="tt">all</span></li>
 <li><span class="tt">none</span></li>
@@ -234,6 +235,7 @@ Composable queries</h3>
 </div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
 Strongly typed collections</h3>
 <p>Concrete collections are generated for the supported Fortran intrinsic and library types. The collection API remains strongly typed while the common iterable/query infrastructure provides polymorphic traversal.</p>
+<p>The same templates can also generate collections for your own derived types (see the "Custom types" section below).</p>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
 Explicit ownership</h3>
 <p>The query infrastructure distinguishes between owned sources and explicitly borrowed sources. This allows temporary expressions to safely become query sources without requiring the caller to manage their lifetime manually.</p>
@@ -260,9 +262,18 @@ Build with fpm</h4>
 </div><!-- fragment --><p>Tests can be executed with:</p>
 <div class="fragment"><div class="line">fpm test</div>
 </div><!-- fragment --><p>The exact compiler configuration depends on the selected Fortran compiler and project configuration.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+<h4 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+Regenerating the collections</h4>
+<p>The sources in <span class="tt">src/</span> (<span class="tt">Deque.f90</span>, <span class="tt">List.f90</span>, <span class="tt">Map.f90</span>, ...) are generated from the templates in <span class="tt">include/</span> and committed, so a normal build does not need any extra step. After changing a template, regenerate them with:</p>
+<div class="fragment"><div class="line">./tools/Update-Collections.ps1                 # all templates</div>
+<div class="line">./tools/Update-Collections.ps1 -Name List,Map  # selected templates</div>
+</div><!-- fragment --><p>The script runs <span class="tt">fpp -P -I include</span> on every <span class="tt">include/*.t90</span> (into <span class="tt">src/</span>) and <span class="tt">tests/*.t90</span> (into <span class="tt">tests/</span>), then strips the blank lines left behind by the preprocessor. It requires Intel's <span class="tt">fpp</span> (on <span class="tt">PATH</span> or passed with <span class="tt">-Fpp</span>); <span class="tt">cpp</span> cannot expand the templates.</p>
+<p>The <span class="tt">#ifdef _R16</span> guards are not resolved during generation. The <span class="tt">real128</span>/<span class="tt">complex128</span> collections are always generated, and their <span class="tt">#ifdef _R16</span> guards are kept in <span class="tt">src/</span>. They are therefore built only when <span class="tt">_R16</span> is defined at compile time, for example:</p>
+<div class="fragment"><div class="line">fpm build --flag &quot;-D_R16&quot;</div>
+</div><!-- fragment --><p>Other macros can be kept the same way with <span class="tt">-Preserve</span>. <span class="tt">-Preserve @()</span> resolves every conditional at generation time instead.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
 Quick Start</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
 Creating a collection</h3>
 <p>Collections can be constructed directly from arrays.</p>
 <div class="fragment"><div class="line"><span class="keywordtype">use </span>collections_list</div>
@@ -275,7 +286,7 @@ Creating a collection</h3>
 <div class="line"> </div>
 <div class="line">source = list_int32([1, 2, 3, 4, 5])</div>
 
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
 Iterating over a collection</h3>
 <p>An iterable provides an iterator:</p>
 <div class="fragment"><div class="line"><span class="comment">class(iterator), allocatable :: it</span></div>
@@ -292,12 +303,12 @@ Iterating over a collection</h3>
 </div><!-- fragment --><p>The iterator can be reset and traversed again:</p>
 <div class="fragment"><div class="line"><span class="comment">call it%reset()</span></div>
 
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
 Filtering</h3>
 <p>The <span class="tt">where</span> query selects elements satisfying a predicate:</p>
 <div class="fragment"><div class="line">query = (source) .where. (predicate(is_even))</div>
 
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
 Transforming</h3>
 <p>The <span class="tt">select</span> query transforms every element:</p>
 <div class="fragment"><div class="line">query = (source) .select. (selector(square_integer))</div>
@@ -307,7 +318,7 @@ Transforming</h3>
 <div class="line">      .where.  (predicate(is_even)) &amp;</div>
 <div class="line">      .select. (selector(square_integer))</div>
 
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
 Taking and skipping elements</h3>
 <p>The <span class="tt">skip</span> and <span class="tt">take</span> operations control the number of elements processed:</p>
 <div class="fragment"><div class="line">query = (source) .skip. 2</div>
@@ -317,24 +328,24 @@ Taking and skipping elements</h3>
 <div class="fragment"><div class="line">query = (source) .skipwhile. (predicate(is_negative))</div>
 <div class="line">query = (query) .takewhile. (predicate(is_less_than_100))</div>
 
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
 Removing duplicates</h3>
 <p><span class="tt">distinct</span> removes duplicate values:</p>
 <div class="fragment"><div class="line">query = .distinct. (source)</div>
 
 </div><!-- fragment --><p>The result contains the first occurrence of each distinct value according to the collection's equality semantics.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
 Reversing</h3>
 <p><span class="tt">reverse</span> enumerates the source in reverse order:</p>
 <div class="fragment"><div class="line">query = .reverse. (source)</div>
 
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
 Concatenating collections</h3>
 <p>Two iterables can be concatenated:</p>
 <div class="fragment"><div class="line">query = (first) .concat. (second)</div>
 
 </div><!-- fragment --><p>The resulting iterable enumerates all elements of the first source followed by all elements of the second source.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md24"></a>
 Combining two sequences</h3>
 <p><span class="tt">zip</span> combines two sequences element by element. The result is a sequence of tuples containing the corresponding elements from each source. The operation stops when either source is exhausted.</p>
 <div class="fragment"><div class="line">query = .zip. tuple(first, second)</div>
@@ -355,7 +366,7 @@ Combining two sequences</h3>
 
 </div><!-- fragment --><p>An empty source produces an empty result, and when the sources have different lengths, only the pairs for which both sources contain an element are produced.</p>
 <p><span class="tt">zip</span> preserves the order of both input sequences. The resulting iterable can be enumerated multiple times, and its iterators can be reset independently.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md24"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md25"></a>
 Terminal operations</h3>
 <p>Terminal operations consume the iterable and return a final result.</p>
 <p>For example:</p>
@@ -377,7 +388,7 @@ Terminal operations</h3>
 </div><!-- fragment --><p>The <span class="tt">_or_default</span> variants are useful when an empty sequence is a valid result:</p>
 <div class="fragment"><div class="line"><span class="keywordtype">value</span> = query%first_or_default()</div>
 
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md25"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md26"></a>
 Materializing a query</h3>
 <p>A query is an <span class="tt">iterable</span>, so it can be used to construct a concrete collection.</p>
 <p>For example:</p>
@@ -395,46 +406,99 @@ Materializing a query</h3>
 <div class="line">result = set_int32(query)</div>
 
 </div><!-- fragment --><p>This provides a natural boundary between query processing and materialized storage.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md26"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md27"></a>
 Collections</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md27"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md28"></a>
 List</h3>
 <p><span class="tt">list</span> provides ordered, dynamically sized storage.</p>
 <p>Elements retain their insertion order and can be enumerated through the common <span class="tt">iterable</span> interface.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md28"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
 Deque</h3>
 <p><span class="tt">deque</span> provides double-ended collection semantics and supports insertion and removal at both ends.</p>
 <p>It is also an iterable and can therefore be used directly as a query source.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md30"></a>
 Queue</h3>
 <p><span class="tt">queue</span> provides FIFO semantics.</p>
 <p>Its enumeration order follows the logical queue order, allowing queues to participate directly in query pipelines.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md30"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md31"></a>
 Stack</h3>
 <p><span class="tt">stack</span> provides LIFO semantics.</p>
 <p>Enumeration follows the stack's observable order, so a stack can be passed to a query without first materializing it into another collection.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md31"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md32"></a>
 Set</h3>
 <p><span class="tt">set</span> stores unique values according to the collection's equality semantics.</p>
 <p>It is also an iterable and can therefore be filtered, transformed, combined, or reduced using the query infrastructure.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md32"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md33"></a>
 Map</h3>
 <p><span class="tt">map</span> associates keys with values.</p>
 <p>Maps can be accessed through key-based operations such as insertion, lookup, removal, and membership testing. A map is also iterable, with its elements represented by key/value pairs.</p>
 <p>Maps can therefore participate in query pipelines in the same way as the other collections.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md33"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md34"></a>
 Tuples</h3>
 <p>The library provides tuples for grouping multiple values into a single object.</p>
 <p>Tuples support multiple arities and can be used to represent compound values such as the pairs produced when working with maps or zip operations.</p>
 <p>Values can be accessed by index, either as a copy or through the tuple's reference-oriented access API.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md34"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md35"></a>
+Custom types</h3>
+<p>Every collection is generated from a preprocessor template in <span class="tt">include/</span>: <span class="tt">list.inc</span>, <span class="tt">deque.inc</span>, <span class="tt">queue.inc</span>, <span class="tt">stack.inc</span>, <span class="tt">set.inc</span> and <span class="tt">map.inc</span>. The built-in instantiations (<span class="tt">list_int32</span>, <span class="tt">map_string_object</span>, ...) are produced this way, and you can instantiate the same templates for your own derived types.</p>
+<p>Define <span class="tt">T</span> as the name of your type, and optionally the module it comes from, then include the template:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#define T point</span></div>
+<div class="line"><span class="preprocessor"></span><span class="preprocessor">#define LIST_MODULE_TYPE point_m</span></div>
+<div class="line"><span class="preprocessor"></span><span class="preprocessor">#include &quot;list.inc&quot;</span></div>
+<div class="line"><span class="preprocessor"></span><span class="preprocessor">#undef LIST_MODULE_TYPE</span></div>
+<div class="line"><span class="preprocessor"></span>#undef t</div>
+</div><!-- fragment --><p>This generates the module <span class="tt">collections_list_point</span>, containing the type <span class="tt">list_point</span>, with the same API as the built-in lists:</p>
+<div class="fragment"><div class="line"><span class="keywordtype">use </span>point_m, <span class="keywordtype">only</span>: point</div>
+<div class="line"><span class="keywordtype">use </span>collections_list_point, <span class="keywordtype">only</span>: list_point</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">type</span>(list_point) :: points</div>
+<div class="line"> </div>
+<div class="line"><span class="comment">call points%add(point(1, 2))</span></div>
+<div class="line"><span class="keywordflow">if</span> (points%contains(point(1, 2))) print *, <span class="stringliteral">&#39;found&#39;</span></div>
+</div><!-- fragment --><p>The optional module macro adds <span class="tt">use &lt;module&gt;, only: &lt;type&gt;</span> to the generated module. There is one per template:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Template  </th><th class="markdownTableHeadNone">Type parameter(s)  </th><th class="markdownTableHeadNone">Module macro(s)  </th><th class="markdownTableHeadNone">Generated type  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">list.inc</span>  </td><td class="markdownTableBodyNone"><span class="tt">T</span>  </td><td class="markdownTableBodyNone"><span class="tt">LIST_MODULE_TYPE</span>  </td><td class="markdownTableBodyNone"><span class="tt">list_&lt;T&gt;</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">deque.inc</span>  </td><td class="markdownTableBodyNone"><span class="tt">T</span>  </td><td class="markdownTableBodyNone"><span class="tt">DEQUE_MODULE_TYPE</span>  </td><td class="markdownTableBodyNone"><span class="tt">deque_&lt;T&gt;</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">queue.inc</span>  </td><td class="markdownTableBodyNone"><span class="tt">T</span>  </td><td class="markdownTableBodyNone"><span class="tt">QUEUE_MODULE_TYPE</span>  </td><td class="markdownTableBodyNone"><span class="tt">queue_&lt;T&gt;</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">stack.inc</span>  </td><td class="markdownTableBodyNone"><span class="tt">T</span>  </td><td class="markdownTableBodyNone"><span class="tt">STACK_MODULE_TYPE</span>  </td><td class="markdownTableBodyNone"><span class="tt">stack_&lt;T&gt;</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">set.inc</span>  </td><td class="markdownTableBodyNone"><span class="tt">T</span>  </td><td class="markdownTableBodyNone"><span class="tt">SET_MODULE_TYPE</span>  </td><td class="markdownTableBodyNone"><span class="tt">set_&lt;T&gt;</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">map.inc</span>  </td><td class="markdownTableBodyNone"><span class="tt">K</span>, <span class="tt">V</span>  </td><td class="markdownTableBodyNone"><span class="tt">MAP_KEY_MODULE_TYPE</span>, <span class="tt">MAP_VALUE_MODULE_TYPE</span>  </td><td class="markdownTableBodyNone"><span class="tt">map_&lt;K&gt;_&lt;V&gt;</span>  </td></tr>
+</table>
+<p>Map keys and values can each be a custom type or a built-in type token (<span class="tt">int32</span>, <span class="tt">string</span>, <span class="tt">object</span>, ...):</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#define K string</span></div>
+<div class="line"><span class="preprocessor"></span><span class="preprocessor">#define V point</span></div>
+<div class="line"><span class="preprocessor"></span><span class="preprocessor">#define MAP_VALUE_MODULE_TYPE point_m</span></div>
+<div class="line"><span class="preprocessor"></span><span class="preprocessor">#include &quot;map.inc&quot;</span></div>
+<div class="line"><span class="preprocessor"></span><span class="preprocessor">#undef MAP_VALUE_MODULE_TYPE</span></div>
+<div class="line"><span class="preprocessor"></span><span class="preprocessor">#undef V</span></div>
+<div class="line"><span class="preprocessor"></span>#undef k</div>
+</div><!-- fragment --><p>Any name that is not a built-in type token is treated as a derived type. Requirements:</p>
+<ul>
+<li>Elements are stored <b>by value</b> (<span class="tt">type(T)</span>), so the type must support intrinsic or defined assignment.</li>
+<li><b>Equality</b> is needed by <span class="tt">list</span> (<span class="tt">contains</span>, <span class="tt">remove</span>), <span class="tt">set</span>, and map keys. It uses <span class="tt">==</span>, so the type must provide a <em>type-bound</em> <span class="tt">operator(==)</span>, either declared directly or inherited from <span class="tt">equatable</span>. An <span class="tt">operator(==)</span> interface declared at module level is not imported, because only the type itself is <span class="tt">use</span>d.</li>
+<li><b>Hashing</b> is needed by <span class="tt">set</span> and map keys. A type extending <span class="tt">object</span> is hashed with its <span class="tt">get_hash()</span>. Any other type is hashed from its raw storage bytes, which is only correct when equal values have identical bytes. In particular, types with allocatable or pointer components should extend <span class="tt">object</span> and implement <span class="tt">get_hash()</span>.</li>
+<li><span class="tt">deque</span>, <span class="tt">queue</span> and <span class="tt">stack</span> need neither equality nor hashing.</li>
+</ul>
+<p>The templates must be processed with <span class="tt">fpp</span>, not <span class="tt">cpp</span>, because they rely on recursive macro expansion (see <a class="el" href="issues.html#md__c_1_2_users_2_david_pfister_2_git_hub_2sandbox_2collections_8f_2_8dox_2articles_2gotchas" title="C:/Users/DavidPfister/GitHub/sandbox/collections.f/.dox/articles/gotchas.md">gotchas</a>). Like the library sources in <span class="tt">src/</span>, generate a plain <span class="tt">.f90</span> file once and add it to your build:</p>
+<div class="fragment"><div class="line">fpp -P -I&lt;path-to-collections&gt;/include my_collections.t90 my_collections.f90</div>
+</div><!-- fragment --><p>Inside this repository, any <span class="tt">tests/*.t90</span> file is also regenerated by <span class="tt">tools/Update-Collections.ps1</span>.</p>
+<p>A complete example covering every template is in <a href="tests/custom_types.t90">tests/custom_types.t90</a>, exercised by <a href="tests/test_custom_types.f90">tests/test_custom_types.f90</a>.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md36"></a>
 Contributing</h2>
 <p>Contributions are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are <b>greatly appreciated</b>. So, thank you for considering contributing to <em>collections.f</em>. Please review and follow these <a href="https://github.com/davidpfister/collections.f/tree/master?tab=contributing-ov-file">guidelines</a> to make the contribution process simple and effective for all involved. In return, the developers will help address your problem, evaluate changes, and guide you through your pull requests.</p>
 <p>By contributing to <em>collections.f</em>, you certify that you own or are allowed to share the content of your contribution under the same license.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md35"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md37"></a>
 License</h2>
 <p>Distributed under the MIT License.</p>
-<p><a href="https://github.com/davidpfister/collections.f/graphs/contributors"><img src="https://img.shields.io/github/contributors/davidpfister/collections.f.svg?style=for-the-badge" alt="Contributors" style="pointer-events: none;" class="inline"/></a> <a href="https://github.com/davidpfister/collections.f/network/members"><img src="https://img.shields.io/github/forks/davidpfister/collections.f.svg?style=for-the-badge" alt="Forks" style="pointer-events: none;" class="inline"/></a> <a href="https://github.com/davidpfister/collections.f/stargazers"><img src="https://img.shields.io/github/stars/davidpfister/collections.f.svg?style=for-the-badge" alt="Stargazers" style="pointer-events: none;" class="inline"/></a> <a href="https://github.com/davidpfister/collections.f/issues"><img src="https://img.shields.io/github/issues/davidpfister/collections.f.svg?style=for-the-badge" alt="Issues" style="pointer-events: none;" class="inline"/></a> <a href="https://github.com/davidpfister/collections.f/master/LICENSE"><img src="https://img.shields.io/github/license/davidpfister/collections.f.svg?style=for-the-badge" alt="MIT License" style="pointer-events: none;" class="inline"/></a> </p>
+<p><a href="https://github.com/davidpfister/collections.f/graphs/contributors"><img src="https://img.shields.io/github/contributors/davidpfister/collections.f.svg" alt="Contributors" style="pointer-events: none;" class="inline"/></a> <a href="https://github.com/davidpfister/collections.f/network/members"><img src="https://img.shields.io/github/forks/davidpfister/collections.f.svg" alt="Forks" style="pointer-events: none;" class="inline"/></a> <a href="https://github.com/davidpfister/collections.f/stargazers"><img src="https://img.shields.io/github/stars/davidpfister/collections.f.svg" alt="Stargazers" style="pointer-events: none;" class="inline"/></a> <a href="https://github.com/davidpfister/collections.f/issues"><img src="https://img.shields.io/github/issues/davidpfister/collections.f.svg" alt="Issues" style="pointer-events: none;" class="inline"/></a> <a href="https://github.com/davidpfister/collections.f/master/LICENSE"><img src="https://img.shields.io/github/license/davidpfister/collections.f.svg" alt="MIT License" style="pointer-events: none;" class="inline"/></a> </p>
 </div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>
 </div><!-- contents -->

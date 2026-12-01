@@ -136,15 +136,112 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interfacecolle
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">operator(.reverse.)</div></div>
+  <div class="headertitle"><div class="title">operator(.reverse.)<div class="ingroups"><a class="el" href="group__group__query.html">Query</a> &raquo; <a class="el" href="group__group__query__reverse.html">Reverse</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="_reverse_8f90_source.html#l00041">41</a> of file <a class="el" href="_reverse_8f90_source.html">Reverse.f90</a>.</p>
+<div class="textblock"><p>Reverses the order of a sequence. </p>
+<p>Overloads accept:</p><ul>
+<li>an iterable, which the query copies;</li>
+<li>an iterable wrapped by <span class="tt">borrow</span>, which the query references;</li>
+<li>a native array, which the query copies.</li>
+</ul>
+<p><b>Supported</b> forms </p><div class="fragment"><div class="line">query = .reverse. source</div>
+<div class="line">query = .reverse. borrow(source)</div>
+<div class="line">query = .reverse. [1, 2, 3]</div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="_reverse_8f90_source.html#l00094">94</a> of file <a class="el" href="_reverse_8f90_source.html">Reverse.f90</a>.</p>
 </div><hr/>The documentation for this interface was generated from the following file:<ul>
 <li>query/<a class="el" href="_reverse_8f90_source.html">Reverse.f90</a></li>
 </ul>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Methods</h2>
+<a id="a94cc78abdc0e8221455d2083b284d991" name="a94cc78abdc0e8221455d2083b284d991"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94cc78abdc0e8221455d2083b284d991">&#9670;&#160;</a></span>reverse_array()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">type(reverse_query) function reverse_array </td>
+          <td>(</td>
+          <td class="paramtype">class(*), dimension(:), intent(in)</td>          <td class="paramname"><span class="paramname"><em>values</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reverses a native array. </p>
+<p>The array is copied into an <span class="tt">array</span> iterable owned by the query.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">values</td><td>Array providing the source elements, in array order. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A lazily evaluated query over a copy of <span class="tt">values</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_reverse_8f90_source.html#l00158">158</a> of file <a class="el" href="_reverse_8f90_source.html">Reverse.f90</a>.</p>
+
+</div>
+</div>
+<a id="a6191c89f5e9f3861c8d5dbcad1e55049" name="a6191c89f5e9f3861c8d5dbcad1e55049"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6191c89f5e9f3861c8d5dbcad1e55049">&#9670;&#160;</a></span>reverse_borrowed_iterable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">type(reverse_query) function reverse_borrowed_iterable </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__query__source_1_1borrowed__iterable.html">borrowed_iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>source</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reverses a borrowed iterable. </p>
+<p>The query references the iterable wrapped by <span class="tt">borrow</span> instead of copying it. The original must outlive the query, and changes made to it are visible the next time the query is traversed.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">source</td><td>Iterable wrapped by <span class="tt">borrow</span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A lazily evaluated query referencing the borrowed iterable. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_reverse_8f90_source.html#l00142">142</a> of file <a class="el" href="_reverse_8f90_source.html">Reverse.f90</a>.</p>
+
+</div>
+</div>
+<a id="abaf716dceb0f78b26b9ba0deac926d5f" name="abaf716dceb0f78b26b9ba0deac926d5f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abaf716dceb0f78b26b9ba0deac926d5f">&#9670;&#160;</a></span>reverse_iterable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">type(reverse_query) function reverse_iterable </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>source</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reverses an iterable that the query owns. </p>
+<p>The source is copied into the query, which therefore remains valid after the original goes out of scope. Later changes to the original are not visible through the query.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">source</td><td>Source sequence. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A lazily evaluated query over a copy of <span class="tt">source</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_reverse_8f90_source.html#l00124">124</a> of file <a class="el" href="_reverse_8f90_source.html">Reverse.f90</a>.</p>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

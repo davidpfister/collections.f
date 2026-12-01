@@ -136,17 +136,55 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structcollecti
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">zip_query</div></div>
+  <div class="headertitle"><div class="title">zip_query<div class="ingroups"><a class="el" href="group__group__query.html">Query</a> &raquo; <a class="el" href="group__group__query__zip.html">Zip</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
 <p>Inherits <a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>.</p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="_zip_8f90_source.html#l00035">35</a> of file <a class="el" href="_zip_8f90_source.html">Zip.f90</a>.</p>
+<div class="textblock"><p>Lazily evaluated sequence combining two sources element by element. </p>
+<p>A <span class="tt">zip_query</span> is created by <span class="tt">.zip.</span> or <span class="tt">zip</span> and is normally handled through the <span class="tt">iterable</span> interface. It owns copies of its two sources and, optionally, a selector applied to each pair. Every call to <span class="tt">get_iterator</span> starts an independent traversal of both sources.</p>
+<h1 class="doxsection"><a class="anchor" id="zip_query_examples"></a>
+Examples</h1>
+<div class="fragment"><div class="line"><span class="keywordtype">class</span>(iterable), <span class="keywordtype">allocatable</span> :: query</div>
+<div class="line"> </div>
+<div class="line">query = .zip. tuple(first, second)</div>
+<div class="line">n = query%count()</div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="_zip_8f90_source.html#l00164">164</a> of file <a class="el" href="_zip_8f90_source.html">Zip.f90</a>.</p>
 </div><hr/>The documentation for this type was generated from the following file:<ul>
 <li>query/<a class="el" href="_zip_8f90_source.html">Zip.f90</a></li>
 </ul>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Methods</h2>
+<a id="a1122e064e751d1a6cf35b034d51e92e6" name="a1122e064e751d1a6cf35b034d51e92e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1122e064e751d1a6cf35b034d51e92e6">&#9670;&#160;</a></span>get_iterator()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">procedure, pass(this) get_iterator </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__query__zip_1_1zip__query.html">zip_query</a>), intent(in), target</td>          <td class="paramname"><span class="paramname"><em>this</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Creates an iterator over a zip query. </p>
+<p>Each call starts an independent traversal of both sources.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Zip query to traverse.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A new iterator positioned before the first pair. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_zip_8f90_source.html#l00171">171</a> of file <a class="el" href="_zip_8f90_source.html">Zip.f90</a>.</p>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

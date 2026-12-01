@@ -136,15 +136,49 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interfacecolle
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">borrow</div></div>
+  <div class="headertitle"><div class="title">borrow<div class="ingroups"><a class="el" href="group__group__query.html">Query</a> &raquo; <a class="el" href="group__group__query__source.html">Source</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="_source_8f90_source.html#l00031">31</a> of file <a class="el" href="_source_8f90_source.html">Source.f90</a>.</p>
+<div class="textblock"><p>Marks an iterable as borrowed by the query it is passed to. </p>
+<p>By default, query operators copy iterable sources. Passing <span class="tt">borrow(source)</span> instead makes the query reference <span class="tt">source</span> directly, so that no copy is made and later changes to <span class="tt">source</span> are visible through the query.</p>
+<p>The referenced iterable must outlive every query built from it, and should be declared with the <span class="tt">target</span> attribute.</p>
+<p><b>Supported</b> forms </p><div class="fragment"><div class="line">query = borrow(source) .where. p</div>
+<div class="line">query = <span class="keywordflow">where</span>(borrow(source), p)</div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="_source_8f90_source.html#l00155">155</a> of file <a class="el" href="_source_8f90_source.html">Source.f90</a>.</p>
 </div><hr/>The documentation for this interface was generated from the following file:<ul>
 <li>query/<a class="el" href="_source_8f90_source.html">Source.f90</a></li>
 </ul>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Methods</h2>
+<a id="a08fc45803709e82cf58cb0b5da4d4b0a" name="a08fc45803709e82cf58cb0b5da4d4b0a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08fc45803709e82cf58cb0b5da4d4b0a">&#9670;&#160;</a></span>borrowed_iterable_new()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">type(<a class="el" href="structcollections__query__source_1_1borrowed__iterable.html">borrowed_iterable</a>) function borrowed_iterable_new </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in), target</td>          <td class="paramname"><span class="paramname"><em>source</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Creates a borrowed reference to an iterable. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">source</td><td>Iterable to reference. It is not copied, and it must remain alive for as long as any query built from the result is used.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A <span class="tt">borrowed_iterable</span> referencing <span class="tt">source</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_source_8f90_source.html#l00170">170</a> of file <a class="el" href="_source_8f90_source.html">Source.f90</a>.</p>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

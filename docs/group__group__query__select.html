@@ -139,7 +139,42 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group__group__
   <div class="headertitle"><div class="title">Select <div class="ingroups"><a class="el" href="group__group__query.html">Query</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"></div></div><!-- contents -->
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
+<div class="textblock"><p>Projects each element of a sequence into a new value. </p>
+<p><span class="tt">.select.</span> applies a <span class="tt">selector</span> to every element of its source and produces the results, in the source order. The projected values can have a different type than the source elements, which makes <span class="tt">.select.</span> the natural way to convert, extract, or compute values inside a pipeline.</p>
+<p>The selector is evaluated lazily, once per element, while the resulting iterator advances, and again on every traversal. Each projected value is owned by the iterator: <span class="tt">current</span> references it until the iterator advances or is reset, after which the previous value is released. Copy the value if it must be kept longer. If the selector wrapper is not associated with a procedure, the query produces no elements.</p>
+<h1 class="doxsection"><a class="anchor" id="select_examples"></a>
+Examples</h1>
+<p>Squaring values:</p>
+<div class="fragment"><div class="line">query = ([1, 2, 3]) .select. selector(square_integer)</div>
+<div class="line">! 1, 4, 9</div>
+</div><!-- fragment --><p>Changing the element type:</p>
+<div class="fragment"><div class="line">query = (borrow(points)) .select. selector(norm)   <span class="comment">! point -&gt; real(r8)</span></div>
+<div class="line">total = 0.0_r8</div>
+<div class="line"><span class="keyword">call </span>query%sum(total)</div>
+</div><!-- fragment --><p>Filtering before projecting:</p>
+<div class="fragment"><div class="line">query = (records) &amp;</div>
+<div class="line">      .where.  (predicate(is_active)) &amp;</div>
+<div class="line">      .select. (selector(get_name))</div>
+<div class="line">names = list_string(query)</div>
+</div><!-- fragment --><p>with a selector such as:</p>
+<div class="fragment"><div class="line"><span class="keyword">function </span>square_integer(value) <span class="keyword">result</span>(res)</div>
+<div class="line">    <span class="keywordtype">class</span>(*), <span class="keywordtype">intent(in)</span> :: value</div>
+<div class="line">    <span class="keywordtype">class</span>(*), <span class="keywordtype">allocatable</span> :: res</div>
+<div class="line">    <span class="keywordflow">select type</span> (<span class="keywordtype">value</span>)</div>
+<div class="line"><span class="keywordflow">    type is</span> (integer)</div>
+<div class="line">        res = <span class="keywordtype">value</span> * <span class="keywordtype">value</span></div>
+<div class="line"><span class="keywordflow">    end select</span></div>
+<div class="line"><span class="keyword">end function</span></div>
+</div><!-- fragment --> </div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Data Types</h2></td></tr>
+<tr class="memitem:operator_28_2Eselect_2E_29" id="r_operator_28_2Eselect_2E_29"><td class="memItemLeft">interface &#160;</td><td class="memItemRight"><a class="el" href="interfacecollections__query__select_1_1operator_07_8select_8_08.html">operator(.select.)</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Projects each element of a sequence with a selector.  <a href="interfacecollections__query__select_1_1operator_07_8select_8_08.html#details">More...</a><br /></td></tr>
+<tr class="memitem:select" id="r_select"><td class="memItemLeft">interface &#160;</td><td class="memItemRight"><a class="el" href="interfacecollections__query__select_1_1select.html">select</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generic function form of <span class="tt">.select.</span>.  <a href="interfacecollections__query__select_1_1select.html#details">More...</a><br /></td></tr>
+</table>
+</div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>

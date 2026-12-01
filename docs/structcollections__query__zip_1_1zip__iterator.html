@@ -136,14 +136,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structcollecti
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">zip_iterator</div></div>
+  <div class="headertitle"><div class="title">zip_iterator<div class="ingroups"><a class="el" href="group__group__query.html">Query</a> &raquo; <a class="el" href="group__group__query__zip.html">Zip</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
 <p>Inherits <a class="el" href="structcollections__iterator_1_1iterator.html">iterator</a>.</p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="_zip_8f90_source.html#l00045">45</a> of file <a class="el" href="_zip_8f90_source.html">Zip.f90</a>.</p>
+<div class="textblock"><p>Iterator over a <span class="tt">zip_query</span>. </p>
+<p>The iterator advances both source iterators together and exposes the value built from the current pair through <span class="tt">current</span>. The value is owned by the iterator and replaced on each successful call to <span class="tt">move_next</span>.</p>
+<p>Zip iterators are obtained from <span class="tt">zip_queryget_iterator</span> rather than constructed directly. </p>
+
+<p class="definition">Definition at line <a class="el" href="_zip_8f90_source.html#l00184">184</a> of file <a class="el" href="_zip_8f90_source.html">Zip.f90</a>.</p>
 </div><hr/>The documentation for this type was generated from the following file:<ul>
 <li>query/<a class="el" href="_zip_8f90_source.html">Zip.f90</a></li>
 </ul>

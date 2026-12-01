@@ -139,7 +139,31 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group__group__
   <div class="headertitle"><div class="title">Reverse <div class="ingroups"><a class="el" href="group__group__query.html">Query</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"></div></div><!-- contents -->
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
+<div class="textblock"><p>Produces the elements of a sequence in reverse order. </p>
+<p><span class="tt">.reverse.</span> produces the elements of its source from the last one to the first one.</p>
+<p>Because the last element is only known once the whole source has been read, an iterator buffers the entire source on its first call to <span class="tt">move_next</span>. The buffer holds references to the source elements, not copies. <span class="tt">reset</span> replays the buffered elements without reading the source again; a new iterator, obtained with <span class="tt">get_iterator</span>, reads the source afresh. The source must therefore be finite.</p>
+<p><span class="tt">.reverse.</span> is a unary operator and binds tighter than binary operators: <span class="tt">.reverse. a .take. 3</span> is evaluated as <span class="tt">(.reverse. a) .take. 3</span>, which yields the last three elements of <span class="tt">a</span> in reverse order.</p>
+<h1 class="doxsection"><a class="anchor" id="reverse_examples"></a>
+Examples</h1>
+<p>Reversing an array:</p>
+<div class="fragment"><div class="line">query = .reverse. [1, 2, 3]</div>
+<div class="line">! 3, 2, 1</div>
+</div><!-- fragment --><p>Iterating a borrowed collection backwards:</p>
+<div class="fragment"><div class="line"><span class="keywordtype">type</span>(list_int32), <span class="keywordtype">target</span> :: history</div>
+<div class="line"> </div>
+<div class="line">query = .reverse. borrow(history)</div>
+</div><!-- fragment --><p>Selecting the last matching elements:</p>
+<div class="fragment"><div class="line">query = (.reverse. ((events) .where. (predicate(is_error)))) .take. 5</div>
+</div><!-- fragment --> </div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Data Types</h2></td></tr>
+<tr class="memitem:operator_28_2Ereverse_2E_29" id="r_operator_28_2Ereverse_2E_29"><td class="memItemLeft">interface &#160;</td><td class="memItemRight"><a class="el" href="interfacecollections__query__reverse_1_1operator_07_8reverse_8_08.html">operator(.reverse.)</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reverses the order of a sequence.  <a href="interfacecollections__query__reverse_1_1operator_07_8reverse_8_08.html#details">More...</a><br /></td></tr>
+<tr class="memitem:reverse" id="r_reverse"><td class="memItemLeft">interface &#160;</td><td class="memItemRight"><a class="el" href="interfacecollections__query__reverse_1_1reverse.html">reverse</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generic function form of <span class="tt">.reverse.</span>.  <a href="interfacecollections__query__reverse_1_1reverse.html#details">More...</a><br /></td></tr>
+</table>
+</div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>

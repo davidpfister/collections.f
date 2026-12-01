@@ -139,7 +139,46 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group__group__
   <div class="headertitle"><div class="title">Collections </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"></div></div><!-- contents -->
+<div class="textblock"><p>Single entry point to the concrete collections and their core abstractions. </p>
+<p><span class="tt">collections</span> re-exports every generated collection module together with the abstractions they are built on, so that application code can use any collection with a single <span class="tt">use</span> statement.</p>
+<p>Features:</p><ul>
+<li><span class="tt">list_&lt;T&gt;</span>: ordered, indexed, growable sequence;</li>
+<li><span class="tt">deque_&lt;T&gt;</span>: double-ended queue;</li>
+<li><span class="tt">queue_&lt;T&gt;</span>: first-in, first-out queue;</li>
+<li><span class="tt">stack_&lt;T&gt;</span>: last-in, first-out stack;</li>
+<li><span class="tt">set_&lt;T&gt;</span>: unordered collection of unique elements;</li>
+<li><span class="tt">map_&lt;K&gt;_&lt;V&gt;</span>: hash map from keys to values;</li>
+<li><span class="tt">iterator</span> and <span class="tt">iterable</span>, the traversal abstractions shared by all collections and queries;</li>
+<li><span class="tt">object</span>, <span class="tt">equatable</span> and <span class="tt">.equals.</span>, the base abstractions for user-defined element types.</li>
+</ul>
+<p>Each collection is generated for the element types <span class="tt">int8</span>, <span class="tt">int16</span>, <span class="tt">int32</span>, <span class="tt">int64</span>, <span class="tt">real32</span>, <span class="tt">real64</span>, <span class="tt">complex32</span>, <span class="tt">complex64</span>, <span class="tt">logical</span>, <span class="tt">string</span>, <span class="tt">object</span>, <span class="tt">equatable</span> and <span class="tt">any</span> (unlimited polymorphic). The <span class="tt">real128</span> and <span class="tt">complex128</span> variants are available when the library is compiled with <span class="tt">_R16</span> defined. Maps are generated for every combination of key and value types.</p>
+<p>The query operators are not re-exported here; use <a class="el" href="group__group__query.html" title="Query">Query</a> (<span class="tt">collections_query</span>) for them. The include file <span class="tt">collections.inc</span> uses both modules and adds shorthand macros such as <span class="tt">list(int32)</span>.</p>
+<h1 class="doxsection"><a class="anchor" id="collections_examples"></a>
+Examples</h1>
+<p>Using several collections through the umbrella module:</p>
+<div class="fragment"><div class="line"><span class="keywordtype">use </span>collections</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">type</span>(list_int32) :: values</div>
+<div class="line"><span class="keywordtype">type</span>(set_string) :: names</div>
+<div class="line"><span class="keywordtype">type</span>(map_string_int32) :: ages</div>
+<div class="line"> </div>
+<div class="line">values = list_int32([3, 1, 2])</div>
+<div class="line"><span class="keyword">call </span>names%add(<span class="stringliteral">&#39;Ada&#39;</span>)</div>
+<div class="line"><span class="keyword">call </span>ages%add(<span class="stringliteral">&#39;Ada&#39;</span>, 36)</div>
+</div><!-- fragment --><p>Combining collections with queries:</p>
+<div class="fragment"><div class="line"><span class="keywordtype">use </span>collections</div>
+<div class="line"><span class="keywordtype">use </span>collections_query</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">type</span>(list_int32) :: evens</div>
+<div class="line"> </div>
+<div class="line">evens = list_int32(values .where. predicate(is_even))</div>
+</div><!-- fragment --><p>Writing an algorithm once for every collection:</p>
+<div class="fragment"><div class="line"><span class="keyword">integer </span><span class="keyword">function </span>count_matches(source, p)</div>
+<div class="line">    <span class="keywordtype">class</span>(iterable), <span class="keywordtype">intent(in)</span> :: source</div>
+<div class="line">    <span class="keywordtype">type</span>(predicate), <span class="keywordtype">intent(in)</span> :: p</div>
+<div class="line">    ...</div>
+<div class="line"><span class="keyword">end function</span></div>
+</div><!-- fragment --> </div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>

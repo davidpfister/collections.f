@@ -1,4 +1,4 @@
-<!-- HTML header for doxygen 1.9.1-->
+﻿<!-- HTML header for doxygen 1.9.1-->
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" class="dark-mode">
   <head>
@@ -147,7 +147,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structcollecti
 <p>Each tuple element is stored as a polymorphic value, allowing the elements to have different types. Tuple elements retain their individual types and are compared using the <span class="tt">.equals.</span> abstraction.</p>
 <p>The tuple extends <span class="tt">object</span>, so it participates in the common object protocol for string conversion and hashing.</p>
 <p>Element access is available in two forms. <span class="tt">get</span> returns an allocated copy of the selected element, while <span class="tt">at</span> returns a pointer associated with the element stored inside the tuple.</p>
-<h1 class="doxsection"><a class="anchor" id="tuple_examples"></a>
+<h1 class="doxsection"><a class="anchor" id="tuple_type_examples"></a>
 Type examples</h1>
 <p>A tuple can contain heterogeneous scalar values:</p>
 <div class="fragment"><div class="line"><span class="keywordtype">type</span>(tuple) :: t</div>
@@ -160,26 +160,18 @@ Type examples</h1>
 <div class="line">t = tuple(, values)</div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="tuple_constructors"></a>
 Constructors</h1>
-<p>The generic <span class="tt">tuple</span> constructor provides overloads for two, three, four, five, six, seven, and eight arguments.</p>
-<p>Each argument may be a scalar or a rank-one array. Scalar arguments are stored with their original dynamic type. Rank-one array arguments are converted to an <span class="tt">array</span> value before being stored.</p>
-<p>The generic constructor selects an overload according to the number of supplied arguments. Each argument may be a scalar or a rank-one array. Rank-one array arguments are stored as <span class="tt">collections_array</span> values.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">a</td><td>First tuple element. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">b</td><td>Second tuple element. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">c</td><td>Optional third tuple element. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">d</td><td>Optional fourth tuple element. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">e</td><td>Optional fifth tuple element. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">f</td><td>Optional sixth tuple element. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">g</td><td>Optional seventh tuple element. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">h</td><td>Optional eighth tuple element. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>A tuple containing the supplied elements in argument order.</dd></dl>
-<p>The available overloads accept exactly two through eight arguments. </p>
+<p><b>Constructor</b> </p><div class="fragment"><div class="line"><span class="keywordtype">type</span>(tuple) function tuple(a, b [, c, d, e, f, g, h])</div>
+</div><!-- fragment --><p>The generic <span class="tt">tuple</span> constructor provides one overload for each size, from two to eight arguments. Each argument becomes one element, in argument order, and is copied into the tuple.</p>
+<p>Each argument may be a scalar or a rank-one array. Scalar arguments are stored with their original dynamic type. Rank-one array arguments are converted to an <span class="tt">array</span> iterable before being stored. Arguments of higher rank are not supported.</p>
+<div class="fragment"><div class="line">t = tuple(1, 2.0)                    <span class="comment">! two elements</span></div>
+<div class="line">t = tuple(<span class="stringliteral">&#39;id&#39;</span>, 42, .true., [1, 2])  ! four elements, the last one iterable</div>
+</div><!-- fragment --><p>The generic constructor selects an overload according to the number of supplied arguments; there are no optional arguments. Each argument is copied into the tuple. Scalars keep their dynamic type, and rank-one arrays are stored as <span class="tt">array</span> iterables. Arguments of higher rank are not supported.</p>
+<p><b>Supported</b> forms </p><div class="fragment"><div class="line">t = tuple(a, b)</div>
+<div class="line">t = tuple(a, b, c)</div>
 
-<p class="definition">Definition at line <a class="el" href="_tuple_8f90_source.html#l00151">151</a> of file <a class="el" href="_tuple_8f90_source.html">Tuple.f90</a>.</p>
+<div class="line">t = tuple(a, b, c, d, e, f, g, h)</div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="_tuple_8f90_source.html#l00165">165</a> of file <a class="el" href="_tuple_8f90_source.html">Tuple.f90</a>.</p>
 </div><hr/>The documentation for this interface was generated from the following file:<ul>
 <li><a class="el" href="_tuple_8f90_source.html">Tuple.f90</a></li>
 </ul>
@@ -205,6 +197,7 @@ Constructors</h1>
 
 <p>Returns pointer access to the tuple element at the specified position. </p>
 <p>The returned pointer is associated with the element stored inside the tuple. Changes made through the pointer therefore affect the tuple element itself.</p>
+<p>The tuple must have the <span class="tt">target</span> attribute (or be accessed through a pointer) for the returned pointer to remain valid after the call.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Tuple whose element is accessed. </td></tr>
@@ -212,10 +205,10 @@ Constructors</h1>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>A polymorphic pointer associated with the selected element.</dd></dl>
-<p>An invalid index causes an error stop. The pointer is initially disassociated before the selected element is associated with it. </p>
+<dl class="section return"><dt>Returns</dt><dd>A polymorphic pointer associated with the selected element. For an index greater than <span class="tt">size(this)</span> (and at most <span class="tt">8</span>), the pointer is disassociated.</dd></dl>
+<p>An index outside the range <span class="tt">1</span> to <span class="tt">8</span> stops execution with an error. </p>
 
-<p class="definition">Definition at line <a class="el" href="_tuple_8f90_source.html#l00164">164</a> of file <a class="el" href="_tuple_8f90_source.html">Tuple.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_tuple_8f90_source.html#l00178">178</a> of file <a class="el" href="_tuple_8f90_source.html">Tuple.f90</a>.</p>
 
 </div>
 </div>
@@ -250,7 +243,7 @@ Constructors</h1>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">.true.</span> when both operands are tuples with equal corresponding elements; <span class="tt">.false.</span> otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_tuple_8f90_source.html#l00168">168</a> of file <a class="el" href="_tuple_8f90_source.html">Tuple.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_tuple_8f90_source.html#l00182">182</a> of file <a class="el" href="_tuple_8f90_source.html">Tuple.f90</a>.</p>
 
 </div>
 </div>
@@ -283,9 +276,9 @@ Constructors</h1>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>An allocated polymorphic copy of the selected element.</dd></dl>
-<p>An invalid index causes an error stop. </p>
+<p>An index outside the range <span class="tt">1</span> to <span class="tt">8</span> stops execution with an error. An index within that range but greater than <span class="tt">size(this)</span> is not checked and must not be used. </p>
 
-<p class="definition">Definition at line <a class="el" href="_tuple_8f90_source.html#l00163">163</a> of file <a class="el" href="_tuple_8f90_source.html">Tuple.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_tuple_8f90_source.html#l00177">177</a> of file <a class="el" href="_tuple_8f90_source.html">Tuple.f90</a>.</p>
 
 </div>
 </div>
@@ -314,7 +307,7 @@ Constructors</h1>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The tuple hash as an <span class="tt">int64</span> value. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_tuple_8f90_source.html#l00167">167</a> of file <a class="el" href="_tuple_8f90_source.html">Tuple.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_tuple_8f90_source.html#l00181">181</a> of file <a class="el" href="_tuple_8f90_source.html">Tuple.f90</a>.</p>
 
 </div>
 </div>
@@ -342,7 +335,7 @@ Constructors</h1>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The number of elements stored in the tuple. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_tuple_8f90_source.html#l00165">165</a> of file <a class="el" href="_tuple_8f90_source.html">Tuple.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_tuple_8f90_source.html#l00179">179</a> of file <a class="el" href="_tuple_8f90_source.html">Tuple.f90</a>.</p>
 
 </div>
 </div>
@@ -372,7 +365,7 @@ Constructors</h1>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>An allocatable character string containing the tuple representation. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_tuple_8f90_source.html#l00166">166</a> of file <a class="el" href="_tuple_8f90_source.html">Tuple.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_tuple_8f90_source.html#l00180">180</a> of file <a class="el" href="_tuple_8f90_source.html">Tuple.f90</a>.</p>
 
 </div>
 </div>

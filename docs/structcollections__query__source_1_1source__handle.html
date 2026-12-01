@@ -136,12 +136,22 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structcollecti
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">source_handle</div></div>
+  <div class="headertitle"><div class="title">source_handle<div class="ingroups"><a class="el" href="group__group__query.html">Query</a> &raquo; <a class="el" href="group__group__query__source.html">Source</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="_source_8f90_source.html#l00019">19</a> of file <a class="el" href="_source_8f90_source.html">Source.f90</a>.</p>
+<div class="textblock"><p>Storage for the source sequence of a query. </p>
+<p>A <span class="tt">source_handle</span> holds either an owned copy of an iterable or a pointer to a borrowed one. <span class="tt">own</span> and <span class="tt">borrow</span> replace any previously stored source, and <span class="tt">get</span> returns the current source regardless of how it is stored. An owned source is released when the handle is finalized; a borrowed source is never deallocated by the handle.</p>
+<p>Query types embed one handle per source sequence and use <span class="tt">get</span> when they create their iterators.</p>
+<h1 class="doxsection"><a class="anchor" id="source_handle_examples"></a>
+Examples</h1>
+<div class="fragment"><div class="line"><span class="keywordtype">type</span>(source_handle) :: handle</div>
+<div class="line"><span class="keywordtype">class</span>(iterable), <span class="keywordtype">pointer</span> :: src</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">call </span>handle%own(list_int32([1, 2, 3]))</div>
+<div class="line">src =&gt; handle%get()</div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="_source_8f90_source.html#l00121">121</a> of file <a class="el" href="_source_8f90_source.html">Source.f90</a>.</p>
 </div><hr/>The documentation for this type was generated from the following file:<ul>
 <li>query/<a class="el" href="_source_8f90_source.html">Source.f90</a></li>
 </ul>

@@ -141,33 +141,61 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group__group__
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
 <div class="textblock"><p>Provides the abstract iterable sequence abstraction and its terminal operations. </p>
-<p>The module defines the common contract implemented by concrete collections and query sequences. Iterables expose iterator-based traversal together with sequence-wide terminal operations for cardinality, membership, quantification, element selection, aggregation, equality, formatting, hashing, and reduction. Terminal operations obtain their own iterator and do not consume or modify the iterable's stored sequence state.</p>
+<p>The module defines <span class="tt">iterable</span>, the common contract implemented by every concrete collection and query sequence. A concrete type only implements <span class="tt">get_iterator</span>; every other operation is provided by <span class="tt">iterable</span> on top of that single procedure. Algorithms that accept a <span class="tt">class(iterable)</span> argument therefore work unchanged with lists, sets, maps, arrays wrapped with <span class="tt">array</span>, and lazily evaluated queries.</p>
+<p>Terminal operations traverse the sequence with their own iterator and return a result. They do not modify the iterable, and each call traverses the sequence again; for a query, this re-evaluates the query.</p>
 <p>Features:</p><ul>
 <li>abstract iterator-based traversal;</li>
 <li>sequence equality, string conversion, and hashing;</li>
-<li>cardinality and membership tests;</li>
-<li>predicate-based quantifiers and element selection;</li>
-<li>numeric aggregation and ordered minimum/maximum;</li>
-<li>reducer-based left-to-right folding.</li>
+<li>cardinality and membership tests (<span class="tt">count</span>, <span class="tt">is_empty</span>, <span class="tt">includes</span>);</li>
+<li>quantifiers (<span class="tt">any</span>, <span class="tt">all</span>, <span class="tt">none</span>) with a predicate or a plain function;</li>
+<li>element selection (<span class="tt">first</span>, <span class="tt">last</span>, <span class="tt">single</span>) and their <span class="tt">_or_default</span> forms;</li>
+<li>numeric aggregation (<span class="tt">sum</span>, <span class="tt">product</span>, <span class="tt">average</span>) and ordered minimum/maximum (<span class="tt">min</span>, <span class="tt">max</span>);</li>
+<li>left-to-right folding with <span class="tt">reduce</span>.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="module_examples"></a>
+<p>Conventions shared by the operations:</p><ul>
+<li><span class="tt">first</span>, <span class="tt">last</span> and <span class="tt">single</span> return an allocated copy of the element and stop execution with an error when no suitable element exists.</li>
+<li>The <span class="tt">_or_default</span> forms are subroutines taking the result as an <span class="tt">inout</span> argument. The caller stores a default value in it beforehand; it is replaced only when a suitable element exists.</li>
+<li><span class="tt">sum</span>, <span class="tt">product</span>, <span class="tt">min</span> and <span class="tt">max</span> are subroutines whose result argument selects the arithmetic: its dynamic type must match the element type exactly. On an empty sequence the argument is left unchanged.</li>
+<li>Predicates can be passed either as a <span class="tt">predicate</span> wrapper or directly as a function conforming to <span class="tt">function_predicate</span>.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="iterable_examples"></a>
 Examples</h1>
+<p>Cardinality and membership:</p>
 <div class="fragment"><div class="line"><span class="keywordtype">type</span>(list_int32) :: values</div>
-<div class="line"><span class="keywordtype">integer(i4)</span> :: total</div>
-<div class="line"><span class="keywordtype">real</span>(r8) :: mean</div>
-<div class="line">values = list_int32([1_i4, 2_i4, 3_i4])</div>
-<div class="line">total = 0_i4</div>
-<div class="line"><span class="keyword">call </span>values%sum(total)</div>
-<div class="line"><span class="keyword">call </span>values%average(mean)</div>
-<div class="line"><span class="keywordflow">if</span> (values%any(is_even)) <span class="keywordflow">then</span></div>
-<div class="line">    <span class="comment">! At least one element is even.</span></div>
-<div class="line"><span class="keyword">end </span>if</div>
-</div><!-- fragment --><p>Element-selection operations return allocated polymorphic values, while the <span class="tt">_or_default</span> variants return an unallocated value when no element satisfies the requested cardinality. </p>
-</div><table class="memberdecls">
+<div class="line"> </div>
+<div class="line">values = list_int32([1, 2, 3, 4])</div>
+<div class="line">print *, values%count()          <span class="comment">! 4</span></div>
+<div class="line">print *, values%includes(3)      <span class="comment">! T</span></div>
+<div class="line">print *, values%is_empty()       ! f</div>
+</div><!-- fragment --><p>Quantifiers and element selection:</p>
+<div class="fragment"><div class="line"><span class="keywordtype">class</span>(*), <span class="keywordtype">allocatable</span> :: x</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordflow">if</span> (values%any(is_even)) print *, <span class="stringliteral">&#39;contains an even value&#39;</span></div>
+<div class="line"><span class="keywordflow">if</span> (values%all(predicate(is_positive))) print *, <span class="stringliteral">&#39;all positive&#39;</span></div>
+<div class="line">x = values%first()</div>
+</div><!-- fragment --><p>Aggregation; the type of the result argument selects the arithmetic:</p>
+<div class="fragment"><div class="line"><span class="keywordtype">integer(int32)</span> :: total</div>
+<div class="line"><span class="keywordtype">real</span>(real64) :: mean</div>
+<div class="line"> </div>
+<div class="line">total = 0</div>
+<div class="line"><span class="keyword">call </span>values%sum(total)           <span class="comment">! 10</span></div>
+<div class="line"><span class="keyword">call </span>values%average(mean)        ! 2.5</div>
+</div><!-- fragment --><p>Providing a default for an empty result:</p>
+<div class="fragment"><div class="line"><span class="keywordtype">class</span>(*), <span class="keywordtype">allocatable</span> :: x</div>
+<div class="line"> </div>
+<div class="line">x = -1                           <span class="comment">! default</span></div>
+<div class="line"><span class="keyword">call </span>values%last_or_default(x)   ! 4, or -1 <span class="keywordflow">if</span> values is empty</div>
+</div><!-- fragment --><p>Folding a sequence with a custom operation:</p>
+<div class="fragment"><div class="line"><span class="keywordtype">class</span>(*), <span class="keywordtype">allocatable</span> :: longest</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">call </span>words%reduce(reducer(keep_longest), longest)</div>
+</div><!-- fragment --> </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Data Types</h2></td></tr>
 <tr class="memitem:iterable" id="r_iterable"><td class="memItemLeft">type &#160;</td><td class="memItemRight"><a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Abstract sequence contract implemented by concrete collections and queries. Concrete types implement <span class="tt">get_iterator</span>; all terminal operations build on that contract.  <a href="structcollections__iterable_1_1iterable.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Abstract sequence implemented by concrete collections and queries.  <a href="structcollections__iterable_1_1iterable.html#details">More...</a><br /></td></tr>
+<tr class="memitem:get_5Fiterator_5Fx" id="r_get_5Fiterator_5Fx"><td class="memItemLeft">interface &#160;</td><td class="memItemRight"><a class="el" href="interfacecollections__iterable_1_1get__iterator__x.html">get_iterator_x</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates an iterator over the sequence.  <a href="interfacecollections__iterable_1_1get__iterator__x.html#details">More...</a><br /></td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

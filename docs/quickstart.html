@@ -141,7 +141,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('quickstart.htm
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md__c_1_2_users_2_david_pfister_2_git_hub_2sandbox_2collections_8f_2_8dox_2articles_2quickstart"></a></p>
 <p>This guide introduces the Fortran Collections library through a small set of examples. It assumes that the library has already been built and is available to your Fortran compiler.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md41"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md128"></a>
 Your first collection</h1>
 <p>The library provides strongly typed collections such as lists, sets, queues, stacks, deques, and maps.</p>
 <p>For example, a list of 32-bit integers can be created directly from an array:</p>
@@ -158,7 +158,7 @@ Your first collection</h1>
 <div class="line"><span class="keyword">end program</span></div>
 
 </div><!-- fragment --><p>The concrete collection type determines the type of its elements. The same pattern is available for the supported intrinsic types and the other collection types.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md42"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md129"></a>
 Iterating over a collection</h1>
 <p>Collections implement the common <span class="tt">iterable</span> abstraction. An iterator can therefore be obtained from any collection:</p>
 <div class="fragment"><div class="line"><span class="keywordtype">use </span>collections_iterator, <span class="keywordtype">only</span> : <a class="code hl_struct" href="structcollections__iterator_1_1iterator.html">iterator</a></div>
@@ -174,10 +174,10 @@ Iterating over a collection</h1>
 <div class="line"><span class="keywordflow">    end select</span></div>
 <div class="line"><span class="keywordflow">end do</span></div>
 
-<div class="ttc" id="astructcollections__iterator_1_1iterator_html"><div class="ttname"><a href="structcollections__iterator_1_1iterator.html">collections_iterator::iterator</a></div><div class="ttdoc">Common interface for iterators over collection elements.</div><div class="ttdef"><b>Definition</b> <a href="_iterator_8f90_source.html#l00055">Iterator.f90:55</a></div></div>
+<div class="ttc" id="astructcollections__iterator_1_1iterator_html"><div class="ttname"><a href="structcollections__iterator_1_1iterator.html">collections_iterator::iterator</a></div><div class="ttdoc">Common interface for iterators over collection elements.</div><div class="ttdef"><b>Definition</b> <a href="_iterator_8f90_source.html#l00081">Iterator.f90:81</a></div></div>
 </div><!-- fragment --><p>The iterator exposes its current element through the polymorphic <span class="tt">current</span> component.</p>
 <p>An iterable can be traversed more than once. Calling <span class="tt">reset()</span> on an iterator returns it to its initial position.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md43"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md130"></a>
 Filtering with <span class="tt">where</span></h1>
 <p>Queries operate on iterables. A <span class="tt">where</span> query keeps only the elements satisfying a predicate.</p>
 <p>For example, suppose we want only the even numbers:</p>
@@ -187,7 +187,7 @@ Filtering with <span class="tt">where</span></h1>
 <div class="line"> </div>
 <div class="line">query = numbers .<a class="code hl_interface" href="interfacecollections__query__where_1_1where.html">where</a>. (predicate(is_even))</div>
 
-<div class="ttc" id="ainterfacecollections__query__where_1_1where_html"><div class="ttname"><a href="interfacecollections__query__where_1_1where.html">collections_query_where::where</a></div><div class="ttdef"><b>Definition</b> <a href="_where_8f90_source.html#l00040">Where.f90:40</a></div></div>
+<div class="ttc" id="ainterfacecollections__query__where_1_1where_html"><div class="ttname"><a href="interfacecollections__query__where_1_1where.html">collections_query_where::where</a></div><div class="ttdoc">Generic function form of .where..</div><div class="ttdef"><b>Definition</b> <a href="_where_8f90_source.html#l00115">Where.f90:115</a></div></div>
 </div><!-- fragment --><p>The predicate is an ordinary Fortran procedure:</p>
 <div class="fragment"><div class="line"><span class="keyword">logical </span><span class="keyword">function </span>is_even(value)</div>
 <div class="line">    <span class="keywordtype">class</span>(*), <span class="keywordtype">intent(in)</span> :: value</div>
@@ -201,7 +201,7 @@ Filtering with <span class="tt">where</span></h1>
 <div class="line"><span class="keyword">end function</span></div>
 
 </div><!-- fragment --><p>The result is itself an <span class="tt">iterable</span>, so it can be passed to another query.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md44"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md131"></a>
 Transforming elements with <span class="tt">select</span></h1>
 <p><span class="tt">select</span> transforms every element of a sequence using a selector.</p>
 <p>For example, the following query doubles every value:</p>
@@ -209,7 +209,7 @@ Transforming elements with <span class="tt">select</span></h1>
 <div class="line"> </div>
 <div class="line">query = numbers .<a class="code hl_interface" href="interfacecollections__query__select_1_1select.html">select</a>. (selector(double_value))</div>
 
-<div class="ttc" id="ainterfacecollections__query__select_1_1select_html"><div class="ttname"><a href="interfacecollections__query__select_1_1select.html">collections_query_select::select</a></div><div class="ttdef"><b>Definition</b> <a href="_select_8f90_source.html#l00041">Select.f90:41</a></div></div>
+<div class="ttc" id="ainterfacecollections__query__select_1_1select_html"><div class="ttname"><a href="interfacecollections__query__select_1_1select.html">collections_query_select::select</a></div><div class="ttdoc">Generic function form of .select..</div><div class="ttdef"><b>Definition</b> <a href="_select_8f90_source.html#l00113">Select.f90:113</a></div></div>
 </div><!-- fragment --><p>with:</p>
 <div class="fragment"><div class="line"><span class="keyword">function </span>double_value(value) <span class="keyword">result</span>(result)</div>
 <div class="line">    <span class="keywordtype">class</span>(*), <span class="keywordtype">intent(in)</span> :: value</div>
@@ -224,7 +224,7 @@ Transforming elements with <span class="tt">select</span></h1>
 <div class="line"><span class="keyword">end function</span></div>
 
 </div><!-- fragment --><p>The selector can also change the element type. Queries are therefore not restricted to transforming a collection into another collection of the same type.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md45"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md132"></a>
 Chaining queries</h1>
 <p>The main strength of the query API is that operations can be chained.</p>
 <p>For example:</p>
@@ -241,7 +241,7 @@ Chaining queries</h1>
 <div class="line">   v</div>
 <div class="line">4     8</div>
 </div><!-- fragment --><p>Each query produces another iterable, which can be used directly as the source of the next query.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md46"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md133"></a>
 Limiting a sequence</h1>
 <p><span class="tt">skip</span> and <span class="tt">take</span> operate on the position of elements in a sequence.</p>
 <div class="fragment"><div class="line">query = numbers .skip. 2</div>
@@ -259,27 +259,27 @@ Limiting a sequence</h1>
 </div><!-- fragment --><p>and:</p>
 <div class="fragment"><div class="line">query = (numbers) .takewhile. (predicate(is_small))</div>
 
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md47"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md134"></a>
 Removing duplicates</h1>
 <p><span class="tt">distinct</span> removes duplicate values while preserving the first occurrence:</p>
 <div class="fragment"><div class="line">query = .distinct. numbers</div>
 
 </div><!-- fragment --><p>It is a unary operator, so it can also participate directly in a query chain:</p>
 <div class="fragment"><div class="line">query = .distinct. ((numbers) .<a class="code hl_interface" href="interfacecollections__query__where_1_1where.html">where</a>. (predicate(is_positive)))</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md48"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md135"></a>
 Reversing a sequence</h1>
 <p><span class="tt">reverse</span> produces the elements in reverse order:</p>
 <div class="fragment"><div class="line">query <span class="comment">= .reverse. (numbers)</span></div>
 </div><!-- fragment --><p>It can also be combined with other operations:</p>
 <div class="fragment"><div class="line">query<span class="comment"> = .reverse. ((numbers) .<a class="code hl_interface" href="interfacecollections__query__where_1_1where.html">where</a>. (predicate(is_even)))</span></div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md49"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md136"></a>
 Concatenating sequences</h1>
 <p><span class="tt">concat</span> combines two sequences:</p>
 <div class="fragment"><div class="line">query<span class="comment"> = (first) .concat. (second)</span></div>
 <div class="line"><span class="comment"></span>...</div>
 </div><!-- fragment --><p>The resulting sequence contains all elements from <span class="tt">first</span>, followed by all elements from <span class="tt">second</span>.</p>
 <p>The sources may be different iterable objects as long as their element types are compatible.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md50"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md137"></a>
 Combining two sequences with <span class="tt">zip</span></h1>
 <p><span class="tt">zip</span> combines two sequences element by element. Its result is a sequence of tuples.</p>
 <p>Given:</p>
@@ -302,7 +302,7 @@ Combining two sequences with <span class="tt">zip</span></h1>
 <div class="line">22</div>
 <div class="line">33</div>
 </div><!-- fragment --><p>Arrays and iterables can be combined as sources.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md51"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md138"></a>
 Terminal operations</h1>
 <p>Queries produce iterables, but eventually an application normally needs an actual result.</p>
 <p>The iterable abstraction provides terminal operations such as:</p>
@@ -336,7 +336,7 @@ Terminal operations</h1>
 
 </div><!-- fragment --><p>while <span class="tt">all</span> and <span class="tt">none</span> test whether all or no elements satisfy a predicate.</p>
 <p>Operations such as <span class="tt">first</span>, <span class="tt">last</span>, and <span class="tt">single</span> are useful when a query is expected to produce a particular cardinality.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md52"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md139"></a>
 Materializing a query</h1>
 <p>A query is an iterable. It can therefore be used directly to construct a concrete collection.</p>
 <p>For example:</p>
@@ -359,7 +359,7 @@ Materializing a query</h1>
 <div class="fragment"><div class="line">result = list_int32([1_i4, 2_i4, 3_i4])</div>
 
 </div><!-- fragment --><p>This gives a convenient boundary between query processing and ordinary collection manipulation.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md53"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md140"></a>
 Working with tuples</h1>
 <p>Tuples are used when a query needs to carry several values together.</p>
 <p>A tuple can contain between two and eight elements:</p>
@@ -373,7 +373,7 @@ Working with tuples</h1>
 
 </div><!-- fragment --><p><span class="tt">at(index)</span> can be used when a pointer to the tuple element is required.</p>
 <p>Tuples are particularly useful with <span class="tt">zip</span>, but can also be used as ordinary values in other collection and query operations.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md54"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md141"></a>
 Putting it together</h1>
 <p>A typical query pipeline can therefore look like this:</p>
 <div class="fragment"><div class="line"><span class="comment">class(iterable), allocatable :: query</span></div>

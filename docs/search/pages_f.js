@@ -1,18 +1,16 @@
 var searchData=
 [
-  ['segmentation_20fault_20with_20arrays_20of_20strings_20and_20polymorphic_20allocation_0',['gfortran: segmentation fault with arrays of strings and polymorphic allocation',['../issues.html#autotoc_md37',1,'']]],
-  ['select_1',['Transforming elements with &lt;span class=&quot;tt&quot;&gt;select&lt;/span&gt;',['../quickstart.html#autotoc_md44',1,'']]],
-  ['semantics_2',['Familiar semantics',['../index.html#autotoc_md8',1,'']]],
-  ['sequence_3',['sequence',['../quickstart.html#autotoc_md46',1,'Limiting a sequence'],['../quickstart.html#autotoc_md48',1,'Reversing a sequence']]],
-  ['sequences_4',['sequences',['../index.html#autotoc_md23',1,'Combining two sequences'],['../quickstart.html#autotoc_md49',1,'Concatenating sequences']]],
-  ['sequences_20with_20zip_5',['Combining two sequences with &lt;span class=&quot;tt&quot;&gt;zip&lt;/span&gt;',['../quickstart.html#autotoc_md50',1,'']]],
-  ['set_6',['Set',['../index.html#autotoc_md31',1,'']]],
-  ['skipping_20elements_7',['Taking and skipping elements',['../index.html#autotoc_md19',1,'']]],
-  ['stack_8',['Stack',['../index.html#autotoc_md30',1,'']]],
-  ['standard_20fortran_9',['Standard Fortran',['../index.html#autotoc_md3',1,'']]],
-  ['start_10',['Quick Start',['../index.html#autotoc_md14',1,'']]],
-  ['string_20parsing_20and_20defined_20operators_11',['Intel Fortran: dotted-string parsing and defined operators',['../issues.html#autotoc_md36',1,'']]],
-  ['strings_20and_20polymorphic_20allocation_12',['gfortran: segmentation fault with arrays of strings and polymorphic allocation',['../issues.html#autotoc_md37',1,'']]],
-  ['strongly_20typed_20collections_13',['Strongly typed collections',['../index.html#autotoc_md6',1,'']]],
-  ['summary_14',['Summary',['../issues.html#autotoc_md40',1,'']]]
+  ['recursive_20macro_20expansion_20in_20the_20collection_20generators_0',['cpp: incomplete recursive macro expansion in the collection generators',['../issues.html#autotoc_md126',1,'']]],
+  ['regenerating_20the_20collections_1',['Regenerating the collections',['../index.html#autotoc_md14',1,'']]],
+  ['related_20types_2',['Related types',['../page_deque.html#autotoc_md50',1,'Related types'],['../page_list.html#autotoc_md65',1,'Related types'],['../page_map.html#autotoc_md81',1,'Related types'],['../page_queue.html#autotoc_md94',1,'Related types'],['../page_set.html#autotoc_md109',1,'Related types'],['../page_stack.html#autotoc_md122',1,'Related types']]],
+  ['removing_20all_20elements_3',['Removing all elements',['../page_deque.html#autotoc_md44',1,'']]],
+  ['removing_20duplicates_4',['Removing duplicates',['../index.html#autotoc_md21',1,'Removing duplicates'],['../quickstart.html#autotoc_md134',1,'Removing duplicates']]],
+  ['removing_20elements_5',['Removing elements',['../page_deque.html#autotoc_md41',1,'Removing elements'],['../page_list.html#autotoc_md55',1,'Removing elements'],['../page_queue.html#autotoc_md85',1,'Removing elements'],['../page_set.html#autotoc_md100',1,'Removing elements'],['../page_stack.html#autotoc_md113',1,'Removing elements']]],
+  ['removing_20entries_6',['Removing entries',['../page_map.html#autotoc_md73',1,'']]],
+  ['replacing_20elements_7',['Replacing elements',['../page_list.html#autotoc_md58',1,'']]],
+  ['replacing_20values_8',['Adding and replacing values',['../page_map.html#autotoc_md69',1,'']]],
+  ['requirements_9',['Requirements',['../index.html#autotoc_md10',1,'']]],
+  ['returned_20values_10',['returned values',['../page_deque.html#autotoc_md46',1,'Element lifetime and returned values'],['../page_list.html#autotoc_md62',1,'Element lifetime and returned values']]],
+  ['reversing_11',['Reversing',['../index.html#autotoc_md22',1,'']]],
+  ['reversing_20a_20sequence_12',['Reversing a sequence',['../quickstart.html#autotoc_md135',1,'']]]
 ];

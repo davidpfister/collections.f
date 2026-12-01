@@ -1,4 +1,4 @@
-<!-- HTML header for doxygen 1.9.1-->
+﻿<!-- HTML header for doxygen 1.9.1-->
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" class="dark-mode">
   <head>
@@ -145,11 +145,26 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structcollecti
 <p>Inherited by <a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>, and <a class="el" href="structcollections__tuple_1_1tuple.html">tuple</a>.</p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
 <div class="textblock"><p>Abstract base type for objects with textual and hash representations. </p>
-<p>The <span class="tt">object</span> type defines the common protocol used by library objects. A concrete object must provide a textual representation through object::to_string and a hash value through object::get_hash.</p>
-<p>The type also provides formatted I/O through the Fortran <span class="tt">DT</span>-style formatted output mechanism. Formatted output delegates to object::to_string.</p>
-<p>The type extends <a class="el" href="structcollections__equatable_1_1equatable.html" title="equatable">equatable</a>, so concrete objects also participate in the library's equality abstraction. </p>
+<p>The <span class="tt">object</span> type defines the common protocol used by library objects. A concrete object provides a textual representation through the deferred <span class="tt">to_string</span> procedure and a hash value through the deferred <span class="tt">get_hash</span> procedure.</p>
+<p>The type binds a defined <span class="tt">write(formatted)</span> procedure, so objects can be written directly with list-directed output (<span class="tt">print *</span>) or a <span class="tt">DT</span> edit descriptor. The written text is the result of <span class="tt">to_string</span>.</p>
+<p>The type extends <a class="el" href="structcollections__equatable_1_1equatable.html" title="equatable">equatable</a>, so a concrete object also implements <span class="tt">equals</span> and can be compared with <span class="tt">==</span>, <span class="tt">/=</span> and <span class="tt">.equals.</span>. Hash-based collections rely on <span class="tt">get_hash</span> being consistent with <span class="tt">equals</span>: equal objects must return equal hash values.</p>
+<h1 class="doxsection"><a class="anchor" id="object_type_examples"></a>
+Examples</h1>
+<div class="fragment"><div class="line"><span class="keyword">type</span>, <span class="keyword">extends</span>(object) :: point</div>
+<div class="line">    <span class="keywordtype">integer</span> :: x = 0, y = 0</div>
+<div class="line"><span class="keyword">contains</span></div>
+<div class="line">    <span class="keywordtype">procedure</span> :: equals =&gt; point_equals</div>
+<div class="line">    <span class="keywordtype">procedure</span> :: to_string =&gt; point_to_string</div>
+<div class="line">    <span class="keywordtype">procedure</span> :: get_hash =&gt; point_hash</div>
+<div class="line"><span class="keyword">end type</span></div>
 
-<p class="definition">Definition at line <a class="el" href="_object_8f90_source.html#l00094">94</a> of file <a class="el" href="_object_8f90_source.html">Object.f90</a>.</p>
+<div class="line"><span class="keywordtype">type</span>(point) :: p</div>
+<div class="line"> </div>
+<div class="line">p = point(1, 2)</div>
+<div class="line">print *, p              <span class="comment">! uses point_to_string</span></div>
+<div class="line">print *, .hash. p       ! uses point_hash</div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="_object_8f90_source.html#l00115">115</a> of file <a class="el" href="_object_8f90_source.html">Object.f90</a>.</p>
 </div><hr/>The documentation for this type was generated from the following file:<ul>
 <li><a class="el" href="_object_8f90_source.html">Object.f90</a></li>
 </ul>
@@ -194,7 +209,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structcollecti
 </div><div class="memdoc">
 
 <p>Writes an object using its textual representation. </p>
-<p>This is the implementation behind the <span class="tt">write(formatted)</span> binding of <a class="el" href="structcollections__object_1_1object.html" title="object">object</a>. It obtains the string returned by object::to_string and writes it to the supplied unit.</p>
+<p>This is the implementation behind the <span class="tt">write(formatted)</span> binding of <a class="el" href="structcollections__object_1_1object.html" title="object">object</a>. It obtains the string returned by <span class="tt">to_string</span> and writes it to the supplied unit.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>Object to write. </td></tr>
@@ -207,7 +222,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structcollecti
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_object_8f90_source.html#l00099">99</a> of file <a class="el" href="_object_8f90_source.html">Object.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_object_8f90_source.html#l00120">120</a> of file <a class="el" href="_object_8f90_source.html">Object.f90</a>.</p>
 
 </div>
 </div>

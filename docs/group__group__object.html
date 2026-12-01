@@ -144,7 +144,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group__group__
 <p>The module provides a common base type for library objects through the abstract <span class="tt">object</span> type. Objects provide a textual representation and a hash value, while the module also supplies generic operations for obtaining those properties from arbitrary values.</p>
 <p>For intrinsic values, string conversion uses type-specific formatted output. Values that extend <span class="tt">object</span> delegate string conversion and hashing to their type-bound procedures. Other values can still be hashed by converting their storage representation to bytes and applying the FNV-1a algorithm.</p>
 <p>The module also provides <span class="tt">to_bytes</span> for obtaining the storage representation of an arbitrary value as an array of one-byte integers.</p>
-<h1 class="doxsection"><a class="anchor" id="module_examples"></a>
+<h1 class="doxsection"><a class="anchor" id="object_examples"></a>
 Examples</h1>
 <p>A value can be converted to a string through either the <span class="tt">.tostring.</span> operator or the <span class="tt">tostring</span> generic:</p>
 <div class="fragment"><div class="line"><span class="keywordtype">integer</span> :: value</div>
@@ -189,9 +189,9 @@ Data Types</h2></td></tr>
 <tr class="memitem:operator_28_2Ehash_2E_29" id="r_operator_28_2Ehash_2E_29"><td class="memItemLeft">interface &#160;</td><td class="memItemRight"><a class="el" href="interfacecollections__object_1_1operator_07_8hash_8_08.html">operator(.hash.)</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the hash value of a value.  <a href="interfacecollections__object_1_1operator_07_8hash_8_08.html#details">More...</a><br /></td></tr>
 <tr class="memitem:tostring" id="r_tostring"><td class="memItemLeft">interface &#160;</td><td class="memItemRight"><a class="el" href="interfacecollections__object_1_1tostring.html">tostring</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generic function for obtaining a textual representation.  <a href="interfacecollections__object_1_1tostring.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a value to its textual representation.  <a href="interfacecollections__object_1_1tostring.html#details">More...</a><br /></td></tr>
 <tr class="memitem:hash" id="r_hash"><td class="memItemLeft">interface &#160;</td><td class="memItemRight"><a class="el" href="interfacecollections__object_1_1hash.html">hash</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generic function for obtaining a hash value.  <a href="interfacecollections__object_1_1hash.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the hash value of a value.  <a href="interfacecollections__object_1_1hash.html#details">More...</a><br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Methods</h2>
 <a id="ga567e19082c9dd8e79992e7c0ec8f2809" name="ga567e19082c9dd8e79992e7c0ec8f2809"></a>
@@ -221,7 +221,7 @@ Data Types</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>64-bit FNV-1a hash value. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_object_8f90_source.html#l00196">196</a> of file <a class="el" href="_object_8f90_source.html">Object.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_object_8f90_source.html#l00228">228</a> of file <a class="el" href="_object_8f90_source.html">Object.f90</a>.</p>
 
 </div>
 </div>
@@ -246,7 +246,7 @@ Data Types</h2></td></tr>
 
 <p>Copies the storage representation of a value into bytes. </p>
 <p>The procedure allocates an integer-byte array whose size corresponds to the storage size of <span class="tt">value</span> and transfers the value's storage representation into that array.</p>
-<p>This operation exposes the value's raw storage representation; it does not define a portable serialization format.</p>
+<p>This operation exposes the value's raw storage representation; it does not define a portable serialization format. For derived types, the bytes include padding and the descriptors of allocatable or pointer components rather than the data they reference, so equal values do not necessarily produce equal bytes.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">value</td><td>Value whose storage representation is requested. </td></tr>
@@ -255,7 +255,7 @@ Data Types</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_object_8f90_source.html#l00228">228</a> of file <a class="el" href="_object_8f90_source.html">Object.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_object_8f90_source.html#l00263">263</a> of file <a class="el" href="_object_8f90_source.html">Object.f90</a>.</p>
 
 </div>
 </div>

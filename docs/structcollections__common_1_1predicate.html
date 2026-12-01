@@ -144,6 +144,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structcollecti
 <p>Creates a predicate wrapper for a procedure.</p>
 <p>A <span class="tt">predicate</span> stores a procedure pointer conforming to <span class="tt">function_predicate</span>. It allows APIs to accept a predicate as a derived-type argument and provides an <span class="tt">associated</span> method to check whether a callback has been assigned.</p>
 <p>Construct instances with the <span class="tt">predicate</span> constructor. A default-initialized instance has no associated callback.</p>
+<p>The wrapped procedure is invoked through the public <span class="tt">apply</span> procedure pointer component. Invoking <span class="tt">apply</span> on a wrapper without an associated callback is invalid, so check <span class="tt">associated()</span> first when the wrapper may be empty.</p>
 <h1 class="doxsection"><a class="anchor" id="predicate_examples"></a>
 Examples</h1>
 <div class="fragment"><div class="line"><span class="keywordtype">type</span>(predicate) :: test</div>
@@ -172,7 +173,7 @@ Constructors</h1>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>A predicate wrapper associated with <span class="tt">proc</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_common_8f90_source.html#l00148">148</a> of file <a class="el" href="_common_8f90_source.html">Common.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_common_8f90_source.html#l00158">158</a> of file <a class="el" href="_common_8f90_source.html">Common.f90</a>.</p>
 </div><hr/>The documentation for this interface was generated from the following file:<ul>
 <li><a class="el" href="_common_8f90_source.html">Common.f90</a></li>
 </ul>
@@ -202,7 +203,7 @@ Constructors</h1>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">.true.</span> if the callback is associated; <span class="tt">.false.</span> otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_common_8f90_source.html#l00151">151</a> of file <a class="el" href="_common_8f90_source.html">Common.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_common_8f90_source.html#l00161">161</a> of file <a class="el" href="_common_8f90_source.html">Common.f90</a>.</p>
 
 </div>
 </div>
@@ -231,14 +232,8 @@ Constructors</h1>
 </div><div class="memdoc">
 
 <p>Clears a predicate wrapper's procedure pointer when it is finalized. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">this</td><td>Predicate wrapper being finalized. </td></tr>
-  </table>
-  </dd>
-</dl>
 
-<p class="definition">Definition at line <a class="el" href="_common_8f90_source.html#l00152">152</a> of file <a class="el" href="_common_8f90_source.html">Common.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_common_8f90_source.html#l00162">162</a> of file <a class="el" href="_common_8f90_source.html">Common.f90</a>.</p>
 
 </div>
 </div>

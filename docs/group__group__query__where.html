@@ -139,7 +139,45 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group__group__
   <div class="headertitle"><div class="title">Where <div class="ingroups"><a class="el" href="group__group__query.html">Query</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"></div></div><!-- contents -->
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
+<div class="textblock"><p>Filters a sequence with a predicate. </p>
+<p><span class="tt">.where.</span> produces the elements of its source for which a <span class="tt">predicate</span> returns <span class="tt">.true.</span>, in their original order. Elements that do not satisfy the predicate are skipped.</p>
+<p>The predicate is evaluated lazily, once per source element, while the resulting iterator advances; building the query does not evaluate it. Each traversal evaluates the predicate again, so a predicate should not rely on side effects. If the predicate wrapper is not associated with a procedure, the query produces no elements.</p>
+<p>Produced elements are not copied: <span class="tt">current</span> references the element held by the source.</p>
+<h1 class="doxsection"><a class="anchor" id="where_examples"></a>
+Examples</h1>
+<p>Keeping the even values of an array:</p>
+<div class="fragment"><div class="line">query = ([1, 2, 3, 4, 5, 6]) .where. predicate(is_even)</div>
+<div class="line">! 2, 4, 6</div>
+</div><!-- fragment --><p>Filtering a collection and counting the matches:</p>
+<div class="fragment"><div class="line"><span class="keywordtype">type</span>(list_int32) :: values</div>
+<div class="line"> </div>
+<div class="line">values = list_int32([7, 12, 3, 40])</div>
+<div class="line">query = values .where. predicate(is_large)</div>
+<div class="line">n = query%count()</div>
+</div><!-- fragment --><p>Combining several filters with other operations:</p>
+<div class="fragment"><div class="line">query = (borrow(measurements)) &amp;</div>
+<div class="line">      .where.  (predicate(is_valid)) &amp;</div>
+<div class="line">      .where.  (predicate(is_outlier)) &amp;</div>
+<div class="line">      .select. (selector(to_report))</div>
+</div><!-- fragment --><p>with a predicate such as:</p>
+<div class="fragment"><div class="line"><span class="keyword">logical </span><span class="keyword">function </span>is_even(value)</div>
+<div class="line">    <span class="keywordtype">class</span>(*), <span class="keywordtype">intent(in)</span> :: value</div>
+<div class="line">    is_even = .false.</div>
+<div class="line">    <span class="keywordflow">select type</span> (<span class="keywordtype">value</span>)</div>
+<div class="line"><span class="keywordflow">    type is</span> (integer)</div>
+<div class="line">        is_even = mod(<span class="keywordtype">value</span>, 2) == 0</div>
+<div class="line"><span class="keywordflow">    end select</span></div>
+<div class="line"><span class="keyword">end function</span></div>
+</div><!-- fragment --> </div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Data Types</h2></td></tr>
+<tr class="memitem:operator_28_2Ewhere_2E_29" id="r_operator_28_2Ewhere_2E_29"><td class="memItemLeft">interface &#160;</td><td class="memItemRight"><a class="el" href="interfacecollections__query__where_1_1operator_07_8where_8_08.html">operator(.where.)</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Filters a sequence, keeping the elements that satisfy a predicate.  <a href="interfacecollections__query__where_1_1operator_07_8where_8_08.html#details">More...</a><br /></td></tr>
+<tr class="memitem:where" id="r_where"><td class="memItemLeft">interface &#160;</td><td class="memItemRight"><a class="el" href="interfacecollections__query__where_1_1where.html">where</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generic function form of <span class="tt">.where.</span>.  <a href="interfacecollections__query__where_1_1where.html#details">More...</a><br /></td></tr>
+</table>
+</div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>

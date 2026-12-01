@@ -139,7 +139,31 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group__group__
   <div class="headertitle"><div class="title">Skip <div class="ingroups"><a class="el" href="group__group__query.html">Query</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"></div></div><!-- contents -->
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
+<div class="textblock"><p>Bypasses a fixed number of leading elements of a sequence. </p>
+<p><span class="tt">.skip. n</span> produces the elements of its source that follow the first <span class="tt">n</span> ones, in their original order.</p>
+<p>Semantics:</p><ul>
+<li>a count of zero or less produces every element of the source;</li>
+<li>a count greater than or equal to the source length produces no element;</li>
+<li>the leading elements are read and discarded lazily, on the first call to <span class="tt">move_next</span>, and again after each <span class="tt">reset</span>.</li>
+</ul>
+<p><span class="tt">.skip.</span> is commonly combined with <span class="tt">.take.</span> to extract a range of elements, for example a page of results.</p>
+<h1 class="doxsection"><a class="anchor" id="skip_examples"></a>
+Examples</h1>
+<p>Skipping the first two values:</p>
+<div class="fragment"><div class="line">query = ([1, 2, 3, 4, 5]) .skip. 2</div>
+<div class="line">! 3, 4, 5</div>
+</div><!-- fragment --><p>Paging through a collection:</p>
+<div class="fragment"><div class="line">query = borrow(rows) .skip. (page - 1) * page_size .take. page_size</div>
+</div><!-- fragment --> </div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Data Types</h2></td></tr>
+<tr class="memitem:operator_28_2Eskip_2E_29" id="r_operator_28_2Eskip_2E_29"><td class="memItemLeft">interface &#160;</td><td class="memItemRight"><a class="el" href="interfacecollections__query__skip_1_1operator_07_8skip_8_08.html">operator(.skip.)</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bypasses the first <span class="tt">count</span> elements of a sequence.  <a href="interfacecollections__query__skip_1_1operator_07_8skip_8_08.html#details">More...</a><br /></td></tr>
+<tr class="memitem:skip" id="r_skip"><td class="memItemLeft">interface &#160;</td><td class="memItemRight"><a class="el" href="interfacecollections__query__skip_1_1skip.html">skip</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generic function form of <span class="tt">.skip.</span>.  <a href="interfacecollections__query__skip_1_1skip.html#details">More...</a><br /></td></tr>
+</table>
+</div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>

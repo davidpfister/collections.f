@@ -136,15 +136,127 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interfacecolle
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">operator(.skipwhile.)</div></div>
+  <div class="headertitle"><div class="title">operator(.skipwhile.)<div class="ingroups"><a class="el" href="group__group__query.html">Query</a> &raquo; <a class="el" href="group__group__query__skipwhile.html">SkipWhile</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Definition</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="_skip_while_8f90_source.html#l00035">35</a> of file <a class="el" href="_skip_while_8f90_source.html">SkipWhile.f90</a>.</p>
+<div class="textblock"><p>Bypasses the leading elements of a sequence while a predicate holds. </p>
+<p>Overloads accept:</p><ul>
+<li>an iterable, which the query copies;</li>
+<li>an iterable wrapped by <span class="tt">borrow</span>, which the query references;</li>
+<li>a native array, which the query copies.</li>
+</ul>
+<p><b>Supported</b> forms </p><div class="fragment"><div class="line">query = source .skipwhile. predicate(f)</div>
+<div class="line">query = borrow(source) .skipwhile. predicate(f)</div>
+<div class="line">query = ([1, 2, 3]) .skipwhile. predicate(f)</div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="_skip_while_8f90_source.html#l00077">77</a> of file <a class="el" href="_skip_while_8f90_source.html">SkipWhile.f90</a>.</p>
 </div><hr/>The documentation for this interface was generated from the following file:<ul>
 <li>query/<a class="el" href="_skip_while_8f90_source.html">SkipWhile.f90</a></li>
 </ul>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Methods</h2>
+<a id="ad6b24625b6802c800eef70116dac3ed6" name="ad6b24625b6802c800eef70116dac3ed6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad6b24625b6802c800eef70116dac3ed6">&#9670;&#160;</a></span>skip_while_array()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">type(skip_while_query) function skip_while_array </td>
+          <td>(</td>
+          <td class="paramtype">class(*), dimension(:), intent(in)</td>          <td class="paramname"><span class="paramname"><em>values</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="structcollections__common_1_1predicate.html">predicate</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>p</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Applies <span class="tt">.skipwhile.</span> to a native array. </p>
+<p>The array is copied into an <span class="tt">array</span> iterable owned by the query.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">values</td><td>Array providing the source elements, in array order. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>Predicate identifying the leading elements to bypass. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A lazily evaluated query over a copy of <span class="tt">values</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_skip_while_8f90_source.html#l00151">151</a> of file <a class="el" href="_skip_while_8f90_source.html">SkipWhile.f90</a>.</p>
+
+</div>
+</div>
+<a id="aec2a3afe354a30f288d87ace242640f5" name="aec2a3afe354a30f288d87ace242640f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec2a3afe354a30f288d87ace242640f5">&#9670;&#160;</a></span>skip_while_borrowed_iterable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">type(skip_while_query) function skip_while_borrowed_iterable </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__query__source_1_1borrowed__iterable.html">borrowed_iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>source</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="structcollections__common_1_1predicate.html">predicate</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>p</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Applies <span class="tt">.skipwhile.</span> to a borrowed iterable. </p>
+<p>The query references the iterable wrapped by <span class="tt">borrow</span> instead of copying it. The original must outlive the query, and changes made to it are visible the next time the query is traversed.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">source</td><td>Iterable wrapped by <span class="tt">borrow</span>. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>Predicate identifying the leading elements to bypass. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A lazily evaluated query referencing the borrowed iterable. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_skip_while_8f90_source.html#l00131">131</a> of file <a class="el" href="_skip_while_8f90_source.html">SkipWhile.f90</a>.</p>
+
+</div>
+</div>
+<a id="a3317bcb82c6edf11da9d8c7e9ecc9b73" name="a3317bcb82c6edf11da9d8c7e9ecc9b73"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3317bcb82c6edf11da9d8c7e9ecc9b73">&#9670;&#160;</a></span>skip_while_iterable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">type(skip_while_query) function skip_while_iterable </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structcollections__iterable_1_1iterable.html">iterable</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>source</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="structcollections__common_1_1predicate.html">predicate</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>p</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Applies <span class="tt">.skipwhile.</span> to an iterable that the query owns. </p>
+<p>The source is copied into the query, which therefore remains valid after the original goes out of scope. Later changes to the original are not visible through the query.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">source</td><td>Source sequence. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>Predicate identifying the leading elements to bypass. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A lazily evaluated query over a copy of <span class="tt">source</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_skip_while_8f90_source.html#l00109">109</a> of file <a class="el" href="_skip_while_8f90_source.html">SkipWhile.f90</a>.</p>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

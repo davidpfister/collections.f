@@ -152,7 +152,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group__group__
 </ul>
 <p>The callback wrappers separate the procedure interfaces expected by the library from the procedures supplied by callers. They can be passed as ordinary derived-type values to query operators and other APIs.</p>
 <p>A predicate returns a logical value. A reducer accepts two values and returns an allocatable polymorphic result. A selector accepts one value and returns an allocatable polymorphic result. These interfaces allow callbacks to operate on values without requiring a specific declared type in the callback signature.</p>
-<h1 class="doxsection"><a class="anchor" id="module_examples"></a>
+<p>The arguments are unlimited polymorphic because the library traverses sequences whose element type is only known at run time. A callback therefore uses <span class="tt">select type</span> to recover the concrete type it expects, and decides how to handle any other type.</p>
+<h1 class="doxsection"><a class="anchor" id="common_examples"></a>
 Examples</h1>
 <p>A predicate can be passed to the <span class="tt">predicate</span> constructor:</p>
 <div class="fragment"><div class="line"><span class="keywordtype">type</span>(predicate) :: test</div>
@@ -228,7 +229,7 @@ Data Types</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The number of elements in <span class="tt">x</span>, or zero if <span class="tt">x</span> is absent. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_common_8f90_source.html#l00348">348</a> of file <a class="el" href="_common_8f90_source.html">Common.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_common_8f90_source.html#l00368">368</a> of file <a class="el" href="_common_8f90_source.html">Common.f90</a>.</p>
 
 </div>
 </div>

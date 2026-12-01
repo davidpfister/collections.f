@@ -141,13 +141,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('issues.html','
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md__c_1_2_users_2_david_pfister_2_git_hub_2sandbox_2collections_8f_2_8dox_2articles_2gotchas"></a></p>
 <p>During the development and testing of the library, several compiler-specific issues were encountered. These are not limitations of the library's API, but compiler bugs or parsing limitations that can affect otherwise valid standard Fortran code.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md36"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md123"></a>
 Intel Fortran: dotted-string parsing and defined operators</h1>
 <p>Intel <span class="tt">ifort</span> and <span class="tt">ifx</span> can incorrectly parse expressions involving defined (user-defined) operators when the operands are not enclosed in parentheses.</p>
 <p>This is particularly relevant to this library because the query API makes extensive use of defined operators such as:</p>
-<div class="fragment"><div class="line">query = numbers .where. (predicate(is_even))</div>
+<div class="fragment"><div class="line">query = numbers .where. (predicate<span class="comment">(is_even))</span></div>
 </div><!-- fragment --><p>and:</p>
-<div class="fragment"><div class="line">query = numbers .skip. 2</div>
+<div class="fragment"><div class="line">query<span class="comment"> = numbers .skip. 2</span></div>
 </div><!-- fragment --><p>The Intel compiler can interpret the dotted operator syntax incorrectly, producing an error referring to a "dotted string" or even treating the expression as if it involved a structure component.</p>
 <p>This issue is documented in the Intel Fortran Community:</p>
 <p><a href="https://community.intel.com/t5/Intel-Fortran-Compiler/Incorrect-error-message-about-a-quot-dotted-string-quot/m-p/1738423/highlight/true?utm_source=chatgpt.com">Intel Community — Incorrect error message about a "dotted string"</a></p>
@@ -156,7 +156,7 @@ Intel Fortran: dotted-string parsing and defined operators</h1>
 </div><!-- fragment --><p>For binary operators, the same approach can be used on both operands when necessary:</p>
 <div class="fragment"><div class="line">query<span class="comment"> = (first) .concat. (second)</span></div>
 </div><!-- fragment --><p>This is a compiler parsing issue; the defined-operator syntax itself is standard Fortran.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md37"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md124"></a>
 gfortran: segmentation fault with arrays of strings and polymorphic allocation</h1>
 <p>gfortran has a known bug affecting sourced allocation of polymorphic arrays when the source is a character array.</p>
 <p>The problem is particularly relevant to this library because its generic collection implementation uses polymorphic allocatable components for types such as strings and <span class="tt">class(*)</span>.</p>
@@ -175,7 +175,7 @@ gfortran: segmentation fault with arrays of strings and polymorphic allocation</
 <p><a href="https://gcc.gnu.org/bugzilla/show_bug.cgi?id=98141">GCC PR 98141 — Segmentation fault with empty string sourced allocation</a></p>
 <p>These are compiler issues rather than restrictions imposed by the Fortran language or by the library API.</p>
 <p>When this problem is encountered, the practical workaround is to avoid the affected polymorphic sourced-allocation path for character arrays. The library consequently takes care to avoid relying on this compiler behavior in its string-related implementations.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md38"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md125"></a>
 gfortran: <span class="tt">associated</span> can cause an internal compiler error for procedure components</h1>
 <p>gfortran can produce an internal compiler error (ICE) when the intrinsic <span class="tt">associated</span> is applied to a procedure component.</p>
 <p>The library uses procedure components in several of its callable wrappers, including predicates, selectors, reducers, and similar types. A typical example is checking whether a procedure component has been associated:</p>
@@ -190,7 +190,7 @@ gfortran: <span class="tt">associated</span> can cause an internal compiler erro
 <div class="line">    ...</div>
 <div class="line"><span class="keyword">end </span>if</div>
 </div><!-- fragment --><p>This workaround is used because <span class="tt">c_funloc</span> provides the address of the procedure and <span class="tt">c_associated</span> can test that address without triggering the gfortran compiler issue.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md39"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md126"></a>
 cpp: incomplete recursive macro expansion in the collection generators</h1>
 <p>The collection types are generated from preprocessor templates. The generator relies on multiple levels of macro expansion, including expansion of a macro produced by token concatenation.</p>
 <p>For example, the generator contains definitions of the form:</p>
@@ -213,7 +213,7 @@ cpp: incomplete recursive macro expansion in the collection generators</h1>
 <p>This is a limitation of using <span class="tt">cpp</span> as the Fortran preprocessor rather than an issue with the generated Fortran code itself. The collection generator currently requires a preprocessor with the recursive macro-expansion behavior provided by <span class="tt">fpp</span>.</p>
 <div class="fragment"><div class="line">cd src</div>
 <div class="line">fpp -P -I../include List.t90 List.f90</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md40"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md127"></a>
 Summary</h1>
 <p>The known compiler-specific issues are:</p>
 <table class="markdownTable">
