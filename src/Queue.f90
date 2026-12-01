@@ -1,119 +1,5 @@
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
+! Generated from include/Queue.t90 by tools/Update-Collections.ps1.
+! Do not edit: change the template and regenerate.
 
 module collections_queue_int8
 	use, intrinsic :: iso_fortran_env, only: i1 => int8, i2 => int16, i4 => int32, i8 => int64, r4 => real32, r8 => real64, r16 => real128
@@ -133,7 +19,6 @@ module collections_queue_int8
 			is_empty, &
 			capacity, &
 			get_iterator
-	
 
 	type, extends(iterator), public :: queue_int8_iterator
 	private
@@ -166,35 +51,35 @@ module collections_queue_int8
 		procedure, pass(this), public :: get_iterator => queue_int8_get_iterator
 		final :: queue_int8_finalize
 	end type
-	
+
 	interface enqueue
 		module procedure :: queue_int8_enqueue
-	end interface 
-	
+	end interface
+
 	interface dequeue
 		module procedure :: queue_int8_dequeue
 	end interface
-	
+
 	interface peek
 		module procedure :: queue_int8_peek
 	end interface
-	
+
 	interface clear
 		module procedure :: queue_int8_clear
 	end interface
-	
+
 	interface size
 		module procedure :: queue_int8_size
 	end interface
-	
+
 	interface is_empty
 		module procedure :: queue_int8_is_empty
 	end interface
-	
+
 	interface capacity
 		module procedure :: queue_int8_capacity
 	end interface
-	
+
 	interface get_iterator
 		module procedure :: queue_int8_get_iterator
 	end interface
@@ -217,7 +102,6 @@ contains
 			call this%enqueue(values(i))
 		end do
 	end function
-
 
 	function queue_int8_from_iterable(source) result(this)
 		class(iterable), intent(in) :: source
@@ -278,7 +162,6 @@ contains
 
 		value = this%items(this%head)
 
-
 		capacity = size(this%items)
 
 		if (this%used == 1) then
@@ -296,13 +179,11 @@ contains
 
 		integer(i1) :: value
 
-
 		if (this%used == 0) then
 			error stop "QUEUE_TYPE_NAME(T)" // ": queue is empty"
 		end if
 
 		value = this%items(this%head)
-
 
 	end function
 
@@ -342,7 +223,6 @@ contains
 
 		integer(i1), allocatable :: old(:)
 
-		
 		integer :: i, position, new_capacity, old_capacity
 
 		call move_alloc(this%items,old)
@@ -394,7 +274,6 @@ contains
 
 		this%current => this%queue%items(this%index)
 
-
 		this%index = 1 + mod(this%index,capacity)
 		this%count = this%count + 1
 
@@ -440,228 +319,6 @@ contains
 		this%used = 0
 	end subroutine
 end module
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
 
 module collections_queue_int16
 	use, intrinsic :: iso_fortran_env, only: i1 => int8, i2 => int16, i4 => int32, i8 => int64, r4 => real32, r8 => real64, r16 => real128
@@ -681,7 +338,6 @@ module collections_queue_int16
 			is_empty, &
 			capacity, &
 			get_iterator
-	
 
 	type, extends(iterator), public :: queue_int16_iterator
 	private
@@ -714,35 +370,35 @@ module collections_queue_int16
 		procedure, pass(this), public :: get_iterator => queue_int16_get_iterator
 		final :: queue_int16_finalize
 	end type
-	
+
 	interface enqueue
 		module procedure :: queue_int16_enqueue
-	end interface 
-	
+	end interface
+
 	interface dequeue
 		module procedure :: queue_int16_dequeue
 	end interface
-	
+
 	interface peek
 		module procedure :: queue_int16_peek
 	end interface
-	
+
 	interface clear
 		module procedure :: queue_int16_clear
 	end interface
-	
+
 	interface size
 		module procedure :: queue_int16_size
 	end interface
-	
+
 	interface is_empty
 		module procedure :: queue_int16_is_empty
 	end interface
-	
+
 	interface capacity
 		module procedure :: queue_int16_capacity
 	end interface
-	
+
 	interface get_iterator
 		module procedure :: queue_int16_get_iterator
 	end interface
@@ -765,7 +421,6 @@ contains
 			call this%enqueue(values(i))
 		end do
 	end function
-
 
 	function queue_int16_from_iterable(source) result(this)
 		class(iterable), intent(in) :: source
@@ -826,7 +481,6 @@ contains
 
 		value = this%items(this%head)
 
-
 		capacity = size(this%items)
 
 		if (this%used == 1) then
@@ -844,13 +498,11 @@ contains
 
 		integer(i2) :: value
 
-
 		if (this%used == 0) then
 			error stop "QUEUE_TYPE_NAME(T)" // ": queue is empty"
 		end if
 
 		value = this%items(this%head)
-
 
 	end function
 
@@ -890,7 +542,6 @@ contains
 
 		integer(i2), allocatable :: old(:)
 
-		
 		integer :: i, position, new_capacity, old_capacity
 
 		call move_alloc(this%items,old)
@@ -942,7 +593,6 @@ contains
 
 		this%current => this%queue%items(this%index)
 
-
 		this%index = 1 + mod(this%index,capacity)
 		this%count = this%count + 1
 
@@ -988,228 +638,6 @@ contains
 		this%used = 0
 	end subroutine
 end module
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
 
 module collections_queue_int32
 	use, intrinsic :: iso_fortran_env, only: i1 => int8, i2 => int16, i4 => int32, i8 => int64, r4 => real32, r8 => real64, r16 => real128
@@ -1229,7 +657,6 @@ module collections_queue_int32
 			is_empty, &
 			capacity, &
 			get_iterator
-	
 
 	type, extends(iterator), public :: queue_int32_iterator
 	private
@@ -1262,35 +689,35 @@ module collections_queue_int32
 		procedure, pass(this), public :: get_iterator => queue_int32_get_iterator
 		final :: queue_int32_finalize
 	end type
-	
+
 	interface enqueue
 		module procedure :: queue_int32_enqueue
-	end interface 
-	
+	end interface
+
 	interface dequeue
 		module procedure :: queue_int32_dequeue
 	end interface
-	
+
 	interface peek
 		module procedure :: queue_int32_peek
 	end interface
-	
+
 	interface clear
 		module procedure :: queue_int32_clear
 	end interface
-	
+
 	interface size
 		module procedure :: queue_int32_size
 	end interface
-	
+
 	interface is_empty
 		module procedure :: queue_int32_is_empty
 	end interface
-	
+
 	interface capacity
 		module procedure :: queue_int32_capacity
 	end interface
-	
+
 	interface get_iterator
 		module procedure :: queue_int32_get_iterator
 	end interface
@@ -1313,7 +740,6 @@ contains
 			call this%enqueue(values(i))
 		end do
 	end function
-
 
 	function queue_int32_from_iterable(source) result(this)
 		class(iterable), intent(in) :: source
@@ -1374,7 +800,6 @@ contains
 
 		value = this%items(this%head)
 
-
 		capacity = size(this%items)
 
 		if (this%used == 1) then
@@ -1392,13 +817,11 @@ contains
 
 		integer(i4) :: value
 
-
 		if (this%used == 0) then
 			error stop "QUEUE_TYPE_NAME(T)" // ": queue is empty"
 		end if
 
 		value = this%items(this%head)
-
 
 	end function
 
@@ -1438,7 +861,6 @@ contains
 
 		integer(i4), allocatable :: old(:)
 
-		
 		integer :: i, position, new_capacity, old_capacity
 
 		call move_alloc(this%items,old)
@@ -1490,7 +912,6 @@ contains
 
 		this%current => this%queue%items(this%index)
 
-
 		this%index = 1 + mod(this%index,capacity)
 		this%count = this%count + 1
 
@@ -1536,228 +957,6 @@ contains
 		this%used = 0
 	end subroutine
 end module
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
 
 module collections_queue_int64
 	use, intrinsic :: iso_fortran_env, only: i1 => int8, i2 => int16, i4 => int32, i8 => int64, r4 => real32, r8 => real64, r16 => real128
@@ -1777,7 +976,6 @@ module collections_queue_int64
 			is_empty, &
 			capacity, &
 			get_iterator
-	
 
 	type, extends(iterator), public :: queue_int64_iterator
 	private
@@ -1810,35 +1008,35 @@ module collections_queue_int64
 		procedure, pass(this), public :: get_iterator => queue_int64_get_iterator
 		final :: queue_int64_finalize
 	end type
-	
+
 	interface enqueue
 		module procedure :: queue_int64_enqueue
-	end interface 
-	
+	end interface
+
 	interface dequeue
 		module procedure :: queue_int64_dequeue
 	end interface
-	
+
 	interface peek
 		module procedure :: queue_int64_peek
 	end interface
-	
+
 	interface clear
 		module procedure :: queue_int64_clear
 	end interface
-	
+
 	interface size
 		module procedure :: queue_int64_size
 	end interface
-	
+
 	interface is_empty
 		module procedure :: queue_int64_is_empty
 	end interface
-	
+
 	interface capacity
 		module procedure :: queue_int64_capacity
 	end interface
-	
+
 	interface get_iterator
 		module procedure :: queue_int64_get_iterator
 	end interface
@@ -1861,7 +1059,6 @@ contains
 			call this%enqueue(values(i))
 		end do
 	end function
-
 
 	function queue_int64_from_iterable(source) result(this)
 		class(iterable), intent(in) :: source
@@ -1922,7 +1119,6 @@ contains
 
 		value = this%items(this%head)
 
-
 		capacity = size(this%items)
 
 		if (this%used == 1) then
@@ -1940,13 +1136,11 @@ contains
 
 		integer(i8) :: value
 
-
 		if (this%used == 0) then
 			error stop "QUEUE_TYPE_NAME(T)" // ": queue is empty"
 		end if
 
 		value = this%items(this%head)
-
 
 	end function
 
@@ -1986,7 +1180,6 @@ contains
 
 		integer(i8), allocatable :: old(:)
 
-		
 		integer :: i, position, new_capacity, old_capacity
 
 		call move_alloc(this%items,old)
@@ -2038,7 +1231,6 @@ contains
 
 		this%current => this%queue%items(this%index)
 
-
 		this%index = 1 + mod(this%index,capacity)
 		this%count = this%count + 1
 
@@ -2084,228 +1276,6 @@ contains
 		this%used = 0
 	end subroutine
 end module
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
 
 module collections_queue_real32
 	use, intrinsic :: iso_fortran_env, only: i1 => int8, i2 => int16, i4 => int32, i8 => int64, r4 => real32, r8 => real64, r16 => real128
@@ -2325,7 +1295,6 @@ module collections_queue_real32
 			is_empty, &
 			capacity, &
 			get_iterator
-	
 
 	type, extends(iterator), public :: queue_real32_iterator
 	private
@@ -2358,35 +1327,35 @@ module collections_queue_real32
 		procedure, pass(this), public :: get_iterator => queue_real32_get_iterator
 		final :: queue_real32_finalize
 	end type
-	
+
 	interface enqueue
 		module procedure :: queue_real32_enqueue
-	end interface 
-	
+	end interface
+
 	interface dequeue
 		module procedure :: queue_real32_dequeue
 	end interface
-	
+
 	interface peek
 		module procedure :: queue_real32_peek
 	end interface
-	
+
 	interface clear
 		module procedure :: queue_real32_clear
 	end interface
-	
+
 	interface size
 		module procedure :: queue_real32_size
 	end interface
-	
+
 	interface is_empty
 		module procedure :: queue_real32_is_empty
 	end interface
-	
+
 	interface capacity
 		module procedure :: queue_real32_capacity
 	end interface
-	
+
 	interface get_iterator
 		module procedure :: queue_real32_get_iterator
 	end interface
@@ -2409,7 +1378,6 @@ contains
 			call this%enqueue(values(i))
 		end do
 	end function
-
 
 	function queue_real32_from_iterable(source) result(this)
 		class(iterable), intent(in) :: source
@@ -2470,7 +1438,6 @@ contains
 
 		value = this%items(this%head)
 
-
 		capacity = size(this%items)
 
 		if (this%used == 1) then
@@ -2488,13 +1455,11 @@ contains
 
 		real(r4) :: value
 
-
 		if (this%used == 0) then
 			error stop "QUEUE_TYPE_NAME(T)" // ": queue is empty"
 		end if
 
 		value = this%items(this%head)
-
 
 	end function
 
@@ -2534,7 +1499,6 @@ contains
 
 		real(r4), allocatable :: old(:)
 
-		
 		integer :: i, position, new_capacity, old_capacity
 
 		call move_alloc(this%items,old)
@@ -2586,7 +1550,6 @@ contains
 
 		this%current => this%queue%items(this%index)
 
-
 		this%index = 1 + mod(this%index,capacity)
 		this%count = this%count + 1
 
@@ -2632,228 +1595,6 @@ contains
 		this%used = 0
 	end subroutine
 end module
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
 
 module collections_queue_real64
 	use, intrinsic :: iso_fortran_env, only: i1 => int8, i2 => int16, i4 => int32, i8 => int64, r4 => real32, r8 => real64, r16 => real128
@@ -2873,7 +1614,6 @@ module collections_queue_real64
 			is_empty, &
 			capacity, &
 			get_iterator
-	
 
 	type, extends(iterator), public :: queue_real64_iterator
 	private
@@ -2906,35 +1646,35 @@ module collections_queue_real64
 		procedure, pass(this), public :: get_iterator => queue_real64_get_iterator
 		final :: queue_real64_finalize
 	end type
-	
+
 	interface enqueue
 		module procedure :: queue_real64_enqueue
-	end interface 
-	
+	end interface
+
 	interface dequeue
 		module procedure :: queue_real64_dequeue
 	end interface
-	
+
 	interface peek
 		module procedure :: queue_real64_peek
 	end interface
-	
+
 	interface clear
 		module procedure :: queue_real64_clear
 	end interface
-	
+
 	interface size
 		module procedure :: queue_real64_size
 	end interface
-	
+
 	interface is_empty
 		module procedure :: queue_real64_is_empty
 	end interface
-	
+
 	interface capacity
 		module procedure :: queue_real64_capacity
 	end interface
-	
+
 	interface get_iterator
 		module procedure :: queue_real64_get_iterator
 	end interface
@@ -2957,7 +1697,6 @@ contains
 			call this%enqueue(values(i))
 		end do
 	end function
-
 
 	function queue_real64_from_iterable(source) result(this)
 		class(iterable), intent(in) :: source
@@ -3018,7 +1757,6 @@ contains
 
 		value = this%items(this%head)
 
-
 		capacity = size(this%items)
 
 		if (this%used == 1) then
@@ -3036,13 +1774,11 @@ contains
 
 		real(r8) :: value
 
-
 		if (this%used == 0) then
 			error stop "QUEUE_TYPE_NAME(T)" // ": queue is empty"
 		end if
 
 		value = this%items(this%head)
-
 
 	end function
 
@@ -3082,7 +1818,6 @@ contains
 
 		real(r8), allocatable :: old(:)
 
-		
 		integer :: i, position, new_capacity, old_capacity
 
 		call move_alloc(this%items,old)
@@ -3134,7 +1869,6 @@ contains
 
 		this%current => this%queue%items(this%index)
 
-
 		this%index = 1 + mod(this%index,capacity)
 		this%count = this%count + 1
 
@@ -3180,230 +1914,329 @@ contains
 		this%used = 0
 	end subroutine
 end module
- 
 
+#ifdef _R16
+
+module collections_queue_real128
+	use, intrinsic :: iso_fortran_env, only: i1 => int8, i2 => int16, i4 => int32, i8 => int64, r4 => real32, r8 => real64, r16 => real128
+	use collections_object, only : object
+	use collections_equatable, only : equatable
+	use collections_iterator, only : iterator
+	use collections_iterable, only: iterable
+
+	implicit none; private
+
+	public :: iterator, &
+			enqueue, &
+			dequeue, &
+			peek, &
+			clear, &
+			size, &
+			is_empty, &
+			capacity, &
+			get_iterator
+
+	type, extends(iterator), public :: queue_real128_iterator
+	private
+		class(queue_real128), pointer :: queue => null()
+		integer :: index = 0
+		integer :: count = 0
+	contains
+		procedure, pass(this), public :: move_next => queue_real128_iterator_move_next
+		procedure, pass(this), public :: reset     => queue_real128_iterator_reset
+		procedure, pass(lhs), private :: assign => queue_real128_iterator_assign
+		generic :: assignment(=) => assign
+		final :: queue_real128_iterator_finalize
+	end type
+
+	type, extends(iterable), public :: queue_real128
+	private
+
+		real(r16), allocatable :: items(:)
+
+		integer :: head = 1
+		integer :: used = 0
+	contains
+		procedure, pass(this), public :: enqueue     => queue_real128_enqueue
+		procedure, pass(this), public :: dequeue     => queue_real128_dequeue
+		procedure, pass(this), public :: peek        => queue_real128_peek
+		procedure, pass(this), public :: clear       => queue_real128_clear
+		procedure, pass(this), public :: size        => queue_real128_size
+		procedure, pass(this), public :: is_empty    => queue_real128_is_empty
+		procedure, pass(this), public :: capacity    => queue_real128_capacity
+		procedure, pass(this), public :: get_iterator => queue_real128_get_iterator
+		final :: queue_real128_finalize
+	end type
+
+	interface enqueue
+		module procedure :: queue_real128_enqueue
+	end interface
+
+	interface dequeue
+		module procedure :: queue_real128_dequeue
+	end interface
+
+	interface peek
+		module procedure :: queue_real128_peek
+	end interface
+
+	interface clear
+		module procedure :: queue_real128_clear
+	end interface
+
+	interface size
+		module procedure :: queue_real128_size
+	end interface
+
+	interface is_empty
+		module procedure :: queue_real128_is_empty
+	end interface
 
+	interface capacity
+		module procedure :: queue_real128_capacity
+	end interface
 
+	interface get_iterator
+		module procedure :: queue_real128_get_iterator
+	end interface
 
+	interface queue_real128
+		module procedure :: queue_real128_from_array
+		module procedure :: queue_real128_from_iterable
+	end interface
 
+contains
 
+	function queue_real128_from_array(values) result(this)
 
+		real(r16), intent(in) :: values(:)
 
+		type(queue_real128) :: this
+		integer :: i
 
+		do i = 1,size(values)
+			call this%enqueue(values(i))
+		end do
+	end function
 
+	function queue_real128_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(queue_real128) :: this
+		class(iterator), allocatable :: it
 
+		it = source%get_iterator()
 
+		do while (it%move_next())
 
+			select type (value => it%current)
+			type is (real(r16))
+				call this%enqueue(value)
+			class default
+				error stop "QUEUE_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
 
+		end do
+	end function
 
+	subroutine queue_real128_enqueue(this,value)
+		class(queue_real128), intent(inout) :: this
 
+		real(r16), intent(in) :: value
 
+!private
+		integer :: capacity
+		integer :: position
 
+		if (.not. allocated(this%items)) then
+			allocate(this%items(8))
+			this%head = 1
+		else if (this%used == size(this%items)) then
+			call queue_real128_grow(this)
+		end if
 
+		capacity = size(this%items)
+		position = 1 + mod(this%head - 1 + this%used,capacity)
 
+		this%items(position) = value
 
+		this%used = this%used + 1
 
+	end subroutine
 
+	function queue_real128_dequeue(this) result(value)
+		class(queue_real128), intent(inout) :: this
 
+		real(r16) :: value
 
+!private
+		integer :: capacity
 
+		if (this%used == 0) then
+			error stop "QUEUE_TYPE_NAME(T)" // ": queue is empty"
+		end if
 
+		value = this%items(this%head)
 
+		capacity = size(this%items)
 
+		if (this%used == 1) then
+			this%head = 1
+		else
+			this%head = 1 + mod(this%head,capacity)
+		end if
 
+		this%used = this%used - 1
 
+	end function
 
+	function queue_real128_peek(this) result(value)
+		class(queue_real128), intent(in) :: this
 
+		real(r16) :: value
 
+		if (this%used == 0) then
+			error stop "QUEUE_TYPE_NAME(T)" // ": queue is empty"
+		end if
 
+		value = this%items(this%head)
 
+	end function
 
+	subroutine queue_real128_clear(this)
+		class(queue_real128), intent(inout) :: this
 
+		this%head = 1
+		this%used = 0
 
+	end subroutine
 
+	pure integer function queue_real128_size(this)
+		class(queue_real128), intent(in) :: this
 
+		queue_real128_size = this%used
+	end function
 
+	pure logical function queue_real128_is_empty(this)
+		class(queue_real128), intent(in) :: this
 
+		queue_real128_is_empty = this%used == 0
+	end function
 
+	pure integer function queue_real128_capacity(this)
+		class(queue_real128), intent(in) :: this
 
+		if (allocated(this%items)) then
+			queue_real128_capacity = size(this%items)
+		else
+			queue_real128_capacity = 0
+		end if
+	end function
 
+	subroutine queue_real128_grow(this)
+		class(queue_real128), intent(inout) :: this
+!private
 
+		real(r16), allocatable :: old(:)
 
+		integer :: i, position, new_capacity, old_capacity
 
+		call move_alloc(this%items,old)
 
+		old_capacity = size(old)
+		new_capacity = max(8,2*old_capacity)
 
+		allocate(this%items(new_capacity))
 
+		do i = 1,this%used
+			position = 1 + mod(this%head - 1 + i - 1,old_capacity)
 
+			this%items(i) = old(position)
 
+		end do
 
+		this%head = 1
 
+	end subroutine
 
+	function queue_real128_get_iterator(this) result(it)
+		class(queue_real128), target, intent(in) :: this
+		class(iterator), allocatable :: it
 
+		allocate(queue_real128_iterator :: it)
+		select type(it)
+		type is (queue_real128_iterator)
+			it%queue => this
+			it%index = this%head
+			it%count = 0
+			nullify(it%current)
+		end select
+	end function
 
+	logical function queue_real128_iterator_move_next(this)
+		class(queue_real128_iterator), target, intent(inout) :: this
+!private
+		integer :: capacity
 
+		queue_real128_iterator_move_next = .false.
 
+		nullify(this%current)
 
+		if (.not. associated(this%queue)) return
 
+		if (this%count >= this%queue%used) return
 
+		capacity = size(this%queue%items)
 
+		this%current => this%queue%items(this%index)
 
+		this%index = 1 + mod(this%index,capacity)
+		this%count = this%count + 1
 
+		queue_real128_iterator_move_next = .true.
+	end function
 
+	subroutine queue_real128_iterator_reset(this)
+		class(queue_real128_iterator), intent(inout) :: this
 
+		if (associated(this%queue)) then
+			this%index = this%queue%head
+		else
+			this%index = 0
+		end if
 
+		this%count = 0
+		nullify(this%current)
+	end subroutine
 
+	subroutine queue_real128_iterator_assign(lhs,rhs)
+		class(queue_real128_iterator), intent(out) :: lhs
+		type(queue_real128_iterator), intent(in) :: rhs
 
+		lhs%queue => rhs%queue
+		lhs%index = rhs%index
+		lhs%count = rhs%count
+		lhs%current => rhs%current
+	end subroutine
 
+	subroutine queue_real128_iterator_finalize(this)
+		type(queue_real128_iterator), intent(inout) :: this
 
+		nullify(this%current)
+		nullify(this%queue)
+	end subroutine
 
+	subroutine queue_real128_finalize(this)
+		type(queue_real128), intent(inout) :: this
 
+		if (allocated(this%items)) deallocate(this%items)
 
+		this%head = 1
+		this%used = 0
+	end subroutine
+end module
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
+#endif
 
 module collections_queue_complex32
 	use, intrinsic :: iso_fortran_env, only: i1 => int8, i2 => int16, i4 => int32, i8 => int64, r4 => real32, r8 => real64, r16 => real128
@@ -3423,7 +2256,6 @@ module collections_queue_complex32
 			is_empty, &
 			capacity, &
 			get_iterator
-	
 
 	type, extends(iterator), public :: queue_complex32_iterator
 	private
@@ -3456,35 +2288,35 @@ module collections_queue_complex32
 		procedure, pass(this), public :: get_iterator => queue_complex32_get_iterator
 		final :: queue_complex32_finalize
 	end type
-	
+
 	interface enqueue
 		module procedure :: queue_complex32_enqueue
-	end interface 
-	
+	end interface
+
 	interface dequeue
 		module procedure :: queue_complex32_dequeue
 	end interface
-	
+
 	interface peek
 		module procedure :: queue_complex32_peek
 	end interface
-	
+
 	interface clear
 		module procedure :: queue_complex32_clear
 	end interface
-	
+
 	interface size
 		module procedure :: queue_complex32_size
 	end interface
-	
+
 	interface is_empty
 		module procedure :: queue_complex32_is_empty
 	end interface
-	
+
 	interface capacity
 		module procedure :: queue_complex32_capacity
 	end interface
-	
+
 	interface get_iterator
 		module procedure :: queue_complex32_get_iterator
 	end interface
@@ -3507,7 +2339,6 @@ contains
 			call this%enqueue(values(i))
 		end do
 	end function
-
 
 	function queue_complex32_from_iterable(source) result(this)
 		class(iterable), intent(in) :: source
@@ -3568,7 +2399,6 @@ contains
 
 		value = this%items(this%head)
 
-
 		capacity = size(this%items)
 
 		if (this%used == 1) then
@@ -3586,13 +2416,11 @@ contains
 
 		complex(r4) :: value
 
-
 		if (this%used == 0) then
 			error stop "QUEUE_TYPE_NAME(T)" // ": queue is empty"
 		end if
 
 		value = this%items(this%head)
-
 
 	end function
 
@@ -3632,7 +2460,6 @@ contains
 
 		complex(r4), allocatable :: old(:)
 
-		
 		integer :: i, position, new_capacity, old_capacity
 
 		call move_alloc(this%items,old)
@@ -3684,7 +2511,6 @@ contains
 
 		this%current => this%queue%items(this%index)
 
-
 		this%index = 1 + mod(this%index,capacity)
 		this%count = this%count + 1
 
@@ -3730,228 +2556,6 @@ contains
 		this%used = 0
 	end subroutine
 end module
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
 
 module collections_queue_complex64
 	use, intrinsic :: iso_fortran_env, only: i1 => int8, i2 => int16, i4 => int32, i8 => int64, r4 => real32, r8 => real64, r16 => real128
@@ -3971,7 +2575,6 @@ module collections_queue_complex64
 			is_empty, &
 			capacity, &
 			get_iterator
-	
 
 	type, extends(iterator), public :: queue_complex64_iterator
 	private
@@ -4004,35 +2607,35 @@ module collections_queue_complex64
 		procedure, pass(this), public :: get_iterator => queue_complex64_get_iterator
 		final :: queue_complex64_finalize
 	end type
-	
+
 	interface enqueue
 		module procedure :: queue_complex64_enqueue
-	end interface 
-	
+	end interface
+
 	interface dequeue
 		module procedure :: queue_complex64_dequeue
 	end interface
-	
+
 	interface peek
 		module procedure :: queue_complex64_peek
 	end interface
-	
+
 	interface clear
 		module procedure :: queue_complex64_clear
 	end interface
-	
+
 	interface size
 		module procedure :: queue_complex64_size
 	end interface
-	
+
 	interface is_empty
 		module procedure :: queue_complex64_is_empty
 	end interface
-	
+
 	interface capacity
 		module procedure :: queue_complex64_capacity
 	end interface
-	
+
 	interface get_iterator
 		module procedure :: queue_complex64_get_iterator
 	end interface
@@ -4055,7 +2658,6 @@ contains
 			call this%enqueue(values(i))
 		end do
 	end function
-
 
 	function queue_complex64_from_iterable(source) result(this)
 		class(iterable), intent(in) :: source
@@ -4116,7 +2718,6 @@ contains
 
 		value = this%items(this%head)
 
-
 		capacity = size(this%items)
 
 		if (this%used == 1) then
@@ -4134,13 +2735,11 @@ contains
 
 		complex(r8) :: value
 
-
 		if (this%used == 0) then
 			error stop "QUEUE_TYPE_NAME(T)" // ": queue is empty"
 		end if
 
 		value = this%items(this%head)
-
 
 	end function
 
@@ -4180,7 +2779,6 @@ contains
 
 		complex(r8), allocatable :: old(:)
 
-		
 		integer :: i, position, new_capacity, old_capacity
 
 		call move_alloc(this%items,old)
@@ -4232,7 +2830,6 @@ contains
 
 		this%current => this%queue%items(this%index)
 
-
 		this%index = 1 + mod(this%index,capacity)
 		this%count = this%count + 1
 
@@ -4278,230 +2875,329 @@ contains
 		this%used = 0
 	end subroutine
 end module
- 
 
+#ifdef _R16
+
+module collections_queue_complex128
+	use, intrinsic :: iso_fortran_env, only: i1 => int8, i2 => int16, i4 => int32, i8 => int64, r4 => real32, r8 => real64, r16 => real128
+	use collections_object, only : object
+	use collections_equatable, only : equatable
+	use collections_iterator, only : iterator
+	use collections_iterable, only: iterable
+
+	implicit none; private
+
+	public :: iterator, &
+			enqueue, &
+			dequeue, &
+			peek, &
+			clear, &
+			size, &
+			is_empty, &
+			capacity, &
+			get_iterator
+
+	type, extends(iterator), public :: queue_complex128_iterator
+	private
+		class(queue_complex128), pointer :: queue => null()
+		integer :: index = 0
+		integer :: count = 0
+	contains
+		procedure, pass(this), public :: move_next => queue_complex128_iterator_move_next
+		procedure, pass(this), public :: reset     => queue_complex128_iterator_reset
+		procedure, pass(lhs), private :: assign => queue_complex128_iterator_assign
+		generic :: assignment(=) => assign
+		final :: queue_complex128_iterator_finalize
+	end type
+
+	type, extends(iterable), public :: queue_complex128
+	private
+
+		complex(r16), allocatable :: items(:)
+
+		integer :: head = 1
+		integer :: used = 0
+	contains
+		procedure, pass(this), public :: enqueue     => queue_complex128_enqueue
+		procedure, pass(this), public :: dequeue     => queue_complex128_dequeue
+		procedure, pass(this), public :: peek        => queue_complex128_peek
+		procedure, pass(this), public :: clear       => queue_complex128_clear
+		procedure, pass(this), public :: size        => queue_complex128_size
+		procedure, pass(this), public :: is_empty    => queue_complex128_is_empty
+		procedure, pass(this), public :: capacity    => queue_complex128_capacity
+		procedure, pass(this), public :: get_iterator => queue_complex128_get_iterator
+		final :: queue_complex128_finalize
+	end type
+
+	interface enqueue
+		module procedure :: queue_complex128_enqueue
+	end interface
+
+	interface dequeue
+		module procedure :: queue_complex128_dequeue
+	end interface
+
+	interface peek
+		module procedure :: queue_complex128_peek
+	end interface
+
+	interface clear
+		module procedure :: queue_complex128_clear
+	end interface
+
+	interface size
+		module procedure :: queue_complex128_size
+	end interface
+
+	interface is_empty
+		module procedure :: queue_complex128_is_empty
+	end interface
 
+	interface capacity
+		module procedure :: queue_complex128_capacity
+	end interface
 
+	interface get_iterator
+		module procedure :: queue_complex128_get_iterator
+	end interface
 
+	interface queue_complex128
+		module procedure :: queue_complex128_from_array
+		module procedure :: queue_complex128_from_iterable
+	end interface
 
+contains
 
+	function queue_complex128_from_array(values) result(this)
 
+		complex(r16), intent(in) :: values(:)
 
+		type(queue_complex128) :: this
+		integer :: i
 
+		do i = 1,size(values)
+			call this%enqueue(values(i))
+		end do
+	end function
 
+	function queue_complex128_from_iterable(source) result(this)
+		class(iterable), intent(in) :: source
+		type(queue_complex128) :: this
+		class(iterator), allocatable :: it
 
+		it = source%get_iterator()
 
+		do while (it%move_next())
 
+			select type (value => it%current)
+			type is (complex(r16))
+				call this%enqueue(value)
+			class default
+				error stop "QUEUE_TYPE_NAME(T)" // &
+					": incompatible iterable element type"
+			end select
 
+		end do
+	end function
 
+	subroutine queue_complex128_enqueue(this,value)
+		class(queue_complex128), intent(inout) :: this
 
+		complex(r16), intent(in) :: value
 
+!private
+		integer :: capacity
+		integer :: position
 
+		if (.not. allocated(this%items)) then
+			allocate(this%items(8))
+			this%head = 1
+		else if (this%used == size(this%items)) then
+			call queue_complex128_grow(this)
+		end if
 
+		capacity = size(this%items)
+		position = 1 + mod(this%head - 1 + this%used,capacity)
 
+		this%items(position) = value
 
+		this%used = this%used + 1
 
+	end subroutine
 
+	function queue_complex128_dequeue(this) result(value)
+		class(queue_complex128), intent(inout) :: this
 
+		complex(r16) :: value
 
+!private
+		integer :: capacity
 
+		if (this%used == 0) then
+			error stop "QUEUE_TYPE_NAME(T)" // ": queue is empty"
+		end if
 
+		value = this%items(this%head)
 
+		capacity = size(this%items)
 
+		if (this%used == 1) then
+			this%head = 1
+		else
+			this%head = 1 + mod(this%head,capacity)
+		end if
 
+		this%used = this%used - 1
 
+	end function
 
+	function queue_complex128_peek(this) result(value)
+		class(queue_complex128), intent(in) :: this
 
+		complex(r16) :: value
 
+		if (this%used == 0) then
+			error stop "QUEUE_TYPE_NAME(T)" // ": queue is empty"
+		end if
 
+		value = this%items(this%head)
 
+	end function
 
+	subroutine queue_complex128_clear(this)
+		class(queue_complex128), intent(inout) :: this
 
+		this%head = 1
+		this%used = 0
 
+	end subroutine
 
+	pure integer function queue_complex128_size(this)
+		class(queue_complex128), intent(in) :: this
 
+		queue_complex128_size = this%used
+	end function
 
+	pure logical function queue_complex128_is_empty(this)
+		class(queue_complex128), intent(in) :: this
 
+		queue_complex128_is_empty = this%used == 0
+	end function
 
+	pure integer function queue_complex128_capacity(this)
+		class(queue_complex128), intent(in) :: this
 
+		if (allocated(this%items)) then
+			queue_complex128_capacity = size(this%items)
+		else
+			queue_complex128_capacity = 0
+		end if
+	end function
 
+	subroutine queue_complex128_grow(this)
+		class(queue_complex128), intent(inout) :: this
+!private
 
+		complex(r16), allocatable :: old(:)
 
+		integer :: i, position, new_capacity, old_capacity
 
+		call move_alloc(this%items,old)
 
+		old_capacity = size(old)
+		new_capacity = max(8,2*old_capacity)
 
+		allocate(this%items(new_capacity))
 
+		do i = 1,this%used
+			position = 1 + mod(this%head - 1 + i - 1,old_capacity)
 
+			this%items(i) = old(position)
 
+		end do
 
+		this%head = 1
 
+	end subroutine
 
+	function queue_complex128_get_iterator(this) result(it)
+		class(queue_complex128), target, intent(in) :: this
+		class(iterator), allocatable :: it
 
+		allocate(queue_complex128_iterator :: it)
+		select type(it)
+		type is (queue_complex128_iterator)
+			it%queue => this
+			it%index = this%head
+			it%count = 0
+			nullify(it%current)
+		end select
+	end function
 
+	logical function queue_complex128_iterator_move_next(this)
+		class(queue_complex128_iterator), target, intent(inout) :: this
+!private
+		integer :: capacity
 
+		queue_complex128_iterator_move_next = .false.
 
+		nullify(this%current)
 
+		if (.not. associated(this%queue)) return
 
+		if (this%count >= this%queue%used) return
 
+		capacity = size(this%queue%items)
 
+		this%current => this%queue%items(this%index)
 
+		this%index = 1 + mod(this%index,capacity)
+		this%count = this%count + 1
 
+		queue_complex128_iterator_move_next = .true.
+	end function
 
+	subroutine queue_complex128_iterator_reset(this)
+		class(queue_complex128_iterator), intent(inout) :: this
 
+		if (associated(this%queue)) then
+			this%index = this%queue%head
+		else
+			this%index = 0
+		end if
 
+		this%count = 0
+		nullify(this%current)
+	end subroutine
 
+	subroutine queue_complex128_iterator_assign(lhs,rhs)
+		class(queue_complex128_iterator), intent(out) :: lhs
+		type(queue_complex128_iterator), intent(in) :: rhs
 
+		lhs%queue => rhs%queue
+		lhs%index = rhs%index
+		lhs%count = rhs%count
+		lhs%current => rhs%current
+	end subroutine
 
+	subroutine queue_complex128_iterator_finalize(this)
+		type(queue_complex128_iterator), intent(inout) :: this
 
+		nullify(this%current)
+		nullify(this%queue)
+	end subroutine
 
+	subroutine queue_complex128_finalize(this)
+		type(queue_complex128), intent(inout) :: this
 
+		if (allocated(this%items)) deallocate(this%items)
 
+		this%head = 1
+		this%used = 0
+	end subroutine
+end module
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
+#endif
 
 module collections_queue_logical
 	use, intrinsic :: iso_fortran_env, only: i1 => int8, i2 => int16, i4 => int32, i8 => int64, r4 => real32, r8 => real64, r16 => real128
@@ -4521,7 +3217,6 @@ module collections_queue_logical
 			is_empty, &
 			capacity, &
 			get_iterator
-	
 
 	type, extends(iterator), public :: queue_logical_iterator
 	private
@@ -4554,35 +3249,35 @@ module collections_queue_logical
 		procedure, pass(this), public :: get_iterator => queue_logical_get_iterator
 		final :: queue_logical_finalize
 	end type
-	
+
 	interface enqueue
 		module procedure :: queue_logical_enqueue
-	end interface 
-	
+	end interface
+
 	interface dequeue
 		module procedure :: queue_logical_dequeue
 	end interface
-	
+
 	interface peek
 		module procedure :: queue_logical_peek
 	end interface
-	
+
 	interface clear
 		module procedure :: queue_logical_clear
 	end interface
-	
+
 	interface size
 		module procedure :: queue_logical_size
 	end interface
-	
+
 	interface is_empty
 		module procedure :: queue_logical_is_empty
 	end interface
-	
+
 	interface capacity
 		module procedure :: queue_logical_capacity
 	end interface
-	
+
 	interface get_iterator
 		module procedure :: queue_logical_get_iterator
 	end interface
@@ -4605,7 +3300,6 @@ contains
 			call this%enqueue(values(i))
 		end do
 	end function
-
 
 	function queue_logical_from_iterable(source) result(this)
 		class(iterable), intent(in) :: source
@@ -4666,7 +3360,6 @@ contains
 
 		value = this%items(this%head)
 
-
 		capacity = size(this%items)
 
 		if (this%used == 1) then
@@ -4684,13 +3377,11 @@ contains
 
 		logical :: value
 
-
 		if (this%used == 0) then
 			error stop "QUEUE_TYPE_NAME(T)" // ": queue is empty"
 		end if
 
 		value = this%items(this%head)
-
 
 	end function
 
@@ -4730,7 +3421,6 @@ contains
 
 		logical, allocatable :: old(:)
 
-		
 		integer :: i, position, new_capacity, old_capacity
 
 		call move_alloc(this%items,old)
@@ -4782,7 +3472,6 @@ contains
 
 		this%current => this%queue%items(this%index)
 
-
 		this%index = 1 + mod(this%index,capacity)
 		this%count = this%count + 1
 
@@ -4828,228 +3517,6 @@ contains
 		this%used = 0
 	end subroutine
 end module
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
 
 module collections_queue_string
 	use, intrinsic :: iso_fortran_env, only: i1 => int8, i2 => int16, i4 => int32, i8 => int64, r4 => real32, r8 => real64, r16 => real128
@@ -5069,7 +3536,6 @@ module collections_queue_string
 			is_empty, &
 			capacity, &
 			get_iterator
-	
 
 	type, private :: queue_string_item
 		character(:), allocatable :: value
@@ -5106,35 +3572,35 @@ module collections_queue_string
 		procedure, pass(this), public :: get_iterator => queue_string_get_iterator
 		final :: queue_string_finalize
 	end type
-	
+
 	interface enqueue
 		module procedure :: queue_string_enqueue
-	end interface 
-	
+	end interface
+
 	interface dequeue
 		module procedure :: queue_string_dequeue
 	end interface
-	
+
 	interface peek
 		module procedure :: queue_string_peek
 	end interface
-	
+
 	interface clear
 		module procedure :: queue_string_clear
 	end interface
-	
+
 	interface size
 		module procedure :: queue_string_size
 	end interface
-	
+
 	interface is_empty
 		module procedure :: queue_string_is_empty
 	end interface
-	
+
 	interface capacity
 		module procedure :: queue_string_capacity
 	end interface
-	
+
 	interface get_iterator
 		module procedure :: queue_string_get_iterator
 	end interface
@@ -5157,7 +3623,6 @@ contains
 			call this%enqueue(values(i))
 		end do
 	end function
-
 
 	function queue_string_from_iterable(source) result(this)
 		class(iterable), intent(in) :: source
@@ -5218,7 +3683,6 @@ contains
 
 		call move_alloc(this%items(this%head)%value, value)
 
-
 		capacity = size(this%items)
 
 		if (this%used == 1) then
@@ -5236,13 +3700,11 @@ contains
 
 		character(:), allocatable :: value
 
-
 		if (this%used == 0) then
 			error stop "QUEUE_TYPE_NAME(T)" // ": queue is empty"
 		end if
 
 		allocate(value, source=this%items(this%head)%value)
-
 
 	end function
 
@@ -5297,7 +3759,6 @@ contains
 
 		type(queue_string_item), allocatable :: old(:)
 
-		
 		integer :: i, position, new_capacity, old_capacity
 
 		call move_alloc(this%items,old)
@@ -5349,7 +3810,6 @@ contains
 
 		this%current => this%queue%items(this%index)%value
 
-
 		this%index = 1 + mod(this%index,capacity)
 		this%count = this%count + 1
 
@@ -5395,228 +3855,6 @@ contains
 		this%used = 0
 	end subroutine
 end module
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
 
 module collections_queue_equatable
 	use, intrinsic :: iso_fortran_env, only: i1 => int8, i2 => int16, i4 => int32, i8 => int64, r4 => real32, r8 => real64, r16 => real128
@@ -5636,7 +3874,6 @@ module collections_queue_equatable
 			is_empty, &
 			capacity, &
 			get_iterator
-	
 
 	type, private :: queue_equatable_item
 		class(equatable), allocatable :: value
@@ -5673,35 +3910,35 @@ module collections_queue_equatable
 		procedure, pass(this), public :: get_iterator => queue_equatable_get_iterator
 		final :: queue_equatable_finalize
 	end type
-	
+
 	interface enqueue
 		module procedure :: queue_equatable_enqueue
-	end interface 
-	
+	end interface
+
 	interface dequeue
 		module procedure :: queue_equatable_dequeue
 	end interface
-	
+
 	interface peek
 		module procedure :: queue_equatable_peek
 	end interface
-	
+
 	interface clear
 		module procedure :: queue_equatable_clear
 	end interface
-	
+
 	interface size
 		module procedure :: queue_equatable_size
 	end interface
-	
+
 	interface is_empty
 		module procedure :: queue_equatable_is_empty
 	end interface
-	
+
 	interface capacity
 		module procedure :: queue_equatable_capacity
 	end interface
-	
+
 	interface get_iterator
 		module procedure :: queue_equatable_get_iterator
 	end interface
@@ -5724,7 +3961,6 @@ contains
 			call this%enqueue(values(i))
 		end do
 	end function
-
 
 	function queue_equatable_from_iterable(source) result(this)
 		class(iterable), intent(in) :: source
@@ -5785,7 +4021,6 @@ contains
 
 		call move_alloc(this%items(this%head)%value, value)
 
-
 		capacity = size(this%items)
 
 		if (this%used == 1) then
@@ -5803,13 +4038,11 @@ contains
 
 		class(equatable), allocatable :: value
 
-
 		if (this%used == 0) then
 			error stop "QUEUE_TYPE_NAME(T)" // ": queue is empty"
 		end if
 
 		allocate(value, source=this%items(this%head)%value)
-
 
 	end function
 
@@ -5864,7 +4097,6 @@ contains
 
 		type(queue_equatable_item), allocatable :: old(:)
 
-		
 		integer :: i, position, new_capacity, old_capacity
 
 		call move_alloc(this%items,old)
@@ -5916,7 +4148,6 @@ contains
 
 		this%current => this%queue%items(this%index)%value
 
-
 		this%index = 1 + mod(this%index,capacity)
 		this%count = this%count + 1
 
@@ -5962,228 +4193,6 @@ contains
 		this%used = 0
 	end subroutine
 end module
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
 
 module collections_queue_object
 	use, intrinsic :: iso_fortran_env, only: i1 => int8, i2 => int16, i4 => int32, i8 => int64, r4 => real32, r8 => real64, r16 => real128
@@ -6203,7 +4212,6 @@ module collections_queue_object
 			is_empty, &
 			capacity, &
 			get_iterator
-	
 
 	type, private :: queue_object_item
 		class(object), allocatable :: value
@@ -6240,35 +4248,35 @@ module collections_queue_object
 		procedure, pass(this), public :: get_iterator => queue_object_get_iterator
 		final :: queue_object_finalize
 	end type
-	
+
 	interface enqueue
 		module procedure :: queue_object_enqueue
-	end interface 
-	
+	end interface
+
 	interface dequeue
 		module procedure :: queue_object_dequeue
 	end interface
-	
+
 	interface peek
 		module procedure :: queue_object_peek
 	end interface
-	
+
 	interface clear
 		module procedure :: queue_object_clear
 	end interface
-	
+
 	interface size
 		module procedure :: queue_object_size
 	end interface
-	
+
 	interface is_empty
 		module procedure :: queue_object_is_empty
 	end interface
-	
+
 	interface capacity
 		module procedure :: queue_object_capacity
 	end interface
-	
+
 	interface get_iterator
 		module procedure :: queue_object_get_iterator
 	end interface
@@ -6291,7 +4299,6 @@ contains
 			call this%enqueue(values(i))
 		end do
 	end function
-
 
 	function queue_object_from_iterable(source) result(this)
 		class(iterable), intent(in) :: source
@@ -6352,7 +4359,6 @@ contains
 
 		call move_alloc(this%items(this%head)%value, value)
 
-
 		capacity = size(this%items)
 
 		if (this%used == 1) then
@@ -6370,13 +4376,11 @@ contains
 
 		class(object), allocatable :: value
 
-
 		if (this%used == 0) then
 			error stop "QUEUE_TYPE_NAME(T)" // ": queue is empty"
 		end if
 
 		allocate(value, source=this%items(this%head)%value)
-
 
 	end function
 
@@ -6431,7 +4435,6 @@ contains
 
 		type(queue_object_item), allocatable :: old(:)
 
-		
 		integer :: i, position, new_capacity, old_capacity
 
 		call move_alloc(this%items,old)
@@ -6483,7 +4486,6 @@ contains
 
 		this%current => this%queue%items(this%index)%value
 
-
 		this%index = 1 + mod(this%index,capacity)
 		this%count = this%count + 1
 
@@ -6529,228 +4531,6 @@ contains
 		this%used = 0
 	end subroutine
 end module
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
 
 module collections_queue_any
 	use, intrinsic :: iso_fortran_env, only: i1 => int8, i2 => int16, i4 => int32, i8 => int64, r4 => real32, r8 => real64, r16 => real128
@@ -6770,7 +4550,6 @@ module collections_queue_any
 			is_empty, &
 			capacity, &
 			get_iterator
-	
 
 	type, private :: queue_any_item
 		class(*), allocatable :: value
@@ -6807,35 +4586,35 @@ module collections_queue_any
 		procedure, pass(this), public :: get_iterator => queue_any_get_iterator
 		final :: queue_any_finalize
 	end type
-	
+
 	interface enqueue
 		module procedure :: queue_any_enqueue
-	end interface 
-	
+	end interface
+
 	interface dequeue
 		module procedure :: queue_any_dequeue
 	end interface
-	
+
 	interface peek
 		module procedure :: queue_any_peek
 	end interface
-	
+
 	interface clear
 		module procedure :: queue_any_clear
 	end interface
-	
+
 	interface size
 		module procedure :: queue_any_size
 	end interface
-	
+
 	interface is_empty
 		module procedure :: queue_any_is_empty
 	end interface
-	
+
 	interface capacity
 		module procedure :: queue_any_capacity
 	end interface
-	
+
 	interface get_iterator
 		module procedure :: queue_any_get_iterator
 	end interface
@@ -6858,7 +4637,6 @@ contains
 			call this%enqueue(values(i))
 		end do
 	end function
-
 
 	function queue_any_from_iterable(source) result(this)
 		class(iterable), intent(in) :: source
@@ -6921,7 +4699,6 @@ contains
             end select
 		end if
 
-
 		capacity = size(this%items)
 
 		if (this%used == 1) then
@@ -6939,13 +4716,11 @@ contains
 
 		class(*), allocatable :: value
 
-
 		if (this%used == 0) then
 			error stop "QUEUE_TYPE_NAME(T)" // ": queue is empty"
 		end if
 
 		allocate(value, source=this%items(this%head)%value)
-
 
 	end function
 
@@ -7000,7 +4775,6 @@ contains
 
 		type(queue_any_item), allocatable :: old(:)
 
-		
 		integer :: i, position, new_capacity, old_capacity
 
 		call move_alloc(this%items,old)
@@ -7052,7 +4826,6 @@ contains
 
 		this%current => this%queue%items(this%index)%value
 
-
 		this%index = 1 + mod(this%index,capacity)
 		this%count = this%count + 1
 
@@ -7098,111 +4871,6 @@ contains
 		this%used = 0
 	end subroutine
 end module
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 module collections_queue
     use collections_queue_int8
@@ -7211,10 +4879,14 @@ module collections_queue
     use collections_queue_int64
     use collections_queue_real32
     use collections_queue_real64
-
+#ifdef _R16
+    use collections_queue_real128
+#endif
     use collections_queue_complex32
     use collections_queue_complex64
-
+#ifdef _R16
+    use collections_queue_complex128
+#endif
     use collections_queue_logical
     use collections_queue_string
     use collections_queue_object

@@ -6,27 +6,35 @@
  * Usage:
  *
  * #define T int32
- * #include "collections_queue.inc"
+ * #include "queue.inc"
  * #undef T
  *
  * #define T real64
- * #include "collections_queue.inc"
+ * #include "queue.inc"
  * #undef T
  *
  * #define T string
- * #include "collections_queue.inc"
+ * #include "queue.inc"
  * #undef T
  *
  * #define T object
- * #include "collections_queue.inc"
+ * #include "queue.inc"
  * #undef T
  *
  * #define T equatable
- * #include "collections_queue.inc"
+ * #include "queue.inc"
  * #undef T
  *
  * #define T any
- * #include "collections_queue.inc"
+ * #include "queue.inc"
+ * #undef T
+ *
+ * Or for a custom derived type (stored by value):
+ *
+ * #define T my_type
+ * #define QUEUE_MODULE_TYPE my_type_m
+ * #include "queue.inc"
+ * #undef QUEUE_MODULE_TYPE
  * #undef T
  */
 #ifndef T
@@ -143,8 +151,32 @@
  * HELPERS
  * ============================================================================
  */
+/* Known type tokens; anything else is treated as a derived type name */
+#define QUEUE_IS_KNOWN_int8 1
+#define QUEUE_IS_KNOWN_int16 1
+#define QUEUE_IS_KNOWN_int32 1
+#define QUEUE_IS_KNOWN_int64 1
+#define QUEUE_IS_KNOWN_real32 1
+#define QUEUE_IS_KNOWN_real64 1
+#define QUEUE_IS_KNOWN_real128 1
+#define QUEUE_IS_KNOWN_complex32 1
+#define QUEUE_IS_KNOWN_complex64 1
+#define QUEUE_IS_KNOWN_complex128 1
+#define QUEUE_IS_KNOWN_logical 1
+#define QUEUE_IS_KNOWN_string 1
+#define QUEUE_IS_KNOWN_object 1
+#define QUEUE_IS_KNOWN_equatable 1
+#define QUEUE_IS_KNOWN_any 1
+#define QUEUE_IS_KNOWN(T)        MACRO_CAT2(QUEUE_IS_KNOWN_,T)
+#if QUEUE_IS_KNOWN(T) == 1
 #define QUEUE_TYPE(T)             MACRO_CAT2(QUEUE_TYPE_,T)
+#define QUEUE_SELECT_TYPE(T)      QUEUE_TYPE(T)
 #define QUEUE_KIND(T)             MACRO_CAT2(QUEUE_KIND_,T)
+#else
+#define QUEUE_TYPE(T)             type(T)
+#define QUEUE_SELECT_TYPE(T)      T
+#define QUEUE_KIND(T)
+#endif
 #define QUEUE_IS_OBJECT(T)        MACRO_CAT2(QUEUE_IS_OBJECT_,T)
 #define QUEUE_IS_EQUATABLE(T)     MACRO_CAT2(QUEUE_IS_EQUATABLE_,T)
 #define QUEUE_IS_ANY(T)           MACRO_CAT2(QUEUE_IS_ANY_,T)
@@ -158,6 +190,9 @@ module QUEUE_MODULE_NAME(T)
 	use collections_equatable, only : equatable
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+#ifdef QUEUE_MODULE_TYPE
+	use QUEUE_MODULE_TYPE, only: T
+#endif
 
 	implicit none; private
 
@@ -300,7 +335,7 @@ contains
 			end select
 #else
 			select type (value => it%current)
-			type is (QUEUE_TYPE(T))
+			type is (QUEUE_SELECT_TYPE(T))
 				call this%enqueue(value)
 			class default
 				error stop macro_stringify(QUEUE_TYPE_NAME(T)) // &
@@ -560,6 +595,8 @@ end module
  * ============================================================================
  */
 #undef QUEUE_TYPE
+#undef QUEUE_SELECT_TYPE
+#undef QUEUE_IS_KNOWN
 #undef QUEUE_KIND
 #undef QUEUE_IS_OBJECT
 #undef QUEUE_IS_EQUATABLE
@@ -568,6 +605,21 @@ end module
 #undef QUEUE_TYPE_NAME
 #undef QUEUE_MODULE_NAME
 
+#undef QUEUE_IS_KNOWN_int8
+#undef QUEUE_IS_KNOWN_int16
+#undef QUEUE_IS_KNOWN_int32
+#undef QUEUE_IS_KNOWN_int64
+#undef QUEUE_IS_KNOWN_real32
+#undef QUEUE_IS_KNOWN_real64
+#undef QUEUE_IS_KNOWN_real128
+#undef QUEUE_IS_KNOWN_complex32
+#undef QUEUE_IS_KNOWN_complex64
+#undef QUEUE_IS_KNOWN_complex128
+#undef QUEUE_IS_KNOWN_logical
+#undef QUEUE_IS_KNOWN_string
+#undef QUEUE_IS_KNOWN_object
+#undef QUEUE_IS_KNOWN_equatable
+#undef QUEUE_IS_KNOWN_any
 #undef QUEUE_TYPE_int8
 #undef QUEUE_TYPE_int16
 #undef QUEUE_TYPE_int32

@@ -6,27 +6,35 @@
  * Usage:
  *
  * #define T int32
- * #include "collections_stack.inc"
+ * #include "stack.inc"
  * #undef T
  *
  * #define T real64
- * #include "collections_stack.inc"
+ * #include "stack.inc"
  * #undef T
  *
  * #define T string
- * #include "collections_stack.inc"
+ * #include "stack.inc"
  * #undef T
  *
  * #define T object
- * #include "collections_stack.inc"
+ * #include "stack.inc"
  * #undef T
  *
  * #define T equatable
- * #include "collections_stack.inc"
+ * #include "stack.inc"
  * #undef T
  *
  * #define T any
- * #include "collections_stack.inc"
+ * #include "stack.inc"
+ * #undef T
+ *
+ * Or for a custom derived type (stored by value):
+ *
+ * #define T my_type
+ * #define STACK_MODULE_TYPE my_type_m
+ * #include "stack.inc"
+ * #undef STACK_MODULE_TYPE
  * #undef T
  */
 #ifndef T
@@ -143,8 +151,32 @@
  * HELPERS
  * ============================================================================
  */
+/* Known type tokens; anything else is treated as a derived type name */
+#define STACK_IS_KNOWN_int8 1
+#define STACK_IS_KNOWN_int16 1
+#define STACK_IS_KNOWN_int32 1
+#define STACK_IS_KNOWN_int64 1
+#define STACK_IS_KNOWN_real32 1
+#define STACK_IS_KNOWN_real64 1
+#define STACK_IS_KNOWN_real128 1
+#define STACK_IS_KNOWN_complex32 1
+#define STACK_IS_KNOWN_complex64 1
+#define STACK_IS_KNOWN_complex128 1
+#define STACK_IS_KNOWN_logical 1
+#define STACK_IS_KNOWN_string 1
+#define STACK_IS_KNOWN_object 1
+#define STACK_IS_KNOWN_equatable 1
+#define STACK_IS_KNOWN_any 1
+#define STACK_IS_KNOWN(T)        MACRO_CAT2(STACK_IS_KNOWN_,T)
+#if STACK_IS_KNOWN(T) == 1
 #define STACK_TYPE(T)             MACRO_CAT2(STACK_TYPE_,T)
+#define STACK_SELECT_TYPE(T)      STACK_TYPE(T)
 #define STACK_KIND(T)             MACRO_CAT2(STACK_KIND_,T)
+#else
+#define STACK_TYPE(T)             type(T)
+#define STACK_SELECT_TYPE(T)      T
+#define STACK_KIND(T)
+#endif
 #define STACK_IS_OBJECT(T)        MACRO_CAT2(STACK_IS_OBJECT_,T)
 #define STACK_IS_EQUATABLE(T)     MACRO_CAT2(STACK_IS_EQUATABLE_,T)
 #define STACK_IS_ANY(T)           MACRO_CAT2(STACK_IS_ANY_,T)
@@ -158,6 +190,9 @@ module STACK_MODULE_NAME(T)
 	use collections_equatable, only : equatable
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+#ifdef STACK_MODULE_TYPE
+	use STACK_MODULE_TYPE, only: T
+#endif
 
 	implicit none; private
 
@@ -300,7 +335,7 @@ contains
 			end select
 #else
 			select type (value => it%current)
-			type is (STACK_TYPE(T))
+			type is (STACK_SELECT_TYPE(T))
 				call this%push(value)
 			class default
 				error stop macro_stringify(STACK_TYPE_NAME(T)) // &
@@ -513,6 +548,8 @@ end module
  * ============================================================================
  */
 #undef STACK_TYPE
+#undef STACK_SELECT_TYPE
+#undef STACK_IS_KNOWN
 #undef STACK_KIND
 #undef STACK_IS_OBJECT
 #undef STACK_IS_EQUATABLE
@@ -521,6 +558,21 @@ end module
 #undef STACK_TYPE_NAME
 #undef STACK_MODULE_NAME
 
+#undef STACK_IS_KNOWN_int8
+#undef STACK_IS_KNOWN_int16
+#undef STACK_IS_KNOWN_int32
+#undef STACK_IS_KNOWN_int64
+#undef STACK_IS_KNOWN_real32
+#undef STACK_IS_KNOWN_real64
+#undef STACK_IS_KNOWN_real128
+#undef STACK_IS_KNOWN_complex32
+#undef STACK_IS_KNOWN_complex64
+#undef STACK_IS_KNOWN_complex128
+#undef STACK_IS_KNOWN_logical
+#undef STACK_IS_KNOWN_string
+#undef STACK_IS_KNOWN_object
+#undef STACK_IS_KNOWN_equatable
+#undef STACK_IS_KNOWN_any
 #undef STACK_TYPE_int8
 #undef STACK_TYPE_int16
 #undef STACK_TYPE_int32
@@ -572,6 +624,7 @@ end module
 #undef STACK_IS_EQUATABLE_int8
 #undef STACK_IS_EQUATABLE_int16
 #undef STACK_IS_EQUATABLE_int32
+#undef STACK_IS_EQUATABLE_int64
 #undef STACK_IS_EQUATABLE_real32
 #undef STACK_IS_EQUATABLE_real64
 #undef STACK_IS_EQUATABLE_real128

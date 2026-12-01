@@ -1,25 +1,33 @@
 /*
- * collections_set.inc
+ * set.inc
  *
  * Generate one concrete hash set implementation.
  *
  * Usage:
  *
  * #define T int32
- * #include "collections_set.inc"
+ * #include "set.inc"
  * #undef T
  *
  * #define T string
- * #include "collections_set.inc"
+ * #include "set.inc"
  * #undef T
  *
  * #define T object
- * #include "collections_set.inc"
+ * #include "set.inc"
+ * #undef T
+ *
+ * Or for a custom derived type (stored by value, must provide operator(==)):
+ *
+ * #define T my_type
+ * #define SET_MODULE_TYPE my_type_m
+ * #include "set.inc"
+ * #undef SET_MODULE_TYPE
  * #undef T
  */
 
 #ifndef T
-#error "T must be defined before including collections_set.inc"
+#error "T must be defined before including set.inc"
 #endif
 
 #include "macro.inc"
@@ -178,9 +186,39 @@
  * HELPERS
  * ============================================================================
  */
+/* Known type tokens; anything else is treated as a derived type name */
+#define SET_IS_KNOWN_int8 1
+#define SET_IS_KNOWN_int16 1
+#define SET_IS_KNOWN_int32 1
+#define SET_IS_KNOWN_int64 1
+#define SET_IS_KNOWN_real32 1
+#define SET_IS_KNOWN_real64 1
+#define SET_IS_KNOWN_real128 1
+#define SET_IS_KNOWN_complex32 1
+#define SET_IS_KNOWN_complex64 1
+#define SET_IS_KNOWN_complex128 1
+#define SET_IS_KNOWN_logical 1
+#define SET_IS_KNOWN_string 1
+#define SET_IS_KNOWN_object 1
+#define SET_IS_KNOWN_equatable 1
+#define SET_IS_KNOWN_any 1
+#define SET_IS_KNOWN(X)         MACRO_CAT2(SET_IS_KNOWN_,X)
+#if SET_IS_KNOWN(T) == 1
 #define SET_TYPE(X)             MACRO_CAT2(SET_TYPE_,X)
+#define SET_SELECT_TYPE(X)      SET_TYPE(X)
 #define SET_DUMMY(X)            MACRO_CAT2(SET_DUMMY_,X)
 #define SET_COMPONENT(X)       MACRO_CAT2(SET_COMPONENT_,X)
+#else
+/*
+ * Custom derived types are stored by value. They must provide operator(==)
+ * (type-bound, or inherited from equatable). Hashing uses get_hash() when the
+ * type extends object, and the raw storage bytes otherwise.
+ */
+#define SET_TYPE(X)             type(X)
+#define SET_SELECT_TYPE(X)      X
+#define SET_DUMMY(X)            type(X)
+#define SET_COMPONENT(X)       type(X)
+#endif
 #define SET_IS_STRING(X)       MACRO_CAT2(SET_IS_STRING_,X)
 #define SET_IS_OBJECT(X)       MACRO_CAT2(SET_IS_OBJECT_,X)
 #define SET_IS_EQUATABLE(X)    MACRO_CAT2(SET_IS_EQUATABLE_,X)
@@ -195,6 +233,12 @@ module SET_MODULE_NAME(T)
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+#if SET_IS_KNOWN(T) == 0
+	use collections_object, only : object_hash => hash
+#endif
+#ifdef SET_MODULE_TYPE
+	use SET_MODULE_TYPE, only: T
+#endif
 
 	implicit none; private
 
@@ -336,7 +380,7 @@ contains
 			end select
 #else
 			select type (value => it%current)
-			type is (SET_TYPE(T))
+			type is (SET_SELECT_TYPE(T))
 				call this%add(value)
 			class default
 				error stop macro_stringify(SET_TYPE_NAME(T)) // &
@@ -350,12 +394,16 @@ contains
 		SET_DUMMY(T), intent(in) :: key
 		!private
 		integer(i8) :: hash
+#if SET_IS_KNOWN(T) == 0
+		hash = object_hash(key)
+#else
 		integer(i1), allocatable :: bytes(:)
 #if SET_IS_OBJECT(T) == 1
 		hash = key%get_hash()
 #else
 		call to_bytes(key, bytes)
 		hash = fnv1a(bytes)
+#endif
 #endif
 	end function
 
@@ -722,6 +770,8 @@ end module
  * ============================================================================
  */
 #undef SET_TYPE
+#undef SET_SELECT_TYPE
+#undef SET_IS_KNOWN
 #undef SET_DUMMY
 #undef SET_COMPONENT
 
@@ -749,6 +799,22 @@ end module
 #undef SET_USE_EQUALS_object
 #undef SET_USE_EQUALS_equatable
 #undef SET_USE_EQUALS_any
+
+#undef SET_IS_KNOWN_int8
+#undef SET_IS_KNOWN_int16
+#undef SET_IS_KNOWN_int32
+#undef SET_IS_KNOWN_int64
+#undef SET_IS_KNOWN_real32
+#undef SET_IS_KNOWN_real64
+#undef SET_IS_KNOWN_real128
+#undef SET_IS_KNOWN_complex32
+#undef SET_IS_KNOWN_complex64
+#undef SET_IS_KNOWN_complex128
+#undef SET_IS_KNOWN_logical
+#undef SET_IS_KNOWN_string
+#undef SET_IS_KNOWN_object
+#undef SET_IS_KNOWN_equatable
+#undef SET_IS_KNOWN_any
 
 #undef SET_TYPE_int8
 #undef SET_TYPE_int16

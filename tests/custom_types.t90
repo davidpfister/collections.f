@@ -1,0 +1,142 @@
+! Custom element types and their collection instantiations, used by
+! test_custom_types.f90.
+!
+! custom_types.f90 is generated from custom_types.t90 (edit the .t90, then regenerate):
+!
+!   ./tools/Update-Collections.ps1 -Name custom_types
+
+!> Plain derived type with a type-bound operator(==).
+module test_custom_point
+    implicit none; private
+
+    type, public :: point
+        integer :: x = 0
+        integer :: y = 0
+    contains
+        procedure, private :: point_equals
+        generic :: operator(==) => point_equals
+    end type
+
+contains
+
+    elemental logical function point_equals(lhs, rhs)
+        class(point), intent(in) :: lhs
+        class(point), intent(in) :: rhs
+
+        point_equals = lhs%x == rhs%x .and. lhs%y == rhs%y
+    end function
+end module
+
+!> Derived type extending object.
+!! Only `id` takes part in equality and hashing; `note` is deliberately ignored,
+!! so two tags can be equal while having different storage bytes. Hashed
+!! collections must therefore go through get_hash() rather than the raw bytes.
+module test_custom_tag
+    use, intrinsic :: iso_fortran_env, only: i8 => int64
+    use collections_object, only: object
+    use collections_equatable, only: equatable
+    implicit none; private
+
+    type, extends(object), public :: tag
+        integer :: id = 0
+        integer :: note = 0
+    contains
+        procedure :: equals => tag_equals
+        procedure :: to_string => tag_to_string
+        procedure :: get_hash => tag_get_hash
+    end type
+
+    !> Number of get_hash() calls, used to check the hashing path.
+    integer, public :: tag_hash_calls = 0
+
+contains
+
+    logical function tag_equals(lhs, rhs)
+        class(tag), intent(in) :: lhs
+        class(equatable), intent(in) :: rhs
+
+        tag_equals = .false.
+        select type (rhs)
+        class is (tag)
+            tag_equals = lhs%id == rhs%id
+        end select
+    end function
+
+    function tag_to_string(this) result(str)
+        class(tag), intent(in) :: this
+        character(:), allocatable :: str
+
+        allocate(character(20) :: str)
+        write(str, '(I0)') this%id
+        str = trim(adjustl(str))
+    end function
+
+    integer(i8) function tag_get_hash(this)
+        class(tag), intent(in) :: this
+
+        tag_hash_calls = tag_hash_calls + 1
+        tag_get_hash = int(this%id, i8)
+    end function
+end module
+
+#define T point
+#define DEQUE_MODULE_TYPE test_custom_point
+#include "deque.inc"
+#undef DEQUE_MODULE_TYPE
+#undef T
+
+#define T point
+#define LIST_MODULE_TYPE test_custom_point
+#include "list.inc"
+#undef LIST_MODULE_TYPE
+#undef T
+
+#define T point
+#define QUEUE_MODULE_TYPE test_custom_point
+#include "queue.inc"
+#undef QUEUE_MODULE_TYPE
+#undef T
+
+#define T point
+#define STACK_MODULE_TYPE test_custom_point
+#include "stack.inc"
+#undef STACK_MODULE_TYPE
+#undef T
+
+#define T point
+#define SET_MODULE_TYPE test_custom_point
+#include "set.inc"
+#undef SET_MODULE_TYPE
+#undef T
+
+#define T tag
+#define SET_MODULE_TYPE test_custom_tag
+#include "set.inc"
+#undef SET_MODULE_TYPE
+#undef T
+
+#define K point
+#define V point
+#define MAP_KEY_MODULE_TYPE test_custom_point
+#define MAP_VALUE_MODULE_TYPE test_custom_point
+#include "map.inc"
+#undef MAP_VALUE_MODULE_TYPE
+#undef MAP_KEY_MODULE_TYPE
+#undef V
+#undef K
+
+#define K string
+#define V point
+#define MAP_VALUE_MODULE_TYPE test_custom_point
+#include "map.inc"
+#undef MAP_VALUE_MODULE_TYPE
+#undef V
+#undef K
+
+#define K tag
+#define V int32
+#define MAP_KEY_MODULE_TYPE test_custom_tag
+#include "map.inc"
+#undef MAP_KEY_MODULE_TYPE
+#undef V
+#undef K

@@ -1,5 +1,5 @@
 /*
- * collections_map.inc
+ * map.inc
  *
  * Generate one concrete hash map implementation.
  *
@@ -7,23 +7,36 @@
  *
  * #define K int32
  * #define V real64
- * #include "collections_map.inc"
+ * #include "map.inc"
  * #undef V
  * #undef K
  *
  * #define K string
  * #define V object
- * #include "collections_map.inc"
+ * #include "map.inc"
+ * #undef V
+ * #undef K
+ *
+ * Custom derived types are supported for keys and/or values (stored by value;
+ * custom keys must provide operator(==)):
+ *
+ * #define K my_key
+ * #define V my_value
+ * #define MAP_KEY_MODULE_TYPE my_key_m
+ * #define MAP_VALUE_MODULE_TYPE my_value_m
+ * #include "map.inc"
+ * #undef MAP_VALUE_MODULE_TYPE
+ * #undef MAP_KEY_MODULE_TYPE
  * #undef V
  * #undef K
  */
 
 #ifndef K
-#error "K must be defined before including collections_map.inc"
+#error "K must be defined before including map.inc"
 #endif
 
 #ifndef V
-#error "V must be defined before including collections_map.inc"
+#error "V must be defined before including map.inc"
 #endif
 
 #include "macro.inc"
@@ -174,6 +187,50 @@
 #define MAP_DUMMY(T)             MACRO_CAT2(MAP_DUMMY_,T)
 #define MAP_COMPONENT(T)         MACRO_CAT2(MAP_COMPONENT_,T)
 
+/* Known type tokens; anything else is treated as a derived type name */
+#define MAP_IS_KNOWN_int8 1
+#define MAP_IS_KNOWN_int16 1
+#define MAP_IS_KNOWN_int32 1
+#define MAP_IS_KNOWN_int64 1
+#define MAP_IS_KNOWN_real32 1
+#define MAP_IS_KNOWN_real64 1
+#define MAP_IS_KNOWN_real128 1
+#define MAP_IS_KNOWN_complex32 1
+#define MAP_IS_KNOWN_complex64 1
+#define MAP_IS_KNOWN_complex128 1
+#define MAP_IS_KNOWN_logical 1
+#define MAP_IS_KNOWN_string 1
+#define MAP_IS_KNOWN_object 1
+#define MAP_IS_KNOWN_equatable 1
+#define MAP_IS_KNOWN_any 1
+#define MAP_IS_KNOWN(T)          MACRO_CAT2(MAP_IS_KNOWN_,T)
+
+/*
+ * Custom derived keys/values are stored by value. Custom keys must provide
+ * operator(==) (type-bound, or inherited from equatable). They are hashed with
+ * get_hash() when the type extends object, and the raw storage bytes otherwise.
+ */
+#if MAP_IS_KNOWN(K) == 1
+#define MAP_KEY_DUMMY            MAP_DUMMY(K)
+#define MAP_KEY_SELECT_TYPE      MAP_DUMMY(K)
+#define MAP_KEY_COMPONENT        MAP_COMPONENT(K)
+#else
+#define MAP_KEY_DUMMY            type(K)
+#define MAP_KEY_SELECT_TYPE      K
+#define MAP_KEY_COMPONENT        type(K)
+#endif
+#if MAP_IS_KNOWN(V) == 1
+#define MAP_VALUE_TYPE           MAP_TYPE(V)
+#define MAP_VALUE_DUMMY          MAP_DUMMY(V)
+#define MAP_VALUE_SELECT_TYPE    MAP_DUMMY(V)
+#define MAP_VALUE_COMPONENT      MAP_COMPONENT(V)
+#else
+#define MAP_VALUE_TYPE           type(V)
+#define MAP_VALUE_DUMMY          type(V)
+#define MAP_VALUE_SELECT_TYPE    V
+#define MAP_VALUE_COMPONENT      type(V)
+#endif
+
 #define MAP_IS_STRING(T)         MACRO_CAT2(MAP_IS_STRING_,T)
 #define MAP_IS_OBJECT(T)         MACRO_CAT2(MAP_IS_OBJECT_,T)
 #define MAP_IS_EQUATABLE(T)      MACRO_CAT2(MAP_IS_EQUATABLE_,T)
@@ -217,6 +274,15 @@ module MAP_MODULE_NAME(K,V)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
 	use collections_common, only: function_selector
+#if MAP_IS_KNOWN(K) == 0
+	use collections_object, only : object_hash => hash
+#endif
+#ifdef MAP_KEY_MODULE_TYPE
+	use MAP_KEY_MODULE_TYPE, only: K
+#endif
+#ifdef MAP_VALUE_MODULE_TYPE
+	use MAP_VALUE_MODULE_TYPE, only: V
+#endif
 
 	implicit none; private
 
@@ -233,8 +299,8 @@ module MAP_MODULE_NAME(K,V)
 			get_iterator
 
 	type, public :: MAP_TYPE_NAME(K,V)_pair
-		MAP_COMPONENT(K) :: key
-		MAP_COMPONENT(V) :: value
+		MAP_KEY_COMPONENT :: key
+		MAP_VALUE_COMPONENT :: value
 	end type
 
 	type, private :: MAP_TYPE_NAME(K,V)_item
@@ -357,7 +423,7 @@ contains
 
 	function MAP_TYPE_NAME(K,V)_from_array_selector(values, f) result(this)
 		type(MAP_TYPE_NAME(K,V)) :: this
-		MAP_DUMMY(V), intent(in) :: values(:)
+		MAP_VALUE_DUMMY, intent(in) :: values(:)
 		procedure(function_selector) :: f
 		!private
 		integer :: i
@@ -371,7 +437,7 @@ contains
 #elif MAP_IS_ANY(K) == 1
 
 #else
-			type is (MAP_DUMMY(K))
+			type is (MAP_KEY_SELECT_TYPE)
 #endif
 #if MAP_IS_ANY(K) == 0
 				call this%add(key, values(i))
@@ -404,7 +470,7 @@ contains
 #elif MAP_IS_ANY(K) == 1
 
 #else
-			type is (MAP_DUMMY(K))
+			type is (MAP_KEY_SELECT_TYPE)
 #endif
 
 #if MAP_IS_ANY(K) == 0
@@ -416,7 +482,7 @@ contains
 #elif MAP_IS_ANY(V) == 1
 				class default
 #else
-				type is (MAP_DUMMY(V))
+				type is (MAP_VALUE_SELECT_TYPE)
 #endif
 					call this%add(key, value)
 				end select
@@ -431,7 +497,7 @@ contains
 #elif MAP_IS_ANY(V) == 1
 				class default
 #else
-				type is (MAP_DUMMY(V))
+				type is (MAP_VALUE_SELECT_TYPE)
 #endif
 					call this%add(key, value)
 				end select
@@ -443,9 +509,12 @@ contains
 	end function
 
 	function MAP_TYPE_NAME(K,V)_hash(key) result(hash)
-		MAP_DUMMY(K), intent(in) :: key
+		MAP_KEY_DUMMY, intent(in) :: key
 		integer(i8) :: hash
 		!private
+#if MAP_IS_KNOWN(K) == 0
+		hash = object_hash(key)
+#else
 		integer(i1), allocatable :: bytes(:)
 #if MAP_IS_OBJECT(K) == 1
 		hash = key%get_hash()
@@ -453,11 +522,12 @@ contains
 		call to_bytes(key, bytes)
 		hash = fnv1a(bytes)
 #endif
+#endif
 	end function
 
 	logical function MAP_TYPE_NAME(K,V)_key_equal(lhs, rhs) result(equal)
-		MAP_DUMMY(K), intent(in) :: lhs
-		MAP_DUMMY(K), intent(in) :: rhs
+		MAP_KEY_DUMMY, intent(in) :: lhs
+		MAP_KEY_DUMMY, intent(in) :: rhs
 #if MAP_USE_EQUALS(K) == 1
     equal = lhs .equals. rhs
 #elif MAP_USE_EQUALS(K) == 2
@@ -479,7 +549,7 @@ contains
 
 	integer function MAP_TYPE_NAME(K,V)_find_slot(this, key, hash) result(slot)
 		class(MAP_TYPE_NAME(K,V)), intent(in) :: this
-		MAP_DUMMY(K), intent(in) :: key
+		MAP_KEY_DUMMY, intent(in) :: key
 		integer(i8), intent(in) :: hash
 		!private
 		integer :: bucket
@@ -509,7 +579,7 @@ contains
 
 	logical function MAP_TYPE_NAME(K,V)_contains(this, key)
 		class(MAP_TYPE_NAME(K,V)), intent(in) :: this
-		MAP_DUMMY(K), intent(in) :: key
+		MAP_KEY_DUMMY, intent(in) :: key
 		!private
 		integer(i8) :: hash
 
@@ -521,8 +591,8 @@ contains
 
 	subroutine MAP_TYPE_NAME(K,V)_add(this, key, value)
 		class(MAP_TYPE_NAME(K,V)), intent(inout) :: this
-		MAP_DUMMY(K), intent(in) :: key
-		MAP_DUMMY(V), intent(in) :: value
+		MAP_KEY_DUMMY, intent(in) :: key
+		MAP_VALUE_DUMMY, intent(in) :: value
 		!private
 		integer(i8) :: bucket, hash, slot
 
@@ -590,8 +660,8 @@ contains
 
 	function MAP_TYPE_NAME(K,V)_find(this, key) result(value)
 		class(MAP_TYPE_NAME(K,V)), target, intent(in) :: this
-		MAP_DUMMY(K), intent(in) :: key
-		MAP_TYPE(V), pointer :: value
+		MAP_KEY_DUMMY, intent(in) :: key
+		MAP_VALUE_TYPE, pointer :: value
 		!private
 		integer(i8) :: hash, slot
 
@@ -608,8 +678,8 @@ contains
 
 	function MAP_TYPE_NAME(K,V)_get(this, key) result(value)
 		class(MAP_TYPE_NAME(K,V)), intent(in) :: this
-		MAP_DUMMY(K), intent(in) :: key
-		MAP_TYPE(V), allocatable :: value
+		MAP_KEY_DUMMY, intent(in) :: key
+		MAP_VALUE_TYPE, allocatable :: value
 		!private
 		integer(i8) :: hash, slot
 
@@ -625,7 +695,7 @@ contains
 
 	subroutine MAP_TYPE_NAME(K,V)_remove(this, key)
 		class(MAP_TYPE_NAME(K,V)), intent(inout) :: this
-		MAP_DUMMY(K), intent(in) :: key
+		MAP_KEY_DUMMY, intent(in) :: key
 
 		integer(i8) :: hash
 		integer :: bucket, index, previous, slot
@@ -895,6 +965,14 @@ end module
 #undef MAP_TYPE
 #undef MAP_DUMMY
 #undef MAP_COMPONENT
+#undef MAP_IS_KNOWN
+#undef MAP_KEY_DUMMY
+#undef MAP_KEY_SELECT_TYPE
+#undef MAP_KEY_COMPONENT
+#undef MAP_VALUE_TYPE
+#undef MAP_VALUE_DUMMY
+#undef MAP_VALUE_SELECT_TYPE
+#undef MAP_VALUE_COMPONENT
 
 #undef MAP_IS_STRING
 #undef MAP_IS_OBJECT
@@ -921,6 +999,22 @@ end module
 #undef MAP_USE_EQUALS_object
 #undef MAP_USE_EQUALS_equatable
 #undef MAP_USE_EQUALS_any
+
+#undef MAP_IS_KNOWN_int8
+#undef MAP_IS_KNOWN_int16
+#undef MAP_IS_KNOWN_int32
+#undef MAP_IS_KNOWN_int64
+#undef MAP_IS_KNOWN_real32
+#undef MAP_IS_KNOWN_real64
+#undef MAP_IS_KNOWN_real128
+#undef MAP_IS_KNOWN_complex32
+#undef MAP_IS_KNOWN_complex64
+#undef MAP_IS_KNOWN_complex128
+#undef MAP_IS_KNOWN_logical
+#undef MAP_IS_KNOWN_string
+#undef MAP_IS_KNOWN_object
+#undef MAP_IS_KNOWN_equatable
+#undef MAP_IS_KNOWN_any
 
 #undef MAP_TYPE_int8
 #undef MAP_TYPE_int16

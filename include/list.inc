@@ -46,6 +46,14 @@
  * #include "list.inc"
  * #undef T
  *
+ * Or for a custom derived type (stored by value):
+ *
+ * #define T my_type
+ * #define LIST_MODULE_TYPE my_type_m
+ * #include "list.inc"
+ * #undef LIST_MODULE_TYPE
+ * #undef T
+ *
  * Generated types:
  *
  * list_int8
@@ -199,13 +207,39 @@
  * HELPERS
  * ============================================================================
  */
+/* Known type tokens; anything else is treated as a derived type name */
+#define LIST_IS_KNOWN_int8 1
+#define LIST_IS_KNOWN_int16 1
+#define LIST_IS_KNOWN_int32 1
+#define LIST_IS_KNOWN_int64 1
+#define LIST_IS_KNOWN_real32 1
+#define LIST_IS_KNOWN_real64 1
+#define LIST_IS_KNOWN_real128 1
+#define LIST_IS_KNOWN_complex32 1
+#define LIST_IS_KNOWN_complex64 1
+#define LIST_IS_KNOWN_complex128 1
+#define LIST_IS_KNOWN_logical 1
+#define LIST_IS_KNOWN_string 1
+#define LIST_IS_KNOWN_object 1
+#define LIST_IS_KNOWN_equatable 1
+#define LIST_IS_KNOWN_any 1
+#define LIST_IS_KNOWN(T)        MACRO_CAT2(LIST_IS_KNOWN_,T)
+#if LIST_IS_KNOWN(T) == 1
 #define LIST_TYPE(T)             MACRO_CAT2(LIST_TYPE_,T)
+#define LIST_SELECT_TYPE(T)      LIST_TYPE(T)
 #define LIST_KIND(T)             MACRO_CAT2(LIST_KIND_,T)
+#define LIST_EQUAL(T,a,b)        MACRO_CAT2(LIST_EQUAL_,T)(a,b)
+#else
+/* Custom types must provide operator(==), e.g. type-bound or via equatable */
+#define LIST_TYPE(T)             type(T)
+#define LIST_SELECT_TYPE(T)      T
+#define LIST_KIND(T)
+#define LIST_EQUAL(T,a,b)        ((a) == (b))
+#endif
 #define LIST_IS_OBJECT(T)        MACRO_CAT2(LIST_IS_OBJECT_,T)
 #define LIST_IS_EQUATABLE(T)     MACRO_CAT2(LIST_IS_EQUATABLE_,T)
 #define LIST_IS_ANY(T)           MACRO_CAT2(LIST_IS_ANY_,T)
 #define LIST_IS_STRING(T)        MACRO_CAT2(LIST_IS_STRING_,T)
-#define LIST_EQUAL(T,a,b)        MACRO_CAT2(LIST_EQUAL_,T)(a,b)
 #define LIST_TYPE_NAME(T)        MACRO_CAT2(list_,T)
 #define LIST_MODULE_NAME(T)      MACRO_CAT2(collections_list_,T)
 
@@ -215,6 +249,9 @@ module LIST_MODULE_NAME(T)
 	use collections_equatable, only : equatable, operator(.equals.)
 	use collections_iterator, only : iterator
 	use collections_iterable, only: iterable
+#ifdef LIST_MODULE_TYPE
+	use LIST_MODULE_TYPE, only: T
+#endif
 
 	implicit none; private
 
@@ -387,7 +424,7 @@ contains
 			end select
 #else
 			select type (value => it%current)
-			type is (LIST_TYPE(T))
+			type is (LIST_SELECT_TYPE(T))
 				call this%add(value)
 			class default
 				error stop macro_stringify(LIST_TYPE_NAME(T)) // &
@@ -716,6 +753,8 @@ end module
  */
 
 #undef LIST_TYPE
+#undef LIST_SELECT_TYPE
+#undef LIST_IS_KNOWN
 #undef LIST_KIND
 #undef LIST_IS_OBJECT
 #undef LIST_IS_EQUATABLE
@@ -725,6 +764,21 @@ end module
 #undef LIST_TYPE_NAME
 #undef LIST_MODULE_NAME
 
+#undef LIST_IS_KNOWN_int8
+#undef LIST_IS_KNOWN_int16
+#undef LIST_IS_KNOWN_int32
+#undef LIST_IS_KNOWN_int64
+#undef LIST_IS_KNOWN_real32
+#undef LIST_IS_KNOWN_real64
+#undef LIST_IS_KNOWN_real128
+#undef LIST_IS_KNOWN_complex32
+#undef LIST_IS_KNOWN_complex64
+#undef LIST_IS_KNOWN_complex128
+#undef LIST_IS_KNOWN_logical
+#undef LIST_IS_KNOWN_string
+#undef LIST_IS_KNOWN_object
+#undef LIST_IS_KNOWN_equatable
+#undef LIST_IS_KNOWN_any
 #undef LIST_TYPE_int8
 #undef LIST_TYPE_int16
 #undef LIST_TYPE_int32

@@ -27,6 +27,8 @@
 <!-- ABOUT THE PROJECT -->
 ## About the Project
 
+[![Fortran](https://img.shields.io/badge/_powered_by_Fortran-734f96?logo=fortran&logoColor=fff)](https://fortran-lang.org)
+
 Fortran has always provided excellent support for numerical arrays, but application code often needs richer data structures: lists, queues, stacks, sets, maps, and composable operations over collections.
 
 The standard language provides the building blocks required to implement these structures, but it does not provide a common collection abstraction or a query framework comparable to those found in other languages.
@@ -134,6 +136,8 @@ query = source &
 
 Concrete collections are generated for the supported Fortran intrinsic and library types. The collection API remains strongly typed while the common iterable/query infrastructure provides polymorphic traversal.
 
+The same templates can also generate collections for your own derived types (see [Custom types](#custom-types)).
+
 ### Explicit ownership
 
 The query infrastructure distinguishes between owned sources and explicitly borrowed sources. This allows temporary expressions to safely become query sources without requiring the caller to manage their lifetime manually.
@@ -176,6 +180,25 @@ fpm test
 ```
 
 The exact compiler configuration depends on the selected Fortran compiler and project configuration.
+
+#### Regenerating the collections
+
+The sources in `src/` (`Deque.f90`, `List.f90`, `Map.f90`, ...) are generated from the templates in `include/` and committed, so a normal build does not need any extra step. After changing a template, regenerate them with:
+
+```powershell
+./tools/Update-Collections.ps1                 # all templates
+./tools/Update-Collections.ps1 -Name List,Map  # selected templates
+```
+
+The script runs `fpp -P -I include` on every `include/*.t90` (into `src/`) and `tests/*.t90` (into `tests/`), then strips the blank lines left behind by the preprocessor. It requires Intel's `fpp` (on `PATH` or passed with `-Fpp`); `cpp` cannot expand the templates.
+
+The `#ifdef _R16` guards are not resolved during generation. The `real128`/`complex128` collections are always generated, and their `#ifdef _R16` guards are kept in `src/`. They are therefore built only when `_R16` is defined at compile time, for example:
+
+```bash
+fpm build --flag "-D_R16"
+```
+
+Other macros can be kept the same way with `-Preserve`. `-Preserve @()` resolves every conditional at generation time instead.
 
 ## Quick Start
 
@@ -465,6 +488,72 @@ Tuples support multiple arities and can be used to represent compound values suc
 
 Values can be accessed by index, either as a copy or through the tuple's reference-oriented access API.
 
+### Custom types
+
+Every collection is generated from a preprocessor template in `include/`: `list.inc`, `deque.inc`, `queue.inc`, `stack.inc`, `set.inc` and `map.inc`. The built-in instantiations (`list_int32`, `map_string_object`, ...) are produced this way, and you can instantiate the same templates for your own derived types.
+
+Define `T` as the name of your type, and optionally the module it comes from, then include the template:
+
+```fortran
+#define T point
+#define LIST_MODULE_TYPE point_m
+#include "list.inc"
+#undef LIST_MODULE_TYPE
+#undef T
+```
+
+This generates the module `collections_list_point`, containing the type `list_point`, with the same API as the built-in lists:
+
+```fortran
+use point_m, only: point
+use collections_list_point, only: list_point
+
+type(list_point) :: points
+
+call points%add(point(1, 2))
+if (points%contains(point(1, 2))) print *, 'found'
+```
+
+The optional module macro adds `use <module>, only: <type>` to the generated module. There is one per template:
+
+| Template    | Type parameter(s) | Module macro(s)                                  | Generated type |
+|-------------|-------------------|--------------------------------------------------|----------------|
+| `list.inc`  | `T`               | `LIST_MODULE_TYPE`                               | `list_<T>`     |
+| `deque.inc` | `T`               | `DEQUE_MODULE_TYPE`                              | `deque_<T>`    |
+| `queue.inc` | `T`               | `QUEUE_MODULE_TYPE`                              | `queue_<T>`    |
+| `stack.inc` | `T`               | `STACK_MODULE_TYPE`                              | `stack_<T>`    |
+| `set.inc`   | `T`               | `SET_MODULE_TYPE`                                | `set_<T>`      |
+| `map.inc`   | `K`, `V`          | `MAP_KEY_MODULE_TYPE`, `MAP_VALUE_MODULE_TYPE`   | `map_<K>_<V>`  |
+
+Map keys and values can each be a custom type or a built-in type token (`int32`, `string`, `object`, ...):
+
+```fortran
+#define K string
+#define V point
+#define MAP_VALUE_MODULE_TYPE point_m
+#include "map.inc"
+#undef MAP_VALUE_MODULE_TYPE
+#undef V
+#undef K
+```
+
+Any name that is not a built-in type token is treated as a derived type. Requirements:
+
+- Elements are stored **by value** (`type(T)`), so the type must support intrinsic or defined assignment.
+- **Equality** is needed by `list` (`contains`, `remove`), `set`, and map keys. It uses `==`, so the type must provide a *type-bound* `operator(==)`, either declared directly or inherited from `equatable`. An `operator(==)` interface declared at module level is not imported, because only the type itself is `use`d.
+- **Hashing** is needed by `set` and map keys. A type extending `object` is hashed with its `get_hash()`. Any other type is hashed from its raw storage bytes, which is only correct when equal values have identical bytes. In particular, types with allocatable or pointer components should extend `object` and implement `get_hash()`.
+- `deque`, `queue` and `stack` need neither equality nor hashing.
+
+The templates must be processed with `fpp`, not `cpp`, because they rely on recursive macro expansion (see [gotchas](.dox/articles/gotchas.md)). Like the library sources in `src/`, generate a plain `.f90` file once and add it to your build:
+
+```bash
+fpp -P -I<path-to-collections>/include my_collections.t90 my_collections.f90
+```
+
+Inside this repository, any `tests/*.t90` file is also regenerated by `tools/Update-Collections.ps1`.
+
+A complete example covering every template is in [tests/custom_types.t90](tests/custom_types.t90), exercised by [tests/test_custom_types.f90](tests/test_custom_types.f90).
+
 <!-- CONTRIBUTING -->
 ## Contributing
 
@@ -485,20 +574,20 @@ Distributed under the MIT License.
 [![MIT License][license-shield]][license-url]
 
 <!-- MARKDOWN LINKS & IMAGES -->
-[contributors-shield]: https://img.shields.io/github/contributors/davidpfister/collections.f.svg?style=for-the-badge
+[contributors-shield]: https://img.shields.io/github/contributors/davidpfister/collections.f.svg
 [contributors-url]: https://github.com/davidpfister/collections.f/graphs/contributors
-[forks-shield]: https://img.shields.io/github/forks/davidpfister/collections.f.svg?style=for-the-badge
+[forks-shield]: https://img.shields.io/github/forks/davidpfister/collections.f.svg
 [forks-url]: https://github.com/davidpfister/collections.f/network/members
-[stars-shield]: https://img.shields.io/github/stars/davidpfister/collections.f.svg?style=for-the-badge
+[stars-shield]: https://img.shields.io/github/stars/davidpfister/collections.f.svg
 [stars-url]: https://github.com/davidpfister/collections.f/stargazers
-[issues-shield]: https://img.shields.io/github/issues/davidpfister/collections.f.svg?style=for-the-badge
+[issues-shield]: https://img.shields.io/github/issues/davidpfister/collections.f.svg
 [issues-url]: https://github.com/davidpfister/collections.f/issues
-[license-shield]: https://img.shields.io/github/license/davidpfister/collections.f.svg?style=for-the-badge
+[license-shield]: https://img.shields.io/github/license/davidpfister/collections.f.svg
 [license-url]: https://github.com/davidpfister/collections.f/master/LICENSE
-[gfortran]: https://img.shields.io/badge/gfortran-000000?style=for-the-badge&logo=gnu&logoColor=white
+[gfortran]: https://img.shields.io/badge/gfortran-000000&logo=gnu&logoColor=white
 [gfortran-url]: https://gcc.gnu.org/wiki/GFortran
-[ifort]: https://img.shields.io/badge/ifort-000000?style=for-the-badge&logo=Intel&logoColor=61DAFB
+[ifort]: https://img.shields.io/badge/ifort-000000&logo=Intel&logoColor=61DAFB
 [ifort-url]: https://www.intel.com/content/www/us/en/developer/tools/oneapi/fortran-compiler.html
-[fpm]: https://img.shields.io/badge/fpm-000000?style=for-the-badge&logo=Fortran&logoColor=734F96
+[fpm]: https://img.shields.io/badge/fpm-000000&logo=Fortran&logoColor=734F96
 [fpm-url]: https://fpm.fortran-lang.org/
 [Iconjam]: https://www.flaticon.com/free-icons/container

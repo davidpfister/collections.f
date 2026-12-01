@@ -10,6 +10,9 @@ option clean --all
 system rmdir /s /q build
 option build
 
+@generate
+system powershell -ExecutionPolicy Bypass -File ./tools/Update-Collections.ps1
+
 @build
 option build
 

@@ -1,5 +1,5 @@
 name = "collections"
-version = "1.2.2"
+version = "1.0.0"
 maintainer = "David Pfister"
 author = "David Pfister"
 description = "collection library"
@@ -14,7 +14,7 @@ auto-examples = false
 
 [preprocess]
 cpp.suffixes = ["F90", "f90"]
-cpp.macros = ["_WIN32", "_FPM", "_VERSION='1.2.2'"]
+cpp.macros = ["_WIN32", "_FPM", "_VERSION='1.0.0'"]
 
 [library]
 source-dir = "src"
@@ -120,6 +120,11 @@ main = "test_integration.f90"
 name = "test_iterable"
 source-dir = "tests"
 main = "test_iterable.f90"
+
+[[test]]
+name = "test_custom_types"
+source-dir = "tests"
+main = "test_custom_types.f90"
 
 [extra.fortitude.check]
 select = ["C", "E", "S"]
