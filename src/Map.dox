@@ -1,4 +1,4 @@
-# Map
+# Map {#page_map}
 
 `map_<K>_<V>` is a dynamically sized hash map that associates keys of type `K` with values of type `V`.
 
@@ -25,6 +25,8 @@ The map generator supports the following key and value types:
 * `object`
 * `equatable`
 * `any`
+
+The `real128` and `complex128` variants are generated only when the library is compiled with the `_R16` preprocessor macro defined.
 
 A concrete map type combines one key type and one value type. For example:
 

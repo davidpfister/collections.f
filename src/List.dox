@@ -1,4 +1,4 @@
-# List
+# List {#page_list}
 
 `list_<T>` is a dynamically sized, indexed collection of elements of a single concrete type. It provides the usual operations expected from a mutable list: append, indexed insertion and removal, indexed access and replacement, membership testing, clearing, and iteration.
 
@@ -25,6 +25,8 @@ The generator produces the following concrete list types:
 * `list_object`
 * `list_equatable`
 * `list_any`
+
+The `real128` and `complex128` variants are generated only when the library is compiled with the `_R16` preprocessor macro defined.
 
 Intrinsic lists store their elements directly. `list_string`, `list_object`, `list_equatable`, and `list_any` use allocatable element storage internally so that character and polymorphic values can be represented.
 

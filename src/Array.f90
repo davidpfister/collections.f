@@ -19,7 +19,7 @@
 !! and the query infrastructure. An `array` can consequently be used wherever
 !! an `iterable` is accepted.
 !!
-!! @section module_examples Examples
+!! @section array_examples Examples
 !!
 !! A scalar can be converted into a one-element iterable:
 !!

@@ -25,7 +25,12 @@
 !! callbacks to operate on values without requiring a specific declared type
 !! in the callback signature.
 !!
-!! @section module_examples Examples
+!! The arguments are unlimited polymorphic because the library traverses
+!! sequences whose element type is only known at run time. A callback
+!! therefore uses `select type` to recover the concrete type it expects, and
+!! decides how to handle any other type.
+!!
+!! @section common_examples Examples
 !!
 !! A predicate can be passed to the `predicate` constructor:
 !!
@@ -119,6 +124,11 @@ module collections_common
     !! Construct instances with the `predicate` constructor. A default-initialized
     !! instance has no associated callback.
     !!
+    !! The wrapped procedure is invoked through the public `apply` procedure
+    !! pointer component. Invoking `apply` on a wrapper without an associated
+    !! callback is invalid, so check `associated()` first when the wrapper may
+    !! be empty.
+    !!
     !! @section predicate_examples Examples
     !!
     !! @code{.f90}
@@ -204,6 +214,11 @@ module collections_common
     !! Construct instances with the `reducer` constructor. A default-initialized
     !! instance has no associated callback.
     !!
+    !! The wrapped procedure is invoked through the public `apply` procedure
+    !! pointer component. Invoking `apply` on a wrapper without an associated
+    !! callback is invalid, so check `associated()` first when the wrapper may
+    !! be empty.
+    !!
     !! @section reducer_examples Examples
     !!
     !! @code{.f90}
@@ -219,15 +234,15 @@ module collections_common
     !!
     !! @b Constructor
     !! @code{.f90}
-    !! type(reducer) function reducer(proc)
+    !! type(reducer) function reducer(p)
     !! @endcode
     !!
     !! Associates the wrapper with the supplied procedure.
     !!
-    !! @param[in] proc
+    !! @param[in] p
     !! Procedure conforming to `function_reducer`.
     !!
-    !! @return A reducer wrapper associated with `proc`.
+    !! @return A reducer wrapper associated with `p`.
     !!
     !! @ingroup group_common
     type :: reducer
@@ -283,6 +298,11 @@ module collections_common
     !!
     !! Construct instances with the `selector` constructor. A default-initialized
     !! instance has no associated callback.
+    !!
+    !! The wrapped procedure is invoked through the public `apply` procedure
+    !! pointer component. Invoking `apply` on a wrapper without an associated
+    !! callback is invalid, so check `associated()` first when the wrapper may
+    !! be empty.
     !!
     !! @section selector_examples Examples
     !!
@@ -379,10 +399,7 @@ contains
 
     !> Clears a predicate wrapper's procedure pointer when it is finalized.
     !!
-    !! @param[inout] this
-    !! Predicate wrapper being finalized.
-    !!
-    !! @ingroup group_common
+    !! @private
     subroutine predicate_finalize(this)
         type(predicate), intent(inout) :: this
 
@@ -417,10 +434,7 @@ contains
 
     !> Clears a reducer wrapper's procedure pointer when it is finalized.
     !!
-    !! @param[inout] this
-    !! Reducer wrapper being finalized.
-    !!
-    !! @ingroup group_common
+    !! @private
     subroutine reducer_finalize(this)
         type(reducer), intent(inout) :: this
 
@@ -455,10 +469,7 @@ contains
 
     !> Clears a selector wrapper's procedure pointer when it is finalized.
     !!
-    !! @param[inout] this
-    !! Selector wrapper being finalized.
-    !!
-    !! @ingroup group_common
+    !! @private
     subroutine selector_finalize(this)
         type(selector), intent(inout) :: this
 

@@ -1,4 +1,4 @@
-# Deque
+# Deque {#page_deque}
 
 A deque (double-ended queue) is a sequence container that supports efficient insertion and removal at both ends of the sequence.
 
@@ -25,6 +25,8 @@ The deque implementation is generated for the following element types:
 * `object`
 * `equatable`
 * `any`
+
+The `real128` and `complex128` variants are generated only when the library is compiled with the `_R16` preprocessor macro defined.
 
 The concrete module and type names are generated from the selected element type. For example:
 
@@ -213,7 +215,10 @@ class(iterator), allocatable :: it
 it = numbers%get_iterator()
 
 do while (it%move_next())
-    print *, it%current
+    select type (value => it%current)
+    type is (integer(int32))
+        print *, value
+    end select
 end do
 ...
 ```

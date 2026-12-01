@@ -1,6 +1,33 @@
 !> @file
 !! @defgroup group_query_skipwhile SkipWhile
 !! @ingroup group_query
+!! Bypasses the leading elements of a sequence that satisfy a predicate.
+!!
+!! `.skipwhile.` discards elements from the start of its source as long as a
+!! `predicate` returns `.true.`. The first element for which the predicate
+!! returns `.false.` is produced, followed by every remaining element.
+!!
+!! Unlike `.where.`, the predicate is only consulted for the leading elements:
+!! once it has returned `.false.`, later elements are produced without being
+!! tested, even if they would satisfy it. If the predicate wrapper is not
+!! associated with a procedure, the query produces no elements.
+!!
+!! @section skipwhile_examples Examples
+!!
+!! Skipping a leading run of small values:
+!!
+!! @code{.f90}
+!! query = ([1, 2, 7, 1, 9]) .skipwhile. predicate(is_small)   ! small: < 5
+!! ! 7, 1, 9
+!! @endcode
+!!
+!! Ignoring header lines of a text source:
+!!
+!! @code{.f90}
+!! query = (borrow(lines)) &
+!!       .skipwhile. (predicate(is_comment)) &
+!!       .select.    (selector(parse_record))
+!! @endcode
 module collections_query_skip_while
     use collections_iterable, only : iterable
     use collections_iterator, only : iterator
@@ -32,12 +59,32 @@ module collections_query_skip_while
         final :: skip_while_iterator_finalize
     end type
 
+    !> Bypasses the leading elements of a sequence while a predicate holds.
+    !!
+    !! Overloads accept:
+    !! - an iterable, which the query copies;
+    !! - an iterable wrapped by `borrow`, which the query references;
+    !! - a native array, which the query copies.
+    !!
+    !! @b Supported forms
+    !! @code{.f90}
+    !! query = source .skipwhile. predicate(f)
+    !! query = borrow(source) .skipwhile. predicate(f)
+    !! query = ([1, 2, 3]) .skipwhile. predicate(f)
+    !! @endcode
+    !!
+    !! @ingroup group_query_skipwhile
     interface operator(.skipwhile.)
         module procedure :: skip_while_iterable
         module procedure :: skip_while_array
         module procedure :: skip_while_borrowed_iterable
     end interface
 
+    !> Generic function form of `.skipwhile.`.
+    !!
+    !! Accepts the same arguments as the operator and returns the same query.
+    !!
+    !! @ingroup group_query_skipwhile
     interface skipwhile
         module procedure :: skip_while_iterable
         module procedure :: skip_while_array
@@ -46,6 +93,19 @@ module collections_query_skip_while
 
 contains
 
+    !> Applies `.skipwhile.` to an iterable that the query owns.
+    !!
+    !! The source is copied into the query, which therefore remains valid after
+    !! the original goes out of scope. Later changes to the original are not visible
+    !! through the query.
+    !!
+    !! @param[in] source
+    !! Source sequence.
+    !! @param[in] p
+    !! Predicate identifying the leading elements to bypass.
+    !! @return A lazily evaluated query over a copy of `source`.
+    !!
+    !! @ingroup group_query_skipwhile
     function skip_while_iterable(source, p) result(res)
         class(iterable), intent(in) :: source
         type(predicate), intent(in) :: p
@@ -55,6 +115,19 @@ contains
         res%p = p
     end function
 
+    !> Applies `.skipwhile.` to a borrowed iterable.
+    !!
+    !! The query references the iterable wrapped by `borrow` instead of copying
+    !! it. The original must outlive the query, and changes made to it are visible
+    !! the next time the query is traversed.
+    !!
+    !! @param[in] source
+    !! Iterable wrapped by `borrow`.
+    !! @param[in] p
+    !! Predicate identifying the leading elements to bypass.
+    !! @return A lazily evaluated query referencing the borrowed iterable.
+    !!
+    !! @ingroup group_query_skipwhile
     function skip_while_borrowed_iterable(source, p) result(res)
         class(borrowed_iterable), intent(in) :: source
         type(predicate), intent(in) :: p
@@ -64,6 +137,17 @@ contains
         res%p = p
     end function
 
+    !> Applies `.skipwhile.` to a native array.
+    !!
+    !! The array is copied into an `array` iterable owned by the query.
+    !!
+    !! @param[in] values
+    !! Array providing the source elements, in array order.
+    !! @param[in] p
+    !! Predicate identifying the leading elements to bypass.
+    !! @return A lazily evaluated query over a copy of `values`.
+    !!
+    !! @ingroup group_query_skipwhile
     function skip_while_array(values, p) result(res)
         class(*), intent(in) :: values(:)
         type(predicate), intent(in) :: p

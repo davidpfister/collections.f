@@ -1,0 +1,262 @@
+# Stack {#page_stack}
+
+The stack is a last-in, first-out (LIFO) collection. Elements are added on top with `push` and removed from the top with `pop`. The `peek` operation inspects the top element without removing it.
+
+Each generated stack is strongly typed and stores one specific element type. Stacks support intrinsic Fortran types as well as the library's polymorphic `object`, `equatable`, and `any` types.
+
+The stack is implemented as a dynamically sized array whose last used position is the top of the stack. Pushing and popping only touch the top position, so no element is ever shifted.
+
+## Supported types
+
+The stack implementation is generated for the following element types:
+
+* `int8`
+* `int16`
+* `int32`
+* `int64`
+* `real32`
+* `real64`
+* `real128`
+* `complex32`
+* `complex64`
+* `complex128`
+* `logical`
+* `string`
+* `object`
+* `equatable`
+* `any`
+
+The `real128` and `complex128` variants are generated only when the library is compiled with the `_R16` preprocessor macro defined.
+
+The generated module is named `collections_stack_<T>` and the stack type is named `stack_<T>`.
+
+For example:
+
+```fortran
+use collections_stack_int32, only: stack_int32
+
+type(stack_int32) :: s
+...
+```
+
+For `object`, `equatable`, and `any`, the stack stores polymorphic allocatable values. Strings are also stored through allocatable values so that their lengths can vary independently.
+
+## Construction
+
+A stack can be constructed from an array:
+
+```fortran
+use collections_stack_int32, only: stack_int32
+
+type(stack_int32) :: s
+
+s = stack_int32([10, 20, 30])
+...
+```
+
+The elements are pushed in array order, so the last array element ends up on top of the stack: `s%peek()` returns `30`.
+
+A stack can also be constructed from an `iterable`:
+
+```fortran
+type(stack_int32) :: s
+
+s = stack_int32(source)
+...
+```
+
+The source is traversed with its iterator and each element is pushed in iteration order, so the last element produced by the source ends up on top.
+
+Because a stack is itself iterated from top to bottom, constructing a stack from another stack reverses the order of its elements.
+
+For a typed stack, iterable elements must have the corresponding dynamic type. The `any` stack accepts elements of any type. An incompatible element causes an `error stop`.
+
+## Adding elements
+
+`push` places an element on top of the stack:
+
+```fortran
+call s%push(10)
+call s%push(20)
+call s%push(30)
+...
+```
+
+The top of the stack is now `30`.
+
+If the stack has no allocated storage, its initial capacity is 8. When the backing storage is full, its capacity is doubled.
+
+## Removing elements
+
+`pop` removes and returns the top element:
+
+```fortran
+integer(int32) :: value
+
+value = s%pop()   ! 30
+value = s%pop()   ! 20
+...
+```
+
+Calling `pop` on an empty stack terminates execution with an `error stop`.
+
+For polymorphic element types such as `string`, `object`, `equatable`, and `any`, the returned value is allocatable. For intrinsic types, the returned value has the concrete element type.
+
+## Inspecting the top element
+
+`peek` returns the top element without removing it:
+
+```fortran
+value = s%peek()
+...
+```
+
+Calling `peek` on an empty stack terminates execution with an `error stop`.
+
+This is useful when the next element must be examined before deciding whether to remove it.
+
+## Size, capacity, and empty state
+
+`size` returns the number of elements currently stored:
+
+```fortran
+integer :: n
+
+n = s%size()
+...
+```
+
+`is_empty` reports whether the stack contains no elements:
+
+```fortran
+if (s%is_empty()) then
+    print *, 'The stack is empty'
+end if
+...
+```
+
+`capacity` returns the number of elements that can be stored before the backing array must grow:
+
+```fortran
+print *, s%capacity()
+...
+```
+
+An unallocated stack has a capacity of zero. The first `push` allocates a backing array with capacity 8.
+
+## Clearing a stack
+
+`clear` removes all elements:
+
+```fortran
+call s%clear()
+...
+```
+
+After `clear`, `size()` is zero and `is_empty()` is `.true.`. For polymorphic element types, the storage of each element is released.
+
+The backing array is retained, so `capacity()` keeps its value and subsequent pushes do not need to allocate again.
+
+## Iteration
+
+A stack provides an iterator through `get_iterator`:
+
+```fortran
+class(iterator), allocatable :: it
+
+it = s%get_iterator()
+
+do while (it%move_next())
+    select type (value => it%current)
+    type is (integer(int32))
+        print *, value
+    end select
+end do
+...
+```
+
+Iteration starts at the top of the stack and proceeds towards the bottom, which is the order in which `pop` would return the elements. Iterating does not remove any element.
+
+The iterator's `current` component refers to the element stored in the stack; it is not a copy. The stack must therefore not be modified while it is being iterated.
+
+## Element lifetime
+
+For intrinsic element types, stack elements are stored directly in the backing array.
+
+For `string`, `object`, `equatable`, and `any`, elements are stored through allocatable components. `push` allocates storage for the value.
+
+`pop` removes the element from the stack and returns it. Where possible, the implementation uses `move_alloc` so that the allocation is transferred rather than copied.
+
+`peek` does not remove the stored value. For these element types it creates an allocated result initialized from the stored element.
+
+The `any` implementation has special handling for character values so that they are copied correctly when popped.
+
+## Internal organization
+
+The stack maintains two pieces of state:
+
+* `items`, the backing array;
+* `used`, the number of elements currently stored.
+
+The bottom of the stack is `items(1)` and the top is `items(used)`:
+
+```text
+physical storage:
+[ 10 ][ 20 ][ 30 ][    ][    ][    ][    ][    ]
+                ^
+                top (used = 3)
+```
+
+When the array becomes full, the stack allocates a new backing array with twice the previous capacity and moves the elements into it, keeping their positions.
+
+These details explain the behavior of `capacity()` but are not part of the public interface.
+
+## Complexity
+
+* `push`: amortized O(1); O(n) when the backing storage must grow.
+* `pop`: O(1).
+* `peek`: O(1).
+* `size`: O(1).
+* `is_empty`: O(1).
+* `capacity`: O(1).
+* `clear`: O(n) for stacks whose elements require explicit deallocation; effectively O(1) for intrinsic element storage.
+* Iteration: O(n).
+* Growth: O(n), because all currently stored elements are moved into the new backing array.
+
+## Typical usage
+
+A stack is appropriate when the most recently added element must be processed first, for example when undoing operations or when traversing a structure depth-first:
+
+```fortran
+type(stack_int32) :: pending
+integer(int32) :: node
+
+call pending%push(root)
+
+do while (.not. pending%is_empty())
+    node = pending%pop()
+    call visit(node)
+    ! push the children of node
+    ...
+end do
+```
+
+A stack can also be used to reverse a sequence:
+
+```fortran
+type(stack_int32) :: s
+type(list_int32) :: reversed
+
+s = stack_int32([1, 2, 3])
+reversed = list_int32(s)   ! [3, 2, 1]
+```
+
+## Related types
+
+`stack_<T>` implements `iterable`, so stacks participate in the common iteration abstraction and can be used directly as query sources.
+
+The stack iterator extends the common `iterator` type.
+
+Unlike a `queue`, which provides first-in, first-out behavior, a stack always removes the most recently added element first.
+
+A `deque` provides insertion and removal at both ends and can therefore be used when LIFO behavior alone is not sufficient.

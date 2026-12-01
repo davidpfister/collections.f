@@ -2,36 +2,90 @@
 !! @defgroup group_iterable Iterable sequences
 !! Provides the abstract iterable sequence abstraction and its terminal operations.
 !!
-!! The module defines the common contract implemented by concrete collections and query sequences.
-!! Iterables expose iterator-based traversal together with sequence-wide terminal operations for
-!! cardinality, membership, quantification, element selection, aggregation, equality, formatting,
-!! hashing, and reduction. Terminal operations obtain their own iterator and do not consume or
-!! modify the iterable's stored sequence state.
+!! The module defines `iterable`, the common contract implemented by every
+!! concrete collection and query sequence. A concrete type only implements
+!! `get_iterator`; every other operation is provided by `iterable` on top of
+!! that single procedure. Algorithms that accept a `class(iterable)` argument
+!! therefore work unchanged with lists, sets, maps, arrays wrapped with
+!! `array`, and lazily evaluated queries.
+!!
+!! Terminal operations traverse the sequence with their own iterator and
+!! return a result. They do not modify the iterable, and each call traverses
+!! the sequence again; for a query, this re-evaluates the query.
 !!
 !! Features:
 !! - abstract iterator-based traversal;
 !! - sequence equality, string conversion, and hashing;
-!! - cardinality and membership tests;
-!! - predicate-based quantifiers and element selection;
-!! - numeric aggregation and ordered minimum/maximum;
-!! - reducer-based left-to-right folding.
+!! - cardinality and membership tests (`count`, `is_empty`, `includes`);
+!! - quantifiers (`any`, `all`, `none`) with a predicate or a plain function;
+!! - element selection (`first`, `last`, `single`) and their `_or_default`
+!!   forms;
+!! - numeric aggregation (`sum`, `product`, `average`) and ordered
+!!   minimum/maximum (`min`, `max`);
+!! - left-to-right folding with `reduce`.
 !!
-!! @section module_examples Examples
+!! Conventions shared by the operations:
+!! - `first`, `last` and `single` return an allocated copy of the element and
+!!   stop execution with an error when no suitable element exists.
+!! - The `_or_default` forms are subroutines taking the result as an
+!!   `inout` argument. The caller stores a default value in it beforehand;
+!!   it is replaced only when a suitable element exists.
+!! - `sum`, `product`, `min` and `max` are subroutines whose result argument
+!!   selects the arithmetic: its dynamic type must match the element type
+!!   exactly. On an empty sequence the argument is left unchanged.
+!! - Predicates can be passed either as a `predicate` wrapper or directly as
+!!   a function conforming to `function_predicate`.
+!!
+!! @section iterable_examples Examples
+!!
+!! Cardinality and membership:
+!!
 !! @code{.f90}
 !! type(list_int32) :: values
-!! integer(i4) :: total
-!! real(r8) :: mean
-!! values = list_int32([1_i4, 2_i4, 3_i4])
-!! total = 0_i4
-!! call values%sum(total)
-!! call values%average(mean)
-!! if (values%any(is_even)) then
-!!     ! At least one element is even.
-!! end if
+!!
+!! values = list_int32([1, 2, 3, 4])
+!! print *, values%count()          ! 4
+!! print *, values%includes(3)      ! T
+!! print *, values%is_empty()       ! F
 !! @endcode
 !!
-!! Element-selection operations return allocated polymorphic values, while the `_or_default`
-!! variants return an unallocated value when no element satisfies the requested cardinality.
+!! Quantifiers and element selection:
+!!
+!! @code{.f90}
+!! class(*), allocatable :: x
+!!
+!! if (values%any(is_even)) print *, 'contains an even value'
+!! if (values%all(predicate(is_positive))) print *, 'all positive'
+!! x = values%first()
+!! @endcode
+!!
+!! Aggregation; the type of the result argument selects the arithmetic:
+!!
+!! @code{.f90}
+!! integer(int32) :: total
+!! real(real64) :: mean
+!!
+!! total = 0
+!! call values%sum(total)           ! 10
+!! call values%average(mean)        ! 2.5
+!! @endcode
+!!
+!! Providing a default for an empty result:
+!!
+!! @code{.f90}
+!! class(*), allocatable :: x
+!!
+!! x = -1                           ! default
+!! call values%last_or_default(x)   ! 4, or -1 if values is empty
+!! @endcode
+!!
+!! Folding a sequence with a custom operation:
+!!
+!! @code{.f90}
+!! class(*), allocatable :: longest
+!!
+!! call words%reduce(reducer(keep_longest), longest)
+!! @endcode
 module collections_iterable
     use, intrinsic :: iso_fortran_env, only: i1 => int8, i2 => int16, i4 => int32, i8 => int64, r4 => real32, r8 => real64, r16 => &
             real128
@@ -47,8 +101,48 @@ module collections_iterable
 
     public :: predicate, reducer
 
-    !> Abstract sequence contract implemented by concrete collections and queries.
-    !! Concrete types implement `get_iterator`; all terminal operations build on that contract.
+    !> Abstract sequence implemented by concrete collections and queries.
+    !!
+    !! An `iterable` represents a sequence of elements that can be traversed any
+    !! number of times. Concrete types implement the single deferred procedure
+    !! `get_iterator`; all other operations are inherited and expressed in terms of
+    !! it.
+    !!
+    !! `iterable` extends `object`, so every sequence also provides:
+    !! - `equals`: element-wise comparison with another iterable;
+    !! - `to_string`: a representation such as `(1, 2, 3)`;
+    !! - `get_hash`: a hash computed from the element hashes, in order.
+    !!
+    !! Two iterables are equal when they produce the same number of elements and
+    !! the corresponding elements are equal according to `.equals.`. The concrete
+    !! types do not matter, so a list and a query producing the same elements are
+    !! equal.
+    !!
+    !! @section iterable_type_examples Examples
+    !!
+    !! Any collection or query can be passed where an iterable is expected:
+    !!
+    !! @code{.f90}
+    !! subroutine report(source)
+    !!     class(iterable), intent(in) :: source
+    !!
+    !!     print *, source%to_string(), source%count()
+    !! end subroutine
+    !! ...
+    !! call report(list_int32([1, 2, 3]))
+    !! call report(([1, 2, 3, 4]) .where. predicate(is_even))
+    !! @endcode
+    !!
+    !! A new sequence type only needs an iterator:
+    !!
+    !! @code{.f90}
+    !! type, extends(iterable) :: countdown
+    !!     integer :: start = 0
+    !! contains
+    !!     procedure :: get_iterator => countdown_get_iterator
+    !! end type
+    !! @endcode
+    !!
     !! @ingroup group_iterable
     type, abstract, extends(object), public :: iterable
     contains
@@ -92,6 +186,23 @@ module collections_iterable
         generic, public :: reduce => iterable_reduce_reducer, iterable_reduce_function_reducer
     end type
 
+    !> Creates an iterator over the sequence.
+    !!
+    !! This is the only procedure a concrete iterable implements. Each call returns a
+    !! new, independent iterator positioned before the first element, so several
+    !! traversals can proceed at the same time. All terminal operations of
+    !! `iterable` are built on it.
+    !!
+    !! The `target` attribute on `this` allows the returned iterator to keep a
+    !! pointer to the sequence it traverses. The sequence must therefore remain
+    !! alive and unmodified while the iterator is in use.
+    !!
+    !! @param[in] this
+    !! Sequence to traverse.
+    !!
+    !! @return A new iterator positioned before the first element.
+    !!
+    !! @ingroup group_iterable
     abstract interface
         function get_iterator_x(this) result(it)
             import
@@ -103,6 +214,22 @@ module collections_iterable
 
 contains
 
+    !> Compares the sequence with another iterable, element by element.
+    !!
+    !! The sequences are equal when they have the same length and every pair of
+    !! corresponding elements is equal according to `.equals.`. The concrete types
+    !! of the two iterables are not compared. A right-hand operand that is not an
+    !! iterable is never equal.
+    !!
+    !! @param[in] lhs
+    !! Sequence on the left-hand side.
+    !! @param[in] rhs
+    !! Value on the right-hand side.
+    !!
+    !! @return `.true.` when both sequences contain equal elements in the same
+    !! order; `.false.` otherwise.
+    !!
+    !! @ingroup group_iterable
     logical function iterable_equals(lhs, rhs) result(res)
         class(iterable), intent(in)     :: lhs
         class(equatable), intent(in)    :: rhs
@@ -132,6 +259,18 @@ contains
         end select
     end function
 
+    !> Converts the sequence to a string.
+    !!
+    !! Each element is converted with `tostring`, and the results are separated by
+    !! `, ` and enclosed in parentheses, for example `(1, 2, 3)`. An empty sequence
+    !! produces `()`.
+    !!
+    !! @param[in] this
+    !! Sequence to convert.
+    !!
+    !! @return The textual representation of the sequence.
+    !!
+    !! @ingroup group_iterable
     function iterable_to_string(this) result(str)
         class(iterable), intent(in)     :: this
         character(:), allocatable :: str
@@ -151,6 +290,18 @@ contains
         str = str // ')'
     end function
 
+    !> Computes a hash value from the elements of the sequence.
+    !!
+    !! The element hashes, obtained with `hash`, are combined in sequence order
+    !! with the FNV-1a scheme. Equal sequences therefore produce equal hashes, and
+    !! the order of the elements is significant.
+    !!
+    !! @param[in] this
+    !! Sequence to hash.
+    !!
+    !! @return The 64-bit hash of the sequence.
+    !!
+    !! @ingroup group_iterable
     function iterable_get_hash(this) result(res)
         class(iterable), intent(in) :: this
         integer(i8) :: res
@@ -165,6 +316,16 @@ contains
         end do
     end function
 
+    !> Returns the number of elements in the sequence.
+    !!
+    !! The whole sequence is traversed. For a query, every element is evaluated.
+    !!
+    !! @param[in] this
+    !! Sequence to count.
+    !!
+    !! @return The number of elements.
+    !!
+    !! @ingroup group_iterable
     integer function iterable_count(this) result(res)
         class(iterable), intent(in) :: this
         !private
@@ -177,6 +338,17 @@ contains
         end do
     end function
 
+    !> Determines whether the sequence contains no elements.
+    !!
+    !! Only the first element is requested, so the operation is inexpensive even
+    !! for long sequences and queries.
+    !!
+    !! @param[in] this
+    !! Sequence to inspect.
+    !!
+    !! @return `.true.` if the sequence has no elements; `.false.` otherwise.
+    !!
+    !! @ingroup group_iterable
     logical function iterable_is_empty(this) result(res)
         class(iterable), intent(in) :: this
         !private
@@ -187,6 +359,21 @@ contains
         res = .not. it%move_next()
     end function
 
+    !> Determines whether the sequence contains a value.
+    !!
+    !! Elements are compared with `value` using `.equals.`, so the element and the
+    !! value must have the same dynamic type to be equal. The traversal stops at
+    !! the first match.
+    !!
+    !! @param[in] this
+    !! Sequence to search.
+    !! @param[in] value
+    !! Value to look for.
+    !!
+    !! @return `.true.` if an element equal to `value` exists; `.false.`
+    !! otherwise.
+    !!
+    !! @ingroup group_iterable
     logical function iterable_includes(this, value) result(res)
         class(iterable), intent(in) :: this
         class(*), intent(in)        :: value
@@ -201,6 +388,17 @@ contains
         end do
     end function
 
+    !> Determines whether the sequence contains at least one element.
+    !!
+    !! This is the `any()` form without a predicate; it is equivalent to
+    !! `.not. is_empty()`.
+    !!
+    !! @param[in] this
+    !! Sequence to inspect.
+    !!
+    !! @return `.true.` if the sequence has at least one element.
+    !!
+    !! @ingroup group_iterable
     logical function iterable_any_no_predicate(this) result(res)
         class(iterable), intent(in) :: this
         !private
@@ -210,6 +408,20 @@ contains
         res = it%move_next()
     end function
 
+    !> Determines whether at least one element satisfies a predicate.
+    !!
+    !! The traversal stops at the first element that satisfies the predicate. An
+    !! empty sequence returns `.false.`. Execution stops with an error if the
+    !! predicate is not associated with a procedure.
+    !!
+    !! @param[in] this
+    !! Sequence to test.
+    !! @param[in] p
+    !! Predicate applied to the elements.
+    !!
+    !! @return `.true.` if an element satisfies `p`; `.false.` otherwise.
+    !!
+    !! @ingroup group_iterable
     logical function iterable_any_predicate(this, p) result(res)
         class(iterable), intent(in) :: this
         type(predicate), intent(in) :: p
@@ -231,6 +443,18 @@ contains
         end do
     end function
 
+    !> Determines whether at least one element satisfies a predicate function.
+    !!
+    !! Same as the `predicate` form, with the function passed directly.
+    !!
+    !! @param[in] this
+    !! Sequence to test.
+    !! @param[in] f
+    !! Function conforming to `function_predicate`.
+    !!
+    !! @return `.true.` if an element satisfies `f`; `.false.` otherwise.
+    !!
+    !! @ingroup group_iterable
     logical function iterable_any_function_predicate(this, f) result(res)
         class(iterable), intent(in)     :: this
         procedure(function_predicate)   :: f
@@ -248,6 +472,20 @@ contains
         end do
     end function
 
+    !> Determines whether every element satisfies a predicate.
+    !!
+    !! The traversal stops at the first element that does not satisfy the
+    !! predicate. An empty sequence returns `.true.`. Execution stops with an error
+    !! if the predicate is not associated with a procedure.
+    !!
+    !! @param[in] this
+    !! Sequence to test.
+    !! @param[in] p
+    !! Predicate applied to the elements.
+    !!
+    !! @return `.true.` if no element fails `p`; `.false.` otherwise.
+    !!
+    !! @ingroup group_iterable
     logical function iterable_all_predicate(this, p) result(res)
         class(iterable), intent(in) :: this
         type(predicate), intent(in) :: p
@@ -269,6 +507,18 @@ contains
         end do
     end function
 
+    !> Determines whether every element satisfies a predicate function.
+    !!
+    !! Same as the `predicate` form, with the function passed directly.
+    !!
+    !! @param[in] this
+    !! Sequence to test.
+    !! @param[in] f
+    !! Function conforming to `function_predicate`.
+    !!
+    !! @return `.true.` if no element fails `f`; `.false.` otherwise.
+    !!
+    !! @ingroup group_iterable
     logical function iterable_all_function_predicate(this, f) result(res)
         class(iterable), intent(in)     :: this
         procedure(function_predicate)   :: f
@@ -286,6 +536,20 @@ contains
         end do
     end function
 
+    !> Determines whether no element satisfies a predicate.
+    !!
+    !! The traversal stops at the first element that satisfies the predicate. An
+    !! empty sequence returns `.true.`. Execution stops with an error if the
+    !! predicate is not associated with a procedure.
+    !!
+    !! @param[in] this
+    !! Sequence to test.
+    !! @param[in] p
+    !! Predicate applied to the elements.
+    !!
+    !! @return `.true.` if no element satisfies `p`; `.false.` otherwise.
+    !!
+    !! @ingroup group_iterable
     logical function iterable_none_predicate(this, p) result(res)
         class(iterable), intent(in) :: this
         type(predicate), intent(in) :: p
@@ -307,6 +571,18 @@ contains
         end do
     end function
 
+    !> Determines whether no element satisfies a predicate function.
+    !!
+    !! Same as the `predicate` form, with the function passed directly.
+    !!
+    !! @param[in] this
+    !! Sequence to test.
+    !! @param[in] f
+    !! Function conforming to `function_predicate`.
+    !!
+    !! @return `.true.` if no element satisfies `f`; `.false.` otherwise.
+    !!
+    !! @ingroup group_iterable
     logical function iterable_none_function_predicate(this, f) result(res)
         class(iterable), intent(in)     :: this
         procedure(function_predicate)   :: f
@@ -324,6 +600,17 @@ contains
         end do
     end function
 
+    !> Returns the first element of the sequence.
+    !!
+    !! Execution stops with an error if the sequence is empty. Use
+    !! `first_or_default` when an empty sequence is an expected case.
+    !!
+    !! @param[in] this
+    !! Sequence to read.
+    !!
+    !! @return An allocated copy of the first element.
+    !!
+    !! @ingroup group_iterable
     function iterable_first(this) result(value)
         class(iterable), intent(in) :: this
         class(*), allocatable :: value
@@ -339,6 +626,17 @@ contains
         allocate(value, source=it%current)
     end function
 
+    !> Returns the last element of the sequence.
+    !!
+    !! The sequence is traversed twice: once to count the elements and once to
+    !! reach the last one. Execution stops with an error if the sequence is empty.
+    !!
+    !! @param[in] this
+    !! Sequence to read.
+    !!
+    !! @return An allocated copy of the last element.
+    !!
+    !! @ingroup group_iterable
     function iterable_last(this) result(value)
         class(iterable), intent(in) :: this
         class(*), allocatable :: value
@@ -362,6 +660,17 @@ contains
         allocate(value, source=it%current)
     end function
 
+    !> Returns the only element of the sequence.
+    !!
+    !! Execution stops with an error if the sequence is empty or contains more
+    !! than one element. Use it to assert that exactly one element exists.
+    !!
+    !! @param[in] this
+    !! Sequence to read.
+    !!
+    !! @return An allocated copy of the only element.
+    !!
+    !! @ingroup group_iterable
     function iterable_single(this) result(value)
         class(iterable), intent(in) :: this
         class(*), allocatable :: value
@@ -380,6 +689,21 @@ contains
         end if
     end function
 
+    !> Returns the only element that satisfies a predicate.
+    !!
+    !! The whole sequence is traversed. Execution stops with an error if more than
+    !! one element satisfies the predicate, or if the predicate is not associated
+    !! with a procedure. If no element satisfies it, the result is unallocated.
+    !!
+    !! @param[in] this
+    !! Sequence to search.
+    !! @param[in] p
+    !! Predicate selecting the element.
+    !!
+    !! @return An allocated copy of the matching element, or an unallocated value
+    !! if there is none.
+    !!
+    !! @ingroup group_iterable
     function iterable_single_predicate(this, p) result(value)
         class(iterable), intent(in) :: this
         type(predicate), intent(in) :: p
@@ -390,7 +714,7 @@ contains
         it = this%get_iterator()
 
         if (.not. associated(p%apply)) then
-            error stop 'iterable%none: predicate is not associated'
+            error stop 'iterable%single: predicate is not associated'
         end if
 
         it = this%get_iterator()
@@ -404,6 +728,19 @@ contains
         end do
     end function
 
+    !> Returns the only element that satisfies a predicate function.
+    !!
+    !! Same as the `predicate` form, with the function passed directly.
+    !!
+    !! @param[in] this
+    !! Sequence to search.
+    !! @param[in] f
+    !! Function conforming to `function_predicate`.
+    !!
+    !! @return An allocated copy of the matching element, or an unallocated value
+    !! if there is none.
+    !!
+    !! @ingroup group_iterable
     function iterable_single_function_predicate(this, f) result(value)
         class(iterable), intent(in)     :: this
         procedure(function_predicate)   :: f
@@ -423,6 +760,18 @@ contains
         end do
     end function
 
+    !> Retrieves the first element, keeping a default for an empty sequence.
+    !!
+    !! If the sequence has at least one element, `value` is replaced by a copy of
+    !! the first one. Otherwise `value` is left unchanged, so it keeps the default
+    !! stored in it by the caller (or stays unallocated).
+    !!
+    !! @param[in] this
+    !! Sequence to read.
+    !! @param[inout] value
+    !! On entry, the default; on exit, the first element if one exists.
+    !!
+    !! @ingroup group_iterable
     subroutine iterable_first_or_default(this, value)
         class(iterable), intent(in)             :: this
         class(*), allocatable, intent(inout)    :: value
@@ -436,6 +785,18 @@ contains
         end if
     end subroutine
 
+    !> Retrieves the last element, keeping a default for an empty sequence.
+    !!
+    !! If the sequence has at least one element, `value` is replaced by a copy of
+    !! the last one. Otherwise `value` is left unchanged. The sequence is traversed
+    !! twice.
+    !!
+    !! @param[in] this
+    !! Sequence to read.
+    !! @param[inout] value
+    !! On entry, the default; on exit, the last element if one exists.
+    !!
+    !! @ingroup group_iterable
     subroutine iterable_last_or_default(this, value)
         class(iterable), intent(in)             :: this
         class(*), allocatable, intent(inout)    :: value
@@ -457,6 +818,18 @@ contains
         allocate(value, source=it%current)
     end subroutine
 
+    !> Retrieves the only element, keeping a default for an empty sequence.
+    !!
+    !! If the sequence has exactly one element, `value` is replaced by a copy of
+    !! it. If the sequence is empty, `value` is left unchanged. Execution stops
+    !! with an error if the sequence contains more than one element.
+    !!
+    !! @param[in] this
+    !! Sequence to read.
+    !! @param[inout] value
+    !! On entry, the default; on exit, the only element if there is one.
+    !!
+    !! @ingroup group_iterable
     subroutine iterable_single_or_default(this, value)
         class(iterable), intent(in)             :: this
         class(*), allocatable, intent(inout)    :: value
@@ -474,46 +847,93 @@ contains
         end if
     end subroutine
 
+    !> Retrieves the only element that satisfies a predicate.
+    !!
+    !! If exactly one element satisfies the predicate, `value` receives a copy of
+    !! it. If none does, `value` is left unchanged. Execution stops with an error
+    !! if more than one element satisfies the predicate.
+    !!
+    !! @param[in] this
+    !! Sequence to search.
+    !! @param[in] p
+    !! Predicate selecting the element.
+    !! @param[inout] value
+    !! On entry, the default; on exit, the matching element if there is one.
+    !!
+    !! @ingroup group_iterable
     subroutine iterable_single_or_default_predicate(this, p, value)
         class(iterable), intent(in)             :: this
         type(predicate), intent(in)             :: p
         class(*), allocatable, intent(inout)    :: value
         !private
         class(iterator), allocatable :: it
+        class(*), allocatable :: match
 
         it = this%get_iterator()
 
         do while (it%move_next())
             if (p%apply(it%current)) then
-                if (allocated(value)) then
+                if (allocated(match)) then
                     error stop 'iterable%single_or_default: sequence contains more than one element'
                 end if
-                if (allocated(value)) deallocate(value)
-                allocate(value, source=it%current)
+                allocate(match, source=it%current)
             end if
         end do
+
+        if (allocated(match)) call move_alloc(match, value)
     end subroutine
 
+    !> Retrieves the only element that satisfies a predicate function.
+    !!
+    !! Same as the `predicate` form, with the function passed directly.
+    !!
+    !! @param[in] this
+    !! Sequence to search.
+    !! @param[in] f
+    !! Function conforming to `function_predicate`.
+    !! @param[inout] value
+    !! On entry, the default; on exit, the matching element if there is one.
+    !!
+    !! @ingroup group_iterable
     subroutine iterable_single_or_default_function_predicate(this, f, value)
         class(iterable), intent(in)             :: this
         procedure(function_predicate)           :: f
         class(*), allocatable, intent(inout)    :: value
         !private
         class(iterator), allocatable :: it
+        class(*), allocatable :: match
 
         it = this%get_iterator()
 
         do while (it%move_next())
             if (f(it%current)) then
-                if (allocated(value)) then
+                if (allocated(match)) then
                     error stop 'iterable%single_or_default: sequence contains more than one element'
                 end if
-                if (allocated(value)) deallocate(value)
-                allocate(value, source=it%current)
+                allocate(match, source=it%current)
             end if
         end do
+
+        if (allocated(match)) call move_alloc(match, value)
     end subroutine
 
+    !> Computes the sum of the elements.
+    !!
+    !! The dynamic type of `res` selects the arithmetic and must match the element
+    !! type exactly. Supported types are the integer, real and complex kinds. The
+    !! sum is accumulated in the element type, so integer sums can overflow.
+    !!
+    !! On an empty sequence `res` is left unchanged, which allows the caller to
+    !! provide the value returned in that case (typically zero). Execution stops
+    !! with an error if an element does not have the type of `res`, or if that type
+    !! is not supported.
+    !!
+    !! @param[in] this
+    !! Sequence of numbers.
+    !! @param[inout] res
+    !! Result variable; on exit, the sum of the elements.
+    !!
+    !! @ingroup group_iterable
     subroutine iterable_sum(this, res)
         class(iterable), intent(in) :: this
         class(*), intent(inout)     :: res
@@ -646,6 +1066,22 @@ contains
         end do
     end subroutine
 
+    !> Computes the product of the elements.
+    !!
+    !! The dynamic type of `res` selects the arithmetic and must match the element
+    !! type exactly. Supported types are the integer, real and complex kinds.
+    !!
+    !! On an empty sequence `res` is left unchanged, which allows the caller to
+    !! provide the value returned in that case (typically one). Execution stops
+    !! with an error if an element does not have the type of `res`, or if that type
+    !! is not supported.
+    !!
+    !! @param[in] this
+    !! Sequence of numbers.
+    !! @param[inout] res
+    !! Result variable; on exit, the product of the elements.
+    !!
+    !! @ingroup group_iterable
     subroutine iterable_product(this, res)
         class(iterable), intent(in) :: this
         class(*), intent(inout)     :: res
@@ -778,6 +1214,25 @@ contains
         end do
     end subroutine
 
+    !> Finds the smallest element.
+    !!
+    !! The dynamic type of `value` selects the comparison and must match the
+    !! element type exactly. Supported types are the integer and real kinds, and
+    !! character values, which are compared with the intrinsic `<`. Complex values
+    !! are not ordered and are not supported. For character values, the result is
+    !! stored in `value` with its declared length, so longer elements are truncated
+    !! and shorter ones are padded with blanks.
+    !!
+    !! On an empty sequence `value` is left unchanged. Execution stops with an error
+    !! if an element does not have the type of `value`, or if that type is not
+    !! supported.
+    !!
+    !! @param[in] this
+    !! Sequence to search.
+    !! @param[inout] value
+    !! Result variable; on exit, the smallest element.
+    !!
+    !! @ingroup group_iterable
     subroutine iterable_min(this, value)
         class(iterable), intent(in) :: this
         class(*), intent(inout)     :: value
@@ -885,6 +1340,25 @@ contains
         end do
     end subroutine
 
+    !> Finds the largest element.
+    !!
+    !! The dynamic type of `value` selects the comparison and must match the
+    !! element type exactly. Supported types are the integer and real kinds, and
+    !! character values, which are compared with the intrinsic `>`. Complex values
+    !! are not ordered and are not supported. For character values, the result is
+    !! stored in `value` with its declared length, so longer elements are truncated
+    !! and shorter ones are padded with blanks.
+    !!
+    !! On an empty sequence `value` is left unchanged. Execution stops with an error
+    !! if an element does not have the type of `value`, or if that type is not
+    !! supported.
+    !!
+    !! @param[in] this
+    !! Sequence to search.
+    !! @param[inout] value
+    !! Result variable; on exit, the largest element.
+    !!
+    !! @ingroup group_iterable
     subroutine iterable_max(this, value)
         class(iterable), intent(in) :: this
         class(*), intent(inout)     :: value
@@ -992,6 +1466,21 @@ contains
         end do
     end subroutine
 
+    !> Computes the arithmetic mean of the elements.
+    !!
+    !! Supported element types are the integer and real kinds; all elements must
+    !! have the same type as the first one. The sum is accumulated in `real64`,
+    !! so `real128` elements lose precision.
+    !!
+    !! Execution stops with an error if the sequence is empty, if the elements do
+    !! not all have the same type, or if that type is not supported.
+    !!
+    !! @param[in] this
+    !! Sequence of numbers.
+    !! @param[inout] value
+    !! On exit, the mean of the elements.
+    !!
+    !! @ingroup group_iterable
     subroutine iterable_average(this, value)
         class(iterable), intent(in) :: this
         real(r8), intent(inout)     :: value
@@ -1102,6 +1591,24 @@ contains
         end select
     end subroutine
 
+    !> Combines the elements from left to right with a reducer.
+    !!
+    !! The first element is used as the initial accumulated value. Each following
+    !! element is then combined with it as `acc = r%apply(acc, element)`. For a
+    !! sequence `[a, b, c]`, the result is `f(f(a, b), c)`; a single-element
+    !! sequence returns that element unchanged.
+    !!
+    !! Execution stops with an error if the sequence is empty or if the reducer is
+    !! not associated with a procedure.
+    !!
+    !! @param[in] this
+    !! Sequence to fold.
+    !! @param[in] r
+    !! Reducer combining the accumulated value with the next element.
+    !! @param[out] value
+    !! The final accumulated value.
+    !!
+    !! @ingroup group_iterable
     subroutine iterable_reduce_reducer(this, r, value)
         class(iterable), intent(in)         :: this
         type(reducer), intent(in)           :: r
@@ -1127,6 +1634,19 @@ contains
         end do
     end subroutine
 
+    !> Combines the elements from left to right with a reducer function.
+    !!
+    !! Same as the `reducer` form, with the function passed directly. Execution
+    !! stops with an error if the sequence is empty.
+    !!
+    !! @param[in] this
+    !! Sequence to fold.
+    !! @param[in] f
+    !! Function conforming to `function_reducer`.
+    !! @param[out] value
+    !! The final accumulated value.
+    !!
+    !! @ingroup group_iterable
     subroutine iterable_reduce_function_reducer(this, f, value)
         class(iterable), intent(in)         :: this
         procedure(function_reducer)         :: f

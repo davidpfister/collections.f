@@ -10,7 +10,8 @@
 !! A tuple contains between two and eight elements. The generic `tuple`
 !! constructor provides overloads for each supported tuple size. Constructor
 !! arguments may be scalar values or rank-one arrays; rank-one arrays are
-!! stored as `collections_array` values.
+!! stored as iterables created with `array` (see @ref group_array), which is
+!! what allows tuples to carry the sources of a zip query.
 !!
 !! Tuples extend `object`, so they provide string conversion, hashing, and
 !! equality through the common object and equatable abstractions.
@@ -24,7 +25,7 @@
 !! - String representation using element-wise `.tostring.` conversion.
 !! - Hashing based on the ordered sequence of element hashes.
 !!
-!! @section module_examples Examples
+!! @section tuple_examples Examples
 !!
 !! Constructing a tuple and retrieving an element:
 !!
@@ -83,7 +84,8 @@
 !! abstraction:
 !!
 !! @code{.f90}
-!! use collections_tuple, only : tuple, tostring, hash
+!! use collections_tuple, only : tuple
+!! use collections_object, only : tostring, hash
 !!
 !! type(tuple) :: t
 !!
@@ -118,7 +120,7 @@ module collections_tuple
     !! copy of the selected element, while `at` returns a pointer associated
     !! with the element stored inside the tuple.
     !!
-    !! @section tuple_examples Type examples
+    !! @section tuple_type_examples Type examples
     !!
     !! A tuple can contain heterogeneous scalar values:
     !!
@@ -140,12 +142,24 @@ module collections_tuple
     !!
     !! @section tuple_constructors Constructors
     !!
-    !! The generic `tuple` constructor provides overloads for two, three,
-    !! four, five, six, seven, and eight arguments.
+    !! @b Constructor
+    !! @code{.f90}
+    !! type(tuple) function tuple(a, b [, c, d, e, f, g, h])
+    !! @endcode
+    !!
+    !! The generic `tuple` constructor provides one overload for each size,
+    !! from two to eight arguments. Each argument becomes one element, in
+    !! argument order, and is copied into the tuple.
     !!
     !! Each argument may be a scalar or a rank-one array. Scalar arguments
     !! are stored with their original dynamic type. Rank-one array arguments
-    !! are converted to an `array` value before being stored.
+    !! are converted to an `array` iterable before being stored. Arguments of
+    !! higher rank are not supported.
+    !!
+    !! @code{.f90}
+    !! t = tuple(1, 2.0)                    ! two elements
+    !! t = tuple('id', 42, .true., [1, 2])  ! four elements, the last one iterable
+    !! @endcode
     !!
     !! @ingroup group_tuple
     type, extends(object) :: tuple
@@ -172,20 +186,18 @@ module collections_tuple
     !> Constructs a tuple containing between two and eight elements.
     !!
     !! The generic constructor selects an overload according to the number of
-    !! supplied arguments. Each argument may be a scalar or a rank-one array.
-    !! Rank-one array arguments are stored as `collections_array` values.
+    !! supplied arguments; there are no optional arguments. Each argument is
+    !! copied into the tuple. Scalars keep their dynamic type, and rank-one
+    !! arrays are stored as `array` iterables. Arguments of higher rank are not
+    !! supported.
     !!
-    !! @param[in] a First tuple element.
-    !! @param[in] b Second tuple element.
-    !! @param[in] c Optional third tuple element.
-    !! @param[in] d Optional fourth tuple element.
-    !! @param[in] e Optional fifth tuple element.
-    !! @param[in] f Optional sixth tuple element.
-    !! @param[in] g Optional seventh tuple element.
-    !! @param[in] h Optional eighth tuple element.
-    !! @return A tuple containing the supplied elements in argument order.
-    !!
-    !! The available overloads accept exactly two through eight arguments.
+    !! @b Supported forms
+    !! @code{.f90}
+    !! t = tuple(a, b)
+    !! t = tuple(a, b, c)
+    !! ...
+    !! t = tuple(a, b, c, d, e, f, g, h)
+    !! @endcode
     !!
     !! @ingroup group_tuple
     interface tuple
@@ -200,8 +212,8 @@ module collections_tuple
 
     !> Returns the number of elements in a tuple.
     !!
-    !! This generic interface exposes tuple size both as a type-bound
-    !! procedure and as a module-level function.
+    !! Module-level form of the `size` type-bound procedure, so that both
+    !! `t%size()` and `size(t)` can be used.
     !!
     !! @param[in] this Tuple whose size is queried.
     !! @return The number of elements stored in the tuple.
@@ -455,7 +467,9 @@ contains
     !! `1` through `size(this)`.
     !! @return An allocated polymorphic copy of the selected element.
     !!
-    !! An invalid index causes an error stop.
+    !! An index outside the range `1` to `8` stops execution with an error.
+    !! An index within that range but greater than `size(this)` is not
+    !! checked and must not be used.
     !!
     !! @ingroup group_tuple
     function tuple_get(this, index) result(value)
@@ -483,13 +497,17 @@ contains
     !! the tuple. Changes made through the pointer therefore affect the
     !! tuple element itself.
     !!
+    !! The tuple must have the `target` attribute (or be accessed through a
+    !! pointer) for the returned pointer to remain valid after the call.
+    !!
     !! @param[in] this Tuple whose element is accessed.
     !! @param[in] index One-based element position in the range
     !! `1` through `size(this)`.
     !! @return A polymorphic pointer associated with the selected element.
+    !! For an index greater than `size(this)` (and at most `8`), the pointer
+    !! is disassociated.
     !!
-    !! An invalid index causes an error stop. The pointer is initially
-    !! disassociated before the selected element is associated with it.
+    !! An index outside the range `1` to `8` stops execution with an error.
     !!
     !! @ingroup group_tuple
     function tuple_at(this, index) result(value)
@@ -630,7 +648,8 @@ contains
 
         select type (rhs)
         type is (tuple)
-            res = .true.
+            res = lhs%count == rhs%count
+            if (.not. res) return
             do i = 1, lhs%count
                 select case (i)
                 case (1); res = lhs%item1 .equals. rhs%item1

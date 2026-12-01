@@ -1,4 +1,4 @@
-# Set
+# Set {#page_set}
 
 The set is a hash-based collection of unique elements. It stores each element at most once and provides constant-time expected membership, insertion, and removal operations.
 
@@ -27,6 +27,8 @@ A set can be generated for the following element types:
 * `object`
 * `equatable`
 * `any`
+
+The `real128` and `complex128` variants are generated only when the library is compiled with the `_R16` preprocessor macro defined.
 
 The generated module is named `collections_set_<T>` and the concrete set type is named `set_<T>`.
 
@@ -197,7 +199,10 @@ class(iterator), allocatable :: it
 it = values%get_iterator()
 
 do while (it%move_next())
-    print *, it%current
+    select type (value => it%current)
+    type is (integer(int32))
+        print *, value
+    end select
 end do
 ...
 ```

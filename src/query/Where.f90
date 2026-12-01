@@ -1,6 +1,61 @@
 !> @file
 !! @defgroup group_query_where Where
 !! @ingroup group_query
+!! Filters a sequence with a predicate.
+!!
+!! `.where.` produces the elements of its source for which a `predicate` returns
+!! `.true.`, in their original order. Elements that do not satisfy the predicate
+!! are skipped.
+!!
+!! The predicate is evaluated lazily, once per source element, while the
+!! resulting iterator advances; building the query does not evaluate it. Each
+!! traversal evaluates the predicate again, so a predicate should not rely on
+!! side effects. If the predicate wrapper is not associated with a procedure,
+!! the query produces no elements.
+!!
+!! Produced elements are not copied: `current` references the element held by
+!! the source.
+!!
+!! @section where_examples Examples
+!!
+!! Keeping the even values of an array:
+!!
+!! @code{.f90}
+!! query = ([1, 2, 3, 4, 5, 6]) .where. predicate(is_even)
+!! ! 2, 4, 6
+!! @endcode
+!!
+!! Filtering a collection and counting the matches:
+!!
+!! @code{.f90}
+!! type(list_int32) :: values
+!!
+!! values = list_int32([7, 12, 3, 40])
+!! query = values .where. predicate(is_large)
+!! n = query%count()
+!! @endcode
+!!
+!! Combining several filters with other operations:
+!!
+!! @code{.f90}
+!! query = (borrow(measurements)) &
+!!       .where.  (predicate(is_valid)) &
+!!       .where.  (predicate(is_outlier)) &
+!!       .select. (selector(to_report))
+!! @endcode
+!!
+!! with a predicate such as:
+!!
+!! @code{.f90}
+!! logical function is_even(value)
+!!     class(*), intent(in) :: value
+!!     is_even = .false.
+!!     select type (value)
+!!     type is (integer)
+!!         is_even = mod(value, 2) == 0
+!!     end select
+!! end function
+!! @endcode
 module collections_query_where
     use collections_iterable, only : iterable
     use collections_iterator, only : iterator
@@ -31,12 +86,32 @@ module collections_query_where
         final :: where_iterator_finalize
     end type
 
+    !> Filters a sequence, keeping the elements that satisfy a predicate.
+    !!
+    !! Overloads accept:
+    !! - an iterable, which the query copies;
+    !! - an iterable wrapped by `borrow`, which the query references;
+    !! - a native array, which the query copies.
+    !!
+    !! @b Supported forms
+    !! @code{.f90}
+    !! query = source .where. predicate(f)
+    !! query = borrow(source) .where. predicate(f)
+    !! query = ([1, 2, 3]) .where. predicate(f)
+    !! @endcode
+    !!
+    !! @ingroup group_query_where
     interface operator(.where.)
         module procedure :: where_iterable
         module procedure :: where_array
         module procedure :: where_borrowed_iterable
     end interface
 
+    !> Generic function form of `.where.`.
+    !!
+    !! Accepts the same arguments as the operator and returns the same query.
+    !!
+    !! @ingroup group_query_where
     interface where
         module procedure :: where_iterable
         module procedure :: where_array
@@ -45,6 +120,19 @@ module collections_query_where
 
 contains
 
+    !> Applies `.where.` to an iterable that the query owns.
+    !!
+    !! The source is copied into the query, which therefore remains valid after
+    !! the original goes out of scope. Later changes to the original are not visible
+    !! through the query.
+    !!
+    !! @param[in] source
+    !! Source sequence.
+    !! @param[in] p
+    !! Predicate selecting the elements to keep.
+    !! @return A lazily evaluated query over a copy of `source`.
+    !!
+    !! @ingroup group_query_where
     function where_iterable(source, p) result(res)
         class(iterable), intent(in) :: source
         type(predicate), intent(in) :: p
@@ -54,6 +142,19 @@ contains
         res%p = p
     end function
 
+    !> Applies `.where.` to a borrowed iterable.
+    !!
+    !! The query references the iterable wrapped by `borrow` instead of copying
+    !! it. The original must outlive the query, and changes made to it are visible
+    !! the next time the query is traversed.
+    !!
+    !! @param[in] source
+    !! Iterable wrapped by `borrow`.
+    !! @param[in] p
+    !! Predicate selecting the elements to keep.
+    !! @return A lazily evaluated query referencing the borrowed iterable.
+    !!
+    !! @ingroup group_query_where
     function where_borrowed_iterable(source, p) result(res)
         class(borrowed_iterable), intent(in)    :: source
         type(predicate), intent(in)             :: p
@@ -63,6 +164,17 @@ contains
         res%p = p
     end function
 
+    !> Applies `.where.` to a native array.
+    !!
+    !! The array is copied into an `array` iterable owned by the query.
+    !!
+    !! @param[in] values
+    !! Array providing the source elements, in array order.
+    !! @param[in] p
+    !! Predicate selecting the elements to keep.
+    !! @return A lazily evaluated query over a copy of `values`.
+    !!
+    !! @ingroup group_query_where
     function where_array(values, p) result(res)
         class(*), intent(in)            :: values(:)
         type(predicate), intent(in)     :: p

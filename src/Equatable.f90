@@ -15,15 +15,19 @@
 !! - complex values of the supported kinds;
 !! - other values through their storage representation.
 !!
-!! Values of different dynamic types are never considered equal. For values
-!! derived from `equatable`, comparison is delegated to the type's deferred
-!! `equals` procedure, allowing each type to define its own equality semantics.
+!! Values of different dynamic types are never considered equal, so `1` and
+!! `1.0`, or `1_int32` and `1_int64`, are different values. For values derived
+!! from `equatable`, comparison is delegated to the type's deferred `equals`
+!! procedure, allowing each type to define its own equality semantics.
+!! Intrinsic values follow the intrinsic Fortran comparison: character values
+!! are compared after blank-padding the shorter one, so trailing blanks are not
+!! significant, and a real NaN is not equal to itself.
 !!
 !! The `.equals.` operator is also available for intrinsic values. The module
 !! additionally provides the standard `==` and `/=` operators for objects
 !! implementing `equatable`.
 !!
-!! @section module_examples Examples
+!! @section equatable_examples Examples
 !!
 !! Intrinsic values can be compared using `.equals.`:
 !!
@@ -96,7 +100,7 @@ module collections_equatable
     !! by collections that need to compare polymorphic values, such as sets
     !! and distinct-value queries.
     !!
-    !! @section equatable_examples Examples
+    !! @section equatable_type_examples Examples
     !!
     !! A derived type implements the equality contract by overriding
     !! `equals`:
@@ -136,10 +140,17 @@ module collections_equatable
         generic :: operator(/=) => equatable_neq_equatable
     end type
 
-    !> This interface defines the equality contract required by the
-    !! `equatable` base type. Implementations receive two polymorphic
-    !! instances of the same `equatable` hierarchy and determine whether
-    !! they represent the same value.
+    !> Determines whether two equatable values are equal.
+    !!
+    !! Every type extending `equatable` implements this deferred procedure. It
+    !! is the single place where a type defines its notion of equality; the
+    !! `==`, `/=` and `.equals.` operators, as well as collections such as
+    !! sets, maps and `.distinct.` queries, all rely on it.
+    !!
+    !! The right-hand operand is declared as `class(equatable)`, so an
+    !! implementation typically uses `select type` and returns `.false.` when
+    !! `rhs` is not of a compatible type. Implementations should define an
+    !! equivalence relation (reflexive, symmetric and transitive).
     !!
     !! @param[in] lhs
     !! Left-hand value.
@@ -159,12 +170,22 @@ module collections_equatable
         end function
     end interface
 
-    !> Equality operator for polymorphic and intrinsic values.
+    !> Compares two values of any type for equality.
     !!
-    !! Compares two values using their dynamic types and, when applicable,
-    !! the equality semantics supplied by an `equatable` implementation.
+    !! The operator accepts intrinsic values, `equatable` values, and values of
+    !! any other type. It first requires both operands to have the same dynamic
+    !! type, then applies the `equals` procedure of `equatable` values, the
+    !! intrinsic comparison for intrinsic values, or a byte-wise comparison of
+    !! the storage representation for other types.
     !!
-    !! Values with different dynamic types are not equal.
+    !! It is the comparison used by the library wherever elements of unknown
+    !! type must be compared, for example by `iterable%includes` and
+    !! `.distinct.`.
+    !!
+    !! @b Supported forms
+    !! @code{.f90}
+    !! if (a .equals. b) ...
+    !! @endcode
     !!
     !! @ingroup group_equatable
     interface operator(.equals.)
@@ -175,20 +196,11 @@ contains
 
     !> Compares two equatable values for inequality.
     !!
-    !! The inequality relation is defined as the logical negation of
-    !! `equals`. It therefore remains consistent with the equality semantics
+    !! Implements the `/=` operator of `equatable` as the logical negation of
+    !! `equals`, so that it stays consistent with the equality semantics
     !! supplied by the derived type.
     !!
-    !! @param[in] lhs
-    !! Left-hand value.
-    !!
-    !! @param[in] rhs
-    !! Right-hand value.
-    !!
-    !! @return `.true.` when the values are not equal; `.false.` when they
-    !! are equal.
-    !!
-    !! @ingroup group_equatable
+    !! @private
     logical function equatable_neq_equatable(lhs, rhs) result(nequal)
         class(equatable), intent(in) :: lhs
         class(equatable), intent(in) :: rhs
@@ -206,7 +218,8 @@ contains
     !!
     !! Values of other types are compared through their storage
     !! representation. This provides equality support for values that do not
-    !! implement `equatable`.
+    !! implement `equatable`, but it is only meaningful for types without
+    !! padding, allocatable or pointer components.
     !!
     !! @param[in] this
     !! First value to compare.

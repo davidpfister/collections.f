@@ -1,4 +1,4 @@
-# Queue
+# Queue {#page_queue}
 
 The queue is a first-in, first-out (FIFO) collection. Elements are added at the back with `enqueue` and removed from the front with `dequeue`. The `peek` operation inspects the front element without removing it.
 
@@ -25,6 +25,8 @@ A queue is generated for one of the following element types:
 * `object`
 * `equatable`
 * `any`
+
+The `real128` and `complex128` variants are generated only when the library is compiled with the `_R16` preprocessor macro defined.
 
 The generated module is named `collections_queue_<T>` and the queue type is named `queue_<T>`.
 
@@ -176,7 +178,10 @@ class(iterator), allocatable :: it
 it = q%get_iterator()
 
 do while (it%move_next())
-    print *, it%current
+    select type (value => it%current)
+    type is (integer(int32))
+        print *, value
+    end select
 end do
 ...
 ```

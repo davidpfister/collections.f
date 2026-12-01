@@ -1,6 +1,48 @@
 !> @file
 !! @defgroup group_query_distinct Distinct
 !! @ingroup group_query
+!! Removes duplicate elements from a sequence.
+!!
+!! `.distinct.` produces each distinct element of its source once, keeping the
+!! first occurrence and preserving the source order.
+!!
+!! Two elements are considered equal according to `.equals.` (see
+!! @ref group_equatable): they must have the same dynamic type, and equal values
+!! for intrinsic types or `equals` returning `.true.` for `equatable` types.
+!! Values of different types are always distinct, for example `1` and `1.0`.
+!!
+!! Each iterator remembers the elements it has already produced. Membership is
+!! determined by comparing each new element with every remembered one, so a
+!! traversal takes quadratic time in the number of distinct elements. The
+!! remembered elements are references to the source elements, not copies, and
+!! are forgotten when the iterator is reset.
+!!
+!! `.distinct.` is a unary operator and binds tighter than binary operators:
+!! `.distinct. a .take. 3` is evaluated as `(.distinct. a) .take. 3`.
+!!
+!! @section distinct_examples Examples
+!!
+!! Removing duplicates from an array:
+!!
+!! @code{.f90}
+!! query = .distinct. [1, 2, 1, 3, 2]
+!! ! 1, 2, 3
+!! @endcode
+!!
+!! Counting distinct values of a collection without copying it:
+!!
+!! @code{.f90}
+!! type(list_string), target :: tags
+!!
+!! query = .distinct. borrow(tags)
+!! n = query%count()
+!! @endcode
+!!
+!! Deduplicating projected values:
+!!
+!! @code{.f90}
+!! query = .distinct. ((orders) .select. (selector(get_customer)))
+!! @endcode
 module collections_query_distinct
     use collections_iterable, only : iterable
     use collections_iterator, only : iterator
@@ -37,12 +79,32 @@ module collections_query_distinct
         final :: distinct_iterator_finalize
     end type
 
+    !> Removes duplicate elements from a sequence.
+    !!
+    !! Overloads accept:
+    !! - an iterable, which the query copies;
+    !! - an iterable wrapped by `borrow`, which the query references;
+    !! - a native array, which the query copies.
+    !!
+    !! @b Supported forms
+    !! @code{.f90}
+    !! query = .distinct. source
+    !! query = .distinct. borrow(source)
+    !! query = .distinct. [1, 2, 1]
+    !! @endcode
+    !!
+    !! @ingroup group_query_distinct
     interface operator(.distinct.)
         module procedure :: distinct_iterable
         module procedure :: distinct_array
         module procedure :: distinct_borrowed_iterable
     end interface
 
+    !> Generic function form of `.distinct.`.
+    !!
+    !! Accepts the same argument as the operator and returns the same query.
+    !!
+    !! @ingroup group_query_distinct
     interface distinct
         module procedure :: distinct_iterable
         module procedure :: distinct_array
@@ -51,6 +113,17 @@ module collections_query_distinct
 
 contains
 
+    !> Removes duplicates from an iterable that the query owns.
+    !!
+    !! The source is copied into the query, which therefore remains valid after
+    !! the original goes out of scope. Later changes to the original are not visible
+    !! through the query.
+    !!
+    !! @param[in] source
+    !! Source sequence.
+    !! @return A lazily evaluated query over a copy of `source`.
+    !!
+    !! @ingroup group_query_distinct
     function distinct_iterable(source) result(res)
         class(iterable), intent(in) :: source
         type(distinct_query) :: res
@@ -58,6 +131,17 @@ contains
         call res%handle%own(source)
     end function
 
+    !> Removes duplicates from a borrowed iterable.
+    !!
+    !! The query references the iterable wrapped by `borrow` instead of copying
+    !! it. The original must outlive the query, and changes made to it are visible
+    !! the next time the query is traversed.
+    !!
+    !! @param[in] source
+    !! Iterable wrapped by `borrow`.
+    !! @return A lazily evaluated query referencing the borrowed iterable.
+    !!
+    !! @ingroup group_query_distinct
     function distinct_borrowed_iterable(source) result(res)
         class(borrowed_iterable), intent(in) :: source
         type(distinct_query) :: res
@@ -65,6 +149,15 @@ contains
         call res%handle%borrow(source%get())
     end function
 
+    !> Removes duplicates from a native array.
+    !!
+    !! The array is copied into an `array` iterable owned by the query.
+    !!
+    !! @param[in] values
+    !! Array providing the source elements, in array order.
+    !! @return A lazily evaluated query over a copy of `values`.
+    !!
+    !! @ingroup group_query_distinct
     function distinct_array(values) result(res)
         class(*), intent(in) :: values(:)
         type(distinct_query) :: res
@@ -112,6 +205,13 @@ contains
         end do
     end function
 
+    !> @private
+    !! Determines whether an equal element has already been produced.
+    !!
+    !! The iterator keeps the produced elements in a singly linked list of
+    !! references (`seen_node`). The list is searched linearly with `.equals.`;
+    !! this keeps the implementation independent of hashing support for the
+    !! element types, at the cost of quadratic overall complexity.
     logical function seen_value(this, value)
         class(distinct_iterator), intent(in)    :: this
         class(*), pointer, intent(in)           :: value

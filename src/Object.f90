@@ -15,7 +15,7 @@
 !! The module also provides `to_bytes` for obtaining the storage representation of
 !! an arbitrary value as an array of one-byte integers.
 !!
-!! @section module_examples Examples
+!! @section object_examples Examples
 !!
 !! A value can be converted to a string through either the `.tostring.` operator
 !! or the `tostring` generic:
@@ -77,18 +77,39 @@ module collections_object
     public :: equatable
     public :: to_bytes, fnv1a
 
-    !> @brief Abstract base type for objects with textual and hash representations.
+    !> Abstract base type for objects with textual and hash representations.
     !!
     !! The `object` type defines the common protocol used by library objects.
-    !! A concrete object must provide a textual representation through
-    !! @ref object::to_string and a hash value through @ref object::get_hash.
+    !! A concrete object provides a textual representation through the
+    !! deferred `to_string` procedure and a hash value through the deferred
+    !! `get_hash` procedure.
     !!
-    !! The type also provides formatted I/O through the Fortran `DT`-style
-    !! formatted output mechanism. Formatted output delegates to
-    !! @ref object::to_string.
+    !! The type binds a defined `write(formatted)` procedure, so objects can be
+    !! written directly with list-directed output (`print *`) or a `DT` edit
+    !! descriptor. The written text is the result of `to_string`.
     !!
-    !! The type extends @ref equatable, so concrete objects also participate in
-    !! the library's equality abstraction.
+    !! The type extends @ref equatable, so a concrete object also implements
+    !! `equals` and can be compared with `==`, `/=` and `.equals.`. Hash-based
+    !! collections rely on `get_hash` being consistent with `equals`: equal
+    !! objects must return equal hash values.
+    !!
+    !! @section object_type_examples Examples
+    !!
+    !! @code{.f90}
+    !! type, extends(object) :: point
+    !!     integer :: x = 0, y = 0
+    !! contains
+    !!     procedure :: equals => point_equals
+    !!     procedure :: to_string => point_to_string
+    !!     procedure :: get_hash => point_hash
+    !! end type
+    !! ...
+    !! type(point) :: p
+    !!
+    !! p = point(1, 2)
+    !! print *, p              ! uses point_to_string
+    !! print *, .hash. p       ! uses point_hash
+    !! @endcode
     !!
     !! @ingroup group_object
     type, abstract, extends(equatable), public :: object
@@ -134,42 +155,53 @@ module collections_object
         end function
     end interface
 
-    !> @brief Converts a value to its textual representation.
+    !> Converts a value to its textual representation.
     !!
     !! The operator applies the same conversion rules as @ref tostring.
     !! Intrinsic values are formatted according to their intrinsic type.
     !! Values extending @ref object delegate to their `to_string` procedure.
     !! Values of unsupported types are represented by `?`.
     !!
+    !! @b Supported forms
+    !! @code{.f90}
+    !! text = .tostring. value
+    !! @endcode
+    !!
     !! @ingroup group_object
     interface operator(.tostring.)
         module procedure :: object_to_string
     end interface
 
-    !> @brief Computes the hash value of a value.
+    !> Computes the hash value of a value.
     !!
     !! The operator applies the same hashing rules as @ref hash. Objects that
     !! extend @ref object delegate hashing to their `get_hash` procedure.
     !! Other values are converted to bytes and hashed with @ref fnv1a.
+    !!
+    !! @b Supported forms
+    !! @code{.f90}
+    !! h = .hash. value
+    !! @endcode
     !!
     !! @ingroup group_object
     interface operator(.hash.)
         module procedure :: object_get_hash
     end interface
 
-    !> @brief Generic function for obtaining a textual representation.
+    !> Converts a value to its textual representation.
     !!
-    !! This generic provides the named-function form of the `.tostring.`
-    !! operation.
+    !! Named-function form of the `.tostring.` operator. It accepts a value of
+    !! any type and applies the same conversion rules.
     !!
     !! @ingroup group_object
     interface tostring
         module procedure :: object_to_string
     end interface
 
-    !> @brief Generic function for obtaining a hash value.
+    !> Computes the hash value of a value.
     !!
-    !! This generic provides the named-function form of the `.hash.` operation.
+    !! Named-function form of the `.hash.` operator. It accepts a value of any
+    !! type and applies the same hashing rules.
     !!
     !! @ingroup group_object
     interface hash
@@ -178,7 +210,7 @@ module collections_object
 
 contains
 
-    !> @brief Computes an FNV-1a hash from a byte sequence.
+    !> Computes an FNV-1a hash from a byte sequence.
     !!
     !! The procedure initializes the hash with the FNV-1a offset basis and
     !! processes each byte by XORing it into the hash followed by multiplication
@@ -211,14 +243,17 @@ contains
         end do
     end function
 
-    !> @brief Copies the storage representation of a value into bytes.
+    !> Copies the storage representation of a value into bytes.
     !!
     !! The procedure allocates an integer-byte array whose size corresponds to
     !! the storage size of `value` and transfers the value's storage
     !! representation into that array.
     !!
     !! This operation exposes the value's raw storage representation; it does
-    !! not define a portable serialization format.
+    !! not define a portable serialization format. For derived types, the bytes
+    !! include padding and the descriptors of allocatable or pointer components
+    !! rather than the data they reference, so equal values do not necessarily
+    !! produce equal bytes.
     !!
     !! @param[in] value Value whose storage representation is requested.
     !! @param[out] bytes Allocated byte array containing the transferred storage
@@ -236,11 +271,11 @@ contains
         bytes = transfer(value, bytes)
     end subroutine
 
-    !> @brief Writes an object using its textual representation.
+    !> Writes an object using its textual representation.
     !!
     !! This is the implementation behind the `write(formatted)` binding of
-    !! @ref object. It obtains the string returned by @ref object::to_string
-    !! and writes it to the supplied unit.
+    !! @ref object. It obtains the string returned by `to_string` and writes it
+    !! to the supplied unit.
     !!
     !! @param[in] this Object to write.
     !! @param[in] unit Fortran I/O unit receiving the representation.
@@ -268,15 +303,21 @@ contains
         write(unit, '(A)', iostat=iostat, iomsg=iomsg) str
     end subroutine
 
-    !> @brief Converts an arbitrary value to a string.
+    !> Converts an arbitrary value to a string.
     !!
-    !! Intrinsic numeric and logical values are formatted using the formats
-    !! defined by the implementation. Character values are returned directly.
-    !! Values extending @ref object delegate to their `to_string` procedure.
-    !! Values that do not match one of the supported intrinsic cases or
-    !! `object` are represented by `?`.
+    !! Supported values:
+    !! - integers of all kinds, written without leading blanks (`42`);
+    !! - reals, written in exponential notation with the full precision of
+    !!   their kind (`0.150000E+01`);
+    !! - complex values, written as their real and imaginary parts in the same
+    !!   notation, enclosed in parentheses (`(0.100000E+01, 0.200000E+01)`);
+    !! - logical values, written as `T` or `F`;
+    !! - character values, returned as they are;
+    !! - values extending @ref object, converted with their `to_string`
+    !!   procedure.
     !!
-    !! The returned string is trimmed and left-adjusted.
+    !! Values of any other type are represented by `?`. In all cases, leading
+    !! and trailing blanks are removed from the result.
     !!
     !! @param[in] value Value to convert.
     !! @return Allocatable character string containing the textual
@@ -286,6 +327,8 @@ contains
     function object_to_string(value) result(res)
         class(*), intent(in) :: value
         character(:), allocatable :: res
+        !private
+        character(64) :: re, im
 
         allocate(character(100)::res)
         select type (value)
@@ -298,10 +341,19 @@ contains
 #ifdef _R16
         type is (real(r16));    write(res, '(E42.33E4)') value
 #endif
-        type is (complex(r4));  write(res, '(E13.6E2)') value
-        type is (complex(r8));  write(res, '(E23.15E3)') value
+        type is (complex(r4))
+            write(re, '(E13.6E2)') value%re
+            write(im, '(E13.6E2)') value%im
+            res = '(' // trim(adjustl(re)) // ', ' // trim(adjustl(im)) // ')'
+        type is (complex(r8))
+            write(re, '(E23.15E3)') value%re
+            write(im, '(E23.15E3)') value%im
+            res = '(' // trim(adjustl(re)) // ', ' // trim(adjustl(im)) // ')'
 #ifdef _R16
-        type is (complex(r16)); write(res, '(E42.33E4)') value
+        type is (complex(r16))
+            write(re, '(E42.33E4)') value%re
+            write(im, '(E42.33E4)') value%im
+            res = '(' // trim(adjustl(re)) // ', ' // trim(adjustl(im)) // ')'
 #endif
         type is (logical);      write(res, '(L1)') value
         type is (character(*)); res = value
@@ -311,11 +363,11 @@ contains
         res = trim(adjustl(res))
     end function
 
-    !> @brief Returns the hash value associated with a value.
+    !> Returns the hash value associated with a value.
     !!
-    !! Values extending @ref object use their type-bound @ref object::get_hash
-    !! procedure. Other values are converted to their storage representation
-    !! with @ref to_bytes and that representation is hashed with @ref fnv1a.
+    !! Values extending @ref object use their type-bound `get_hash` procedure.
+    !! Other values are converted to their storage representation with
+    !! @ref to_bytes and that representation is hashed with @ref fnv1a.
     !!
     !! @param[in] value Value to hash.
     !! @return 64-bit hash value.

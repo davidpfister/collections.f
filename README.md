@@ -87,7 +87,7 @@ Terminal operations are available directly on `iterable` and include:
 
 - `count`
 - `is_empty`
-- `contains`
+- `includes`
 - `any`
 - `all`
 - `none`
@@ -136,7 +136,7 @@ query = source &
 
 Concrete collections are generated for the supported Fortran intrinsic and library types. The collection API remains strongly typed while the common iterable/query infrastructure provides polymorphic traversal.
 
-The same templates can also generate collections for your own derived types (see [Custom types](#custom-types)).
+The same templates can also generate collections for your own derived types (see the "Custom types" section below).
 
 ### Explicit ownership
 
