@@ -473,6 +473,6 @@ contains
     subroutine selector_finalize(this)
         type(selector), intent(inout) :: this
 
-        nullify(this%apply)
+        this%apply => null()
     end subroutine
 end module
