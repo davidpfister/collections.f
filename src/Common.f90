@@ -471,9 +471,9 @@ contains
     !!
     !! @private
     subroutine selector_finalize(this)
-        use, intrinsic :: iso_c_binding
         type(selector), intent(inout) :: this
-
-        if (c_associated(c_funloc(this%apply))) nullify(this%apply)
+#ifndef __GFORTRAN__
+        nullify(this%apply)
+#endif
     end subroutine
 end module
