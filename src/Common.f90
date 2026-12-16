@@ -445,7 +445,9 @@ contains
         procedure(function_selector) :: proc
         type(selector) :: res
 
-        res%apply => proc
+#ifndef __GFORTRAN__
+        nullify(this%apply)
+#endif
     end function
 
     !> Reports whether a selector callback is associated.
