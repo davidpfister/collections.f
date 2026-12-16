@@ -404,3 +404,6 @@ tests/**/*.out
 tests/**/*.txt
 tests/cli/main.out.exe
 test_object_type.mod
+
+# Documentation site, built by .github/workflows/docs.yml (or fpm @doc)
+/docs/

@@ -473,6 +473,6 @@ contains
     subroutine selector_finalize(this)
         type(selector), intent(inout) :: this
 
-        this%apply => null()
+        if (c_associated(c_funloc(this%apply))) nullify(this%apply)
     end subroutine
 end module

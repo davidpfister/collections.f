@@ -1,8 +1,0 @@
-var searchData=
-[
-  ['reduce_0',['reduce',['../structcollections__iterable_1_1iterable.html#aed3fb0fa00222d2099cf71f801501e51',1,'collections_iterable::iterable::reduce(this, r, value)'],['../structcollections__iterable_1_1iterable.html#a14dd0ad4743cd6b9bd8d2d3d5c383e22',1,'collections_iterable::iterable::reduce(this, f, value)']]],
-  ['reducer_5ffinalize_1',['reducer_finalize',['../structcollections__common_1_1reducer.html#aa4ecc5a6cbe35ba07ee1d9c016eb368c',1,'collections_common::reducer']]],
-  ['reverse_5farray_2',['reverse_array',['../interfacecollections__query__reverse_1_1operator_07_8reverse_8_08.html#a94cc78abdc0e8221455d2083b284d991',1,'collections_query_reverse::operator(.reverse.)::reverse_array()'],['../interfacecollections__query__reverse_1_1reverse.html#a94cc78abdc0e8221455d2083b284d991',1,'collections_query_reverse::reverse::reverse_array()']]],
-  ['reverse_5fborrowed_5fiterable_3',['reverse_borrowed_iterable',['../interfacecollections__query__reverse_1_1operator_07_8reverse_8_08.html#a6191c89f5e9f3861c8d5dbcad1e55049',1,'collections_query_reverse::operator(.reverse.)::reverse_borrowed_iterable()'],['../interfacecollections__query__reverse_1_1reverse.html#a6191c89f5e9f3861c8d5dbcad1e55049',1,'collections_query_reverse::reverse::reverse_borrowed_iterable()']]],
-  ['reverse_5fiterable_4',['reverse_iterable',['../interfacecollections__query__reverse_1_1operator_07_8reverse_8_08.html#abaf716dceb0f78b26b9ba0deac926d5f',1,'collections_query_reverse::operator(.reverse.)::reverse_iterable()'],['../interfacecollections__query__reverse_1_1reverse.html#abaf716dceb0f78b26b9ba0deac926d5f',1,'collections_query_reverse::reverse::reverse_iterable()']]]
-];
