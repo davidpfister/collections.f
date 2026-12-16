@@ -403,7 +403,9 @@ contains
     subroutine predicate_finalize(this)
         type(predicate), intent(inout) :: this
 
+#ifndef __GFORTRAN__
         nullify(this%apply)
+#endif
     end subroutine
 
     function reducer_new(p) result(res)
@@ -438,7 +440,9 @@ contains
     subroutine reducer_finalize(this)
         type(reducer), intent(inout) :: this
 
+#ifndef __GFORTRAN__
         nullify(this%apply)
+#endif
     end subroutine
 
     function selector_new(proc) result(res)
