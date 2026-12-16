@@ -12,6 +12,7 @@ option build
 
 @generate
 system powershell -ExecutionPolicy Bypass -File ./tools/Update-Collections.ps1
+option run --list
 
 @build
 option build
