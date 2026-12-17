@@ -35,7 +35,7 @@
 !! type(tuple) :: t
 !! class(*), allocatable :: value
 !!
-!! t = tuple(42, "answer", 3.14)
+!! t = tuple(42, 'answer', 3.14)
 !! value = t%get(2)
 !! ...
 !! @endcode
@@ -64,7 +64,7 @@
 !! integer :: values(3) = [10, 20, 30]
 !! type(tuple) :: t
 !!
-!! t = tuple("numbers", values)
+!! t = tuple('numbers', values)
 !! ...
 !! @endcode
 !!
@@ -75,11 +75,11 @@
 !!
 !! type(tuple) :: left, right
 !!
-!! left  = tuple(1, "two", 3)
-!! right = tuple(1, "two", 3)
+!! left  = tuple(1, 'two', 3)
+!! right = tuple(1, 'two', 3)
 !!
 !! if (left .equals. right) then
-!!     print *, "tuples are equal"
+!!     print *, 'tuples are equal'
 !! end if
 !! ...
 !! @endcode
@@ -93,7 +93,7 @@
 !!
 !! type(tuple) :: t
 !!
-!! t = tuple(1, "two", 3.0)
+!! t = tuple(1, 'two', 3.0)
 !! print *, tostring(t)
 !! print *, hash(t)
 !! ...
@@ -132,7 +132,7 @@ module collections_tuple
     !! @code{.f90}
     !! type(tuple) :: t
     !!
-    !! t = tuple(42, "hello", 3.14)
+    !! t = tuple(42, 'hello', 3.14)
     !! ...
     !! @endcode
     !!
@@ -143,7 +143,7 @@ module collections_tuple
     !! integer :: values(3) = [1, 2, 3]
     !! type(tuple) :: t
     !!
-    !! t = tuple("values", values)
+    !! t = tuple('values', values)
     !! ...
     !! @endcode
     !!
