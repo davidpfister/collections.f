@@ -590,7 +590,10 @@ contains
 		end if
 
 #if  LIST_IS_OBJECT(T) == 1 || LIST_IS_EQUATABLE(T) == 1 || LIST_IS_ANY(T) == 1 || LIST_IS_STRING(T) == 1
-		allocate(value, source=this%items(index)%value)
+		! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(index)%value)
+			allocate(value, source=item)
+		end associate
 #else
 		value = this%items(index)
 #endif

@@ -4712,7 +4712,10 @@ contains
 			error stop "LIST_TYPE_NAME(T)" // ": index out of bounds"
 		end if
 
-		allocate(value, source=this%items(index)%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(index)%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -5135,7 +5138,10 @@ contains
 			error stop "LIST_TYPE_NAME(T)" // ": index out of bounds"
 		end if
 
-		allocate(value, source=this%items(index)%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(index)%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -5558,7 +5564,10 @@ contains
 			error stop "LIST_TYPE_NAME(T)" // ": index out of bounds"
 		end if
 
-		allocate(value, source=this%items(index)%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(index)%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -5975,7 +5984,10 @@ contains
 			error stop "LIST_TYPE_NAME(T)" // ": index out of bounds"
 		end if
 
-		allocate(value, source=this%items(index)%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(index)%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 

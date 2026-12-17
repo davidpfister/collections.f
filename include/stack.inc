@@ -379,7 +379,10 @@ contains
 			error stop macro_stringify(STACK_TYPE_NAME(T)) // ": stack is empty"
 		end if
 #if STACK_IS_OBJECT(T) == 1 || STACK_IS_EQUATABLE(T) == 1 || STACK_IS_STRING(T) == 1
-		allocate(value, source=this%items(this%used)%value)
+		! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(this%used)%value)
+			allocate(value, source=item)
+		end associate
 #elif STACK_IS_ANY(T) == 1
 		if (allocated(this%items(this%used)%value)) then
 			select type (v => this%items(this%used)%value)

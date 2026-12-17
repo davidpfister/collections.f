@@ -3219,7 +3219,10 @@ contains
 			error stop "STACK_TYPE_NAME(T)" // ": stack is empty"
 		end if
 
-		allocate(value, source=this%items(this%used)%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(this%used)%value)
+			allocate(value, source=item)
+		end associate
 
 		this%used = this%used - 1
 	end function
@@ -3510,7 +3513,10 @@ contains
 			error stop "STACK_TYPE_NAME(T)" // ": stack is empty"
 		end if
 
-		allocate(value, source=this%items(this%used)%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(this%used)%value)
+			allocate(value, source=item)
+		end associate
 
 		this%used = this%used - 1
 	end function
@@ -3801,7 +3807,10 @@ contains
 			error stop "STACK_TYPE_NAME(T)" // ": stack is empty"
 		end if
 
-		allocate(value, source=this%items(this%used)%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(this%used)%value)
+			allocate(value, source=item)
+		end associate
 
 		this%used = this%used - 1
 	end function

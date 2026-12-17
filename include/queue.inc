@@ -427,7 +427,10 @@ contains
 			error stop macro_stringify(QUEUE_TYPE_NAME(T)) // ": queue is empty"
 		end if
 #if QUEUE_IS_OBJECT(T) == 1 || QUEUE_IS_EQUATABLE(T) == 1 || QUEUE_IS_ANY(T) == 1 || QUEUE_IS_STRING(T) == 1
-		allocate(value, source=this%items(this%head)%value)
+		! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(this%head)%value)
+			allocate(value, source=item)
+		end associate
 #else
 		value = this%items(this%head)
 #endif

@@ -7063,7 +7063,10 @@ contains
 		slot = map_int8_string_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -7677,7 +7680,10 @@ contains
 		slot = map_int8_equatable_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -8291,7 +8297,10 @@ contains
 		slot = map_int8_object_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -8905,7 +8914,10 @@ contains
 		slot = map_int8_any_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -16225,7 +16237,10 @@ contains
 		slot = map_int16_string_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -16839,7 +16854,10 @@ contains
 		slot = map_int16_equatable_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -17453,7 +17471,10 @@ contains
 		slot = map_int16_object_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -18067,7 +18088,10 @@ contains
 		slot = map_int16_any_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -25387,7 +25411,10 @@ contains
 		slot = map_int32_string_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -26001,7 +26028,10 @@ contains
 		slot = map_int32_equatable_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -26615,7 +26645,10 @@ contains
 		slot = map_int32_object_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -27229,7 +27262,10 @@ contains
 		slot = map_int32_any_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -34549,7 +34585,10 @@ contains
 		slot = map_int64_string_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -35163,7 +35202,10 @@ contains
 		slot = map_int64_equatable_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -35777,7 +35819,10 @@ contains
 		slot = map_int64_object_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -36391,7 +36436,10 @@ contains
 		slot = map_int64_any_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -43711,7 +43759,10 @@ contains
 		slot = map_real32_string_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -44325,7 +44376,10 @@ contains
 		slot = map_real32_equatable_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -44939,7 +44993,10 @@ contains
 		slot = map_real32_object_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -45553,7 +45610,10 @@ contains
 		slot = map_real32_any_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -52873,7 +52933,10 @@ contains
 		slot = map_real64_string_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -53487,7 +53550,10 @@ contains
 		slot = map_real64_equatable_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -54101,7 +54167,10 @@ contains
 		slot = map_real64_object_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -54715,7 +54784,10 @@ contains
 		slot = map_real64_any_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -62029,7 +62101,10 @@ contains
 		slot = map_real128_string_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -62643,7 +62718,10 @@ contains
 		slot = map_real128_equatable_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -63257,7 +63335,10 @@ contains
 		slot = map_real128_object_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -63871,7 +63952,10 @@ contains
 		slot = map_real128_any_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -71193,7 +71277,10 @@ contains
 		slot = map_complex32_string_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -71807,7 +71894,10 @@ contains
 		slot = map_complex32_equatable_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -72421,7 +72511,10 @@ contains
 		slot = map_complex32_object_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -73035,7 +73128,10 @@ contains
 		slot = map_complex32_any_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -80355,7 +80451,10 @@ contains
 		slot = map_complex64_string_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -80969,7 +81068,10 @@ contains
 		slot = map_complex64_equatable_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -81583,7 +81685,10 @@ contains
 		slot = map_complex64_object_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -82197,7 +82302,10 @@ contains
 		slot = map_complex64_any_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -89511,7 +89619,10 @@ contains
 		slot = map_complex128_string_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -90125,7 +90236,10 @@ contains
 		slot = map_complex128_equatable_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -90739,7 +90853,10 @@ contains
 		slot = map_complex128_object_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -91353,7 +91470,10 @@ contains
 		slot = map_complex128_any_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -98675,7 +98795,10 @@ contains
 		slot = map_logical_string_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -99289,7 +99412,10 @@ contains
 		slot = map_logical_equatable_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -99903,7 +100029,10 @@ contains
 		slot = map_logical_object_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -100517,7 +100646,10 @@ contains
 		slot = map_logical_any_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -107881,7 +108013,10 @@ contains
 		slot = map_string_string_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -108499,7 +108634,10 @@ contains
 		slot = map_string_equatable_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -109117,7 +109255,10 @@ contains
 		slot = map_string_object_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -109735,7 +109876,10 @@ contains
 		slot = map_string_any_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -117103,7 +117247,10 @@ contains
 		slot = map_equatable_string_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -117721,7 +117868,10 @@ contains
 		slot = map_equatable_equatable_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -118339,7 +118489,10 @@ contains
 		slot = map_equatable_object_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -118957,7 +119110,10 @@ contains
 		slot = map_equatable_any_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -126313,7 +126469,10 @@ contains
 		slot = map_object_string_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -126930,7 +127089,10 @@ contains
 		slot = map_object_equatable_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -127547,7 +127709,10 @@ contains
 		slot = map_object_object_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -128164,7 +128329,10 @@ contains
 		slot = map_object_any_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -135436,7 +135604,10 @@ contains
 		slot = map_any_string_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -136046,7 +136217,10 @@ contains
 		slot = map_any_equatable_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -136656,7 +136830,10 @@ contains
 		slot = map_any_object_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -137266,7 +137443,10 @@ contains
 		slot = map_any_any_find_slot(this, key, hash)
 		if (slot == 0) return
 
-		allocate(value, source=this%items(slot)%pair%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 

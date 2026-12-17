@@ -152,6 +152,13 @@ Where the library provides operations corresponding to established LINQ-style co
 
 The library requires a modern Fortran compiler supporting the language features used by the implementation.
 
+| Compiler | Minimum version |
+|----------|-----------------|
+| gfortran | 15.2 |
+| Intel ifx | 2024.2 |
+
+gfortran 14 and older miscompile character arrays passed between `class(*)` arguments: queries over native character arrays, such as `["one", "two"] .concat. ["three", "four"]`, return corrupted strings.
+
 The project uses Fortran preprocessing for the generation of the strongly typed collection implementations.
 
 The test suite also uses the project's assertion framework and test utilities.

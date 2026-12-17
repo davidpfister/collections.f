@@ -3704,7 +3704,10 @@ contains
 			error stop "QUEUE_TYPE_NAME(T)" // ": queue is empty"
 		end if
 
-		allocate(value, source=this%items(this%head)%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(this%head)%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -4042,7 +4045,10 @@ contains
 			error stop "QUEUE_TYPE_NAME(T)" // ": queue is empty"
 		end if
 
-		allocate(value, source=this%items(this%head)%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(this%head)%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -4380,7 +4386,10 @@ contains
 			error stop "QUEUE_TYPE_NAME(T)" // ": queue is empty"
 		end if
 
-		allocate(value, source=this%items(this%head)%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(this%head)%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 
@@ -4720,7 +4729,10 @@ contains
 			error stop "QUEUE_TYPE_NAME(T)" // ": queue is empty"
 		end if
 
-		allocate(value, source=this%items(this%head)%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(this%head)%value)
+			allocate(value, source=item)
+		end associate
 
 	end function
 

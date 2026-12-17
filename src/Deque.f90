@@ -3757,7 +3757,10 @@ contains
             error stop "DEQUE_TYPE_NAME(T)" // ": deque is empty"
         end if
 
-        allocate(value,source=this%items(this%head)%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+        associate (item => this%items(this%head)%value)
+            allocate(value, source=item)
+        end associate
 
     end function
     function deque_string_peek_back(this) result(value)
@@ -3774,7 +3777,10 @@ contains
         capacity = size(this%items)
         index = modulo(this%head + this%used - 2,capacity) + 1
 
-        allocate(value, source=this%items(index)%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+        associate (item => this%items(index)%value)
+            allocate(value, source=item)
+        end associate
 
     end function
     subroutine deque_string_clear(this)
@@ -4097,7 +4103,10 @@ contains
             error stop "DEQUE_TYPE_NAME(T)" // ": deque is empty"
         end if
 
-        allocate(value,source=this%items(this%head)%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+        associate (item => this%items(this%head)%value)
+            allocate(value, source=item)
+        end associate
 
     end function
     function deque_equatable_peek_back(this) result(value)
@@ -4114,7 +4123,10 @@ contains
         capacity = size(this%items)
         index = modulo(this%head + this%used - 2,capacity) + 1
 
-        allocate(value, source=this%items(index)%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+        associate (item => this%items(index)%value)
+            allocate(value, source=item)
+        end associate
 
     end function
     subroutine deque_equatable_clear(this)
@@ -4437,7 +4449,10 @@ contains
             error stop "DEQUE_TYPE_NAME(T)" // ": deque is empty"
         end if
 
-        allocate(value,source=this%items(this%head)%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+        associate (item => this%items(this%head)%value)
+            allocate(value, source=item)
+        end associate
 
     end function
     function deque_object_peek_back(this) result(value)
@@ -4454,7 +4469,10 @@ contains
         capacity = size(this%items)
         index = modulo(this%head + this%used - 2,capacity) + 1
 
-        allocate(value, source=this%items(index)%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+        associate (item => this%items(index)%value)
+            allocate(value, source=item)
+        end associate
 
     end function
     subroutine deque_object_clear(this)
@@ -4787,7 +4805,10 @@ contains
             error stop "DEQUE_TYPE_NAME(T)" // ": deque is empty"
         end if
 
-        allocate(value,source=this%items(this%head)%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+        associate (item => this%items(this%head)%value)
+            allocate(value, source=item)
+        end associate
 
     end function
     function deque_any_peek_back(this) result(value)
@@ -4804,7 +4825,10 @@ contains
         capacity = size(this%items)
         index = modulo(this%head + this%used - 2,capacity) + 1
 
-        allocate(value, source=this%items(index)%value)
+! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+        associate (item => this%items(index)%value)
+            allocate(value, source=item)
+        end associate
 
     end function
     subroutine deque_any_clear(this)

@@ -687,7 +687,10 @@ contains
 		slot = MAP_TYPE_NAME(K,V)_find_slot(this, key, hash)
 		if (slot == 0) return
 #if MAP_IS_OBJECT(V) == 1 || MAP_IS_ANY(V) == 1 || MAP_IS_EQUATABLE(V) == 1 || MAP_IS_STRING(V) == 1
-		allocate(value, source=this%items(slot)%pair%value)
+		! gfortran 15 crashes on source= with an array-element component under -fcheck=bounds
+		associate (item => this%items(slot)%pair%value)
+			allocate(value, source=item)
+		end associate
 #else
 		value = this%items(slot)%pair%value
 #endif
