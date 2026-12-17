@@ -22,12 +22,14 @@
 !! @code{.f90}
 !! query = ([1, 2, 3, 4, 5]) .skip. 2
 !! ! 3, 4, 5
+!! ...
 !! @endcode
 !!
 !! Paging through a collection:
 !!
 !! @code{.f90}
 !! query = borrow(rows) .skip. (page - 1) * page_size .take. page_size
+!! ...
 !! @endcode
 module collections_query_skip
     use collections_iterable, only : iterable
@@ -70,6 +72,7 @@ module collections_query_skip
     !! query = source .skip. count
     !! query = borrow(source) .skip. count
     !! query = ([1, 2, 3]) .skip. count
+    !! ...
     !! @endcode
     !!
     !! @ingroup group_query_skip

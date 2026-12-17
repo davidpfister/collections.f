@@ -24,6 +24,7 @@
 !! @code{.f90}
 !! query = .reverse. [1, 2, 3]
 !! ! 3, 2, 1
+!! ...
 !! @endcode
 !!
 !! Iterating a borrowed collection backwards:
@@ -32,12 +33,14 @@
 !! type(list_int32), target :: history
 !!
 !! query = .reverse. borrow(history)
+!! ...
 !! @endcode
 !!
 !! Selecting the last matching elements:
 !!
 !! @code{.f90}
 !! query = (.reverse. ((events) .where. (predicate(is_error)))) .take. 5
+!! ...
 !! @endcode
 module collections_query_reverse
     use collections_iterable, only : iterable
@@ -87,6 +90,7 @@ module collections_query_reverse
     !! query = .reverse. source
     !! query = .reverse. borrow(source)
     !! query = .reverse. [1, 2, 3]
+    !! ...
     !! @endcode
     !!
     !! @ingroup group_query_reverse

@@ -22,6 +22,7 @@
 !!     ! Process the current element.
 !!     call process(it%current)
 !! end do
+!! ...
 !! @endcode
 !!
 !! An iterator can be reset and traversed again:
@@ -32,6 +33,7 @@
 !! do while (it%move_next())
 !!     call process(it%current)
 !! end do
+!! ...
 !! @endcode
 module collections_iterator
     implicit none; private
@@ -75,6 +77,7 @@ module collections_iterator
     !!     this%current => this%value
     !!     this%remaining = this%remaining - 1
     !! end function
+    !! ...
     !! @endcode
     !!
     !! @ingroup group_iterator

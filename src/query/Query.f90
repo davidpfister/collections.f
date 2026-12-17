@@ -52,6 +52,7 @@
 !!
 !! query = ([1, 2, 3, 4, 5, 6]) .where. predicate(is_even)
 !! ! 2, 4, 6
+!! ...
 !! @endcode
 !!
 !! Chaining several operations:
@@ -62,6 +63,7 @@
 !!       .select. (selector(square_integer)) &
 !!       .take.   2
 !! ! 4, 16
+!! ...
 !! @endcode
 !!
 !! Consuming a query with a terminal operation, or materializing it into a
@@ -74,6 +76,7 @@
 !! query = ([1, 2, 3, 4, 5, 6]) .where. predicate(is_even)
 !! n = query%count()          ! 3
 !! evens = list_int32(query)  ! [2, 4, 6]
+!! ...
 !! @endcode
 !!
 !! Querying a collection without copying it:
@@ -84,6 +87,7 @@
 !! values = list_int32([5, 3, 8, 1])
 !! query = borrow(values) .where. predicate(is_even)
 !! call values%add(10)        ! visible through query: 8, 10
+!! ...
 !! @endcode
 module collections_query
     use collections_common, only: predicate, reducer, selector

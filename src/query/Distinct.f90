@@ -27,6 +27,7 @@
 !! @code{.f90}
 !! query = .distinct. [1, 2, 1, 3, 2]
 !! ! 1, 2, 3
+!! ...
 !! @endcode
 !!
 !! Counting distinct values of a collection without copying it:
@@ -36,12 +37,14 @@
 !!
 !! query = .distinct. borrow(tags)
 !! n = query%count()
+!! ...
 !! @endcode
 !!
 !! Deduplicating projected values:
 !!
 !! @code{.f90}
 !! query = .distinct. ((orders) .select. (selector(get_customer)))
+!! ...
 !! @endcode
 module collections_query_distinct
     use collections_iterable, only : iterable
@@ -90,6 +93,7 @@ module collections_query_distinct
     !! query = .distinct. source
     !! query = .distinct. borrow(source)
     !! query = .distinct. [1, 2, 1]
+    !! ...
     !! @endcode
     !!
     !! @ingroup group_query_distinct

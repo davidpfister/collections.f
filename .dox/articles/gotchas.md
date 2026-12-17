@@ -10,12 +10,14 @@ This is particularly relevant to this library because the query API makes extens
 
 ```fortran
 query = numbers .where. (predicate(is_even))
+...
 ```
 
 and:
 
 ```fortran
 query = numbers .skip. 2
+...
 ```
 
 The Intel compiler can interpret the dotted operator syntax incorrectly, producing an error referring to a "dotted string" or even treating the expression as if it involved a structure component.
@@ -28,12 +30,14 @@ The workaround is to explicitly parenthesize the left-hand and/or right-hand ope
 
 ```fortran
 query = (numbers) .where. (predicate(is_even))
+...
 ```
 
 For binary operators, the same approach can be used on both operands when necessary:
 
 ```fortran
 query = (first) .concat. (second)
+...
 ```
 
 This is a compiler parsing issue; the defined-operator syntax itself is standard Fortran.
@@ -54,6 +58,7 @@ end type
 type(any_vector) :: a
 
 allocate(a%x(2), source=['foo','bar'])
+...
 ```
 
 With affected versions of gfortran, this program compiles successfully but terminates with a segmentation fault at runtime. The GCC bug report shows the failure occurring in the generated character-copy routine.
@@ -80,6 +85,7 @@ The library uses procedure components in several of its callable wrappers, inclu
 if (associated(this%apply)) then
     ...
 end if
+...
 ```
 
 With some gfortran versions, this can result in an internal compiler error rather than a normal compilation diagnostic.
@@ -92,6 +98,7 @@ use, intrinsic :: iso_c_binding, only : c_associated, c_funloc
 if (c_associated(c_funloc(this%apply))) then
     ...
 end if
+...
 ```
 
 This workaround is used because `c_funloc` provides the address of the procedure and `c_associated` can test that address without triggering the gfortran compiler issue.

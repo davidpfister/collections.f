@@ -37,6 +37,7 @@
 !!
 !! t = tuple(42, "answer", 3.14)
 !! value = t%get(2)
+!! ...
 !! @endcode
 !!
 !! The element returned by `get` is an independent allocated value. The
@@ -51,6 +52,7 @@
 !!
 !! t = tuple(10, 20, 30)
 !! value => t%at(2)
+!! ...
 !! @endcode
 !!
 !! A tuple can also contain rank-one arrays. Such arguments are represented
@@ -63,6 +65,7 @@
 !! type(tuple) :: t
 !!
 !! t = tuple("numbers", values)
+!! ...
 !! @endcode
 !!
 !! Tuples compare their elements in order:
@@ -78,6 +81,7 @@
 !! if (left .equals. right) then
 !!     print *, "tuples are equal"
 !! end if
+!! ...
 !! @endcode
 !!
 !! The tuple also provides string and hash operations through the object
@@ -92,6 +96,7 @@
 !! t = tuple(1, "two", 3.0)
 !! print *, tostring(t)
 !! print *, hash(t)
+!! ...
 !! @endcode
 module collections_tuple
     use, intrinsic :: iso_fortran_env, only : i1 => int8, i2 => int16, i4 => int32, i8 => int64, r4 => real32, r8 => real64, r16 &
@@ -128,6 +133,7 @@ module collections_tuple
     !! type(tuple) :: t
     !!
     !! t = tuple(42, "hello", 3.14)
+    !! ...
     !! @endcode
     !!
     !! A tuple can also contain a rank-one array. The array is stored as an
@@ -138,6 +144,7 @@ module collections_tuple
     !! type(tuple) :: t
     !!
     !! t = tuple("values", values)
+    !! ...
     !! @endcode
     !!
     !! @section tuple_constructors Constructors
@@ -145,6 +152,7 @@ module collections_tuple
     !! @b Constructor
     !! @code{.f90}
     !! type(tuple) function tuple(a, b [, c, d, e, f, g, h])
+    !! ...
     !! @endcode
     !!
     !! The generic `tuple` constructor provides one overload for each size,
@@ -159,6 +167,7 @@ module collections_tuple
     !! @code{.f90}
     !! t = tuple(1, 2.0)                    ! two elements
     !! t = tuple('id', 42, .true., [1, 2])  ! four elements, the last one iterable
+    !! ...
     !! @endcode
     !!
     !! @ingroup group_tuple
@@ -197,6 +206,7 @@ module collections_tuple
     !! t = tuple(a, b, c)
     !! ...
     !! t = tuple(a, b, c, d, e, f, g, h)
+    !! ...
     !! @endcode
     !!
     !! @ingroup group_tuple

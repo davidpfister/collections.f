@@ -19,18 +19,21 @@
 !! @code{.f90}
 !! query = ([1, 2, 3, 4, 5]) .take. 3
 !! ! 1, 2, 3
+!! ...
 !! @endcode
 !!
 !! Finding the first matches only:
 !!
 !! @code{.f90}
 !! query = (borrow(candidates)) .where. (predicate(is_valid)) .take. 10
+!! ...
 !! @endcode
 !!
 !! Extracting a range together with `.skip.`:
 !!
 !! @code{.f90}
 !! query = (values) .skip. 10 .take. 5   ! elements 11 to 15
+!! ...
 !! @endcode
 module collections_query_take
     use collections_iterable, only : iterable
@@ -73,6 +76,7 @@ module collections_query_take
     !! query = source .take. count
     !! query = borrow(source) .take. count
     !! query = ([1, 2, 3]) .take. count
+    !! ...
     !! @endcode
     !!
     !! @ingroup group_query_take

@@ -33,6 +33,7 @@
 !!
 !! query = .zip. tuple([1, 2, 3], [10, 20, 30])
 !! ! tuple(1, 10), tuple(2, 20), tuple(3, 30)
+!! ...
 !! @endcode
 !!
 !! Reading the pairs:
@@ -45,6 +46,7 @@
 !!         ! pair%get(1), pair%get(2)
 !!     end select
 !! end do
+!! ...
 !! @endcode
 !!
 !! Combining the pairs with a selector:
@@ -52,6 +54,7 @@
 !! @code{.f90}
 !! query = (tuple(prices, quantities)) .zip. (zip_selector(multiply))
 !! call query%sum(total)
+!! ...
 !! @endcode
 !!
 !! with a selector such as:
@@ -68,6 +71,7 @@
 !!         end select
 !!     end select
 !! end function
+!! ...
 !! @endcode
 module collections_query_zip
     use collections_iterator, only : iterator
@@ -116,6 +120,7 @@ module collections_query_zip
     !!
     !! @code{.f90}
     !! query = (tuple(first, second)) .zip. (zip_selector(add_values))
+    !! ...
     !! @endcode
     !!
     !! @section zip_selector_constructors Constructors
@@ -123,6 +128,7 @@ module collections_query_zip
     !! @b Constructor
     !! @code{.f90}
     !! type(zip_selector) function zip_selector(procedure)
+    !! ...
     !! @endcode
     !!
     !! Associates the wrapper with `procedure`.
@@ -158,6 +164,7 @@ module collections_query_zip
     !!
     !! query = .zip. tuple(first, second)
     !! n = query%count()
+    !! ...
     !! @endcode
     !!
     !! @ingroup group_query_zip
@@ -205,6 +212,7 @@ module collections_query_zip
     !! @code{.f90}
     !! query = .zip. tuple(first, second)
     !! query = (tuple(first, second)) .zip. (zip_selector(f))
+    !! ...
     !! @endcode
     !!
     !! @ingroup group_query_zip
@@ -223,6 +231,7 @@ module collections_query_zip
     !! query = zip(tuple(first, second))
     !! query = zip(tuple(first, second), zip_selector(f))
     !! query = zip(first, second, f)
+    !! ...
     !! @endcode
     !!
     !! @ingroup group_query_zip

@@ -27,6 +27,7 @@
 !! class(iterable), allocatable :: values
 !!
 !! values = array(42)
+!! ...
 !! @endcode
 !!
 !! An array can be converted directly:
@@ -36,6 +37,7 @@
 !! class(iterable), allocatable :: source
 !!
 !! source = array(values)
+!! ...
 !! @endcode
 !!
 !! The resulting iterable can be consumed by the query API:
@@ -45,6 +47,7 @@
 !!
 !! source = array([1, 2, 3, 4, 5])
 !! query = source .where. predicate(is_even)
+!! ...
 !! @endcode
 !!
 !! An iterable can also be traversed directly through its iterator:
@@ -94,6 +97,7 @@ module collections_array
     !! class(iterable), allocatable :: source
     !!
     !! source = array([1, 2, 3])
+    !! ...
     !! @endcode
     !!
     !! @ingroup group_array
@@ -126,6 +130,7 @@ module collections_array
     !! @code{.f90}
     !! source = array(value)
     !! source = array(values)
+    !! ...
     !! @endcode
     !!
     !! @ingroup group_array

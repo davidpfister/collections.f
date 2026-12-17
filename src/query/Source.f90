@@ -37,6 +37,7 @@
 !! query = borrow(values) .where. predicate(is_odd)
 !! call values%add(5)
 !! ! query yields 1, 3, 5
+!! ...
 !! @endcode
 !!
 !! Borrowing avoids copying a large source that is queried repeatedly:
@@ -62,6 +63,7 @@
 !! ...
 !! src => this%handle%get()
 !! it%source_iterator = src%get_iterator()
+!! ...
 !! @endcode
 module collections_query_source
     use collections_iterable, only : iterable
@@ -84,6 +86,7 @@ module collections_query_source
     !!
     !! @code{.f90}
     !! query = borrow(values) .take. 3
+    !! ...
     !! @endcode
     !!
     !! @ingroup group_query_source
@@ -115,6 +118,7 @@ module collections_query_source
     !!
     !! call handle%own(list_int32([1, 2, 3]))
     !! src => handle%get()
+    !! ...
     !! @endcode
     !!
     !! @ingroup group_query_source
@@ -149,6 +153,7 @@ module collections_query_source
     !! @code{.f90}
     !! query = borrow(source) .where. p
     !! query = where(borrow(source), p)
+    !! ...
     !! @endcode
     !!
     !! @ingroup group_query_source

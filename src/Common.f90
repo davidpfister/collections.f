@@ -38,6 +38,7 @@
 !! type(predicate) :: test
 !!
 !! test = predicate(is_positive)
+!! ...
 !! @endcode
 !!
 !! where the callback has the following form:
@@ -52,6 +53,7 @@
 !!         is_positive = value > 0
 !!     end select
 !! end function
+!! ...
 !! @endcode
 !!
 !! A selector can transform a value into a different type:
@@ -60,6 +62,7 @@
 !! type(selector) :: transform
 !!
 !! transform = selector(to_double)
+!! ...
 !! @endcode
 !!
 !! A reducer combines two values into one result:
@@ -68,6 +71,7 @@
 !! type(reducer) :: combine
 !!
 !! combine = reducer(add_values)
+!! ...
 !! @endcode
 !!
 !! The association checks can be used before invoking a callback:
@@ -76,6 +80,7 @@
 !! if (test%associated()) then
 !!     ! Invoke the predicate through the wrapper.
 !! end if
+!! ...
 !! @endcode
 !!
 !! The `ssize` helper returns the size of an array, or zero when its optional
@@ -87,6 +92,7 @@
 !!
 !! n = ssize(values) ! Returns 3.
 !! n = ssize()       ! Returns 0.
+!! ...
 !! @endcode
 module collections_common
     implicit none; private
@@ -138,6 +144,7 @@ module collections_common
     !! if (test%associated()) then
     !!     ! The callback is available.
     !! end if
+    !! ...
     !! @endcode
     !!
     !! @section predicate_constructors Constructors
@@ -145,6 +152,7 @@ module collections_common
     !! @b Constructor
     !! @code{.f90}
     !! type(predicate) function predicate(proc)
+    !! ...
     !! @endcode
     !!
     !! Associates the wrapper with the supplied procedure.
@@ -227,6 +235,7 @@ module collections_common
     !! if (combine%associated()) then
     !!     ! The callback is available.
     !! end if
+    !! ...
     !! @endcode
     !!
     !! @section reducer_constructors Constructors
@@ -234,6 +243,7 @@ module collections_common
     !! @b Constructor
     !! @code{.f90}
     !! type(reducer) function reducer(p)
+    !! ...
     !! @endcode
     !!
     !! Associates the wrapper with the supplied procedure.
@@ -311,6 +321,7 @@ module collections_common
     !! if (transform%associated()) then
     !!     ! The callback is available.
     !! end if
+    !! ...
     !! @endcode
     !!
     !! @section selector_constructors Constructors
@@ -318,6 +329,7 @@ module collections_common
     !! @b Constructor
     !! @code{.f90}
     !! type(selector) function selector(proc)
+    !! ...
     !! @endcode
     !!
     !! Associates the wrapper with the supplied procedure.

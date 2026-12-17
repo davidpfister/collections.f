@@ -23,6 +23,7 @@
 !! @code{.f90}
 !! query = ([1, 2, 3, 4, 5, 6]) .where. predicate(is_even)
 !! ! 2, 4, 6
+!! ...
 !! @endcode
 !!
 !! Filtering a collection and counting the matches:
@@ -33,6 +34,7 @@
 !! values = list_int32([7, 12, 3, 40])
 !! query = values .where. predicate(is_large)
 !! n = query%count()
+!! ...
 !! @endcode
 !!
 !! Combining several filters with other operations:
@@ -42,6 +44,7 @@
 !!       .where.  (predicate(is_valid)) &
 !!       .where.  (predicate(is_outlier)) &
 !!       .select. (selector(to_report))
+!! ...
 !! @endcode
 !!
 !! with a predicate such as:
@@ -55,6 +58,7 @@
 !!         is_even = mod(value, 2) == 0
 !!     end select
 !! end function
+!! ...
 !! @endcode
 module collections_query_where
     use collections_iterable, only : iterable
@@ -97,6 +101,7 @@ module collections_query_where
     !! query = source .where. predicate(f)
     !! query = borrow(source) .where. predicate(f)
     !! query = ([1, 2, 3]) .where. predicate(f)
+    !! ...
     !! @endcode
     !!
     !! @ingroup group_query_where

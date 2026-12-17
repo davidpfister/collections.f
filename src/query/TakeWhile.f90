@@ -18,12 +18,14 @@
 !! @code{.f90}
 !! query = ([1, 2, 7, 1, 9]) .takewhile. predicate(is_small)   ! small: < 5
 !! ! 1, 2
+!! ...
 !! @endcode
 !!
 !! Reading records until a terminator:
 !!
 !! @code{.f90}
 !! query = (borrow(tokens)) .takewhile. predicate(is_not_end_marker)
+!! ...
 !! @endcode
 !!
 !! Combining with `.skipwhile.` to extract a delimited block:
@@ -33,6 +35,7 @@
 !!       .skipwhile. (predicate(is_not_begin)) &
 !!       .skip.      1 &
 !!       .takewhile. (predicate(is_not_end))
+!! ...
 !! @endcode
 module collections_query_take_while
     use collections_iterable, only : iterable
@@ -76,6 +79,7 @@ module collections_query_take_while
     !! query = source .takewhile. predicate(f)
     !! query = borrow(source) .takewhile. predicate(f)
     !! query = ([1, 2, 3]) .takewhile. predicate(f)
+    !! ...
     !! @endcode
     !!
     !! @ingroup group_query_takewhile

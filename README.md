@@ -79,6 +79,7 @@ query = ([1, 2, 3, 4, 5, 6]) &
       .where.   (predicate(is_even)) &
       .select.  (selector(square_integer)) &
       .take.    2
+...
 ```
 
 The result remains an `iterable` and can be passed to another query or materialized into a concrete collection.
@@ -130,6 +131,7 @@ query = source &
       .select. (selector(square_integer)) &
       .skip.   2 &
       .take.   5
+...
 ```
 
 ### Strongly typed collections
@@ -219,6 +221,7 @@ use collections_list
 type(list_int32) :: values
 
 values = list_int32([1, 2, 3, 4, 5])
+...
 ```
 
 Collections can also be used through the common `iterable` abstraction:
@@ -507,6 +510,7 @@ Define `T` as the name of your type, and optionally the module it comes from, th
 #include "list.inc"
 #undef LIST_MODULE_TYPE
 #undef T
+...
 ```
 
 This generates the module `collections_list_point`, containing the type `list_point`, with the same API as the built-in lists:
@@ -519,6 +523,7 @@ type(list_point) :: points
 
 call points%add(point(1, 2))
 if (points%contains(point(1, 2))) print *, 'found'
+...
 ```
 
 The optional module macro adds `use <module>, only: <type>` to the generated module. There is one per template:
@@ -542,6 +547,7 @@ Map keys and values can each be a custom type or a built-in type token (`int32`,
 #undef MAP_VALUE_MODULE_TYPE
 #undef V
 #undef K
+...
 ```
 
 Any name that is not a built-in type token is treated as a derived type. Requirements:

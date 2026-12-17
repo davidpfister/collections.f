@@ -239,6 +239,7 @@ do while (.not. pending%is_empty())
     ! push the children of node
     ...
 end do
+...
 ```
 
 A stack can also be used to reverse a sequence:
@@ -249,6 +250,7 @@ type(list_int32) :: reversed
 
 s = stack_int32([1, 2, 3])
 reversed = list_int32(s)   ! [3, 2, 1]
+...
 ```
 
 ## Related types

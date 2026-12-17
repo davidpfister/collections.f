@@ -22,6 +22,7 @@
 !! @code{.f90}
 !! query = ([1, 2, 3]) .select. selector(square_integer)
 !! ! 1, 4, 9
+!! ...
 !! @endcode
 !!
 !! Changing the element type:
@@ -30,6 +31,7 @@
 !! query = (borrow(points)) .select. selector(norm)   ! point -> real(r8)
 !! total = 0.0_r8
 !! call query%sum(total)
+!! ...
 !! @endcode
 !!
 !! Filtering before projecting:
@@ -39,6 +41,7 @@
 !!       .where.  (predicate(is_active)) &
 !!       .select. (selector(get_name))
 !! names = list_string(query)
+!! ...
 !! @endcode
 !!
 !! with a selector such as:
@@ -52,6 +55,7 @@
 !!         res = value * value
 !!     end select
 !! end function
+!! ...
 !! @endcode
 module collections_query_select
     use collections_iterable, only : iterable
@@ -95,6 +99,7 @@ module collections_query_select
     !! query = source .select. selector(f)
     !! query = borrow(source) .select. selector(f)
     !! query = ([1, 2, 3]) .select. selector(f)
+    !! ...
     !! @endcode
     !!
     !! @ingroup group_query_select

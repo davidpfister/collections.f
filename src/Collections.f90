@@ -43,6 +43,7 @@
 !! values = list_int32([3, 1, 2])
 !! call names%add('Ada')
 !! call ages%add('Ada', 36)
+!! ...
 !! @endcode
 !!
 !! Combining collections with queries:
@@ -54,6 +55,7 @@
 !! type(list_int32) :: evens
 !!
 !! evens = list_int32(values .where. predicate(is_even))
+!! ...
 !! @endcode
 !!
 !! Writing an algorithm once for every collection:
@@ -64,6 +66,7 @@
 !!     type(predicate), intent(in) :: p
 !!     ...
 !! end function
+!! ...
 !! @endcode
 module collections
     !collections

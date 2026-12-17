@@ -39,6 +39,7 @@
 !! if (.true. .equals. .false.) then
 !!     ! Not reached.
 !! end if
+!! ...
 !! @endcode
 !!
 !! The operator can compare character values as well:
@@ -47,6 +48,7 @@
 !! if ('hello' .equals. 'hello') then
 !!     ! Values are equal.
 !! end if
+!! ...
 !! @endcode
 !!
 !! A user-defined type can implement `equatable` and define its own equality
@@ -59,6 +61,7 @@
 !! contains
 !!     procedure :: equals => point_equals
 !! end type
+!! ...
 !! @endcode
 !!
 !! Instances of such a type can then use the common equality operators:
@@ -77,6 +80,7 @@
 !! if (first /= second) then
 !!     ! Logical negation of equality.
 !! end if
+!! ...
 !! @endcode
 module collections_equatable
     use, intrinsic :: iso_fortran_env, only: i1 => int8, i2 => int16, i4 => int32, i8 => int64, r4 => real32, r8 => real64, r16 => &
@@ -112,6 +116,7 @@ module collections_equatable
     !! contains
     !!     procedure :: equals => point_equals
     !! end type
+    !! ...
     !! @endcode
     !!
     !! The resulting objects support all three equality forms:
@@ -128,6 +133,7 @@ module collections_equatable
     !! if (first /= second) then
     !!     ...
     !! end if
+    !! ...
     !! @endcode
     !!
     !! @ingroup group_equatable
@@ -185,6 +191,7 @@ module collections_equatable
     !! @b Supported forms
     !! @code{.f90}
     !! if (a .equals. b) ...
+    !! ...
     !! @endcode
     !!
     !! @ingroup group_equatable

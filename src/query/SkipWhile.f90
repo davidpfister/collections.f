@@ -19,6 +19,7 @@
 !! @code{.f90}
 !! query = ([1, 2, 7, 1, 9]) .skipwhile. predicate(is_small)   ! small: < 5
 !! ! 7, 1, 9
+!! ...
 !! @endcode
 !!
 !! Ignoring header lines of a text source:
@@ -27,6 +28,7 @@
 !! query = (borrow(lines)) &
 !!       .skipwhile. (predicate(is_comment)) &
 !!       .select.    (selector(parse_record))
+!! ...
 !! @endcode
 module collections_query_skip_while
     use collections_iterable, only : iterable
@@ -70,6 +72,7 @@ module collections_query_skip_while
     !! query = source .skipwhile. predicate(f)
     !! query = borrow(source) .skipwhile. predicate(f)
     !! query = ([1, 2, 3]) .skipwhile. predicate(f)
+    !! ...
     !! @endcode
     !!
     !! @ingroup group_query_skipwhile

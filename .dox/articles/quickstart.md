@@ -193,6 +193,7 @@ It is a unary operator, so it can also participate directly in a query chain:
 
 ```fortran
 query = .distinct. ((numbers) .where. (predicate(is_positive)))
+...
 ```
 
 ## Reversing a sequence
@@ -201,12 +202,14 @@ query = .distinct. ((numbers) .where. (predicate(is_positive)))
 
 ```fortran
 query = .reverse. (numbers)
+...
 ```
 
 It can also be combined with other operations:
 
 ```fortran
 query = .reverse. ((numbers) .where. (predicate(is_even)))
+...
 ```
 
 ## Concatenating sequences

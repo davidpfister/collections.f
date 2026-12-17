@@ -47,6 +47,7 @@
 !! print *, values%count()          ! 4
 !! print *, values%includes(3)      ! T
 !! print *, values%is_empty()       ! F
+!! ...
 !! @endcode
 !!
 !! Quantifiers and element selection:
@@ -57,6 +58,7 @@
 !! if (values%any(is_even)) print *, 'contains an even value'
 !! if (values%all(predicate(is_positive))) print *, 'all positive'
 !! x = values%first()
+!! ...
 !! @endcode
 !!
 !! Aggregation; the type of the result argument selects the arithmetic:
@@ -68,6 +70,7 @@
 !! total = 0
 !! call values%sum(total)           ! 10
 !! call values%average(mean)        ! 2.5
+!! ...
 !! @endcode
 !!
 !! Providing a default for an empty result:
@@ -77,6 +80,7 @@
 !!
 !! x = -1                           ! default
 !! call values%last_or_default(x)   ! 4, or -1 if values is empty
+!! ...
 !! @endcode
 !!
 !! Folding a sequence with a custom operation:
@@ -85,6 +89,7 @@
 !! class(*), allocatable :: longest
 !!
 !! call words%reduce(reducer(keep_longest), longest)
+!! ...
 !! @endcode
 module collections_iterable
     use, intrinsic :: iso_fortran_env, only: i1 => int8, i2 => int16, i4 => int32, i8 => int64, r4 => real32, r8 => real64, r16 => &
@@ -131,6 +136,7 @@ module collections_iterable
     !! ...
     !! call report(list_int32([1, 2, 3]))
     !! call report(([1, 2, 3, 4]) .where. predicate(is_even))
+    !! ...
     !! @endcode
     !!
     !! A new sequence type only needs an iterator:
@@ -141,6 +147,7 @@ module collections_iterable
     !! contains
     !!     procedure :: get_iterator => countdown_get_iterator
     !! end type
+    !! ...
     !! @endcode
     !!
     !! @ingroup group_iterable

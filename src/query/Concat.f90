@@ -22,6 +22,7 @@
 !! @code{.f90}
 !! query = ([1, 2]) .concat. ([3, 4])
 !! ! 1, 2, 3, 4
+!! ...
 !! @endcode
 !!
 !! Appending padding values to a borrowed collection:
@@ -30,6 +31,7 @@
 !! type(list_real64), target :: samples
 !!
 !! query = borrow(samples) .concat. ([0.0_r8, 0.0_r8])
+!! ...
 !! @endcode
 !!
 !! Merging two filtered sources and removing duplicates:
@@ -37,6 +39,7 @@
 !! @code{.f90}
 !! query = .distinct. (((a) .where. (predicate(is_valid))) &
 !!                     .concat. ((b) .where. (predicate(is_valid))))
+!! ...
 !! @endcode
 module collections_query_concat
     use collections_iterable, only : iterable
@@ -80,6 +83,7 @@ module collections_query_concat
     !! query = borrow(first) .concat. second
     !! query = first .concat. ([4, 5, 6])
     !! query = ([1, 2, 3]) .concat. borrow(second)
+    !! ...
     !! @endcode
     !!
     !! @ingroup group_query_concat
