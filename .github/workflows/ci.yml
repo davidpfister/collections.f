@@ -21,8 +21,11 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
+        # gfortran >= 15.2 is required: 14 miscompiles character arrays passed
+        # between class(*) dummies. setup-fortran takes only a major version:
+        # Windows gets 15.2.0, Linux and macOS the latest 15.x of apt/Homebrew.
         toolchain:
-          - { compiler: gcc, version: 14 }
+          - { compiler: gcc, version: 15 }
         include:
           # The library is developed with Intel Fortran: test ifx as well.
           - os: ubuntu-latest
@@ -45,6 +48,18 @@ jobs:
         with:
           fpm-version: latest
           github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Check gfortran version
+        if: matrix.toolchain.compiler == 'gcc'
+        env:
+          FC: ${{ steps.setup-fortran.outputs.fc }}
+        run: |
+          "$FC" --version | head -n 1
+          version=$("$FC" -dumpfullversion)
+          if [ "$(printf '%s\n' 15.2 "$version" | sort -V | head -n 1)" != 15.2 ]; then
+            echo "::error::gfortran $version is installed; 15.2 or newer is required"
+            exit 1
+          fi
 
       - name: Test
         run: fpm test --compiler "${{ steps.setup-fortran.outputs.fc }}"
