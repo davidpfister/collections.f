@@ -65,7 +65,6 @@ module collections_query_distinct
         type(source_handle) :: handle
     contains
         procedure, pass(this), public :: get_iterator => distinct_get_iterator
-        final :: distinct_finalize
     end type
 
     type, extends(iterator) :: distinct_iterator
@@ -284,11 +283,5 @@ contains
         end if
 
         call clear_seen(this)
-    end subroutine
-
-    subroutine distinct_finalize(this)
-        type(distinct_query), intent(inout) :: this
-
-        ! Nothing to finalize.
     end subroutine
 end module

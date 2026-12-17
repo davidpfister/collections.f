@@ -70,7 +70,6 @@ module collections_query_select
         type(selector) :: s
     contains
         procedure, pass(this), public :: get_iterator => select_get_iterator
-        final :: select_finalize
     end type
 
     type, extends(iterator) :: select_iterator
@@ -248,11 +247,4 @@ contains
             deallocate(this%value)
         end if
     end subroutine
-
-    subroutine select_finalize(this)
-        type(select_query), intent(inout) :: this
-
-        nullify(this%s%apply)
-    end subroutine
-
 end module

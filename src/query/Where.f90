@@ -73,7 +73,6 @@ module collections_query_where
         type(predicate) :: p
     contains
         procedure, pass(this), public :: get_iterator => where_get_iterator
-        final :: where_finalize
     end type
 
     type, extends(iterator) :: where_iterator
@@ -240,11 +239,4 @@ contains
             deallocate(this%source_iterator)
         end if
     end subroutine
-
-    subroutine where_finalize(this)
-        type(where_query), intent(inout) :: this
-
-        if (associated(this%p%apply)) nullify(this%p%apply)
-    end subroutine
-
 end module

@@ -45,7 +45,6 @@ module collections_query_skip_while
         type(predicate) :: p
     contains
         procedure, pass(this), public :: get_iterator => skip_while_get_iterator
-        final :: skip_while_finalize
     end type
 
     type, extends(iterator) :: skip_while_iterator
@@ -226,11 +225,4 @@ contains
             deallocate(this%source_iterator)
         end if
     end subroutine
-
-    subroutine skip_while_finalize(this)
-        type(skip_while_query), intent(inout) :: this
-
-        if (associated(this%p%apply)) nullify(this%p%apply)
-    end subroutine
-
 end module

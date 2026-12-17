@@ -198,7 +198,7 @@ contains
 #else
         type(array_iterable) :: res
 
-        allocate(res%values(size(values)), source=values(:))
+        allocate(res%values(size(values)), source=values)
 #endif
     end function
 

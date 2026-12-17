@@ -159,7 +159,6 @@ module collections_common
         procedure(function_predicate), pointer, nopass :: apply => null()
     contains
         procedure, pass(this), public :: associated => predicate_associated
-        final :: predicate_finalize
     end type
 
     !> Creates a predicate wrapper for a procedure.
@@ -249,7 +248,6 @@ module collections_common
         procedure(function_reducer), pointer, nopass :: apply => null()
     contains
         procedure, pass(this), public :: associated => reducer_associated
-        final :: reducer_finalize
     end type
 
     !> Creates a reducer wrapper for a procedure.
@@ -334,7 +332,6 @@ module collections_common
         procedure(function_selector), pointer, nopass :: apply => null()
     contains
         procedure, pass(this), public :: associated => selector_associated
-        final :: selector_finalize
     end type
 
     !> Creates a selector wrapper for a procedure.
@@ -397,17 +394,6 @@ contains
         res = c_associated(c_funloc(this%apply))
     end function
 
-    !> Clears a predicate wrapper's procedure pointer when it is finalized.
-    !!
-    !! @private
-    subroutine predicate_finalize(this)
-        type(predicate), intent(inout) :: this
-
-#ifndef __GFORTRAN__
-        nullify(this%apply)
-#endif
-    end subroutine
-
     function reducer_new(p) result(res)
         procedure(function_reducer)   :: p
         type(reducer) :: res
@@ -434,24 +420,11 @@ contains
         res = c_associated(c_funloc(this%apply))
     end function
 
-    !> Clears a reducer wrapper's procedure pointer when it is finalized.
-    !!
-    !! @private
-    subroutine reducer_finalize(this)
-        type(reducer), intent(inout) :: this
-
-#ifndef __GFORTRAN__
-        nullify(this%apply)
-#endif
-    end subroutine
-
     function selector_new(proc) result(res)
         procedure(function_selector) :: proc
         type(selector) :: res
 
-#ifndef __GFORTRAN__
-        nullify(this%apply)
-#endif
+        res%apply => proc
     end function
 
     !> Reports whether a selector callback is associated.
@@ -472,14 +445,4 @@ contains
         !bug in gfortran with `associated`
         res = c_associated(c_funloc(this%apply))
     end function
-
-    !> Clears a selector wrapper's procedure pointer when it is finalized.
-    !!
-    !! @private
-    subroutine selector_finalize(this)
-        type(selector), intent(inout) :: this
-#ifndef __GFORTRAN__
-        nullify(this%apply)
-#endif
-    end subroutine
 end module

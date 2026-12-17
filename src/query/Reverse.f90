@@ -60,7 +60,6 @@ module collections_query_reverse
         type(source_handle) :: handle
     contains
         procedure, pass(this), public :: get_iterator => reverse_get_iterator
-        final :: reverse_finalize
     end type
 
     type, extends(iterator) :: reverse_iterator
@@ -257,10 +256,5 @@ contains
 
         nullify(this%values)
         nullify(this%current_node)
-    end subroutine
-
-    subroutine reverse_finalize(this)
-        type(reverse_query), intent(inout) :: this
-
     end subroutine
 end module

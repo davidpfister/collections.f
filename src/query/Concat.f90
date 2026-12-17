@@ -54,7 +54,6 @@ module collections_query_concat
         type(source_handle) :: second_handle
     contains
         procedure, pass(this), public :: get_iterator => concat_get_iterator
-        final :: concat_finalize
     end type
 
     type, extends(iterator) :: concat_iterator
@@ -393,10 +392,6 @@ contains
         end if
     end subroutine
 
-    subroutine concat_finalize(this)
-        type(concat_query), intent(inout) :: this
-    end subroutine
-
     !> @private
     !! Determines whether two sequences produce elements of the same type.
     !!
@@ -422,5 +417,4 @@ contains
         call first%reset()
         call second%reset()
     end function
-
 end module

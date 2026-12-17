@@ -45,7 +45,6 @@ module collections_query_skip
         integer :: n = 0
     contains
         procedure, pass(this), public :: get_iterator => skip_get_iterator
-        final :: skip_finalize
     end type
 
     type, extends(iterator) :: skip_iterator
@@ -221,11 +220,4 @@ contains
             deallocate(this%source_iterator)
         end if
     end subroutine
-
-    subroutine skip_finalize(this)
-        type(skip_query), intent(inout) :: this
-
-        ! Nothing to finalize.
-    end subroutine
-
 end module

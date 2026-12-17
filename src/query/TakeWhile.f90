@@ -51,7 +51,6 @@ module collections_query_take_while
         type(predicate) :: p
     contains
         procedure, pass(this), public :: get_iterator => take_while_get_iterator
-        final :: take_while_finalize
     end type
 
     type, extends(iterator) :: take_while_iterator
@@ -227,11 +226,5 @@ contains
         if (allocated(this%source_iterator)) then
             deallocate(this%source_iterator)
         end if
-    end subroutine
-
-    subroutine take_while_finalize(this)
-        type(take_while_query), intent(inout) :: this
-
-        ! Nothing to finalize.
     end subroutine
 end module

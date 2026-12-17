@@ -48,7 +48,6 @@ module collections_query_take
         integer :: n = 0
     contains
         procedure, pass(this), public :: get_iterator => take_get_iterator
-        final :: take_finalize
     end type
 
     type, extends(iterator) :: take_iterator
@@ -221,11 +220,4 @@ contains
             deallocate(this%source_iterator)
         end if
     end subroutine
-
-    subroutine take_finalize(this)
-        type(take_query), intent(inout) :: this
-
-        ! Nothing to finalize.
-    end subroutine
-
 end module
