@@ -704,6 +704,31 @@ h1.title + br {
 
 /* ----- Directory and file lists ----- */
 
+html {
+  /* GitHub's colors for the folder and file Octicons. */
+  --directory-folder-color: #54aeff;
+  --directory-file-color: #59636e;
+  /* Octicons file-directory-fill-16 and file-16 (MIT, GitHub). */
+  --directory-folder-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1H1.75Z'/%3E%3C/svg%3E");
+  --directory-file-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z'/%3E%3C/svg%3E");
+}
+
+html.dark-mode {
+  --directory-folder-color: #54aeff;
+  --directory-file-color: #9198a1;
+}
+
+/* doxygen-awesome makes content tables and their bodies inline blocks, so that
+   they scroll horizontally: the rows would then only be as wide as their
+   content. The selector repeats doxygen-awesome's to outweigh it. */
+.contents table.directory:not(.memberdecls):not(.mlabels):not(.fieldtable):not(.memname) {
+  display: table;
+}
+
+.contents table.directory:not(.memberdecls):not(.mlabels):not(.fieldtable):not(.memname) tbody {
+  display: table-row-group;
+}
+
 .directory table {
   width: 100%;
   border-collapse: separate;
@@ -724,36 +749,42 @@ h1.title + br {
 }
 
 .directory td {
-  padding: 10px 14px;
+  padding: 8px 14px;
   vertical-align: middle;
   border-bottom: 1px solid var(--separator-color);
   font-size: 0.95rem;
+}
+
+.directory td.entry {
+  white-space: nowrap;
+}
+
+.directory td.desc {
+  width: 100%;
+  border-left: none;
+  color: var(--page-secondary-foreground-color);
+  font-size: 0.9rem;
 }
 
 .directory tr:last-child td {
   border-bottom: none;
 }
 
-.directory td.desc {
-  color: var(--page-secondary-foreground-color);
-  font-size: 0.9rem;
+/* doxygen-awesome rounds the cells of striped rows; the table is rounded
+   as a whole instead. */
+table.directory tr:is(.even, .odd) td:is(:first-child, :last-child) {
+  border-radius: 0;
 }
 
 .directory .levels {
   display: none;
 }
 
-.directory .iconfolder,
-.directory .icondoc {
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  margin-right: 6px;
-  vertical-align: -4px;
-  background: no-repeat center / 20px;
-}
-
+/* Doxygen's own icons are replaced by the Octicons, drawn as masks so that
+   they take the colors above. */
 .directory .iconfolder > div,
+.directory .iconfopen > div,
+.directory .iconfclosed > div,
 .directory .icondoc > div,
 .directory .folder-icon,
 .directory .doc-icon,
@@ -761,12 +792,39 @@ h1.title + br {
   display: none;
 }
 
-.directory .iconfolder {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2360a5fa'%3E%3Cpath d='M20 6h-8l-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z'/%3E%3C/svg%3E");
+.directory .iconfolder,
+.directory .iconfopen,
+.directory .iconfclosed,
+.directory .icondoc,
+.directory td.entry a.el[href^="dir_"]::before {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin: 0 8px 0 0;
+  vertical-align: -3px;
+  filter: none;
+  background: var(--directory-file-color);
+  -webkit-mask: var(--directory-file-icon) no-repeat center / contain;
+  mask: var(--directory-file-icon) no-repeat center / contain;
 }
 
-.directory .icondoc {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2394a3b8'%3E%3Cpath d='M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z'/%3E%3C/svg%3E");
+/* Doxygen gives folder rows no icon of their own. */
+.directory td.entry a.el[href^="dir_"]::before {
+  content: "";
+}
+
+.directory .iconfolder,
+.directory .iconfopen,
+.directory .iconfclosed,
+.directory td.entry a.el[href^="dir_"]::before {
+  background: var(--directory-folder-color);
+  -webkit-mask-image: var(--directory-folder-icon);
+  mask-image: var(--directory-folder-icon);
+}
+
+/* No second icon where Doxygen does draw one. */
+.directory td.entry:has(.iconfolder, .iconfopen, .iconfclosed) a.el[href^="dir_"]::before {
+  content: none;
 }
 
 .directory .arrow {
