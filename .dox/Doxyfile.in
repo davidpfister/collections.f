@@ -1029,7 +1029,7 @@ EXCLUDE                = ../src/Deque.f90 \
                          ../src/Map.f90 \
                          ../src/Queue.f90 \
                          ../src/Set.f90 \
-                         ../src/Stack.f90 \  
+                         ../src/Stack.f90 \
 
 # The EXCLUDE_SYMLINKS tag can be used to select whether or not files or
 # directories that are symbolic links (a Unix file system feature) are excluded
@@ -1403,7 +1403,7 @@ HTML_EXTRA_STYLESHEET  = ./config/doxygen-awesome-css/doxygen-awesome.css \
 
 HTML_EXTRA_FILES       = ./config/doxygen-awesome-css/doxygen-awesome-darkmode-toggle.js \
                          ./config/doxygen-awesome-css/doxygen-awesome-fragment-copy-button.js \
-                         ./config/doxygen-awesome-css/doxygen-awesome-paragraph-link.js \														  
+                         ./config/doxygen-awesome-css/doxygen-awesome-paragraph-link.js \
                          ./config/doxygen-awesome-css/doxygen-awesome-tabs.js \
                          ./config/custom.js
 
