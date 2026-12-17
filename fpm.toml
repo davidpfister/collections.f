@@ -24,9 +24,7 @@ base.gfortran.flags = "-ffree-line-length-none"
 base.gfortran.windows.flags = "-D_WIN32"
 
 [profiles]
-default = ["base", "debug"]
-debug = ["base", "debug"]
-release = ["base", "release"]
+default = ["base"]
 
 [library]
 source-dir = "src"
