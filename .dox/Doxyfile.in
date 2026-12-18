@@ -1145,6 +1145,7 @@ FILTER_SOURCE_PATTERNS =
 # and want to reuse the introduction page also for the doxygen output.
 
 USE_MDFILE_AS_MAINPAGE = ../README.md
+
 # If the IMPLICIT_DIR_DOCS tag is set to YES, any README.md file found in 
 # sub-directories of the project's root, is used as the documentation for 
 # that sub-directory, except when the README.md starts with a \dir, \page 
@@ -1404,8 +1405,8 @@ HTML_EXTRA_STYLESHEET  = ./config/doxygen-awesome-css/doxygen-awesome.css \
 
 HTML_EXTRA_FILES       = ./config/doxygen-awesome-css/doxygen-awesome-darkmode-toggle.js \
                          ./config/doxygen-awesome-css/doxygen-awesome-fragment-copy-button.js \
-                         ./config/doxygen-awesome-css/doxygen-awesome-paragraph-link.js \
-                         ./config/doxygen-awesome-css/doxygen-awesome-tabs.js \
+                         ./config/doxygen-awesome-css/doxygen-awesome-paragraph-link.js \											   
+                         ./config/doxygen-awesome-css/doxygen-awesome-tabs.js \	   
                          ./config/custom.js
 
 # The HTML_COLORSTYLE tag can be used to specify if the generated HTML output
