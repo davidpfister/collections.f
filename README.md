@@ -233,6 +233,44 @@ source = list_int32([1, 2, 3, 4, 5])
 ...
 ```
 
+### Shorthand declarations with `collections.inc`
+
+The include file `collections.inc` provides macros that let you write the element type as an argument. It also brings in the `collections` and `collections_query` modules:
+
+```fortran
+program main
+    use collections
+    use collections_query
+#include "collections.inc"
+    implicit none
+
+    type(list(int32)) :: values
+    type(hashset(string)) :: names
+    type(map(string,int32)) :: ages
+
+    values = list(int32)([1, 2, 3, 4, 5])
+    call names%add('Ada')
+    call ages%add('Ada', 36)
+end program
+...
+```
+
+| Shorthand     | Expands to    |
+|---------------|---------------|
+| `list(T)`     | `list_T`      |
+| `deque(T)`    | `deque_T`     |
+| `queue(T)`    | `queue_T`     |
+| `stack(T)`    | `stack_T`     |
+| `hashset(T)`  | `set_T`       |
+| `map(K,V)`    | `map_K_V`     |
+
+A few rules apply:
+
+- Include the file where `use` statements are allowed, before `implicit none`, and compile with preprocessing enabled (`-cpp` for gfortran, `-fpp` for ifx).
+- Do not put spaces inside the parentheses: write `map(string,int32)`, not `map(string, int32)`. gfortran keeps the space, which splits the generated type name.
+- The macro names are lowercase and case-sensitive, and they replace every matching name followed by `(`. The set shorthand is called `hashset` so that it does not capture the `set` method of lists (`call values%set(2, 25)`).
+- The two explicit `use` statements are redundant for the compiler, but `fpm` does not look for dependencies inside included files and needs them to build the modules. Other build systems can omit them if the library is already built.
+
 ### Iterating over a collection
 
 An iterable provides an iterator:

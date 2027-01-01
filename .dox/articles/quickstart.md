@@ -25,6 +25,35 @@ end program
 
 The concrete collection type determines the type of its elements. The same pattern is available for the supported intrinsic types and the other collection types.
 
+### Shorthand declarations
+
+The include file `collections.inc` defines macros that let you write the element type as an argument, so `list(int32)` stands for `list_int32`:
+
+```fortran
+program quickstart
+    use collections
+    use collections_query
+#include "collections.inc"
+    use, intrinsic :: iso_fortran_env, only : i4 => int32
+
+    implicit none
+
+    type(list(int32)) :: numbers
+    type(map(string,int32)) :: ages
+
+    numbers = list(int32)([1_i4, 2_i4, 3_i4, 4_i4, 5_i4])
+    call ages%add('Ada', 36_i4)
+
+end program
+...
+```
+
+The same shorthand exists for `deque`, `queue`, `stack` and `map`. For sets it is `hashset(string)`, which stands for `set_string`, so that it does not conflict with the `set` method of lists. Preprocessing must be enabled (`-cpp` for gfortran, `-fpp` for ifx). Do not put a space after the comma in `map(string,int32)`: gfortran keeps it, which splits the generated type name.
+
+The macros are case-sensitive and replace every matching lowercase name followed by `(`.
+
+The include file already contains the two `use` statements for the `collections` and `collections_query` modules. They are repeated here because `fpm` does not look for dependencies inside included files.
+
 ## Iterating over a collection
 
 Collections implement the common `iterable` abstraction. An iterator can therefore be obtained from any collection:
